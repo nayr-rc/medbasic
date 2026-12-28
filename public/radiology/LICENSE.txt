@@ -1,0 +1,22 @@
+EXAMES DE RADIOANATOMIA
+
+Tomografias e contornos
+  TotalSegmentator dataset, casos s1508 (crânio), s0289 (pescoço), s0739 (tórax) e s0010 (abdome).
+  Wasserthal J. et al. TotalSegmentator: Robust Segmentation of 104 Anatomic Structures in CT Images.
+  Radiology: Artificial Intelligence, 2023.
+  https://doi.org/10.5281/zenodo.6802613
+  Licença: Creative Commons Atribuição 4.0 Internacional (CC BY 4.0)
+  https://creativecommons.org/licenses/by/4.0/
+
+Preparação dos casos
+  CT Anatomy Atlas, https://github.com/aminefourari/radiology
+  Contornos adicionais gerados com modelos abertos (Apache-2.0) do TotalSegmentator.
+
+Alterações feitas no MedBasic
+  - Remoção dos contornos gerados pelos modelos "brain_structures" e "heartchambers_highres",
+    cujo uso foi autorizado somente para o CT Anatomy Atlas.
+  - Remoção da mesa e do ar ao redor do corpo; conversão para 8 bits; nomes em português.
+  - Inclusão de pontos de referência próprios no crânio, no tórax e no raio X.
+  - rx-torax.webp: radiografia simulada, calculada a partir da tomografia s0739.
+
+Uso didático. Não serve para diagnóstico.
