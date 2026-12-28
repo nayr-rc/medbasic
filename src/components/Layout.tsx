@@ -25,6 +25,7 @@ import {
   LoaderCircle,
   LogOut,
 } from 'lucide-react';
+import { Logo } from './Logo';
 import type { ModuleId } from '../types';
 import { exportAllData, IMPORTABLE_KEYS, importAllData } from '../lib/storage';
 import { syncUserBackup } from '../lib/userData';
@@ -341,8 +342,8 @@ export function Layout({
     <div className="flex h-full flex-col">
       <div className="flex items-center justify-between border-b border-line px-5 py-4">
         <div className="flex items-center gap-2.5">
-          <div className="flex h-9 w-9 items-center justify-center rounded-md bg-ink text-paper">
-            <Stethoscope className="h-5 w-5" />
+          <div className="flex h-9 w-9 items-center justify-center rounded-md bg-[#06211f] text-[#c9efe7]">
+            <Logo className="h-[22px] w-[22px]" />
           </div>
           <div>
             <div className="font-serif text-[17px] leading-tight font-semibold tracking-tight text-ink">
@@ -501,8 +502,8 @@ export function Layout({
             </button>
             {/* Mobile: compact brand. Desktop: breadcrumb context (the page owns the only <h1>). */}
             <span className="flex min-w-0 items-center gap-2 lg:hidden">
-              <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md bg-ink text-paper">
-                <Stethoscope className="h-4 w-4" />
+              <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md bg-[#06211f] text-[#c9efe7]">
+                <Logo className="h-[18px] w-[18px]" />
               </span>
               <span className="truncate font-serif text-[15px] font-semibold text-ink">
                 MedBasic Hub

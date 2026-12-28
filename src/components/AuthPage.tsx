@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from 'react';
-import { Stethoscope } from 'lucide-react';
+import { Logo } from './Logo';
 import { authErrorMessage } from '../lib/authErrors';
 import { supabase } from '../lib/supabase';
 
@@ -110,8 +110,8 @@ export function AuthPage({ recovery = false, initialView = 'login', onPasswordUp
           </a>
         )}
         <div className="mb-7 flex items-center gap-3">
-          <div className="flex h-10 w-10 items-center justify-center rounded-md bg-ink text-paper">
-            <Stethoscope className="h-5 w-5" aria-hidden="true" />
+          <div className="flex h-10 w-10 items-center justify-center rounded-md bg-[#06211f] text-[#c9efe7]">
+            <Logo className="h-6 w-6" />
           </div>
           <div>
             <p className="font-serif text-sm font-semibold text-ink">MedBasic Hub</p>
