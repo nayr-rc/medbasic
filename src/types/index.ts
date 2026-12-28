@@ -133,19 +133,3 @@ export interface AnatomyStructure {
   meshKey: string;
   color: string;
 }
-
-export interface RadiologyItem {
-  id: string;
-  title: string;
-  modality: 'RX Tórax' | 'TC Crânio' | 'TC Abdome' | 'RM Encéfalo';
-  region: string;
-  svgType: 'rx-torax' | 'tc-cranio' | 'rx-abdome' | 'tc-torax';
-  structures: {
-    id: string;
-    label: string;
-    x: number; // percentage 0-100
-    y: number; // percentage 0-100
-    hint: string;
-  }[];
-  teachingPoint: string;
-}
