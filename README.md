@@ -30,7 +30,7 @@ npm test          # testes de mesclagem entre aparelhos, métricas do QBank e im
 5. **Planner & Pomodoro** — provas e tópicos por confiança (com contagem regressiva validada) e timer de foco por disciplina baseado em horário-alvo (não perde precisão com a aba em segundo plano), com aviso/notificação ao concluir.
 6. **Agenda Acadêmica** — compromissos com data/hora, categoria, detalhes e lembretes locais.
 7. **Anatomia 3D** — atlas corporal rotacionável com camadas por sistema, busca, fichas e quiz.
-8. **Radioanatomia** — RX/TC esquemáticos com quiz de estruturas.
+8. **Radioanatomia** — tomografias reais e anônimas de crânio, pescoço, tórax e abdome (axial, coronal e sagital, janelas, zoom, busca e quiz) e raio X de tórax simulado. Cada exame só é baixado quando aberto (0,9 a 7,3 MB).
 9. **Calculadoras** — IMC, superfície corporal, Cockcroft-Gault, osmolaridade, ânion gap, cálcio corrigido e PAM, com validação de campos vazios/inválidos.
 10. **Simulador PK/PD** — curva concentração plasmática × tempo (Cmax, Ctrough pré-dose, steady state, Ke).
 11. **Casos Clínicos** — raciocínio fisiopatológico em etapas com pistas e feedback.
@@ -55,7 +55,7 @@ Implementação em `src/lib/ankiCore.ts` (helpers puros), `src/lib/ankiApkg.ts` 
 
 O visualizador usa `public/models/human-body.glb`, modelo da MolForge distribuído sob **CC BY 4.0**. O arquivo do modelo é incluído sem alterações; a interface adiciona rotação, seleção e realces interativos. O crédito e os termos completos estão em [`public/models/LICENSE-MODEL.txt`](./public/models/LICENSE-MODEL.txt). O próprio fornecedor descreve o modelo como diagrama didático, não referência médica.
 
-O decodificador Draco está sob Apache 2.0 em `public/draco/`; a licença completa está junto aos arquivos. Three.js está sob MIT, com aviso em [`public/licenses/THIRD-PARTY-NOTICES.txt`](./public/licenses/THIRD-PARTY-NOTICES.txt). As descrições anatômicas são síntese própria consultando [OpenStax: anatomia do coração](https://openstax.org/books/anatomy-and-physiology-2e/pages/19-1-heart-anatomy) e [sistema respiratório](https://openstax.org/books/anatomy-and-physiology-2e/pages/22-1-organs-and-structures-of-the-respiratory-system). A radioanatomia usa como referência didática [Radiology Assistant: Chest X-Ray](https://radiologyassistant.nl/chest/chest-x-ray/basic-interpretation). Nenhum exame clínico real é incluído.
+O decodificador Draco está sob Apache 2.0 em `public/draco/`; a licença completa está junto aos arquivos. Three.js está sob MIT, com aviso em [`public/licenses/THIRD-PARTY-NOTICES.txt`](./public/licenses/THIRD-PARTY-NOTICES.txt). As descrições anatômicas são síntese própria consultando [OpenStax: anatomia do coração](https://openstax.org/books/anatomy-and-physiology-2e/pages/19-1-heart-anatomy) e [sistema respiratório](https://openstax.org/books/anatomy-and-physiology-2e/pages/22-1-organs-and-structures-of-the-respiratory-system). A radioanatomia usa tomografias públicas e anônimas do conjunto [TotalSegmentator](https://doi.org/10.5281/zenodo.6802613) (CC BY 4.0), preparadas pelo [CT Anatomy Atlas](https://github.com/aminefourari/radiology); créditos e alterações em [`public/radiology/LICENSE.txt`](./public/radiology/LICENSE.txt).
 
 ## Banco de questões
 
