@@ -11,6 +11,7 @@ import {
   Upload,
   X,
 } from 'lucide-react';
+import { Logo } from '../components/Logo';
 import { CT_FRAMES, CT_SHEET, type CtTone } from './ctFrames';
 import { BUILT_IN_QUESTIONS } from '../data/questions';
 import { CT_EXAMS } from '../data/radiologyExams';
@@ -115,7 +116,7 @@ function Brand() {
   return (
     <span className="flex items-center gap-2.5">
       <span className="flex h-9 w-9 items-center justify-center rounded-md bg-[#c9efe7] text-[#06211f]">
-        <Stethoscope className="h-[18px] w-[18px]" aria-hidden="true" />
+        <Logo className="h-[22px] w-[22px]" />
       </span>
       <span className="font-serif text-lg font-semibold text-white">MedBasic</span>
     </span>
