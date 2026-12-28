@@ -6,6 +6,7 @@ type AuthView = 'login' | 'signup' | 'forgot' | 'recovery';
 
 interface AuthPageProps {
   recovery?: boolean;
+  initialView?: 'login' | 'signup';
   onPasswordUpdated?: () => void;
 }
 
@@ -13,8 +14,8 @@ function redirectUrl(): string {
   return new URL(import.meta.env.BASE_URL, window.location.origin).toString();
 }
 
-export function AuthPage({ recovery = false, onPasswordUpdated }: AuthPageProps) {
-  const [view, setView] = useState<AuthView>(recovery ? 'recovery' : 'login');
+export function AuthPage({ recovery = false, initialView = 'login', onPasswordUpdated }: AuthPageProps) {
+  const [view, setView] = useState<AuthView>(recovery ? 'recovery' : initialView);
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
@@ -101,6 +102,14 @@ export function AuthPage({ recovery = false, onPasswordUpdated }: AuthPageProps)
   return (
     <main className="flex min-h-screen items-center justify-center bg-paper px-4 py-10">
       <section className="card w-full max-w-md p-6 sm:p-8">
+        {!recovery && (
+          <a
+            href="#inicio"
+            className="mb-5 inline-flex min-h-6 items-center text-sm text-muted hover:text-ink hover:underline"
+          >
+            Voltar para a página inicial
+          </a>
+        )}
         <div className="mb-7 flex items-center gap-3">
           <div className="flex h-10 w-10 items-center justify-center rounded-md bg-ink text-paper">
             <Stethoscope className="h-5 w-5" aria-hidden="true" />

@@ -10,6 +10,7 @@ import { Notes } from './pages/Notes';
 import { Planner } from './pages/Planner';
 import { Cases } from './pages/Cases';
 
+const Landing = lazy(() => import('./landing/Landing').then((m) => ({ default: m.Landing })));
 const Anatomy3D = lazy(() => import('./pages/Anatomy3D').then((m) => ({ default: m.Anatomy3D })));
 const Radiology = lazy(() => import('./pages/Radiology').then((m) => ({ default: m.Radiology })));
 const Simulations = lazy(() => import('./pages/Simulations').then((m) => ({ default: m.Simulations })));
@@ -17,6 +18,7 @@ const StudyAI = lazy(() => import('./pages/StudyAI').then((m) => ({ default: m.S
 
 import { exportAllData, loadStorage, saveStorage, storageKey } from './lib/storage';
 import { useSupabaseAuth } from './lib/auth';
+import { authRouteFromHash, LOGIN_HASH, SIGNUP_HASH } from './landing/authRoute';
 import {
   initializeUserData,
   useSyncedUserStorageState,
@@ -196,10 +198,42 @@ function AuthenticatedWorkspace({ userId, email }: { userId: string; email: stri
   return <Workspace key={userId} userId={userId} userEmail={email} />;
 }
 
+/** Página inicial, login ou cadastro, para quem não está logado. */
+function PublicSite() {
+  const [route, setRoute] = useState(() => authRouteFromHash(window.location.hash));
+
+  useEffect(() => {
+    const onHashChange = () => {
+      const next = authRouteFromHash(window.location.hash);
+      setRoute((current) => {
+        if (current !== next) window.scrollTo(0, 0);
+        return next;
+      });
+    };
+    window.addEventListener('hashchange', onHashChange);
+    return () => window.removeEventListener('hashchange', onHashChange);
+  }, []);
+
+  if (route !== 'landing') return <AuthPage key={route} initialView={route} />;
+  return (
+    <Suspense fallback={<div className="min-h-screen bg-[#06211f]" />}>
+      <Landing />
+    </Suspense>
+  );
+}
+
 export default function App() {
   const auth = useSupabaseAuth();
   const [recoveryCompleted, setRecoveryCompleted] = useState(false);
   const isPasswordRecovery = new URLSearchParams(window.location.hash.slice(1)).get('type') === 'recovery';
+
+  // Depois do login, o endereço volta a ser o do app.
+  useEffect(() => {
+    const { hash, pathname, search } = window.location;
+    if (auth.user && (hash === LOGIN_HASH || hash === SIGNUP_HASH)) {
+      window.history.replaceState(null, '', `${pathname}${search}`);
+    }
+  }, [auth.user]);
 
   if (supabaseConfigurationError) {
     return (
@@ -217,7 +251,7 @@ export default function App() {
   if (isPasswordRecovery && auth.user && !recoveryCompleted) {
     return <AuthPage recovery onPasswordUpdated={() => setRecoveryCompleted(true)} />;
   }
-  if (!auth.user) return <AuthPage />;
+  if (!auth.user) return <PublicSite />;
 
   return (
     <AuthenticatedWorkspace
