@@ -16,9 +16,9 @@ function SimplifiedBodyModel({ visibleParts, activeId, onSelect }: ModelProps) {
   const isActive = (k: string) => activeId === k;
 
   const partClass = (key: string, base: string) =>
-    `${base} cursor-pointer transition-all duration-200 drop-shadow-sm ${
+    `${base} cursor-pointer transition-all duration-200 ${
       isVis(key) ? 'opacity-90 hover:opacity-100' : 'opacity-10 hover:opacity-30'
-    } ${isActive(key) ? 'stroke-teal-300 stroke-[2.5]' : 'stroke-slate-900/20 dark:stroke-white/20 stroke-[0.5]'}`;
+    } ${isActive(key) ? 'stroke-accent stroke-[2.5]' : 'stroke-ink/20 stroke-[0.5]'}`;
 
   const interactive = (key: string, label: string) => ({
     role: 'button' as const,
@@ -273,17 +273,14 @@ export function Anatomy3D() {
   };
 
   return (
-    <div className="space-y-5">
+    <div>
       <ModuleHeader
+        eyebrow="Visualização & fórmulas"
         title="Atlas de Anatomia"
         description="Gire e aproxime um modelo corporal 3D, explore camadas por sistema e revise descrições anatômicas sintetizadas. Uso didático; não substitui atlas ou avaliação profissional."
         actions={
-          <div className="flex gap-2">
-            <button
-              type="button"
-              onClick={randomQuiz}
-              className="inline-flex items-center gap-2 rounded-xl bg-teal-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-teal-700 cursor-pointer"
-            >
+          <>
+            <button type="button" onClick={randomQuiz} className="btn-primary">
               <Sparkles className="h-4 w-4" />
               Identificar estrutura
             </button>
@@ -293,38 +290,43 @@ export function Anatomy3D() {
                 setQuizMode(false);
                 setQuizReveal(false);
               }}
-              className="px-3 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 text-sm cursor-pointer"
+              className="btn-secondary"
             >
-              Modo Estudo
+              Modo estudo
             </button>
-          </div>
+          </>
         }
       />
 
-      <div className="grid grid-cols-1 items-start gap-5 xl:grid-cols-12">
-        <section className="overflow-hidden rounded-3xl border border-slate-800 bg-slate-950 text-white shadow-xl xl:col-span-7">
-          <div className="flex items-center justify-between gap-3 border-b border-white/10 px-5 py-4">
+      <div className="grid grid-cols-1 items-start gap-6 xl:grid-cols-12">
+        <section className="overflow-hidden rounded-lg border border-line bg-[#0d1418] text-white xl:col-span-7">
+          <div className="flex items-center justify-between gap-3 border-b border-white/10 px-5 py-3.5">
             <div className="flex min-w-0 items-center gap-3">
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-teal-400/10 text-teal-300">
-                <Layers3 className="h-5 w-5" />
-              </div>
+              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md border border-white/10 text-teal-300">
+                <Layers3 className="h-4 w-4" aria-hidden="true" />
+              </span>
               <div className="min-w-0">
                 <div className="text-sm font-semibold">Modelo humano em 3D</div>
-                <div className="text-xs text-slate-400">Arraste para girar · roda ou pinça para aproximar</div>
+                <div className="text-xs text-slate-400">
+                  Arraste para girar · roda ou pinça para aproximar
+                </div>
               </div>
             </div>
             <button
               type="button"
               onClick={showAll}
-              className="inline-flex shrink-0 items-center gap-1.5 rounded-xl border border-white/15 px-3 py-2 text-xs font-medium text-slate-300 transition hover:bg-white/10 cursor-pointer"
+              className="inline-flex min-h-8 shrink-0 cursor-pointer items-center gap-1.5 rounded-md border border-white/15 px-2.5 py-1.5 text-xs font-medium text-slate-200 transition-colors hover:bg-white/10"
             >
-              <RotateCw className="w-3.5 h-3.5" />
+              <RotateCw className="h-3.5 w-3.5" aria-hidden="true" />
               Restaurar camadas
             </button>
           </div>
 
-          <div className="relative flex min-h-[480px] items-center justify-center overflow-hidden bg-[radial-gradient(ellipse_at_50%_45%,rgba(20,184,166,0.12),transparent_58%),linear-gradient(145deg,#0b1721,#101a28_52%,#08111a)] px-3 py-5 sm:px-7">
-            <div aria-hidden="true" className="pointer-events-none absolute inset-0 opacity-[0.08] [background-image:linear-gradient(rgba(148,163,184,.45)_1px,transparent_1px),linear-gradient(90deg,rgba(148,163,184,.45)_1px,transparent_1px)] [background-size:34px_34px]" />
+          <div className="relative flex min-h-[480px] items-center justify-center overflow-hidden bg-[radial-gradient(ellipse_at_50%_45%,rgba(20,184,166,0.10),transparent_58%),linear-gradient(145deg,#0b1721,#101a28_52%,#08111a)] px-3 py-5 sm:px-7">
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 opacity-[0.08] [background-image:linear-gradient(rgba(148,163,184,.45)_1px,transparent_1px),linear-gradient(90deg,rgba(148,163,184,.45)_1px,transparent_1px)] [background-size:34px_34px]"
+            />
             <AnatomyGLBViewer
               activeId={activeId}
               visibleParts={visibleModelParts}
@@ -337,27 +339,28 @@ export function Anatomy3D() {
                 />
               }
             />
-            <div className="absolute bottom-4 left-4 flex items-center gap-2 rounded-full border border-white/10 bg-slate-950/70 px-3 py-1.5 text-[11px] text-slate-300 backdrop-blur">
-              <Activity className="h-3.5 w-3.5 text-teal-300" />
+            <div className="absolute bottom-4 left-4 flex items-center gap-2 rounded-md border border-white/10 bg-[#0b1418]/85 px-2.5 py-1.5 text-[11px] text-slate-300">
+              <Activity className="h-3.5 w-3.5 text-teal-300" aria-hidden="true" />
               {visibleModelGroups.size} estruturas internas visíveis
             </div>
           </div>
 
           {quizMode && active && (
-            <div className="border-t border-white/10 bg-indigo-950/40 p-4">
-              <div className="text-sm font-semibold text-indigo-100">
+            <div className="border-t border-white/10 bg-white/[0.04] p-4">
+              <div className="text-sm font-semibold text-white">
                 Qual é a estrutura destacada em cor/seleção?
               </div>
-              <div className="mt-2 flex flex-wrap items-center gap-2">
+              <div className="mt-2.5 flex flex-wrap items-center gap-2">
                 {quizReveal ? (
-                  <span className="text-sm text-indigo-100">
-                    <strong>Resposta:</strong> {active.name} ({active.latinName})
+                  <span className="text-sm text-slate-200">
+                    <strong className="text-white">Resposta:</strong> {active.name} (
+                    <span className="italic">{active.latinName}</span>)
                   </span>
                 ) : (
                   <button
                     type="button"
                     onClick={() => setQuizReveal(true)}
-                    className="px-3 py-1.5 rounded-lg bg-indigo-600 text-white text-xs font-semibold cursor-pointer"
+                    className="inline-flex min-h-8 cursor-pointer items-center rounded-md bg-teal-600 px-3 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-teal-500"
                   >
                     Revelar resposta
                   </button>
@@ -365,7 +368,7 @@ export function Anatomy3D() {
                 <button
                   type="button"
                   onClick={randomQuiz}
-                  className="px-3 py-1.5 rounded-lg border border-indigo-300 dark:border-indigo-700 text-indigo-800 dark:text-indigo-200 text-xs font-semibold cursor-pointer"
+                  className="inline-flex min-h-8 cursor-pointer items-center rounded-md border border-white/20 px-3 py-1.5 text-xs font-semibold text-slate-100 transition-colors hover:bg-white/10"
                 >
                   Próxima estrutura →
                 </button>
@@ -374,81 +377,109 @@ export function Anatomy3D() {
           )}
           <div className="flex flex-wrap items-center justify-between gap-2 border-t border-white/10 px-5 py-3 text-[11px] text-slate-400">
             <span>Toque ou clique em uma estrutura para abrir sua ficha.</span>
-            <span className="font-medium uppercase tracking-[0.16em] text-slate-500">Modelo didático · sem valor diagnóstico</span>
+            <span className="font-medium tracking-[0.12em] text-slate-500 uppercase">
+              Modelo didático · sem valor diagnóstico
+            </span>
           </div>
         </section>
 
         {/* Structure list + details */}
-        <div className="space-y-4 xl:col-span-5">
+        <div className="space-y-5 xl:col-span-5">
           <div className="relative">
-            <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
+            <Search
+              className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-muted"
+              aria-hidden="true"
+            />
             <input
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Buscar estrutura, sistema ou região..."
               aria-label="Buscar estrutura, sistema ou região"
-              className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 pl-9 pr-3 py-2.5 text-sm"
+              className="field pl-9"
             />
           </div>
 
-          <div className="flex gap-2 overflow-x-auto pb-1" role="group" aria-label="Filtrar por sistema">
-            {['Todos', ...Array.from(new Set(ANATOMY_STRUCTURES.map((s) => s.system)))].map((system) => (
-              <button
-                key={system}
-                type="button"
-                aria-pressed={selectedSystem === (system === 'Todos' ? '' : system)}
-                onClick={() => selectSystem(system === 'Todos' ? '' : system)}
-                className={`shrink-0 rounded-full border px-3 py-1.5 text-xs font-medium transition cursor-pointer ${
-                  selectedSystem === (system === 'Todos' ? '' : system)
-                    ? 'border-teal-600 bg-teal-600 text-white'
-                    : 'border-slate-200 bg-white text-slate-600 hover:border-teal-300 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300'
-                }`}
-              >
-                {system}
-              </button>
-            ))}
+          <div
+            className="flex gap-1.5 overflow-x-auto pb-1"
+            role="group"
+            aria-label="Filtrar por sistema"
+          >
+            {['Todos', ...Array.from(new Set(ANATOMY_STRUCTURES.map((s) => s.system)))].map(
+              (system) => {
+                const value = system === 'Todos' ? '' : system;
+                return (
+                  <button
+                    key={system}
+                    type="button"
+                    aria-pressed={selectedSystem === value}
+                    onClick={() => selectSystem(value)}
+                    className={`chip shrink-0 ${selectedSystem === value ? 'chip-active' : ''}`}
+                  >
+                    {system}
+                  </button>
+                );
+              }
+            )}
           </div>
 
-          <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm dark:border-slate-800 dark:bg-slate-900">
-            <div className="flex items-center justify-between border-b border-slate-100 px-4 py-3 dark:border-slate-800">
+          <div className="card overflow-hidden">
+            <div className="flex items-center justify-between border-b border-line px-4 py-3">
               <div>
-                <div className="text-sm font-semibold text-slate-900 dark:text-white">Estruturas</div>
-                <div className="text-xs text-slate-500">{filtered.length} resultado{filtered.length === 1 ? '' : 's'}</div>
+                <h2 className="text-sm font-semibold text-ink">Estruturas</h2>
+                <div className="text-xs tabular-nums text-muted">
+                  {filtered.length} resultado{filtered.length === 1 ? '' : 's'}
+                </div>
               </div>
-              <span className="rounded-full bg-slate-100 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider text-slate-500 dark:bg-slate-800 dark:text-slate-400">
-                Anatomia
-              </span>
+              <span className="eyebrow text-xs">Anatomia</span>
             </div>
-            <div className="max-h-[300px] divide-y divide-slate-100 overflow-y-auto dark:divide-slate-800">
+            <div className="max-h-[300px] divide-y divide-line overflow-y-auto">
               {filtered.length === 0 && (
-                <p className="px-4 py-8 text-center text-sm text-slate-500">Nenhuma estrutura corresponde à busca.</p>
+                <p className="px-4 py-8 text-center text-sm text-muted">
+                  Nenhuma estrutura corresponde à busca.
+                </p>
               )}
               {filtered.map((s) => (
                 <div
                   key={s.id}
-                  className={`flex items-center gap-2 px-3 py-2.5 transition ${
-                    activeId === s.meshKey ? 'bg-teal-50 dark:bg-teal-950/40' : 'hover:bg-slate-50 dark:hover:bg-slate-800/50'
+                  className={`flex items-center gap-1 px-2 py-1 transition-colors ${
+                    activeId === s.meshKey ? 'bg-accent-soft' : 'hover:bg-subtle'
                   }`}
                 >
                   <button
                     type="button"
                     onClick={() => toggleVisibility(s.meshKey)}
-                    aria-label={visibleSystems.has(s.meshKey) ? `Ocultar ${s.name}` : `Mostrar ${s.name}`}
-                    className="p-1 text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 cursor-pointer"
+                    aria-label={
+                      visibleSystems.has(s.meshKey)
+                        ? `Ocultar ${s.name}`
+                        : `Mostrar ${s.name}`
+                    }
+                    className="icon-btn h-8 w-8"
                     title={visibleSystems.has(s.meshKey) ? 'Ocultar' : 'Mostrar'}
                   >
-                    {visibleSystems.has(s.meshKey) ? <Eye className="w-4 h-4" /> : <EyeOff className="w-4 h-4" />}
+                    {visibleSystems.has(s.meshKey) ? (
+                      <Eye className="h-4 w-4" aria-hidden="true" />
+                    ) : (
+                      <EyeOff className="h-4 w-4" aria-hidden="true" />
+                    )}
                   </button>
                   <button
                     type="button"
                     onClick={() => handleSelect(s.meshKey)}
-                    className="min-w-0 flex-1 flex items-center gap-2 text-left cursor-pointer"
+                    className="flex min-w-0 flex-1 cursor-pointer items-center gap-2.5 rounded-md px-1.5 py-2 text-left"
                   >
-                    <span className="w-2.5 h-2.5 rounded-full shrink-0" style={{ backgroundColor: s.color }} />
-                    <div className="min-w-0 flex-1">
-                      <div className="truncate text-sm font-medium text-slate-900 dark:text-white">{s.name}</div>
-                      <div className="truncate text-[11px] text-slate-500">{s.system} · {s.region}</div>
-                    </div>
+                    <span
+                      aria-hidden="true"
+                      className="h-2.5 w-2.5 shrink-0 rounded-full"
+                      style={{ backgroundColor: s.color }}
+                    />
+                    <span className="min-w-0 flex-1">
+                      <span className="block truncate text-sm font-medium text-ink">
+                        {s.name}
+                      </span>
+                      <span className="block truncate text-[11px] text-muted">
+                        {s.system} · {s.region}
+                      </span>
+                    </span>
                   </button>
                 </div>
               ))}
@@ -456,60 +487,98 @@ export function Anatomy3D() {
           </div>
 
           {active && (
-            <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+            <article className="card p-5">
               <div className="flex items-start justify-between gap-3">
-                <div>
-                  <div className="text-xs font-semibold uppercase tracking-wider text-teal-600 dark:text-teal-400">
-                    {active.system}
-                  </div>
-                  <h3 className="text-lg font-bold text-slate-900 dark:text-white mt-0.5">
+                <div className="min-w-0">
+                  <div className="eyebrow">{active.system}</div>
+                  <h2 className="mt-0.5 font-serif text-xl font-semibold text-ink">
                     {active.name}
-                  </h3>
-                  <p className="text-xs italic text-slate-500">{active.latinName}</p>
+                  </h2>
+                  <p className="font-serif text-sm text-muted italic">{active.latinName}</p>
                 </div>
-                <span className="w-4 h-4 rounded-full shrink-0 mt-1" style={{ backgroundColor: active.color }} />
+                <span
+                  aria-hidden="true"
+                  className="mt-1 h-4 w-4 shrink-0 rounded-full"
+                  style={{ backgroundColor: active.color }}
+                />
               </div>
-              <p className="text-sm text-slate-700 dark:text-slate-300 mt-3 leading-relaxed">
-                {active.description}
-              </p>
-              <div className="mt-4 p-3 rounded-xl bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-900">
-                <div className="flex items-center gap-1.5 text-xs font-bold text-amber-700 dark:text-amber-400 mb-1">
-                  <BookOpen className="w-3.5 h-3.5" />
-                  Pérola Clínica / Anatômica
+              <p className="mt-3 text-sm leading-relaxed text-ink">{active.description}</p>
+              <div className="mt-4 border-t border-line pt-4">
+                <div className="eyebrow mb-1.5 inline-flex items-center gap-1.5 text-[13px]">
+                  <BookOpen className="h-3.5 w-3.5" aria-hidden="true" />
+                  Pérola clínica · anatômica
                 </div>
-                <p className="text-xs text-amber-900 dark:text-amber-100 leading-relaxed">
-                  {active.clinicalPearl}
-                </p>
+                <p className="text-sm leading-relaxed text-muted">{active.clinicalPearl}</p>
               </div>
-            </div>
+            </article>
           )}
-          <div className="rounded-2xl border border-slate-200 bg-slate-50 p-4 text-xs leading-relaxed text-slate-600 dark:border-slate-800 dark:bg-slate-900/70 dark:text-slate-400">
-            <div className="mb-1 flex items-center gap-2 font-semibold text-slate-800 dark:text-slate-200">
-              <BookOpen className="h-4 w-4 text-teal-600 dark:text-teal-400" />
+          <div className="rounded-lg border border-line bg-subtle/60 p-4 text-xs leading-relaxed text-muted">
+            <div className="mb-1.5 flex items-center gap-2 text-[13px] font-semibold text-ink">
+              <BookOpen className="h-4 w-4 text-muted" aria-hidden="true" />
               Leituras de referência
             </div>
             Síntese própria consultando{' '}
-            <a className="font-medium text-teal-700 underline dark:text-teal-400" href="https://openstax.org/books/anatomy-and-physiology-2e/pages/19-1-heart-anatomy" target="_blank" rel="noreferrer">
+            <a
+              className="font-medium text-accent underline underline-offset-2"
+              href="https://openstax.org/books/anatomy-and-physiology-2e/pages/19-1-heart-anatomy"
+              target="_blank"
+              rel="noreferrer"
+            >
               OpenStax 19.1 · coração
-            </a>
-            {' '}e{' '}
-            <a className="font-medium text-teal-700 underline dark:text-teal-400" href="https://openstax.org/books/anatomy-and-physiology-2e/pages/22-1-organs-and-structures-of-the-respiratory-system" target="_blank" rel="noreferrer">
+            </a>{' '}
+            e{' '}
+            <a
+              className="font-medium text-accent underline underline-offset-2"
+              href="https://openstax.org/books/anatomy-and-physiology-2e/pages/22-1-organs-and-structures-of-the-respiratory-system"
+              target="_blank"
+              rel="noreferrer"
+            >
               22.1 · sistema respiratório
             </a>
-            .             <a className="font-medium text-teal-700 underline dark:text-teal-400" href="https://molforge.github.io/human-body/" target="_blank" rel="noreferrer">
+            .{' '}
+            <a
+              className="font-medium text-accent underline underline-offset-2"
+              href="https://molforge.github.io/human-body/"
+              target="_blank"
+              rel="noreferrer"
+            >
               Human body 3D model
-            </a>
-            {' '}por{' '}
-            <a className="font-medium text-teal-700 underline dark:text-teal-400" href="https://molforge.ai" target="_blank" rel="noreferrer">
+            </a>{' '}
+            por{' '}
+            <a
+              className="font-medium text-accent underline underline-offset-2"
+              href="https://molforge.ai"
+              target="_blank"
+              rel="noreferrer"
+            >
               MolForge
             </a>
             , sob{' '}
-            <a className="font-medium text-teal-700 underline dark:text-teal-400" href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer">
+            <a
+              className="font-medium text-accent underline underline-offset-2"
+              href="https://creativecommons.org/licenses/by/4.0/"
+              target="_blank"
+              rel="noreferrer"
+            >
               CC BY 4.0
+            </a>{' '}
+            (
+            <a
+              className="font-medium text-accent underline underline-offset-2"
+              href={`${import.meta.env.BASE_URL}models/LICENSE-MODEL.txt`}
+              target="_blank"
+              rel="noreferrer"
+            >
+              termos
             </a>
-            {' '}(<a className="font-medium text-teal-700 underline dark:text-teal-400" href={`${import.meta.env.BASE_URL}models/LICENSE-MODEL.txt`} target="_blank" rel="noreferrer">termos</a>
-            ); arquivo 3D sem alterações, com destaques interativos adicionados pela interface. O fornecedor descreve o modelo como diagrama didático, não referência médica.{' '}
-            <a className="font-medium text-teal-700 underline dark:text-teal-400" href={`${import.meta.env.BASE_URL}licenses/THIRD-PARTY-NOTICES.txt`} target="_blank" rel="noreferrer">
+            ); arquivo 3D sem alterações, com destaques interativos adicionados pela interface. O
+            fornecedor descreve o modelo como diagrama didático, não referência médica.{' '}
+            <a
+              className="font-medium text-accent underline underline-offset-2"
+              href={`${import.meta.env.BASE_URL}licenses/THIRD-PARTY-NOTICES.txt`}
+              target="_blank"
+              rel="noreferrer"
+            >
               Avisos de terceiros (Three.js MIT · Draco Apache 2.0)
             </a>
             .

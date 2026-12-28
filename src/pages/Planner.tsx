@@ -209,64 +209,70 @@ export function Planner({
   return (
     <div>
       <ModuleHeader
+        eyebrow="Estudo diário"
         title="Planner & Pomodoro"
         description="Organize provas e tópicos por confiança com um timer Pomodoro etiquetado por disciplina."
         actions={<SubjectManager {...subjectManagementProps} subjects={subjects} />}
       />
 
-      <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
         {/* Pomodoro column */}
-        <div className="space-y-4 lg:col-span-4">
-          <div className="rounded-2xl border border-slate-200 bg-white p-6 text-center shadow-sm dark:border-slate-800 dark:bg-slate-900">
-            <div className="text-xs font-semibold uppercase tracking-wider text-teal-700 dark:text-teal-400">
-              Timer de Foco
-            </div>
+        <div className="space-y-6 lg:col-span-4">
+          <section className="card p-5 text-center sm:p-6">
+            <div className="eyebrow">Timer de foco</div>
             <div
               role="timer"
               aria-label="Tempo restante do Pomodoro"
-              className="my-5 font-mono text-6xl font-bold tracking-tight text-slate-900 tabular-nums dark:text-white"
+              className="my-5 text-6xl font-semibold tracking-[-0.03em] text-ink tabular-nums"
             >
               {mins}:{secs}
             </div>
 
-            <div className="mb-4 flex justify-center gap-2" role="group" aria-label="Duração do Pomodoro">
-              {PRESET_MINUTES.map((m) => (
-                <button
-                  type="button"
-                  key={m}
-                  onClick={() => handleSelectPreset(m)}
-                  disabled={running}
-                  aria-pressed={pomMinutes === m}
-                  className={`min-h-9 rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors cursor-pointer disabled:cursor-not-allowed disabled:opacity-60 ${
-                    pomMinutes === m
-                      ? 'bg-teal-700 text-white'
-                      : 'bg-slate-100 text-slate-700 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700'
-                  }`}
-                >
-                  {m} min
-                </button>
-              ))}
+            <div
+              className="mb-5 flex justify-center"
+              role="group"
+              aria-label="Duração do Pomodoro"
+            >
+              <div className="segmented">
+                {PRESET_MINUTES.map((m) => (
+                  <button
+                    type="button"
+                    key={m}
+                    onClick={() => handleSelectPreset(m)}
+                    disabled={running}
+                    aria-pressed={pomMinutes === m}
+                    className={`segment px-3 text-xs disabled:cursor-not-allowed disabled:opacity-60 ${
+                      pomMinutes === m ? 'segment-active' : ''
+                    }`}
+                  >
+                    {m} min
+                  </button>
+                ))}
+              </div>
             </div>
 
-            <select
-              aria-label="Disciplina do Pomodoro"
-              value={activePomSubject}
-              disabled={running}
-              onChange={(e) => setPomSubject(e.target.value as SubjectId)}
-              className="field mb-4 disabled:cursor-not-allowed disabled:opacity-70"
-            >
-              {subjects.map((s) => (
-                <option key={s.id} value={s.id}>
-                  Disciplina: {s.name}
-                </option>
-              ))}
-            </select>
+            <label className="mb-5 block text-left">
+              <span className="label">Disciplina do foco</span>
+              <select
+                aria-label="Disciplina do Pomodoro"
+                value={activePomSubject}
+                disabled={running}
+                onChange={(e) => setPomSubject(e.target.value as SubjectId)}
+                className="field disabled:cursor-not-allowed disabled:opacity-70"
+              >
+                {subjects.map((s) => (
+                  <option key={s.id} value={s.id}>
+                    {s.name}
+                  </option>
+                ))}
+              </select>
+            </label>
 
             <div className="flex justify-center gap-2">
               <button
                 type="button"
                 onClick={handleToggleTimer}
-                className="inline-flex min-h-10 items-center gap-2 rounded-xl bg-teal-700 px-5 py-2.5 text-sm font-semibold text-white hover:bg-teal-800 cursor-pointer"
+                className="btn-primary min-h-10 px-5"
               >
                 {running ? <Pause className="h-4 w-4" /> : <Play className="h-4 w-4" />}
                 {running ? 'Pausar' : 'Iniciar'}
@@ -276,7 +282,7 @@ export function Planner({
                 onClick={handleResetTimer}
                 aria-label="Reiniciar timer"
                 title="Reiniciar timer"
-                className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-slate-300 text-slate-600 hover:bg-slate-100 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800 cursor-pointer"
+                className="icon-btn icon-btn-bordered h-10 w-10"
               >
                 <RotateCcw className="h-4 w-4" />
               </button>
@@ -285,25 +291,27 @@ export function Planner({
             <div
               role="status"
               aria-live="polite"
-              className="mt-4 min-h-5 text-xs font-medium text-teal-700 dark:text-teal-400"
+              className="mt-4 min-h-5 text-xs font-medium text-ok"
             >
               {finishedNotice
                 ? `Sessão concluída e registrada (${pomMinutes} min de ${pomSubjectName}).`
                 : ''}
             </div>
 
-            <div className="mt-4 border-t border-slate-200 pt-4 text-xs text-slate-600 dark:border-slate-800 dark:text-slate-400">
+            <div className="mt-5 border-t border-line pt-4 text-xs text-muted">
               Total acumulado:{' '}
-              <strong className="text-slate-900 dark:text-white">{totalFocus} min</strong> ({logs.length}{' '}
+              <strong className="font-semibold text-ink">{totalFocus} min</strong> ({logs.length}{' '}
               {logs.length === 1 ? 'sessão' : 'sessões'})
             </div>
-          </div>
+          </section>
 
-          <form
-            onSubmit={handleAddExam}
-            className="space-y-3 rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900"
-          >
-            <h3 className="text-sm font-semibold text-slate-900 dark:text-white">Adicionar Prova / Bloco</h3>
+          <form onSubmit={handleAddExam} className="card space-y-4 p-5 sm:p-6">
+            <div>
+              <h2 className="subsection-title">Adicionar prova</h2>
+              <p className="mt-0.5 text-sm text-muted">
+                Defina a data e liste os tópicos, um por linha.
+              </p>
+            </div>
             <input
               required
               aria-label="Título da prova ou bloco"
@@ -315,7 +323,7 @@ export function Planner({
               }}
               className="field"
             />
-            <div className="grid grid-cols-1 gap-2 min-[420px]:grid-cols-2">
+            <div className="grid grid-cols-1 gap-3 min-[420px]:grid-cols-2">
               <select
                 aria-label="Disciplina da prova"
                 value={activeNewSubject}
@@ -341,7 +349,7 @@ export function Planner({
               />
             </div>
             {examError && (
-              <p role="alert" className="text-xs font-medium text-rose-700 dark:text-rose-300">
+              <p role="alert" className="text-xs font-medium text-danger">
                 {examError}
               </p>
             )}
@@ -353,25 +361,23 @@ export function Planner({
               onChange={(e) => setNewTopicsText(e.target.value)}
               className="field"
             />
-            <button
-              type="submit"
-              className="inline-flex min-h-10 w-full items-center justify-center gap-1.5 rounded-lg border border-slate-300 px-3 py-2 text-sm font-semibold text-slate-800 hover:bg-slate-100 dark:border-slate-700 dark:text-slate-100 dark:hover:bg-slate-800 cursor-pointer"
-            >
+            <button type="submit" className="btn-secondary w-full">
               <Plus className="h-4 w-4" />
-              Criar Plano de Prova
+              Criar plano de prova
             </button>
           </form>
         </div>
 
         {/* Exams list */}
-        <div className="space-y-4 lg:col-span-8">
+        <div className="space-y-5 lg:col-span-8">
           {exams.length === 0 && (
-            <div className="rounded-2xl border border-dashed border-slate-300 bg-white p-10 text-center dark:border-slate-700 dark:bg-slate-900">
-              <h3 className="text-lg font-bold text-slate-900 dark:text-white">
+            <div className="empty">
+              <h3 className="font-serif text-lg font-semibold text-ink">
                 Nenhum plano de prova ainda
               </h3>
-              <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
-                Cadastre uma prova ou bloco ao lado, adicione os tópicos e marque sua confiança em cada um.
+              <p className="max-w-sm text-sm leading-relaxed text-muted">
+                Cadastre uma prova ou bloco ao lado, adicione os tópicos e marque sua confiança em
+                cada um.
               </p>
             </div>
           )}
@@ -383,94 +389,107 @@ export function Planner({
               diffDays === null
                 ? 'Data inválida'
                 : diffDays > 0
-                ? `em ${diffDays}d`
-                : diffDays === 0
-                ? 'Hoje'
-                : 'Passou';
+                  ? `em ${diffDays}d`
+                  : diffDays === 0
+                    ? 'Hoje'
+                    : 'Passou';
             return (
-              <div
-                key={exam.id}
-                className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900"
-              >
-                <div className="mb-3 flex items-start justify-between gap-3">
-                  <div>
-                    <div className="mb-1 flex flex-wrap items-center gap-2">
+              <article key={exam.id} className="card p-5 sm:p-6">
+                <div className="flex items-start justify-between gap-3">
+                  <div className="min-w-0">
+                    <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1">
                       <SubjectBadge subject={exam.subject} subjects={subjects} />
-                      <span className="text-xs font-semibold text-teal-700 dark:text-teal-400">
-                        {formatDateBR(exam.examDate)} ({countdown})
+                      <span className="text-xs tabular-nums text-muted">
+                        {formatDateBR(exam.examDate)} ·{' '}
+                        <span className={diffDays !== null && diffDays <= 3 ? 'font-semibold text-accent' : 'font-semibold text-ink'}>
+                          {countdown}
+                        </span>
                       </span>
                     </div>
-                    <h3 className="font-bold text-slate-900 dark:text-white">{exam.title}</h3>
+                    <h3 className="mt-1 font-serif text-xl font-semibold text-ink">{exam.title}</h3>
                   </div>
                   <button
                     type="button"
                     onClick={() => deleteExam(exam.id, exam.title)}
                     aria-label={`Excluir plano de prova: ${exam.title}`}
-                    className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-slate-500 hover:bg-rose-50 hover:text-rose-700 dark:text-slate-400 dark:hover:bg-rose-950/40 dark:hover:text-rose-300 cursor-pointer"
+                    className="icon-btn h-8 w-8 hover:text-danger"
                   >
                     <Trash2 className="h-4 w-4" />
                   </button>
                 </div>
 
-                <div
-                  className="mb-4 h-2 w-full overflow-hidden rounded-full bg-slate-200 dark:bg-slate-800"
-                  role="progressbar"
-                  aria-label={`Tópicos concluídos de ${exam.title}`}
-                  aria-valuemin={0}
-                  aria-valuemax={100}
-                  aria-valuenow={pct}
-                >
-                  <div className="h-full rounded-full bg-teal-600 transition-all" style={{ width: `${pct}%` }} />
+                <div className="mt-4 flex items-center gap-3">
+                  <div
+                    className="h-1.5 flex-1 overflow-hidden rounded-full bg-subtle"
+                    role="progressbar"
+                    aria-label={`Tópicos concluídos de ${exam.title}`}
+                    aria-valuemin={0}
+                    aria-valuemax={100}
+                    aria-valuenow={pct}
+                  >
+                    <div
+                      className="h-full rounded-full bg-accent transition-all"
+                      style={{ width: `${pct}%` }}
+                    />
+                  </div>
+                  <span className="shrink-0 text-xs tabular-nums text-muted">
+                    {done}/{exam.topics.length} tópicos
+                  </span>
                 </div>
 
-                <div className="space-y-2">
-                  {exam.topics.map((t) => {
-                    const confCls =
-                      t.confidence === 'alta'
-                        ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300'
-                        : t.confidence === 'media'
-                        ? 'bg-amber-100 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300'
-                        : 'bg-rose-100 text-rose-800 dark:bg-rose-950/60 dark:text-rose-300';
-                    return (
-                      <div
-                        key={t.id}
-                        className="flex items-center justify-between gap-3 rounded-lg border border-slate-200/70 bg-slate-50 p-2.5 dark:border-slate-800 dark:bg-slate-950/50"
-                      >
-                        <button
-                          type="button"
-                          onClick={() => toggleTopic(exam.id, t.id)}
-                          aria-pressed={t.done}
-                          className="flex min-h-9 flex-1 items-center gap-2.5 rounded-md text-left cursor-pointer"
-                        >
-                          {t.done ? (
-                            <CheckSquare className="h-4 w-4 shrink-0 text-teal-700 dark:text-teal-400" />
-                          ) : (
-                            <Square className="h-4 w-4 shrink-0 text-slate-500 dark:text-slate-400" />
-                          )}
-                          <span
-                            className={`text-sm ${
-                              t.done
-                                ? 'text-slate-500 line-through dark:text-slate-400'
-                                : 'text-slate-800 dark:text-slate-200'
-                            }`}
+                {exam.topics.length > 0 ? (
+                  <ul className="mt-4 divide-y divide-line border-t border-line">
+                    {exam.topics.map((t) => {
+                      const confDot =
+                        t.confidence === 'alta'
+                          ? 'bg-ok'
+                          : t.confidence === 'media'
+                            ? 'bg-warn'
+                            : 'bg-danger';
+                      return (
+                        <li key={t.id} className="flex items-center justify-between gap-3 py-2.5">
+                          <button
+                            type="button"
+                            onClick={() => toggleTopic(exam.id, t.id)}
+                            aria-pressed={t.done}
+                            className="flex min-h-9 flex-1 cursor-pointer items-center gap-2.5 rounded-md text-left"
                           >
-                            {t.name}
-                          </span>
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() => cycleConfidence(exam.id, t.id)}
-                          aria-label={`Confiança em ${t.name}: ${t.confidence}. Clique para alternar.`}
-                          title="Clique para alternar nível de confiança"
-                          className={`min-h-8 shrink-0 rounded-full px-2.5 py-1 text-xs font-semibold cursor-pointer ${confCls}`}
-                        >
-                          Confiança: {t.confidence}
-                        </button>
-                      </div>
-                    );
-                  })}
-                </div>
-              </div>
+                            {t.done ? (
+                              <CheckSquare className="h-4 w-4 shrink-0 text-accent" />
+                            ) : (
+                              <Square className="h-4 w-4 shrink-0 text-muted" />
+                            )}
+                            <span
+                              className={`text-sm ${
+                                t.done ? 'text-muted line-through' : 'text-ink'
+                              }`}
+                            >
+                              {t.name}
+                            </span>
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => cycleConfidence(exam.id, t.id)}
+                            aria-label={`Confiança em ${t.name}: ${t.confidence}. Clique para alternar.`}
+                            title="Clique para alternar nível de confiança"
+                            className="inline-flex min-h-8 shrink-0 cursor-pointer items-center gap-1.5 rounded-md border border-line bg-surface px-2.5 py-1 text-xs font-medium text-muted transition-colors hover:border-line-strong hover:text-ink"
+                          >
+                            <span
+                              aria-hidden="true"
+                              className={`h-1.5 w-1.5 rounded-full ${confDot}`}
+                            />
+                            Confiança: {t.confidence}
+                          </button>
+                        </li>
+                      );
+                    })}
+                  </ul>
+                ) : (
+                  <p className="mt-4 border-t border-line pt-3 text-xs text-muted">
+                    Nenhum tópico neste plano.
+                  </p>
+                )}
+              </article>
             );
           })}
         </div>

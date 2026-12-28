@@ -34,6 +34,13 @@ export interface PendingWrongQuestion {
   lastAttempt: QuestionAttempt;
 }
 
+export interface QuestionHistoryEntry {
+  question: Question;
+  lastAttempt: QuestionAttempt;
+}
+
+export const QBANK_REPEAT_COOLDOWN_MS = 7 * 24 * 60 * 60 * 1000;
+
 function rate(part: number, total: number): number | null {
   if (total <= 0) return null;
   return Math.round((part / total) * 100);
@@ -55,18 +62,46 @@ export function getLatestValidAttempts(
   return latest;
 }
 
+/** IDs answered within the seven-day Tutor-mode repeat cooldown. */
+export function getRecentlyAnsweredQuestionIds(
+  questions: readonly Pick<Question, 'id'>[],
+  attempts: readonly QuestionAttempt[],
+  now = Date.now()
+): Set<string> {
+  const recent = new Set<string>();
+  for (const [questionId, attempt] of getLatestValidAttempts(questions, attempts)) {
+    const timestamp = Date.parse(attempt.timestamp);
+    const elapsed = now - timestamp;
+    if (Number.isFinite(timestamp) && elapsed >= 0 && elapsed < QBANK_REPEAT_COOLDOWN_MS) {
+      recent.add(questionId);
+    }
+  }
+  return recent;
+}
+
+/** Questions whose latest valid attempt matches the result, most recent first. */
+export function getQuestionHistory(
+  questions: readonly Question[],
+  attempts: readonly QuestionAttempt[],
+  isCorrect: boolean
+): QuestionHistoryEntry[] {
+  const latest = getLatestValidAttempts(questions, attempts);
+  const history: QuestionHistoryEntry[] = [];
+  for (const question of questions) {
+    const lastAttempt = latest.get(question.id);
+    if (lastAttempt && lastAttempt.isCorrect === isCorrect) {
+      history.push({ question, lastAttempt });
+    }
+  }
+  return history.sort((a, b) => b.lastAttempt.timestamp.localeCompare(a.lastAttempt.timestamp));
+}
+
 /** Pending errors: questions whose latest valid attempt was incorrect, most recent first. */
 export function getPendingWrongQuestions(
   questions: readonly Question[],
   attempts: readonly QuestionAttempt[]
 ): PendingWrongQuestion[] {
-  const latest = getLatestValidAttempts(questions, attempts);
-  const pending: PendingWrongQuestion[] = [];
-  for (const question of questions) {
-    const lastAttempt = latest.get(question.id);
-    if (lastAttempt && !lastAttempt.isCorrect) pending.push({ question, lastAttempt });
-  }
-  return pending.sort((a, b) => b.lastAttempt.timestamp.localeCompare(a.lastAttempt.timestamp));
+  return getQuestionHistory(questions, attempts, false);
 }
 
 /** IDs of questions with a pending error (latest valid attempt incorrect). */

@@ -49,40 +49,46 @@ export function Simulations() {
   return (
     <div>
       <ModuleHeader
+        eyebrow="Visualização & fórmulas"
         title="Simulador PK/PD Interativo"
         description="Modelo monocompartimental de concentração plasmática × tempo (inspirado em stanpumpR e gPKPDviz)."
       />
 
-      <div className="mb-5 p-3 rounded-xl bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-900 text-xs text-amber-800 dark:text-amber-200">
+      <div className="alert alert-warn mb-6">
         Fins educacionais · não substitui julgamento clínico; revise sempre fontes e diretrizes.
       </div>
 
-      <div className="flex flex-wrap gap-2 mb-5">
+      <div className="mb-6 flex flex-wrap items-center gap-1.5">
+        <span className="mr-1 text-xs font-medium text-muted">Presets:</span>
         {PRESETS.map((p) => (
           <button
             type="button"
             key={p.label}
             onClick={() => applyPreset(p)}
-            className="px-3 py-1.5 rounded-lg text-xs font-medium bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:border-teal-500 cursor-pointer"
+            className="chip"
           >
-            Preset: {p.label}
+            {p.label}
           </button>
         ))}
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
         {/* Controls */}
-        <div className="lg:col-span-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 space-y-4">
-          <div className="flex gap-2">
+        <section className="card space-y-5 p-5 lg:col-span-4">
+          <div>
+            <h2 className="subsection-title">Parâmetros</h2>
+            <p className="mt-0.5 text-xs text-muted">Ajuste as variáveis e observe a curva.</p>
+          </div>
+
+          <div className="segmented flex w-full">
             {(['IV', 'Oral'] as const).map((route) => (
               <button
                 type="button"
                 key={route}
                 onClick={() => setParams((p) => ({ ...p, route }))}
-                className={`flex-1 py-1.5 rounded-lg text-xs font-semibold cursor-pointer ${
-                  params.route === route
-                    ? 'bg-teal-600 text-white'
-                    : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300'
+                aria-pressed={params.route === route}
+                className={`segment flex-1 justify-center ${
+                  params.route === route ? 'segment-active' : ''
                 }`}
               >
                 Via {route}
@@ -90,11 +96,11 @@ export function Simulations() {
             ))}
           </div>
 
-          <label className="block text-xs">
-            <div className="flex justify-between mb-1">
-              <span className="text-slate-600 dark:text-slate-400">Dose</span>
-              <span className="font-semibold">{params.doseMg} mg</span>
-            </div>
+          <label className="block">
+            <span className="mb-1.5 flex items-baseline justify-between gap-2">
+              <span className="text-xs font-medium text-muted">Dose</span>
+              <span className="text-xs font-semibold text-ink tabular-nums">{params.doseMg} mg</span>
+            </span>
             <input
               type="range"
               min={50}
@@ -102,15 +108,17 @@ export function Simulations() {
               step={25}
               value={params.doseMg}
               onChange={(e) => setParams((p) => ({ ...p, doseMg: Number(e.target.value) }))}
-              className="w-full accent-teal-600"
+              className="w-full accent-accent-solid"
             />
           </label>
 
-          <label className="block text-xs">
-            <div className="flex justify-between mb-1">
-              <span className="text-slate-600 dark:text-slate-400">Intervalo entre doses</span>
-              <span className="font-semibold">{params.intervalHours} h</span>
-            </div>
+          <label className="block">
+            <span className="mb-1.5 flex items-baseline justify-between gap-2">
+              <span className="text-xs font-medium text-muted">Intervalo entre doses</span>
+              <span className="text-xs font-semibold text-ink tabular-nums">
+                {params.intervalHours} h
+              </span>
+            </span>
             <input
               type="range"
               min={2}
@@ -118,15 +126,17 @@ export function Simulations() {
               step={1}
               value={params.intervalHours}
               onChange={(e) => setParams((p) => ({ ...p, intervalHours: Number(e.target.value) }))}
-              className="w-full accent-teal-600"
+              className="w-full accent-accent-solid"
             />
           </label>
 
-          <label className="block text-xs">
-            <div className="flex justify-between mb-1">
-              <span className="text-slate-600 dark:text-slate-400">Meia-vida (t½)</span>
-              <span className="font-semibold">{params.halfLifeHours} h</span>
-            </div>
+          <label className="block">
+            <span className="mb-1.5 flex items-baseline justify-between gap-2">
+              <span className="text-xs font-medium text-muted">Meia-vida (t½)</span>
+              <span className="text-xs font-semibold text-ink tabular-nums">
+                {params.halfLifeHours} h
+              </span>
+            </span>
             <input
               type="range"
               min={1}
@@ -134,15 +144,17 @@ export function Simulations() {
               step={0.5}
               value={params.halfLifeHours}
               onChange={(e) => setParams((p) => ({ ...p, halfLifeHours: Number(e.target.value) }))}
-              className="w-full accent-teal-600"
+              className="w-full accent-accent-solid"
             />
           </label>
 
-          <label className="block text-xs">
-            <div className="flex justify-between mb-1">
-              <span className="text-slate-600 dark:text-slate-400">Volume de distribuição (Vd)</span>
-              <span className="font-semibold">{params.vdLiters} L</span>
-            </div>
+          <label className="block">
+            <span className="mb-1.5 flex items-baseline justify-between gap-2">
+              <span className="text-xs font-medium text-muted">Volume de distribuição (Vd)</span>
+              <span className="text-xs font-semibold text-ink tabular-nums">
+                {params.vdLiters} L
+              </span>
+            </span>
             <input
               type="range"
               min={5}
@@ -150,33 +162,37 @@ export function Simulations() {
               step={1}
               value={params.vdLiters}
               onChange={(e) => setParams((p) => ({ ...p, vdLiters: Number(e.target.value) }))}
-              className="w-full accent-teal-600"
+              className="w-full accent-accent-solid"
             />
           </label>
 
           {params.route === 'Oral' && (
-            <label className="block text-xs">
-              <div className="flex justify-between mb-1">
-                <span className="text-slate-600 dark:text-slate-400">Biodisponibilidade (F)</span>
-                <span className="font-semibold">{Math.round(params.bioavailability * 100)}%</span>
-              </div>
+            <label className="block">
+              <span className="mb-1.5 flex items-baseline justify-between gap-2">
+                <span className="text-xs font-medium text-muted">Biodisponibilidade (F)</span>
+                <span className="text-xs font-semibold text-ink tabular-nums">
+                  {Math.round(params.bioavailability * 100)}%
+                </span>
+              </span>
               <input
                 type="range"
                 min={0.2}
                 max={1}
                 step={0.05}
                 value={params.bioavailability}
-                onChange={(e) => setParams((p) => ({ ...p, bioavailability: Number(e.target.value) }))}
-                className="w-full accent-teal-600"
+                onChange={(e) =>
+                  setParams((p) => ({ ...p, bioavailability: Number(e.target.value) }))
+                }
+                className="w-full accent-accent-solid"
               />
             </label>
           )}
 
-          <label className="block text-xs">
-            <div className="flex justify-between mb-1">
-              <span className="text-slate-600 dark:text-slate-400">Número de doses</span>
-              <span className="font-semibold">{params.numDoses}</span>
-            </div>
+          <label className="block">
+            <span className="mb-1.5 flex items-baseline justify-between gap-2">
+              <span className="text-xs font-medium text-muted">Número de doses</span>
+              <span className="text-xs font-semibold text-ink tabular-nums">{params.numDoses}</span>
+            </span>
             <input
               type="range"
               min={1}
@@ -184,38 +200,55 @@ export function Simulations() {
               step={1}
               value={params.numDoses}
               onChange={(e) => setParams((p) => ({ ...p, numDoses: Number(e.target.value) }))}
-              className="w-full accent-teal-600"
+              className="w-full accent-accent-solid"
             />
           </label>
-        </div>
+        </section>
 
         {/* Chart & metrics */}
-        <div className="lg:col-span-8 space-y-4">
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-            <div className="rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-3.5">
-              <div className="text-[11px] text-slate-500">Cmax (Pico)</div>
-              <div className="text-lg font-bold text-teal-600 dark:text-teal-400">{summary.cmax} mg/L</div>
+        <div className="space-y-5 lg:col-span-8">
+          <div className="grid grid-cols-2 gap-px overflow-hidden rounded-lg border border-line bg-line sm:grid-cols-4">
+            <div className="bg-surface p-4">
+              <div className="text-[11px] font-medium tracking-wide text-muted uppercase">
+                Cmax (pico)
+              </div>
+              <div className="mt-1 font-serif text-xl font-semibold text-ink tabular-nums">
+                {summary.cmax} <span className="font-sans text-xs font-normal text-muted">mg/L</span>
+              </div>
             </div>
-            <div className="rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-3.5">
-              <div className="text-[11px] text-slate-500">Ctrough (pré-dose)</div>
-              <div className="text-lg font-bold text-blue-600 dark:text-blue-400">{summary.ctrough} mg/L</div>
+            <div className="bg-surface p-4">
+              <div className="text-[11px] font-medium tracking-wide text-muted uppercase">
+                Ctrough (pré-dose)
+              </div>
+              <div className="mt-1 font-serif text-xl font-semibold text-ink tabular-nums">
+                {summary.ctrough}{' '}
+                <span className="font-sans text-xs font-normal text-muted">mg/L</span>
+              </div>
             </div>
-            <div className="rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-3.5">
-              <div className="text-[11px] text-slate-500">Steady State (~4,5 t½)</div>
-              <div className="text-lg font-bold text-amber-600 dark:text-amber-400">{summary.steadyStateTimeH} h</div>
+            <div className="bg-surface p-4">
+              <div className="text-[11px] font-medium tracking-wide text-muted uppercase">
+                Steady state (~4,5 t½)
+              </div>
+              <div className="mt-1 font-serif text-xl font-semibold text-ink tabular-nums">
+                {summary.steadyStateTimeH} <span className="font-sans text-xs font-normal text-muted">h</span>
+              </div>
             </div>
-            <div className="rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-3.5">
-              <div className="text-[11px] text-slate-500">Constante Ke</div>
-              <div className="text-lg font-bold text-slate-700 dark:text-slate-200">{summary.ke} h⁻¹</div>
+            <div className="bg-surface p-4">
+              <div className="text-[11px] font-medium tracking-wide text-muted uppercase">
+                Constante Ke
+              </div>
+              <div className="mt-1 font-serif text-xl font-semibold text-ink tabular-nums">
+                {summary.ke} <span className="font-sans text-xs font-normal text-muted">h⁻¹</span>
+              </div>
             </div>
           </div>
 
-          <div className="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5">
-            <div className="flex items-center justify-between mb-3 text-xs text-slate-500">
-              <span className="font-semibold text-slate-800 dark:text-slate-200">
-                Curva Concentração Plasmática (mg/L) × Tempo (h)
-              </span>
-              <span>Linha vermelha: CMT · Linha verde: CME</span>
+          <section className="card p-5">
+            <div className="mb-4 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+              <h2 className="text-sm font-semibold text-ink">
+                Concentração plasmática (mg/L) × tempo (h)
+              </h2>
+              <span className="text-xs text-muted">Linha vermelha: CMT · Linha verde: CME</span>
             </div>
             <div className="h-[340px] w-full">
               <ResponsiveContainer width="100%" height="100%">
@@ -227,25 +260,31 @@ export function Simulations() {
                     </linearGradient>
                   </defs>
                   <CartesianGrid strokeDasharray="3 3" stroke="#94a3b8" strokeOpacity={0.2} />
-                  <XAxis
-                    dataKey="hour"
-                    tick={{ fontSize: 11, fill: '#94a3b8' }}
-                    unit="h"
-                  />
+                  <XAxis dataKey="hour" tick={{ fontSize: 11, fill: '#94a3b8' }} unit="h" />
                   <YAxis tick={{ fontSize: 11, fill: '#94a3b8' }} />
                   <Tooltip
                     contentStyle={{
-                      backgroundColor: '#0f172a',
-                      border: '1px solid #334155',
+                      backgroundColor: '#1c1917',
+                      border: '1px solid #44403c',
                       borderRadius: 8,
-                      color: '#f8fafc',
+                      color: '#f5f5f4',
                       fontSize: 12,
                     }}
                     formatter={(v: unknown) => [`${v} mg/L`, 'Concentração']}
                     labelFormatter={(l) => `Tempo: ${l} h`}
                   />
-                  <ReferenceLine y={mtc} stroke="#e11d48" strokeDasharray="5 5" label={{ value: 'CMT (tóxico)', fill: '#e11d48', fontSize: 11, position: 'insideTopRight' }} />
-                  <ReferenceLine y={mec} stroke="#10b981" strokeDasharray="5 5" label={{ value: 'CME (efetivo)', fill: '#10b981', fontSize: 11, position: 'insideBottomRight' }} />
+                  <ReferenceLine
+                    y={mtc}
+                    stroke="#e11d48"
+                    strokeDasharray="5 5"
+                    label={{ value: 'CMT (tóxico)', fill: '#e11d48', fontSize: 11, position: 'insideTopRight' }}
+                  />
+                  <ReferenceLine
+                    y={mec}
+                    stroke="#10b981"
+                    strokeDasharray="5 5"
+                    label={{ value: 'CME (efetivo)', fill: '#10b981', fontSize: 11, position: 'insideBottomRight' }}
+                  />
                   <Area
                     type="monotone"
                     dataKey="concMgL"
@@ -257,7 +296,7 @@ export function Simulations() {
                 </AreaChart>
               </ResponsiveContainer>
             </div>
-          </div>
+          </section>
         </div>
       </div>
     </div>

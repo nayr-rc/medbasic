@@ -17,11 +17,11 @@ const CATEGORY_LABELS: Record<AgendaCategory, string> = {
   outro: 'Outro',
 };
 
-const CATEGORY_STYLES: Record<AgendaCategory, string> = {
-  atividade: 'bg-blue-50 text-blue-700 dark:bg-blue-950/50 dark:text-blue-300',
-  prova: 'bg-rose-50 text-rose-700 dark:bg-rose-950/50 dark:text-rose-300',
-  trabalho: 'bg-amber-50 text-amber-700 dark:bg-amber-950/50 dark:text-amber-300',
-  outro: 'bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300',
+const CATEGORY_DOT: Record<AgendaCategory, string> = {
+  atividade: 'bg-accent',
+  prova: 'bg-danger',
+  trabalho: 'bg-warn',
+  outro: 'bg-line-strong',
 };
 
 function defaultStartsAt(): string {
@@ -125,86 +125,80 @@ export function Agenda({ items, setItems }: AgendaProps) {
   return (
     <div>
       <ModuleHeader
+        eyebrow="Estudo diário"
         title="Agenda acadêmica"
         description="Organize atividades, provas, trabalhos e outros compromissos da sua rotina."
       />
 
-      <section className="mb-6 rounded-2xl border border-teal-200 bg-teal-50/70 p-4 dark:border-teal-900/60 dark:bg-teal-950/25">
-        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-          <div className="flex items-start gap-3">
-            <Bell className="mt-0.5 h-5 w-5 shrink-0 text-teal-700 dark:text-teal-300" />
-            <div>
-              <h2 className="text-sm font-semibold text-slate-900 dark:text-white">
-                Lembretes no navegador
-              </h2>
-              <p className="mt-1 text-xs leading-relaxed text-slate-600 dark:text-slate-300">
-                3, 2 e 1 dia antes às 9h; no dia, 1 hora antes. O site precisa permanecer aberto e
-                ter permissão para notificar.
+      <section className="card mb-6 flex flex-col gap-3 px-4 py-3.5 sm:flex-row sm:items-center sm:justify-between sm:px-5">
+        <div className="flex items-start gap-3">
+          <Bell className="mt-0.5 h-4 w-4 shrink-0 text-muted" aria-hidden="true" />
+          <div>
+            <h2 className="text-sm font-semibold text-ink">Lembretes no navegador</h2>
+            <p className="mt-0.5 text-xs leading-relaxed text-muted">
+              3, 2 e 1 dia antes às 9h; no dia, 1 hora antes. O site precisa permanecer aberto e ter
+              permissão para notificar.
+            </p>
+            {permissionMessage && (
+              <p role="status" className="mt-1.5 text-xs text-danger">
+                {permissionMessage}
               </p>
-              {permissionMessage && (
-                <p role="status" className="mt-2 text-xs text-rose-700 dark:text-rose-300">
-                  {permissionMessage}
-                </p>
-              )}
-            </div>
+            )}
           </div>
-
-          {permission === 'granted' ? (
-            <span className="inline-flex min-h-10 items-center gap-2 text-sm font-medium text-teal-800 dark:text-teal-200">
-              <Bell className="h-4 w-4" />
-              Notificações ativadas
-            </span>
-          ) : notificationsAvailable && permission !== 'denied' ? (
-            <button
-              type="button"
-              onClick={handleRequestPermission}
-              className="inline-flex min-h-10 shrink-0 cursor-pointer items-center justify-center gap-2 rounded-lg bg-teal-700 px-3 py-2 text-sm font-semibold text-white transition-colors hover:bg-teal-800"
-            >
-              <Bell className="h-4 w-4" />
-              Ativar notificações
-            </button>
-          ) : (
-            <span className="text-xs font-medium text-slate-600 dark:text-slate-300">
-              {permission === 'denied'
-                ? 'Permissão bloqueada no navegador'
-                : 'Notificações indisponíveis'}
-            </span>
-          )}
         </div>
+
+        {permission === 'granted' ? (
+          <span className="inline-flex shrink-0 items-center gap-1.5 text-sm font-medium text-ok">
+            <Bell className="h-4 w-4" aria-hidden="true" />
+            Notificações ativadas
+          </span>
+        ) : notificationsAvailable && permission !== 'denied' ? (
+          <button
+            type="button"
+            onClick={handleRequestPermission}
+            className="btn-secondary shrink-0"
+          >
+            <Bell className="h-4 w-4" />
+            Ativar notificações
+          </button>
+        ) : (
+          <span className="shrink-0 text-xs font-medium text-muted">
+            {permission === 'denied'
+              ? 'Permissão bloqueada no navegador'
+              : 'Notificações indisponíveis'}
+          </span>
+        )}
       </section>
 
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
         <section className="lg:col-span-5">
-          <form
-            onSubmit={handleAdd}
-            className="space-y-4 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900"
-          >
+          <form onSubmit={handleAdd} className="card space-y-4 p-5 sm:p-6">
             <div>
-              <h2 className="font-semibold text-slate-900 dark:text-white">Novo compromisso</h2>
-              <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
+              <h2 className="subsection-title">Novo compromisso</h2>
+              <p className="mt-1 text-sm text-muted">
                 Os lembretes são calculados automaticamente a partir da data e hora.
               </p>
             </div>
 
-            <label className="block text-sm font-medium text-slate-700 dark:text-slate-300">
-              Nome
+            <label className="block">
+              <span className="label">Nome</span>
               <input
                 required
                 maxLength={120}
                 value={title}
                 onChange={(event) => setTitle(event.target.value)}
-                className="field mt-1"
+                className="field"
                 placeholder="Ex.: Entrega do trabalho de Bioquímica"
               />
             </label>
 
-            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-              <label className="block text-sm font-medium text-slate-700 dark:text-slate-300">
-                Tipo
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+              <label className="block">
+                <span className="label">Tipo</span>
                 <select
                   value={category}
                   onChange={(event) => setCategory(event.target.value as AgendaCategory)}
-                  className="field mt-1"
+                  className="field"
                 >
                   {Object.entries(CATEGORY_LABELS).map(([value, label]) => (
                     <option key={value} value={value}>
@@ -214,35 +208,34 @@ export function Agenda({ items, setItems }: AgendaProps) {
                 </select>
               </label>
 
-              <label className="block text-sm font-medium text-slate-700 dark:text-slate-300">
-                Data e hora
+              <label className="block">
+                <span className="label">Data e hora</span>
                 <input
                   required
                   type="datetime-local"
                   min={formatLocalDateTime(now).slice(0, 16)}
                   value={startsAt}
                   onChange={(event) => setStartsAt(event.target.value)}
-                  className="field mt-1"
+                  className="field"
                 />
               </label>
             </div>
 
-            <label className="block text-sm font-medium text-slate-700 dark:text-slate-300">
-              Observações <span className="font-normal text-slate-400">(opcional)</span>
+            <label className="block">
+              <span className="label">
+                Observações <span className="font-normal text-muted">(opcional)</span>
+              </span>
               <textarea
                 rows={3}
                 maxLength={1000}
                 value={details}
                 onChange={(event) => setDetails(event.target.value)}
-                className="field mt-1 resize-y"
+                className="field resize-y"
                 placeholder="Local, materiais ou outros detalhes"
               />
             </label>
 
-            <button
-              type="submit"
-              className="inline-flex min-h-10 w-full cursor-pointer items-center justify-center gap-2 rounded-lg bg-teal-700 px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-teal-800"
-            >
+            <button type="submit" className="btn-primary w-full">
               <Plus className="h-4 w-4" />
               Adicionar à agenda
             </button>
@@ -250,76 +243,80 @@ export function Agenda({ items, setItems }: AgendaProps) {
         </section>
 
         <section className="lg:col-span-7">
-          <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
+          <div className="mb-4 flex flex-wrap items-end justify-between gap-3">
             <div>
-              <h2 className="font-semibold text-slate-900 dark:text-white">
+              <h2 className="section-title">
                 {showPast ? 'Compromissos passados' : 'Próximos compromissos'}
               </h2>
-              <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
-                {visibleItems.length} {visibleItems.length === 1 ? 'compromisso' : 'compromissos'}
+              <p className="mt-1 text-sm text-muted">
+                {visibleItems.length}{' '}
+                {visibleItems.length === 1 ? 'compromisso' : 'compromissos'}
               </p>
             </div>
             <button
               type="button"
               onClick={() => setShowPast((current) => !current)}
-              className="min-h-10 cursor-pointer rounded-lg border border-slate-200 px-3 py-2 text-xs font-medium text-slate-700 transition-colors hover:bg-slate-100 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800"
+              className="btn-secondary"
             >
               {showPast ? 'Ver próximos' : 'Ver passados'}
             </button>
           </div>
 
           {visibleItems.length === 0 ? (
-            <div className="rounded-2xl border border-dashed border-slate-300 bg-white p-8 text-center dark:border-slate-700 dark:bg-slate-900">
-              <CalendarDays className="mx-auto mb-3 h-8 w-8 text-teal-600 dark:text-teal-400" />
-              <p className="text-sm font-medium text-slate-800 dark:text-slate-200">
+            <div className="empty">
+              <span className="empty-icon" aria-hidden="true">
+                <CalendarDays className="h-5 w-5" />
+              </span>
+              <p className="font-serif text-lg font-semibold text-ink">
                 {showPast ? 'Nenhum compromisso passado.' : 'Sua agenda está livre por enquanto.'}
               </p>
-              <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
+              <p className="max-w-sm text-sm leading-relaxed text-muted">
                 {showPast
                   ? 'Os compromissos anteriores aparecerão aqui.'
                   : 'Adicione uma atividade, prova ou trabalho para começar.'}
               </p>
             </div>
           ) : (
-            <ul className="space-y-3">
+            <ul className="card divide-y divide-line overflow-hidden">
               {visibleItems.map((item) => (
-                <li
-                  key={item.id}
-                  className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm dark:border-slate-800 dark:bg-slate-900"
-                >
+                <li key={item.id} className="p-4 sm:p-5">
                   <div className="flex items-start justify-between gap-3">
                     <div className="min-w-0">
-                      <div className="mb-2 flex flex-wrap items-center gap-2">
-                        <span
-                          className={`rounded-full px-2.5 py-1 text-xs font-semibold ${CATEGORY_STYLES[item.category]}`}
-                        >
+                      <div className="mb-1.5 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs text-muted">
+                        <span className="inline-flex items-center gap-1.5 font-medium text-ink">
+                          <span
+                            aria-hidden="true"
+                            className={`h-1.5 w-1.5 rounded-full ${CATEGORY_DOT[item.category]}`}
+                          />
                           {CATEGORY_LABELS[item.category]}
                         </span>
-                        <span className="inline-flex items-center gap-1 text-xs text-slate-500 dark:text-slate-400">
-                          <Clock3 className="h-3.5 w-3.5" />
+                        <span className="inline-flex items-center gap-1.5">
+                          <Clock3 className="h-3.5 w-3.5" aria-hidden="true" />
                           {formatStartsAt(item.startsAt)}
                         </span>
                       </div>
-                      <h3 className="break-words font-semibold text-slate-900 dark:text-white">
+                      <h3 className="font-serif text-lg leading-snug font-semibold break-words text-ink">
                         {item.title}
                       </h3>
                     </div>
                     <button
                       type="button"
-                      onClick={() => setItems((current) => current.filter((entry) => entry.id !== item.id))}
+                      onClick={() =>
+                        setItems((current) => current.filter((entry) => entry.id !== item.id))
+                      }
                       aria-label={`Excluir ${item.title}`}
-                      className="inline-flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-lg text-slate-500 transition-colors hover:bg-rose-50 hover:text-rose-700 dark:text-slate-400 dark:hover:bg-rose-950/40 dark:hover:text-rose-300"
+                      className="icon-btn h-8 w-8 hover:text-danger"
                     >
                       <Trash2 className="h-4 w-4" />
                     </button>
                   </div>
                   {item.details && (
-                    <p className="mt-2 whitespace-pre-wrap break-words text-sm text-slate-600 dark:text-slate-300">
+                    <p className="mt-2 text-sm leading-relaxed break-words whitespace-pre-wrap text-muted">
                       {item.details}
                     </p>
                   )}
                   {!showPast && (
-                    <p className="mt-3 border-t border-slate-100 pt-3 text-xs text-slate-500 dark:border-slate-800 dark:text-slate-400">
+                    <p className="mt-3 border-t border-line pt-2.5 text-xs text-muted">
                       Lembretes: {Object.values(AGENDA_REMINDER_LABELS).join(' · ')}
                     </p>
                   )}

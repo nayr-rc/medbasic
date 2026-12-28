@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from 'react';
-import { Plus, RotateCcw, Trash2, CheckCircle2, Eye, Upload } from 'lucide-react';
+import { Plus, RotateCcw, Trash2, CheckCircle2, Eye, Upload, Layers } from 'lucide-react';
 import type { Flashcard, FsrsRating, Subject, SubjectId } from '../types';
 import { isDueToday, previewIntervalLabel, scheduleCard, todayISO } from '../lib/fsrs';
 import { formatDateBR } from '../lib/format';
@@ -134,30 +134,31 @@ export function Flashcards({
     setShowAnswer(false);
   };
 
-  const ratings: { value: FsrsRating; label: string; cls: string }[] = [
-    { value: 1, label: 'Errei', cls: 'bg-rose-700 hover:bg-rose-800 text-white' },
-    { value: 2, label: 'Difícil', cls: 'bg-amber-700 hover:bg-amber-800 text-white' },
-    { value: 3, label: 'Bom', cls: 'bg-teal-700 hover:bg-teal-800 text-white' },
-    { value: 4, label: 'Fácil', cls: 'bg-blue-700 hover:bg-blue-800 text-white' },
+  const ratings: { value: FsrsRating; label: string; labelClass: string }[] = [
+    { value: 1, label: 'Errei', labelClass: 'text-danger' },
+    { value: 2, label: 'Difícil', labelClass: 'text-warn' },
+    { value: 3, label: 'Bom', labelClass: 'text-ok' },
+    { value: 4, label: 'Fácil', labelClass: 'text-accent' },
   ];
 
   return (
     <div>
       <ModuleHeader
-        title="Flashcards (FSRS)"
+        eyebrow="Estudo diário"
+        title="Flashcards"
         description="Revisão espaçada no estilo FSRS, organizada pelas disciplinas do ciclo básico."
         actions={
-          <div className="flex flex-wrap items-center gap-2">
-            <div className="flex rounded-lg bg-slate-100 p-1 dark:bg-slate-800" role="group" aria-label="Modo de visualização dos flashcards">
+          <>
+            <div
+              className="segmented"
+              role="group"
+              aria-label="Modo de visualização dos flashcards"
+            >
               <button
                 type="button"
                 onClick={() => setMode('review')}
                 aria-pressed={mode === 'review'}
-                className={`rounded-md px-3 py-1.5 text-sm font-medium transition-colors cursor-pointer ${
-                  mode === 'review'
-                    ? 'bg-teal-700 text-white'
-                    : 'text-slate-700 hover:bg-white dark:text-slate-300 dark:hover:bg-slate-900'
-                }`}
+                className={`segment ${mode === 'review' ? 'segment-active' : ''}`}
               >
                 Revisar ({dueQueue.length})
               </button>
@@ -165,11 +166,7 @@ export function Flashcards({
                 type="button"
                 onClick={() => setMode('browse')}
                 aria-pressed={mode === 'browse'}
-                className={`rounded-md px-3 py-1.5 text-sm font-medium transition-colors cursor-pointer ${
-                  mode === 'browse'
-                    ? 'bg-teal-700 text-white'
-                    : 'text-slate-700 hover:bg-white dark:text-slate-300 dark:hover:bg-slate-900'
-                }`}
+                className={`segment ${mode === 'browse' ? 'segment-active' : ''}`}
               >
                 Todos ({filtered.length})
               </button>
@@ -177,7 +174,7 @@ export function Flashcards({
             <button
               type="button"
               onClick={() => setAnkiOpen(true)}
-              className="inline-flex min-h-9 items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm font-medium text-slate-700 transition-colors hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800 cursor-pointer"
+              className="btn-secondary"
             >
               <Upload className="h-4 w-4" />
               Importar do Anki
@@ -186,27 +183,27 @@ export function Flashcards({
               type="button"
               onClick={() => setMode('create')}
               aria-pressed={mode === 'create'}
-              className="inline-flex min-h-9 items-center gap-1.5 rounded-lg bg-teal-700 px-3 py-1.5 text-sm font-semibold text-white transition-colors hover:bg-teal-800 cursor-pointer"
+              className={mode === 'create' ? 'btn-secondary' : 'btn-primary'}
             >
               <Plus className="h-4 w-4" />
-              Novo Card
+              Novo card
             </button>
             <SubjectManager {...subjectManagementProps} subjects={subjects} />
-          </div>
+          </>
         }
       />
 
       {/* Subject filter */}
-      <div className="mb-5 flex flex-wrap gap-1.5" role="group" aria-label="Filtrar flashcards por disciplina">
+      <div
+        className="mb-6 flex flex-wrap gap-1.5"
+        role="group"
+        aria-label="Filtrar flashcards por disciplina"
+      >
         <button
           type="button"
           onClick={() => selectFilter('all')}
           aria-pressed={activeFilterSubject === 'all'}
-          className={`min-h-8 rounded-full px-3 py-1 text-xs font-medium transition-colors cursor-pointer ${
-            activeFilterSubject === 'all'
-              ? 'bg-teal-700 text-white'
-              : 'border border-slate-200 bg-white text-slate-600 hover:border-slate-300 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300'
-          }`}
+          className={`chip ${activeFilterSubject === 'all' ? 'chip-active' : ''}`}
         >
           Todas
         </button>
@@ -216,12 +213,13 @@ export function Flashcards({
             key={s.id}
             onClick={() => selectFilter(s.id)}
             aria-pressed={activeFilterSubject === s.id}
-            className={`min-h-8 rounded-full px-3 py-1 text-xs font-medium transition-colors cursor-pointer ${
-              activeFilterSubject === s.id
-                ? 'bg-teal-700 text-white'
-                : 'border border-slate-200 bg-white text-slate-600 hover:border-slate-300 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300'
-            }`}
+            className={`chip ${activeFilterSubject === s.id ? 'chip-active' : ''}`}
           >
+            <span
+              aria-hidden="true"
+              className="h-1.5 w-1.5 shrink-0 rounded-full"
+              style={{ backgroundColor: s.accentHex }}
+            />
             {s.name}
           </button>
         ))}
@@ -230,54 +228,52 @@ export function Flashcards({
       {mode === 'review' && (
         <div className="mx-auto max-w-2xl">
           {currentCard ? (
-            <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900 sm:p-8">
+            <div className="card p-6 sm:p-8">
               <div className="mb-5 flex items-center justify-between gap-2">
                 <SubjectBadge subject={currentCard.subject} subjects={subjects} />
-                <span className="text-xs text-slate-500 dark:text-slate-400">
+                <span className="text-xs tabular-nums text-muted">
                   Fila restante: {dueQueue.length} · Repetições: {currentCard.reps}
                 </span>
               </div>
 
-              <div className="flex min-h-[120px] items-center justify-center text-center">
-                <p className="text-lg font-medium leading-relaxed text-slate-900 dark:text-white sm:text-xl">
+              <div className="flex min-h-[130px] items-center justify-center py-2 text-center">
+                <p className="font-serif text-xl leading-snug font-medium text-ink sm:text-2xl">
                   {currentCard.front}
                 </p>
               </div>
 
               {showAnswer ? (
                 <>
-                  <div className="my-6 border-t border-slate-200 dark:border-slate-800" />
-                  <div className="rounded-xl border border-teal-200/70 bg-teal-50/70 p-4 leading-relaxed text-slate-800 dark:border-teal-900 dark:bg-teal-950/30 dark:text-slate-100">
+                  <div className="my-6 border-t border-line" />
+                  <div className="leading-relaxed text-ink">
                     {currentCard.back}
                     {currentCard.source && (
-                      <div className="mt-3 text-xs font-medium text-teal-700 dark:text-teal-400">
-                        Fonte: {currentCard.source}
-                      </div>
+                      <div className="mt-3 text-xs text-muted">Fonte: {currentCard.source}</div>
                     )}
                   </div>
 
-                  <div className="mt-6 grid grid-cols-2 gap-2.5 sm:grid-cols-4">
+                  <div className="mt-7 grid grid-cols-2 gap-2.5 sm:grid-cols-4">
                     {ratings.map((r) => (
                       <button
                         type="button"
                         key={r.value}
                         onClick={() => handleRate(r.value)}
-                        className={`rounded-xl px-3 py-2.5 text-sm font-semibold transition-colors cursor-pointer ${r.cls}`}
+                        className="flex cursor-pointer flex-col items-center gap-0.5 rounded-lg border border-line bg-surface px-3 py-2.5 text-sm font-semibold transition-colors hover:border-line-strong hover:bg-subtle"
                       >
-                        <div>{r.label}</div>
-                        <div className="text-xs font-normal text-white">
+                        <span className={r.labelClass}>{r.label}</span>
+                        <span className="text-xs font-normal text-muted">
                           {previewIntervalLabel(currentCard, r.value)}
-                        </div>
+                        </span>
                       </button>
                     ))}
                   </div>
                 </>
               ) : (
-                <div className="mt-8 flex justify-center">
+                <div className="mt-8 flex justify-center border-t border-line pt-6">
                   <button
                     type="button"
                     onClick={() => setShowAnswer(true)}
-                    className="inline-flex items-center gap-2 rounded-xl bg-teal-700 px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-teal-800 cursor-pointer"
+                    className="btn-primary px-6 py-2.5"
                   >
                     <Eye className="h-4 w-4" />
                     Mostrar resposta
@@ -286,73 +282,67 @@ export function Flashcards({
               )}
             </div>
           ) : cards.length === 0 ? (
-            <div className="rounded-2xl border border-slate-200 bg-white p-10 text-center dark:border-slate-800 dark:bg-slate-900">
-              <h3 className="text-lg font-bold text-slate-900 dark:text-white">
+            <div className="empty">
+              <span className="empty-icon" aria-hidden="true">
+                <Layers className="h-5 w-5" />
+              </span>
+              <h3 className="font-serif text-lg font-semibold text-ink">
                 Nenhum flashcard ainda
               </h3>
-              <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
+              <p className="max-w-sm text-sm leading-relaxed text-muted">
                 Crie seu primeiro flashcard para começar a revisar. Seus dados começam zerados.
               </p>
-              <div className="mt-5 flex flex-wrap justify-center gap-2">
-                <button
-                  type="button"
-                  onClick={() => setMode('create')}
-                  className="inline-flex min-h-10 items-center gap-2 rounded-lg bg-teal-700 px-4 py-2 text-sm font-semibold text-white hover:bg-teal-800 cursor-pointer"
-                >
+              <div className="mt-4 flex flex-wrap justify-center gap-2">
+                <button type="button" onClick={() => setMode('create')} className="btn-primary">
                   <Plus className="h-4 w-4" />
                   Criar primeiro flashcard
                 </button>
-                <button
-                  type="button"
-                  onClick={() => setAnkiOpen(true)}
-                  className="inline-flex min-h-10 items-center gap-2 rounded-lg border border-slate-300 px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800 cursor-pointer"
-                >
+                <button type="button" onClick={() => setAnkiOpen(true)} className="btn-secondary">
                   <Upload className="h-4 w-4" />
                   Importar do Anki
                 </button>
               </div>
             </div>
           ) : filtered.length === 0 ? (
-            <div className="rounded-2xl border border-slate-200 bg-white p-10 text-center dark:border-slate-800 dark:bg-slate-900">
-              <h3 className="text-lg font-bold text-slate-900 dark:text-white">
+            <div className="empty">
+              <h3 className="font-serif text-lg font-semibold text-ink">
                 Nenhum card nesta disciplina
               </h3>
-              <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
-                Escolha outra disciplina ou limpe o filtro.
-              </p>
+              <p className="text-sm text-muted">Escolha outra disciplina ou limpe o filtro.</p>
               <button
                 type="button"
                 onClick={() => selectFilter('all')}
-                className="mt-5 min-h-10 rounded-lg border border-slate-300 px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800 cursor-pointer"
+                className="btn-secondary mt-3"
               >
                 Ver todas as disciplinas
               </button>
             </div>
           ) : (
-            <div className="rounded-2xl border border-slate-200 bg-white p-10 text-center dark:border-slate-800 dark:bg-slate-900">
-              <CheckCircle2 className="mx-auto mb-3 h-12 w-12 text-teal-600 dark:text-teal-400" />
-              <h3 className="text-lg font-bold text-slate-900 dark:text-white">
-                Tudo revisado por hoje!
+            <div className="empty">
+              <span className="empty-icon" aria-hidden="true">
+                <CheckCircle2 className="h-5 w-5" />
+              </span>
+              <h3 className="font-serif text-lg font-semibold text-ink">
+                Tudo revisado por hoje
               </h3>
-              <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
+              <p className="max-w-sm text-sm leading-relaxed text-muted">
                 {filterLabel
                   ? `Não há flashcards pendentes em ${filterLabel}.`
                   : 'Não há flashcards pendentes.'}
               </p>
-              <div className="mt-5 flex flex-wrap justify-center gap-2">
-                <button
-                  type="button"
-                  onClick={handleResetToday}
-                  className="inline-flex min-h-10 items-center gap-2 rounded-lg border border-slate-300 px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800 cursor-pointer"
-                >
+              <div className="mt-4 flex flex-wrap justify-center gap-2">
+                <button type="button" onClick={handleResetToday} className="btn-secondary">
                   <RotateCcw className="h-4 w-4" />
-                  {filterLabel ? 'Reagendar esta disciplina para hoje' : 'Reagendar todos para hoje'} (prática livre)
+                  {filterLabel
+                    ? 'Reagendar esta disciplina para hoje'
+                    : 'Reagendar todos para hoje'}{' '}
+                  (prática livre)
                 </button>
                 {filterLabel && (
                   <button
                     type="button"
                     onClick={() => selectFilter('all')}
-                    className="min-h-10 rounded-lg border border-slate-300 px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800 cursor-pointer"
+                    className="btn-ghost"
                   >
                     Ver todas as disciplinas
                   </button>
@@ -366,19 +356,15 @@ export function Flashcards({
       {mode === 'browse' && (
         <>
           {filtered.length === 0 ? (
-            <div className="rounded-2xl border border-slate-200 bg-white p-10 text-center dark:border-slate-800 dark:bg-slate-900">
-              <p className="font-semibold text-slate-900 dark:text-white">
+            <div className="empty">
+              <p className="font-serif text-lg font-semibold text-ink">
                 {cards.length === 0
                   ? 'Nenhum flashcard criado ainda.'
                   : 'Nenhum card nesta disciplina.'}
               </p>
-              <div className="mt-4 flex flex-wrap justify-center gap-2">
+              <div className="mt-3 flex flex-wrap justify-center gap-2">
                 {cards.length === 0 ? (
-                  <button
-                    type="button"
-                    onClick={() => setMode('create')}
-                    className="inline-flex min-h-10 items-center gap-2 rounded-lg bg-teal-700 px-4 py-2 text-sm font-semibold text-white hover:bg-teal-800 cursor-pointer"
-                  >
+                  <button type="button" onClick={() => setMode('create')} className="btn-primary">
                     <Plus className="h-4 w-4" />
                     Criar flashcard
                   </button>
@@ -386,7 +372,7 @@ export function Flashcards({
                   <button
                     type="button"
                     onClick={() => selectFilter('all')}
-                    className="min-h-10 rounded-lg border border-slate-300 px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800 cursor-pointer"
+                    className="btn-secondary"
                   >
                     Ver todas as disciplinas
                   </button>
@@ -394,33 +380,28 @@ export function Flashcards({
               </div>
             </div>
           ) : (
-            <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
+            <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
               {filtered.map((card) => (
-                <div
-                  key={card.id}
-                  className="flex flex-col justify-between rounded-xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900"
-                >
+                <div key={card.id} className="card flex flex-col justify-between p-4 sm:p-5">
                   <div>
-                    <div className="mb-2 flex items-center justify-between gap-2">
+                    <div className="mb-2.5 flex items-center justify-between gap-2">
                       <SubjectBadge subject={card.subject} subjects={subjects} />
-                      <span className="text-xs text-slate-500 dark:text-slate-400">
+                      <span className="text-xs tabular-nums text-muted">
                         Próx.: {formatDateBR(card.dueDate, { short: true })}
                       </span>
                     </div>
-                    <p className="text-sm font-semibold text-slate-900 dark:text-white">{card.front}</p>
-                    <p className="mt-2 line-clamp-3 text-xs text-slate-600 dark:text-slate-400">
-                      {card.back}
-                    </p>
+                    <p className="text-sm leading-relaxed font-medium text-ink">{card.front}</p>
+                    <p className="mt-2 line-clamp-3 text-sm text-muted">{card.back}</p>
                   </div>
-                  <div className="mt-3 flex items-center justify-between border-t border-slate-100 pt-2 dark:border-slate-800">
-                    <span className="max-w-[80%] truncate text-xs text-slate-500 dark:text-slate-400">
+                  <div className="mt-4 flex items-center justify-between border-t border-line pt-2">
+                    <span className="max-w-[80%] truncate text-xs text-muted">
                       {card.source || 'Sem fonte'}
                     </span>
                     <button
                       type="button"
                       onClick={() => handleDelete(card.id)}
                       aria-label={`Excluir flashcard: ${card.front.slice(0, 60)}`}
-                      className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-slate-500 hover:bg-rose-50 hover:text-rose-700 dark:text-slate-400 dark:hover:bg-rose-950/40 dark:hover:text-rose-300 cursor-pointer"
+                      className="icon-btn h-8 w-8 hover:text-danger"
                       title="Excluir card"
                     >
                       <Trash2 className="h-4 w-4" />
@@ -434,13 +415,15 @@ export function Flashcards({
       )}
 
       {mode === 'create' && (
-        <form
-          onSubmit={handleCreate}
-          className="mx-auto max-w-xl space-y-4 rounded-2xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900"
-        >
-          <h3 className="font-semibold text-slate-900 dark:text-white">Novo Flashcard</h3>
+        <form onSubmit={handleCreate} className="card mx-auto max-w-2xl space-y-5 p-5 sm:p-6">
           <div>
-            <label htmlFor="flashcard-subject" className="mb-1 block text-xs font-medium text-slate-600 dark:text-slate-400">
+            <h2 className="subsection-title">Novo flashcard</h2>
+            <p className="mt-0.5 text-sm text-muted">
+              Um conceito por card: pergunta objetiva na frente, resposta direta no verso.
+            </p>
+          </div>
+          <div>
+            <label htmlFor="flashcard-subject" className="label">
               Disciplina
             </label>
             <select
@@ -457,7 +440,7 @@ export function Flashcards({
             </select>
           </div>
           <div>
-            <label htmlFor="flashcard-front" className="mb-1 block text-xs font-medium text-slate-600 dark:text-slate-400">
+            <label htmlFor="flashcard-front" className="label">
               Frente (pergunta / estímulo)
             </label>
             <textarea
@@ -471,7 +454,7 @@ export function Flashcards({
             />
           </div>
           <div>
-            <label htmlFor="flashcard-back" className="mb-1 block text-xs font-medium text-slate-600 dark:text-slate-400">
+            <label htmlFor="flashcard-back" className="label">
               Verso (resposta objetiva)
             </label>
             <textarea
@@ -485,8 +468,9 @@ export function Flashcards({
             />
           </div>
           <div>
-            <label htmlFor="flashcard-source" className="mb-1 block text-xs font-medium text-slate-600 dark:text-slate-400">
-              Fonte / citação (opcional, recomendado)
+            <label htmlFor="flashcard-source" className="label">
+              Fonte / citação{' '}
+              <span className="font-normal text-muted">(opcional, recomendado)</span>
             </label>
             <input
               id="flashcard-source"
@@ -497,19 +481,12 @@ export function Flashcards({
               className="field"
             />
           </div>
-          <div className="flex justify-end gap-2">
-            <button
-              type="button"
-              onClick={() => setMode('review')}
-              className="min-h-10 rounded-lg border border-slate-300 px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800 cursor-pointer"
-            >
+          <div className="flex justify-end gap-2 border-t border-line pt-4">
+            <button type="button" onClick={() => setMode('review')} className="btn-secondary">
               Cancelar
             </button>
-            <button
-              type="submit"
-              className="min-h-10 rounded-lg bg-teal-700 px-4 py-2 text-sm font-semibold text-white hover:bg-teal-800 cursor-pointer"
-            >
-              Salvar Flashcard
+            <button type="submit" className="btn-primary">
+              Salvar flashcard
             </button>
           </div>
         </form>

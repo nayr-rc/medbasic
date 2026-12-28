@@ -13,28 +13,23 @@ import {
 } from '../lib/calculators';
 
 function ResultBox({ result, formula }: { result: CalcResult; formula: string }) {
-  const cls =
+  const tone =
     result.level === 'critico'
-      ? 'bg-rose-50 dark:bg-rose-950/40 border-rose-300 dark:border-rose-800 text-rose-900 dark:text-rose-100'
+      ? 'border-danger/40 bg-danger-soft text-danger'
       : result.level === 'alerta'
-      ? 'bg-amber-50 dark:bg-amber-950/40 border-amber-300 dark:border-amber-800 text-amber-900 dark:text-amber-100'
-      : 'bg-teal-50 dark:bg-teal-950/40 border-teal-300 dark:border-teal-800 text-teal-900 dark:text-teal-100';
-
-  const formulaCls =
-    result.level === 'critico'
-      ? 'text-rose-800 dark:text-rose-200'
-      : result.level === 'alerta'
-      ? 'text-amber-800 dark:text-amber-200'
-      : 'text-teal-800 dark:text-teal-200';
+        ? 'border-warn/40 bg-warn-soft text-warn'
+        : 'border-line bg-paper text-ink';
 
   return (
-    <div className={`mt-4 rounded-xl border p-4 ${cls}`} role="status" aria-live="polite">
-      <div className="flex items-baseline gap-2">
-        <span className="text-3xl font-bold tabular-nums">{result.value}</span>
-        {result.unit && <span className={`text-sm font-medium ${formulaCls}`}>{result.unit}</span>}
+    <div className={`mt-4 rounded-md border px-4 py-3 ${tone}`} role="status" aria-live="polite">
+      <div className="flex items-baseline gap-1.5">
+        <span className="font-serif text-2xl leading-none font-semibold tabular-nums">
+          {result.value}
+        </span>
+        {result.unit && <span className="text-sm font-medium opacity-80">{result.unit}</span>}
       </div>
-      <p className="mt-1 text-sm font-medium">{result.interpretation}</p>
-      <p className={`mt-2 font-mono text-xs ${formulaCls}`}>Fórmula: {formula}</p>
+      <p className="mt-1.5 text-sm font-medium">{result.interpretation}</p>
+      <p className="mt-1.5 font-mono text-xs opacity-80">Fórmula: {formula}</p>
     </div>
   );
 }
@@ -74,37 +69,40 @@ export function Calculators() {
   return (
     <div>
       <ModuleHeader
+        eyebrow="Visualização & fórmulas"
         title="Calculadoras & Fórmulas"
         description="Cálculos essenciais do ciclo básico sempre com fórmula, unidades e aviso educacional (inspirado em OpenMedCalc e Medimetry)."
       />
 
-      <div className="mb-5 rounded-xl border border-amber-200 bg-amber-50 p-3 text-xs text-amber-900 dark:border-amber-900 dark:bg-amber-950/30 dark:text-amber-200">
-        Uso estritamente educacional para estudo de fisiologia, bioquímica e farmacologia. Sempre confira diretrizes e valores antes de qualquer conduta clínica real.
+      <div className="alert alert-warn mb-6">
+        Uso estritamente educacional para estudo de fisiologia, bioquímica e farmacologia. Sempre
+        confira diretrizes e valores antes de qualquer conduta clínica real.
       </div>
 
       <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
         {/* IMC & BSA */}
-        <div className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
-          <h3 className="mb-3 font-bold text-slate-900 dark:text-white">IMC e Superfície Corporal (Mosteller)</h3>
-          <div className="grid grid-cols-1 gap-3 min-[420px]:grid-cols-2">
-            <label className="text-xs font-medium text-slate-600 dark:text-slate-400">
-              Peso (kg)
+        <section className="card p-5 sm:p-6">
+          <h2 className="subsection-title">IMC e Superfície Corporal</h2>
+          <p className="mt-0.5 text-xs text-muted">Índice de massa corporal e fórmula de Mosteller.</p>
+          <div className="mt-4 grid grid-cols-1 gap-3 min-[420px]:grid-cols-2">
+            <label className="block">
+              <span className="label">Peso (kg)</span>
               <input
                 type="text"
                 inputMode="decimal"
                 value={pesoImc}
                 onChange={(e) => setPesoImc(e.target.value)}
-                className="field mt-1"
+                className="field"
               />
             </label>
-            <label className="text-xs font-medium text-slate-600 dark:text-slate-400">
-              Altura (cm)
+            <label className="block">
+              <span className="label">Altura (cm)</span>
               <input
                 type="text"
                 inputMode="decimal"
                 value={alturaImc}
                 onChange={(e) => setAlturaImc(e.target.value)}
-                className="field mt-1"
+                className="field"
               />
             </label>
           </div>
@@ -113,48 +111,49 @@ export function Calculators() {
             result={calcSuperficieCorporal(pesoImcNum, alturaImcNum)}
             formula="SC = √[(peso × altura_cm) / 3600]"
           />
-        </div>
+        </section>
 
         {/* Cockcroft-Gault */}
-        <div className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
-          <h3 className="mb-3 font-bold text-slate-900 dark:text-white">Clearance de Creatinina (Cockcroft-Gault)</h3>
-          <div className="grid grid-cols-1 gap-3 min-[420px]:grid-cols-2">
-            <label className="text-xs font-medium text-slate-600 dark:text-slate-400">
-              Idade (anos)
+        <section className="card p-5 sm:p-6">
+          <h2 className="subsection-title">Clearance de Creatinina</h2>
+          <p className="mt-0.5 text-xs text-muted">Estimativa por Cockcroft-Gault.</p>
+          <div className="mt-4 grid grid-cols-1 gap-3 min-[420px]:grid-cols-2">
+            <label className="block">
+              <span className="label">Idade (anos)</span>
               <input
                 type="text"
                 inputMode="decimal"
                 value={idadeCg}
                 onChange={(e) => setIdadeCg(e.target.value)}
-                className="field mt-1"
+                className="field"
               />
             </label>
-            <label className="text-xs font-medium text-slate-600 dark:text-slate-400">
-              Peso (kg)
+            <label className="block">
+              <span className="label">Peso (kg)</span>
               <input
                 type="text"
                 inputMode="decimal"
                 value={pesoCg}
                 onChange={(e) => setPesoCg(e.target.value)}
-                className="field mt-1"
+                className="field"
               />
             </label>
-            <label className="text-xs font-medium text-slate-600 dark:text-slate-400">
-              Creatinina (mg/dL)
+            <label className="block">
+              <span className="label">Creatinina (mg/dL)</span>
               <input
                 type="text"
                 inputMode="decimal"
                 value={crCg}
                 onChange={(e) => setCrCg(e.target.value)}
-                className="field mt-1"
+                className="field"
               />
             </label>
-            <label className="text-xs font-medium text-slate-600 dark:text-slate-400">
-              Sexo biológico
+            <label className="block">
+              <span className="label">Sexo biológico</span>
               <select
                 value={sexoCg}
                 onChange={(e) => setSexoCg(e.target.value as 'M' | 'F')}
-                className="field mt-1"
+                className="field"
               >
                 <option value="M">Masculino (× 1,0)</option>
                 <option value="F">Feminino (× 0,85)</option>
@@ -162,84 +161,95 @@ export function Calculators() {
             </label>
           </div>
           <ResultBox
-            result={calcCockcroftGault(parseDecimal(idadeCg), parseDecimal(pesoCg), parseDecimal(crCg), sexoCg)}
+            result={calcCockcroftGault(
+              parseDecimal(idadeCg),
+              parseDecimal(pesoCg),
+              parseDecimal(crCg),
+              sexoCg
+            )}
             formula="[(140 - idade) × peso] / (72 × Cr) [× 0,85 se F]"
           />
-        </div>
+        </section>
 
         {/* Osmolaridade */}
-        <div className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
-          <h3 className="mb-3 font-bold text-slate-900 dark:text-white">Osmolaridade Plasmática Calculada</h3>
-          <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
-            <label className="text-xs font-medium text-slate-600 dark:text-slate-400">
-              Na⁺ (mEq/L)
+        <section className="card p-5 sm:p-6">
+          <h2 className="subsection-title">Osmolaridade Plasmática</h2>
+          <p className="mt-0.5 text-xs text-muted">Osmolaridade calculada a partir de sódio, glicose e ureia.</p>
+          <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-3">
+            <label className="block">
+              <span className="label">Na⁺ (mEq/L)</span>
               <input
                 type="text"
                 inputMode="decimal"
                 value={naOsm}
                 onChange={(e) => setNaOsm(e.target.value)}
-                className="field mt-1"
+                className="field"
               />
             </label>
-            <label className="text-xs font-medium text-slate-600 dark:text-slate-400">
-              Glicose (mg/dL)
+            <label className="block">
+              <span className="label">Glicose (mg/dL)</span>
               <input
                 type="text"
                 inputMode="decimal"
                 value={gliOsm}
                 onChange={(e) => setGliOsm(e.target.value)}
-                className="field mt-1"
+                className="field"
               />
             </label>
-            <label className="text-xs font-medium text-slate-600 dark:text-slate-400">
-              Ureia (mg/dL)
+            <label className="block">
+              <span className="label">Ureia (mg/dL)</span>
               <input
                 type="text"
                 inputMode="decimal"
                 value={ureiaOsm}
                 onChange={(e) => setUreiaOsm(e.target.value)}
-                className="field mt-1"
+                className="field"
               />
             </label>
           </div>
           <ResultBox
-            result={calcOsmolaridade(parseDecimal(naOsm), parseDecimal(gliOsm), parseDecimal(ureiaOsm))}
+            result={calcOsmolaridade(
+              parseDecimal(naOsm),
+              parseDecimal(gliOsm),
+              parseDecimal(ureiaOsm)
+            )}
             formula="2 × Na + (Glicose / 18) + (Ureia / 6)"
           />
-        </div>
+        </section>
 
         {/* Anion Gap */}
-        <div className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
-          <h3 className="mb-3 font-bold text-slate-900 dark:text-white">Ânion Gap (sem K⁺)</h3>
-          <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
-            <label className="text-xs font-medium text-slate-600 dark:text-slate-400">
-              Na⁺ (mEq/L)
+        <section className="card p-5 sm:p-6">
+          <h2 className="subsection-title">Ânion Gap</h2>
+          <p className="mt-0.5 text-xs text-muted">Cálculo sem potássio (K⁺).</p>
+          <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-3">
+            <label className="block">
+              <span className="label">Na⁺ (mEq/L)</span>
               <input
                 type="text"
                 inputMode="decimal"
                 value={naAg}
                 onChange={(e) => setNaAg(e.target.value)}
-                className="field mt-1"
+                className="field"
               />
             </label>
-            <label className="text-xs font-medium text-slate-600 dark:text-slate-400">
-              Cl⁻ (mEq/L)
+            <label className="block">
+              <span className="label">Cl⁻ (mEq/L)</span>
               <input
                 type="text"
                 inputMode="decimal"
                 value={clAg}
                 onChange={(e) => setClAg(e.target.value)}
-                className="field mt-1"
+                className="field"
               />
             </label>
-            <label className="text-xs font-medium text-slate-600 dark:text-slate-400">
-              HCO₃⁻ (mEq/L)
+            <label className="block">
+              <span className="label">HCO₃⁻ (mEq/L)</span>
               <input
                 type="text"
                 inputMode="decimal"
                 value={hco3Ag}
                 onChange={(e) => setHco3Ag(e.target.value)}
-                className="field mt-1"
+                className="field"
               />
             </label>
           </div>
@@ -247,30 +257,31 @@ export function Calculators() {
             result={calcAnionGap(parseDecimal(naAg), parseDecimal(clAg), parseDecimal(hco3Ag))}
             formula="Na⁺ - (Cl⁻ + HCO₃⁻)"
           />
-        </div>
+        </section>
 
         {/* Cálcio corrigido */}
-        <div className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
-          <h3 className="mb-3 font-bold text-slate-900 dark:text-white">Cálcio Sérico Corrigido pela Albumina</h3>
-          <div className="grid grid-cols-1 gap-3 min-[420px]:grid-cols-2">
-            <label className="text-xs font-medium text-slate-600 dark:text-slate-400">
-              Ca²⁺ total (mg/dL)
+        <section className="card p-5 sm:p-6">
+          <h2 className="subsection-title">Cálcio Sérico Corrigido</h2>
+          <p className="mt-0.5 text-xs text-muted">Correção pela albumina sérica.</p>
+          <div className="mt-4 grid grid-cols-1 gap-3 min-[420px]:grid-cols-2">
+            <label className="block">
+              <span className="label">Ca²⁺ total (mg/dL)</span>
               <input
                 type="text"
                 inputMode="decimal"
                 value={caCorr}
                 onChange={(e) => setCaCorr(e.target.value)}
-                className="field mt-1"
+                className="field"
               />
             </label>
-            <label className="text-xs font-medium text-slate-600 dark:text-slate-400">
-              Albumina (g/dL)
+            <label className="block">
+              <span className="label">Albumina (g/dL)</span>
               <input
                 type="text"
                 inputMode="decimal"
                 value={albCorr}
                 onChange={(e) => setAlbCorr(e.target.value)}
-                className="field mt-1"
+                className="field"
               />
             </label>
           </div>
@@ -278,30 +289,31 @@ export function Calculators() {
             result={calcCalcioCorrigido(parseDecimal(caCorr), parseDecimal(albCorr))}
             formula="Ca_total + 0,8 × (4,0 - albumina)"
           />
-        </div>
+        </section>
 
         {/* PAM */}
-        <div className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
-          <h3 className="mb-3 font-bold text-slate-900 dark:text-white">Pressão Arterial Média (PAM)</h3>
-          <div className="grid grid-cols-1 gap-3 min-[420px]:grid-cols-2">
-            <label className="text-xs font-medium text-slate-600 dark:text-slate-400">
-              PAS — Sistólica (mmHg)
+        <section className="card p-5 sm:p-6">
+          <h2 className="subsection-title">Pressão Arterial Média</h2>
+          <p className="mt-0.5 text-xs text-muted">PAM a partir da pressão sistólica e diastólica.</p>
+          <div className="mt-4 grid grid-cols-1 gap-3 min-[420px]:grid-cols-2">
+            <label className="block">
+              <span className="label">PAS — Sistólica (mmHg)</span>
               <input
                 type="text"
                 inputMode="decimal"
                 value={pasPam}
                 onChange={(e) => setPasPam(e.target.value)}
-                className="field mt-1"
+                className="field"
               />
             </label>
-            <label className="text-xs font-medium text-slate-600 dark:text-slate-400">
-              PAD — Diastólica (mmHg)
+            <label className="block">
+              <span className="label">PAD — Diastólica (mmHg)</span>
               <input
                 type="text"
                 inputMode="decimal"
                 value={padPam}
                 onChange={(e) => setPadPam(e.target.value)}
-                className="field mt-1"
+                className="field"
               />
             </label>
           </div>
@@ -309,7 +321,7 @@ export function Calculators() {
             result={calcPAM(parseDecimal(pasPam), parseDecimal(padPam))}
             formula="(PAS + 2 × PAD) / 3"
           />
-        </div>
+        </section>
       </div>
     </div>
   );

@@ -277,40 +277,44 @@ export function AnatomyGLBViewer({ activeId, visibleParts, onSelect, fallback }:
     <div className="relative h-[480px] w-full sm:h-[560px]">
       <div ref={hostRef} className="absolute inset-0 cursor-grab touch-none active:cursor-grabbing" />
       {status === 'loading' && (
-        <div role="status" className="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-slate-950/35 text-sm text-slate-200 backdrop-blur-[2px]">
-          <LoaderCircle className="h-7 w-7 animate-spin text-teal-300" />
+        <div role="status" className="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-[#0b1418]/60 text-sm text-slate-200 backdrop-blur-[2px]">
+          <LoaderCircle className="h-6 w-6 animate-spin text-teal-300" aria-hidden="true" />
           Carregando modelo anatômico…
         </div>
       )}
       {status === 'error' && (
-        <div className="absolute inset-0 overflow-y-auto bg-slate-950/90 p-4">
-          <div role="alert" className="mx-auto max-w-md rounded-2xl border border-amber-300/20 bg-slate-900 p-4 text-sm text-slate-200">
-            <div className="mb-2 flex items-center gap-2 font-semibold text-amber-200">
-              <Info className="h-4 w-4" />
+        <div className="absolute inset-0 overflow-y-auto bg-[#0b1418]/95 p-4">
+          <div role="alert" className="mx-auto max-w-md rounded-lg border border-amber-300/25 bg-[#141c21] p-4 text-sm text-slate-200">
+            <div className="mb-1.5 flex items-center gap-2 font-semibold text-amber-200">
+              <Info className="h-4 w-4" aria-hidden="true" />
               Visualizador 3D indisponível
             </div>
             <p className="text-xs leading-relaxed text-slate-400">{error}</p>
           </div>
-          <div className="mx-auto mt-4 max-w-sm overflow-hidden rounded-xl border border-white/10">{fallback}</div>
+          <div className="mx-auto mt-4 max-w-sm overflow-hidden rounded-lg border border-white/10">{fallback}</div>
         </div>
       )}
       {status === 'ready' && (
-        <div className="absolute right-3 top-3 flex gap-2">
+        <div className="absolute top-3 right-3 flex gap-1.5">
           <button
             type="button"
             aria-pressed={showSkin}
             onClick={() => setShowSkin((visible) => !visible)}
-            className="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-slate-950/70 px-3 py-2 text-xs font-medium text-slate-200 backdrop-blur transition hover:bg-slate-900 cursor-pointer"
+            className="inline-flex min-h-8 cursor-pointer items-center gap-1.5 rounded-md border border-white/15 bg-[#0b1418]/80 px-2.5 py-1.5 text-xs font-medium text-slate-200 backdrop-blur transition-colors hover:bg-white/10"
           >
-            {showSkin ? <EyeOff className="h-3.5 w-3.5" /> : <Eye className="h-3.5 w-3.5" />}
+            {showSkin ? (
+              <EyeOff className="h-3.5 w-3.5" aria-hidden="true" />
+            ) : (
+              <Eye className="h-3.5 w-3.5" aria-hidden="true" />
+            )}
             {showSkin ? 'Ocultar pele' : 'Mostrar pele'}
           </button>
           <button
             type="button"
             onClick={() => controlsRef.current?.reset()}
-            className="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-slate-950/70 px-3 py-2 text-xs font-medium text-slate-200 backdrop-blur transition hover:bg-slate-900 cursor-pointer"
+            className="inline-flex min-h-8 cursor-pointer items-center gap-1.5 rounded-md border border-white/15 bg-[#0b1418]/80 px-2.5 py-1.5 text-xs font-medium text-slate-200 backdrop-blur transition-colors hover:bg-white/10"
           >
-            <RotateCcw className="h-3.5 w-3.5" />
+            <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
             Restaurar vista
           </button>
         </div>

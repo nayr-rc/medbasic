@@ -13,10 +13,12 @@ import type { Question, QuestionAttempt, Subject, SubjectId } from '../types';
 import { ModuleHeader } from '../components/ModuleHeader';
 import { SubjectBadge } from '../components/SubjectBadge';
 import { SubjectManager, type SubjectManagementProps } from '../components/SubjectManager';
-import { formatDateBR } from '../lib/format';
 import {
   computeQBankStats,
   getPendingWrongQuestions,
+  getQuestionHistory,
+  getRecentlyAnsweredQuestionIds,
+  getLatestValidAttempts,
   getWrongQuestionIds,
 } from '../lib/qbankStats';
 
@@ -32,7 +34,8 @@ interface QBankProps extends SubjectManagementProps {
 const INPUT_CLS = 'field';
 
 type OriginFilter = 'all' | 'enamed' | 'aulas' | 'geral' | 'minhas';
-type ViewMode = 'tutor' | 'erros' | 'metricas';
+type ViewMode = 'tutor' | 'erros' | 'metricas' | 'historico';
+type HistoryResult = 'correct' | 'wrong';
 
 function formatRate(value: number | null): string {
   return value === null ? '—' : `${value}%`;
@@ -60,6 +63,8 @@ export function QBank({
   const [filterOrigin, setFilterOrigin] = useState<OriginFilter>('all');
   const [viewMode, setViewMode] = useState<ViewMode>('tutor');
   const [currentIdx, setCurrentIdx] = useState(0);
+  const [cooldownNow, setCooldownNow] = useState(() => Date.now());
+  const [historyResult, setHistoryResult] = useState<HistoryResult>('correct');
   const [selected, setSelected] = useState<{ questionId: string; selectedIndex: number } | null>(null);
   const [showCreate, setShowCreate] = useState(false);
 
@@ -89,14 +94,32 @@ export function QBank({
     : subjects[0]?.id ?? '';
 
   const wrongIds = useMemo(() => getWrongQuestionIds(questions, attempts), [questions, attempts]);
+  const recentlyAnsweredIds = useMemo(
+    () => getRecentlyAnsweredQuestionIds(questions, attempts, cooldownNow),
+    [questions, attempts, cooldownNow]
+  );
   const pendingWrongQuestions = useMemo(
     () => getPendingWrongQuestions(questions, attempts),
+    [questions, attempts]
+  );
+  const correctQuestions = useMemo(
+    () => getQuestionHistory(questions, attempts, true),
+    [questions, attempts]
+  );
+  const latestAttempts = useMemo(
+    () => getLatestValidAttempts(questions, attempts),
     [questions, attempts]
   );
   const stats = useMemo(
     () => computeQBankStats(questions, attempts, subjects),
     [questions, attempts, subjects]
   );
+
+  useEffect(() => {
+    if (attempts.length === 0) return;
+    const timerId = window.setInterval(() => setCooldownNow(Date.now()), 60_000);
+    return () => window.clearInterval(timerId);
+  }, [attempts.length]);
 
   const pool = useMemo(() => {
     let list = questions;
@@ -105,8 +128,31 @@ export function QBank({
       list = list.filter((q) => q.subject === activeFilterSubject);
     }
     if (viewMode === 'erros') list = list.filter((q) => wrongIds.has(q.id));
+    if (viewMode === 'tutor') list = list.filter((q) => !recentlyAnsweredIds.has(q.id));
+    if (viewMode === 'historico') {
+      const history = historyResult === 'correct' ? correctQuestions : pendingWrongQuestions;
+      const historyPosition = new Map(
+        history.map(({ question }, index) => [question.id, index])
+      );
+      list = list
+        .filter((question) => historyPosition.has(question.id))
+        .sort(
+          (a, b) =>
+            (historyPosition.get(a.id) ?? 0) - (historyPosition.get(b.id) ?? 0)
+        );
+    }
     return list;
-  }, [questions, filterOrigin, activeFilterSubject, viewMode, wrongIds]);
+  }, [
+    questions,
+    filterOrigin,
+    activeFilterSubject,
+    viewMode,
+    wrongIds,
+    recentlyAnsweredIds,
+    historyResult,
+    correctQuestions,
+    pendingWrongQuestions,
+  ]);
 
   const poolQuestion = pool[currentIdx % Math.max(1, pool.length)] ?? null;
   // Pin the answered question until "Próxima questão", even if it leaves the
@@ -115,7 +161,11 @@ export function QBank({
     ? questions.find((item) => item.id === selected.questionId) ?? poolQuestion
     : poolQuestion;
   const answeredIndex =
-    selected && q && selected.questionId === q.id ? selected.selectedIndex : null;
+    viewMode === 'historico' && q
+      ? latestAttempts.get(q.id)?.selectedIndex ?? null
+      : selected && q && selected.questionId === q.id
+        ? selected.selectedIndex
+        : null;
 
   // In "Erros" mode, answering correctly removes the question from `pool` right away.
   // Resolve the next item from the current queue so advancing skips nothing, and
@@ -129,7 +179,8 @@ export function QBank({
         ? (selectedPoolIndex + 1) % pool.length
         : currentIdx % pool.length
       : null;
-  const hasNextQuestion = nextQuestionIndex !== null;
+  const hasNextQuestion =
+    viewMode === 'historico' ? currentIdx < pool.length - 1 : nextQuestionIndex !== null;
 
   // Move focus to the feedback action after answering, and back to the question
   // after advancing, so keyboard users never lose their place.
@@ -160,24 +211,38 @@ export function QBank({
   };
 
   const handleAnswer = (idx: number) => {
-    if (!q || answeredIndex !== null || answerLockRef.current) return;
+    if (viewMode === 'historico' || !q || answeredIndex !== null || answerLockRef.current) return;
     answerLockRef.current = true;
     setSelected({ questionId: q.id, selectedIndex: idx });
+    const answeredAt = Date.now();
+    setCooldownNow(answeredAt);
     const attempt: QuestionAttempt = {
       questionId: q.id,
       selectedIndex: idx,
       isCorrect: idx === q.correctIndex,
-      timestamp: new Date().toISOString(),
+      timestamp: new Date(answeredAt).toISOString(),
     };
     setAttempts((prev) => [...prev, attempt]);
   };
 
   const handleNext = () => {
+    if (viewMode === 'historico') {
+      if (!hasNextQuestion) return;
+      focusQuestionRef.current = true;
+      setCurrentIdx((index) => Math.min(index + 1, pool.length - 1));
+      return;
+    }
     if (nextQuestionIndex === null) return;
     answerLockRef.current = false;
     focusQuestionRef.current = true;
     setSelected(null);
     setCurrentIdx(nextQuestionIndex);
+  };
+
+  const handlePrevious = () => {
+    if (viewMode !== 'historico' || currentIdx === 0) return;
+    focusQuestionRef.current = true;
+    setCurrentIdx((index) => Math.max(index - 1, 0));
   };
 
   const handleClearHistory = () => {
@@ -284,6 +349,18 @@ export function QBank({
     focusQuestionRef.current = true;
   };
 
+  const handleBrowseHistory = (result: HistoryResult) => {
+    const history = result === 'correct' ? correctQuestions : pendingWrongQuestions;
+    if (history.length === 0) return;
+    setHistoryResult(result);
+    setShowCreate(false);
+    setFilterOrigin('all');
+    setFilterSubject('all');
+    setViewMode('historico');
+    resetPosition();
+    focusQuestionRef.current = true;
+  };
+
   const handleBackToMetrics = () => {
     focusMetricsRef.current = true;
     handleSelectMode('metricas');
@@ -304,10 +381,7 @@ export function QBank({
       label: 'Taxa de acerto',
       value: formatRate(stats.accuracyRate),
       hint: `${stats.correctAttempts} ${stats.correctAttempts === 1 ? 'acerto' : 'acertos'}`,
-      valueClass:
-        stats.accuracyRate === null
-          ? 'text-slate-400 dark:text-slate-500'
-          : 'text-emerald-700 dark:text-emerald-300',
+      valueClass: stats.accuracyRate === null ? 'text-muted' : 'text-ok',
     },
     {
       label: 'Total de respostas',
@@ -315,34 +389,32 @@ export function QBank({
       hint: `${stats.correctAttempts} ${stats.correctAttempts === 1 ? 'acerto' : 'acertos'} · ${
         stats.wrongAttempts
       } ${stats.wrongAttempts === 1 ? 'erro' : 'erros'}`,
-      valueClass: 'text-slate-900 dark:text-white',
+      valueClass: 'text-ink',
     },
     {
       label: 'Questões respondidas',
       value: String(stats.answeredQuestions),
       hint: `de ${questions.length} no banco`,
-      valueClass: 'text-slate-900 dark:text-white',
+      valueClass: 'text-ink',
     },
     {
       label: 'Erros pendentes',
       value: String(stats.pendingWrongCount),
       hint: stats.pendingWrongCount === 0 ? 'nenhum para revisar' : 'para revisar e refazer',
-      valueClass:
-        stats.pendingWrongCount > 0
-          ? 'text-rose-700 dark:text-rose-300'
-          : 'text-slate-900 dark:text-white',
+      valueClass: stats.pendingWrongCount > 0 ? 'text-danger' : 'text-ink',
     },
   ];
 
   return (
-    <div className="mx-auto max-w-4xl">
+    <div>
       <ModuleHeader
-        title="Banco de Questões (QBank)"
+        eyebrow="Estudo diário"
+        title="Banco de Questões"
         description={`Modo Tutor com gabarito comentado, caderno de erros e métricas de desempenho · ${questions.length} questões disponíveis.`}
         actions={
-          <div className="flex flex-wrap items-center gap-2">
+          <>
             <div
-              className="flex flex-wrap gap-1 rounded-lg bg-slate-100 p-1 dark:bg-slate-800"
+              className="segmented"
               role="group"
               aria-label="Modos do Banco de Questões"
             >
@@ -350,11 +422,7 @@ export function QBank({
                 type="button"
                 onClick={() => handleSelectMode('tutor')}
                 aria-pressed={viewMode === 'tutor'}
-                className={`inline-flex min-h-9 items-center justify-center whitespace-nowrap rounded-md px-3 py-1.5 text-sm font-medium transition-colors cursor-pointer ${
-                  viewMode === 'tutor'
-                    ? 'bg-teal-700 text-white'
-                    : 'text-slate-700 hover:bg-white dark:text-slate-300 dark:hover:bg-slate-900'
-                }`}
+                className={`segment ${viewMode === 'tutor' ? 'segment-active' : ''}`}
               >
                 Modo Tutor
               </button>
@@ -362,26 +430,20 @@ export function QBank({
                 type="button"
                 onClick={() => handleSelectMode('erros')}
                 aria-pressed={viewMode === 'erros'}
-                className={`inline-flex min-h-9 items-center justify-center gap-1.5 whitespace-nowrap rounded-md px-3 py-1.5 text-sm font-medium transition-colors cursor-pointer ${
-                  viewMode === 'erros'
-                    ? 'bg-rose-700 text-white'
-                    : 'text-slate-700 hover:bg-white dark:text-slate-300 dark:hover:bg-slate-900'
-                }`}
+                className={`segment ${viewMode === 'erros' ? 'segment-active' : ''}`}
               >
-                <BookMarked className="h-4 w-4" aria-hidden="true" />
+                <BookMarked className="h-3.5 w-3.5" aria-hidden="true" />
                 Erros ({wrongIds.size})
               </button>
               <button
                 type="button"
                 onClick={() => handleSelectMode('metricas')}
-                aria-pressed={viewMode === 'metricas'}
-                className={`inline-flex min-h-9 items-center justify-center gap-1.5 whitespace-nowrap rounded-md px-3 py-1.5 text-sm font-medium transition-colors cursor-pointer ${
-                  viewMode === 'metricas'
-                    ? 'bg-teal-700 text-white'
-                    : 'text-slate-700 hover:bg-white dark:text-slate-300 dark:hover:bg-slate-900'
+                aria-pressed={viewMode === 'metricas' || viewMode === 'historico'}
+                className={`segment ${
+                  viewMode === 'metricas' || viewMode === 'historico' ? 'segment-active' : ''
                 }`}
               >
-                <BarChart3 className="h-4 w-4" aria-hidden="true" />
+                <BarChart3 className="h-3.5 w-3.5" aria-hidden="true" />
                 Métricas
               </button>
             </div>
@@ -389,7 +451,7 @@ export function QBank({
               type="button"
               onClick={() => setShowCreate((v) => !v)}
               aria-expanded={showCreate}
-              className="inline-flex min-h-9 items-center gap-1.5 rounded-lg bg-teal-700 px-3 py-1.5 text-sm font-semibold text-white transition-colors hover:bg-teal-800 cursor-pointer"
+              className="btn-primary"
             >
               <Plus className="h-4 w-4" />
               Nova questão
@@ -399,57 +461,61 @@ export function QBank({
               onClick={handleClearHistory}
               aria-label="Limpar histórico de respostas"
               title="Limpar histórico"
-              className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-slate-200 text-slate-600 transition-colors hover:bg-slate-100 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800 cursor-pointer"
+              className="icon-btn icon-btn-bordered"
             >
               <RotateCcw className="h-4 w-4" />
             </button>
             <SubjectManager {...subjectManagementProps} subjects={subjects} />
-          </div>
+          </>
         }
       />
 
-      <details className="mb-5 rounded-xl border border-teal-200/70 bg-teal-50/70 text-xs leading-relaxed text-teal-900 dark:border-teal-900 dark:bg-teal-950/30 dark:text-teal-200">
-        <summary className="flex cursor-pointer items-center gap-2 rounded-xl px-3 py-2.5 font-semibold">
-          <Info className="h-4 w-4 shrink-0" aria-hidden="true" />
+      <details className="mb-6 rounded-lg border border-line bg-surface text-xs leading-relaxed text-muted">
+        <summary className="flex cursor-pointer items-center gap-2 rounded-lg px-4 py-3 text-sm font-medium text-ink">
+          <Info className="h-4 w-4 shrink-0 text-muted" aria-hidden="true" />
           Origem e uso do banco
         </summary>
-        <p className="px-3 pb-3">
+        <p className="px-4 pb-4 text-[13px] leading-relaxed">
           O banco reúne questões didáticas originais do ciclo básico, questões montadas a partir dos
-          slides/resumos das suas aulas (filtro <strong>Minhas aulas · UFRB</strong>) e casos inéditos
-          sobre temas cobrados no Enamed (filtro <strong>Estilo Enamed</strong>), todas com
+          slides/resumos das suas aulas (filtro{' '}
+          <strong className="font-semibold text-ink">Minhas aulas · UFRB</strong>) e questões inéditas
+          sobre temas cobrados no Enamed (filtro{' '}
+          <strong className="font-semibold text-ink">Estilo Enamed</strong>), todas com
           gabarito comentado e fonte. Para o dia a dia, adicione questões das próprias listas,
-          resumos e grupos de estudo pelo botão <strong>Nova questão</strong>, ou restaure seu JSON
-          via <strong>Backup / Restaurar</strong> no menu lateral. Não distribuímos nem incentivamos
-          copiar bancos comerciais protegidos (UWorld/AMBOSS/etc.); use fontes que você tem direito
-          de estudar e sempre confira o gabarito com o material oficial.
+          resumos e grupos de estudo pelo botão{' '}
+          <strong className="font-semibold text-ink">Nova questão</strong>, ou restaure seu JSON via{' '}
+          <strong className="font-semibold text-ink">Backup / Restaurar</strong> no menu lateral. Não
+          distribuímos nem incentivamos copiar bancos comerciais protegidos (UWorld/AMBOSS/etc.);
+          use fontes que você tem direito de estudar e sempre confira o gabarito com o material
+          oficial.
         </p>
       </details>
 
       {showCreate && (
-        <form
-          onSubmit={handleCreate}
-          className="mb-5 space-y-4 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900"
-        >
-          <div className="flex items-center justify-between gap-2">
-            <h3 className="font-bold text-slate-900 dark:text-white">
-              Nova questão (adicionar ao seu banco)
-            </h3>
+        <form onSubmit={handleCreate} className="card mb-6 space-y-5 p-5 sm:p-6">
+          <div className="flex items-start justify-between gap-2">
+            <div>
+              <h2 className="subsection-title">Nova questão</h2>
+              <p className="mt-0.5 text-sm text-muted">
+                Adicione ao seu banco uma questão das suas listas, resumos ou grupos de estudo.
+              </p>
+            </div>
             <button
               type="button"
               onClick={() => setShowCreate(false)}
-              className="inline-flex min-h-8 items-center rounded-lg px-2 text-xs text-slate-600 hover:bg-slate-100 hover:text-slate-900 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-white cursor-pointer"
+              className="btn-ghost min-h-8 shrink-0 px-2.5 py-1 text-xs"
             >
               Fechar
             </button>
           </div>
 
-          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-            <label className="text-xs font-medium text-slate-600 dark:text-slate-400">
-              Disciplina
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <label className="block">
+              <span className="label">Disciplina</span>
               <select
                 value={activeCreateSubject}
                 onChange={(e) => setNewSubject(e.target.value as SubjectId)}
-                className={INPUT_CLS + ' mt-1'}
+                className={INPUT_CLS}
               >
                 {subjects.map((s) => (
                   <option key={s.id} value={s.id}>
@@ -458,12 +524,12 @@ export function QBank({
                 ))}
               </select>
             </label>
-            <label className="text-xs font-medium text-slate-600 dark:text-slate-400">
-              Dificuldade
+            <label className="block">
+              <span className="label">Dificuldade</span>
               <select
                 value={newDifficulty}
                 onChange={(e) => setNewDifficulty(e.target.value as Question['difficulty'])}
-                className={INPUT_CLS + ' mt-1'}
+                className={INPUT_CLS}
               >
                 <option value="Fácil">Fácil</option>
                 <option value="Média">Média</option>
@@ -472,26 +538,29 @@ export function QBank({
             </label>
           </div>
 
-          <label className="block text-xs font-medium text-slate-600 dark:text-slate-400">
-            Enunciado
+          <label className="block">
+            <span className="label">Enunciado</span>
             <textarea
               required
               rows={3}
               value={newStem}
               onChange={(e) => setNewStem(e.target.value)}
               placeholder="Escreva o enunciado da questão..."
-              className={INPUT_CLS + ' mt-1'}
+              className={INPUT_CLS}
             />
           </label>
 
-          <div>
-            <div className="mb-1.5 text-xs font-medium text-slate-600 dark:text-slate-400">
-              Alternativas (preencha de 4 a 5; a 5ª é opcional)
-            </div>
+          <fieldset className="min-w-0">
+            <legend className="label">
+              Alternativas{' '}
+              <span className="font-normal text-muted">
+                (preencha de 4 a 5; a 5ª é opcional)
+              </span>
+            </legend>
             <div className="space-y-2">
               {newOptions.map((opt, i) => (
-                <div key={i} className="flex items-center gap-2">
-                  <span className="w-6 text-center text-xs font-bold text-slate-500 dark:text-slate-400">
+                <div key={i} className="flex items-center gap-2.5">
+                  <span className="w-5 shrink-0 text-center text-xs font-semibold text-muted">
                     {String.fromCharCode(65 + i)}
                   </span>
                   <input
@@ -508,11 +577,11 @@ export function QBank({
                 </div>
               ))}
             </div>
-          </div>
+          </fieldset>
 
-          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-            <label className="text-xs font-medium text-slate-600 dark:text-slate-400">
-              Gabarito
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <label className="block">
+              <span className="label">Gabarito</span>
               <select
                 value={
                   filledOptionIndices.includes(newCorrectIndex)
@@ -520,7 +589,7 @@ export function QBank({
                     : (filledOptionIndices[0] ?? 0)
                 }
                 onChange={(e) => setNewCorrectIndex(Number(e.target.value))}
-                className={INPUT_CLS + ' mt-1'}
+                className={INPUT_CLS}
               >
                 {optionChoices.map((idx) => (
                   <option key={idx} value={idx}>
@@ -529,43 +598,43 @@ export function QBank({
                 ))}
               </select>
             </label>
-            <label className="text-xs font-medium text-slate-600 dark:text-slate-400">
-              Fonte / referência
+            <label className="block">
+              <span className="label">Fonte / referência</span>
               <input
                 type="text"
                 required
                 value={newSource}
                 onChange={(e) => setNewSource(e.target.value)}
                 placeholder="Ex.: Lista P1 Fisio 2026 / Guyton Cap. 15"
-                className={INPUT_CLS + ' mt-1'}
+                className={INPUT_CLS}
               />
             </label>
           </div>
 
-          <label className="block text-xs font-medium text-slate-600 dark:text-slate-400">
-            Comentário / gabarito comentado
+          <label className="block">
+            <span className="label">Comentário / gabarito comentado</span>
             <textarea
               required
               rows={3}
               value={newExplanation}
               onChange={(e) => setNewExplanation(e.target.value)}
               placeholder="Explique por que a alternativa correta é a certa e por que as demais estão incorretas..."
-              className={INPUT_CLS + ' mt-1'}
+              className={INPUT_CLS}
             />
           </label>
 
-          <div className="flex justify-end gap-2">
+          <div className="flex justify-end gap-2 border-t border-line pt-4">
             <button
               type="button"
               onClick={() => setShowCreate(false)}
-              className="min-h-10 rounded-lg border border-slate-300 px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800 cursor-pointer"
+              className="btn-secondary"
             >
               Cancelar
             </button>
             <button
               type="submit"
               disabled={filledOptionIndices.length < 4}
-              className="min-h-10 rounded-lg bg-teal-700 px-4 py-2 text-sm font-semibold text-white hover:bg-teal-800 cursor-pointer disabled:cursor-not-allowed disabled:opacity-50"
+              className="btn-primary"
             >
               Salvar questão
             </button>
@@ -574,11 +643,9 @@ export function QBank({
       )}
 
       {viewMode !== 'metricas' && (
-        <>
-          <div className="mb-3 flex flex-wrap items-center gap-1.5" role="group" aria-label="Filtrar por origem">
-            <span className="mr-1 text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-              Origem
-            </span>
+        <div className="mb-5 space-y-3">
+          <div className="flex flex-wrap items-center gap-1.5" role="group" aria-label="Filtrar por origem">
+            <span className="w-full text-xs font-medium text-muted sm:mr-1 sm:w-16">Origem</span>
             {(
               [
                 ['all', 'Todas'],
@@ -593,63 +660,60 @@ export function QBank({
                 type="button"
                 aria-pressed={filterOrigin === value}
                 onClick={() => handleSelectOrigin(value)}
-                className={`min-h-8 rounded-full px-3 py-1 text-xs font-medium transition-colors cursor-pointer ${
-                  filterOrigin === value
-                    ? 'bg-teal-700 text-white'
-                    : 'border border-slate-200 bg-white text-slate-600 hover:border-slate-300 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300'
-                }`}
+                className={`chip ${filterOrigin === value ? 'chip-active' : ''}`}
               >
                 {label}
               </button>
             ))}
           </div>
 
-          <div className="mb-5 flex flex-wrap items-center gap-1.5" role="group" aria-label="Filtrar por disciplina">
-            <span className="mr-1 text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-              Disciplina
-            </span>
+          <div className="flex flex-wrap items-center gap-1.5" role="group" aria-label="Filtrar por disciplina">
+            <span className="w-full text-xs font-medium text-muted sm:mr-1 sm:w-16">Disciplina</span>
             <button
               type="button"
               aria-pressed={activeFilterSubject === 'all'}
               onClick={() => handleSelectSubject('all')}
-              className={`min-h-8 rounded-full px-3 py-1 text-xs font-medium transition-colors cursor-pointer ${
-                activeFilterSubject === 'all'
-                  ? 'bg-teal-700 text-white'
-                  : 'border border-slate-200 bg-white text-slate-600 hover:border-slate-300 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300'
-              }`}
+              className={`chip ${activeFilterSubject === 'all' ? 'chip-active' : ''}`}
             >
               Todas
             </button>
             {subjects.map((s) => (
               <button
-                type="button"
                 key={s.id}
+                type="button"
                 aria-pressed={activeFilterSubject === s.id}
                 onClick={() => handleSelectSubject(s.id)}
-                className={`min-h-8 rounded-full px-3 py-1 text-xs font-medium transition-colors cursor-pointer ${
-                  activeFilterSubject === s.id
-                    ? 'bg-teal-700 text-white'
-                    : 'border border-slate-200 bg-white text-slate-600 hover:border-slate-300 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300'
-                }`}
+                className={`chip ${activeFilterSubject === s.id ? 'chip-active' : ''}`}
               >
+                <span
+                  aria-hidden="true"
+                  className="h-1.5 w-1.5 shrink-0 rounded-full"
+                  style={{ backgroundColor: s.accentHex }}
+                />
                 {s.name}
               </button>
             ))}
           </div>
-        </>
+          {viewMode === 'tutor' && (
+            <p className="text-xs text-muted">
+              Questões respondidas ficam fora do Modo Tutor por 7 dias. Você ainda pode revisar
+              questões erradas na aba Erros.
+            </p>
+          )}
+        </div>
       )}
 
       {viewMode === 'erros' && (
-        <div className="mb-4 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-rose-200 bg-rose-50/70 px-3.5 py-2.5 text-xs text-rose-900 dark:border-rose-900 dark:bg-rose-950/30 dark:text-rose-200">
-          <p className="flex items-center gap-2 font-medium">
-            <BookMarked className="h-4 w-4 shrink-0" aria-hidden="true" />
-            Revisão de erros: responda somente as questões que você errou. Ao acertar, a questão
-            sai da lista de erros pendentes.
+        <div className="alert alert-info mb-5 flex flex-wrap items-center justify-between gap-3">
+          <p className="flex items-start gap-2 text-sm">
+            <BookMarked className="mt-0.5 h-4 w-4 shrink-0 text-muted" aria-hidden="true" />
+            Revisão de erros: responda somente as questões que você errou. Ao acertar, a questão sai
+            da lista de erros pendentes.
           </p>
           <button
             type="button"
             onClick={handleBackToMetrics}
-            className="inline-flex min-h-8 shrink-0 items-center gap-1.5 rounded-lg border border-rose-300 bg-white px-3 py-1 text-xs font-semibold text-rose-800 transition-colors hover:bg-rose-100 dark:border-rose-800 dark:bg-slate-900 dark:text-rose-200 dark:hover:bg-rose-950/60 cursor-pointer"
+            className="btn-secondary min-h-8 shrink-0 px-2.5 py-1 text-xs"
           >
             <BarChart3 className="h-3.5 w-3.5" aria-hidden="true" />
             Ver métricas
@@ -658,75 +722,57 @@ export function QBank({
       )}
 
       {viewMode === 'metricas' ? (
-        <section aria-labelledby="qbank-metrics-heading" className="space-y-5">
+        <section aria-labelledby="qbank-metrics-heading" className="space-y-6">
           <div>
             <h2
               id="qbank-metrics-heading"
               ref={metricsHeadingRef}
               tabIndex={-1}
-              className="text-lg font-bold tracking-tight text-slate-900 dark:text-white"
+              className="section-title outline-none"
             >
               Métricas de desempenho
             </h2>
-            <p className="mt-0.5 text-sm text-slate-600 dark:text-slate-400">
+            <p className="mt-1 text-sm text-muted">
               Taxas calculadas com base em {stats.totalAttempts}{' '}
               {stats.totalAttempts === 1 ? 'tentativa válida' : 'tentativas válidas'}.
             </p>
           </div>
 
           {stats.totalAttempts === 0 && (
-            <div className="rounded-2xl border border-dashed border-teal-300 bg-teal-50/60 p-6 text-center dark:border-teal-900 dark:bg-teal-950/30">
-              <BarChart3
-                className="mx-auto mb-2 h-9 w-9 text-teal-600 dark:text-teal-400"
-                aria-hidden="true"
-              />
-              <h3 className="font-semibold text-slate-900 dark:text-white">
+            <div className="empty">
+              <span className="empty-icon" aria-hidden="true">
+                <BarChart3 className="h-5 w-5" />
+              </span>
+              <h3 className="font-serif text-lg font-semibold text-ink">
                 Ainda não há tentativas registradas
               </h3>
-              <p className="mx-auto mt-1 max-w-md text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+              <p className="max-w-md text-sm leading-relaxed text-muted">
                 Responda algumas questões no Modo Tutor para ver suas métricas.
               </p>
-              <button
-                type="button"
-                onClick={handleGoToTutor}
-                className="mt-4 inline-flex min-h-10 items-center gap-2 rounded-lg bg-teal-700 px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-teal-800 cursor-pointer"
-              >
+              <button type="button" onClick={handleGoToTutor} className="btn-primary mt-3">
                 Ir para o Modo Tutor
               </button>
             </div>
           )}
 
-          <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+          <div className="card grid grid-cols-2 gap-px overflow-hidden bg-line sm:grid-cols-4">
             {summaryCards.map((card) => (
-              <div
-                key={card.label}
-                className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm dark:border-slate-800 dark:bg-slate-900"
-              >
-                <div className="min-h-8 text-xs font-semibold uppercase leading-tight tracking-wider text-slate-500 dark:text-slate-400">
-                  {card.label}
-                </div>
-                <div className={`mt-1.5 text-2xl font-bold tabular-nums ${card.valueClass}`}>
-                  {card.value}
-                </div>
-                <div className="mt-1 text-xs text-slate-500 dark:text-slate-400">{card.hint}</div>
+              <div key={card.label} className="bg-surface p-4 sm:p-5">
+                <div className="text-xs font-medium text-muted">{card.label}</div>
+                <div className={`stat-value mt-2 ${card.valueClass}`}>{card.value}</div>
+                <div className="mt-1.5 text-xs text-muted">{card.hint}</div>
               </div>
             ))}
           </div>
 
           {stats.totalAttempts > 0 && (
             <>
-              <section
-                aria-labelledby="qbank-balance-heading"
-                className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900"
-              >
-                <div className="mb-3 flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
-                  <h3
-                    id="qbank-balance-heading"
-                    className="font-semibold text-slate-900 dark:text-white"
-                  >
+              <section aria-labelledby="qbank-balance-heading" className="card p-5 sm:p-6">
+                <div className="mb-4 flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
+                  <h3 id="qbank-balance-heading" className="subsection-title">
                     Acertos × erros
                   </h3>
-                  <p className="text-xs text-slate-500 dark:text-slate-400">
+                  <p className="text-xs text-muted">
                     {stats.correctAttempts} {stats.correctAttempts === 1 ? 'acerto' : 'acertos'} ·{' '}
                     {stats.wrongAttempts} {stats.wrongAttempts === 1 ? 'erro' : 'erros'}
                   </p>
@@ -738,103 +784,88 @@ export function QBank({
                   } (${formatRate(stats.accuracyRate)}) e ${stats.wrongAttempts} ${
                     stats.wrongAttempts === 1 ? 'erro' : 'erros'
                   }.`}
-                  className="flex h-4 w-full overflow-hidden rounded-full bg-slate-100 dark:bg-slate-800"
+                  className="flex h-2.5 w-full overflow-hidden rounded-full bg-subtle"
                 >
                   {stats.correctAttempts > 0 && (
                     <div
-                      className="h-full bg-emerald-600 dark:bg-emerald-400"
+                      className="h-full bg-ok"
                       style={{ width: `${(stats.correctAttempts / stats.totalAttempts) * 100}%` }}
                     />
                   )}
                   {stats.wrongAttempts > 0 && (
                     <div
-                      className="h-full bg-rose-600 dark:bg-rose-400"
+                      className="h-full bg-danger"
                       style={{ width: `${(stats.wrongAttempts / stats.totalAttempts) * 100}%` }}
                     />
                   )}
                 </div>
-                <div className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-1.5 text-sm">
-                  <span className="inline-flex items-center gap-2 font-medium text-slate-700 dark:text-slate-200">
-                    <span
-                      className="h-2.5 w-2.5 rounded-full bg-emerald-600 dark:bg-emerald-400"
-                      aria-hidden="true"
-                    />
+                <div className="mt-4 flex flex-wrap items-center gap-x-6 gap-y-1.5 text-sm">
+                  <span className="inline-flex items-center gap-2 text-muted">
+                    <span className="h-2 w-2 rounded-full bg-ok" aria-hidden="true" />
                     Acertos
-                    <span className="font-semibold tabular-nums text-emerald-700 dark:text-emerald-300">
+                    <span className="font-semibold tabular-nums text-ok">
                       {stats.correctAttempts} ({formatRate(stats.accuracyRate)})
                     </span>
                   </span>
-                  <span className="inline-flex items-center gap-2 font-medium text-slate-700 dark:text-slate-200">
-                    <span
-                      className="h-2.5 w-2.5 rounded-full bg-rose-600 dark:bg-rose-400"
-                      aria-hidden="true"
-                    />
+                  <span className="inline-flex items-center gap-2 text-muted">
+                    <span className="h-2 w-2 rounded-full bg-danger" aria-hidden="true" />
                     Erros
-                    <span className="font-semibold tabular-nums text-rose-700 dark:text-rose-300">
+                    <span className="font-semibold tabular-nums text-danger">
                       {stats.wrongAttempts}
                     </span>
                   </span>
                 </div>
               </section>
 
-              <section
-                aria-labelledby="qbank-subjects-heading"
-                className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900"
-              >
-                <h3
-                  id="qbank-subjects-heading"
-                  className="font-semibold text-slate-900 dark:text-white"
-                >
+              <section aria-labelledby="qbank-subjects-heading" className="card p-5 sm:p-6">
+                <h3 id="qbank-subjects-heading" className="subsection-title">
                   Desempenho por disciplina
                 </h3>
-                <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
+                <p className="mt-1 text-xs text-muted">
                   Somente disciplinas com tentativas registradas.
                 </p>
-                <ul className="mt-3 space-y-2.5">
+                <ul className="mt-4 divide-y divide-line border-t border-line">
                   {stats.bySubject.map((row) => (
-                    <li
-                      key={row.subjectId}
-                      className="rounded-xl border border-slate-200 p-3.5 dark:border-slate-800"
-                    >
+                    <li key={row.subjectId} className="py-4">
                       <div className="flex flex-wrap items-center justify-between gap-2">
                         <SubjectBadge subject={row.subjectId} subjects={subjects} />
-                        <span className="text-xs font-medium tabular-nums text-slate-500 dark:text-slate-400">
+                        <span className="text-xs tabular-nums text-muted">
                           {row.totalAttempts} {row.totalAttempts === 1 ? 'tentativa' : 'tentativas'}
                         </span>
                       </div>
                       <div
-                        className="mt-3 flex h-2 w-full overflow-hidden rounded-full bg-slate-100 dark:bg-slate-800"
+                        className="mt-3 flex h-1.5 w-full overflow-hidden rounded-full bg-subtle"
                         aria-hidden="true"
                       >
                         {row.correctAttempts > 0 && (
                           <div
-                            className="h-full bg-emerald-600 dark:bg-emerald-400"
+                            className="h-full bg-ok"
                             style={{ width: `${(row.correctAttempts / row.totalAttempts) * 100}%` }}
                           />
                         )}
                         {row.wrongAttempts > 0 && (
                           <div
-                            className="h-full bg-rose-600 dark:bg-rose-400"
+                            className="h-full bg-danger"
                             style={{ width: `${(row.wrongAttempts / row.totalAttempts) * 100}%` }}
                           />
                         )}
                       </div>
-                      <dl className="mt-3 grid grid-cols-3 gap-x-4 gap-y-2 text-xs">
+                      <dl className="mt-3 grid grid-cols-3 gap-x-4 text-xs">
                         <div>
-                          <dt className="text-slate-500 dark:text-slate-400">Acertos</dt>
-                          <dd className="font-semibold tabular-nums text-emerald-700 dark:text-emerald-300">
+                          <dt className="text-muted">Acertos</dt>
+                          <dd className="mt-0.5 font-semibold tabular-nums text-ok">
                             {row.correctAttempts}
                           </dd>
                         </div>
                         <div>
-                          <dt className="text-slate-500 dark:text-slate-400">Erros</dt>
-                          <dd className="font-semibold tabular-nums text-rose-700 dark:text-rose-300">
+                          <dt className="text-muted">Erros</dt>
+                          <dd className="mt-0.5 font-semibold tabular-nums text-danger">
                             {row.wrongAttempts}
                           </dd>
                         </div>
                         <div>
-                          <dt className="text-slate-500 dark:text-slate-400">Taxa de acerto</dt>
-                          <dd className="font-semibold tabular-nums text-slate-900 dark:text-white">
+                          <dt className="text-muted">Taxa de acerto</dt>
+                          <dd className="mt-0.5 font-semibold tabular-nums text-ink">
                             {formatRate(row.accuracyRate)}
                           </dd>
                         </div>
@@ -846,95 +877,113 @@ export function QBank({
             </>
           )}
 
-          <section
-            aria-labelledby="qbank-wrong-heading"
-            className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900"
-          >
-            <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+          <section aria-labelledby="qbank-wrong-heading" className="card p-5 sm:p-6">
+            <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
               <div>
-                <h3
-                  id="qbank-wrong-heading"
-                  className="font-semibold text-slate-900 dark:text-white"
-                >
+                <h3 id="qbank-wrong-heading" className="subsection-title">
                   Questões erradas
                 </h3>
-                <p className="mt-0.5 text-sm text-slate-600 dark:text-slate-400">
+                <p className="mt-1 max-w-xl text-sm text-muted">
                   {stats.pendingWrongCount > 0
                     ? 'Questões cuja última tentativa foi incorreta. Ao acertar na revisão, elas saem desta lista.'
                     : 'Nenhum erro pendente no momento.'}
                 </p>
               </div>
-              <button
-                type="button"
-                onClick={handleReviewWrongQuestions}
-                disabled={stats.pendingWrongCount === 0}
-                aria-describedby={
-                  stats.pendingWrongCount === 0 ? 'qbank-wrong-empty-note' : undefined
-                }
-                className="inline-flex min-h-10 shrink-0 items-center justify-center gap-2 rounded-lg bg-rose-700 px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-rose-800 disabled:cursor-not-allowed disabled:opacity-50 cursor-pointer"
-              >
-                <RotateCcw className="h-4 w-4" aria-hidden="true" />
-                Ver e refazer questões erradas ({stats.pendingWrongCount})
-              </button>
+              <div className="flex w-full flex-col items-end gap-2 sm:w-auto">
+                <button
+                  type="button"
+                  onClick={() => handleBrowseHistory('wrong')}
+                  disabled={pendingWrongQuestions.length === 0}
+                  className="btn-secondary w-full sm:w-80"
+                >
+                  Navegar questões erradas ({pendingWrongQuestions.length})
+                </button>
+                <button
+                  type="button"
+                  onClick={handleReviewWrongQuestions}
+                  disabled={stats.pendingWrongCount === 0}
+                  aria-describedby={
+                    stats.pendingWrongCount === 0 ? 'qbank-wrong-empty-note' : undefined
+                  }
+                  className="btn-primary w-full sm:w-80"
+                >
+                  <RotateCcw className="h-4 w-4" aria-hidden="true" />
+                  Ver e refazer questões erradas ({stats.pendingWrongCount})
+                </button>
+              </div>
             </div>
 
-            {stats.pendingWrongCount === 0 ? (
+            {stats.pendingWrongCount === 0 && (
               <p
                 id="qbank-wrong-empty-note"
-                className={`mt-4 rounded-xl border px-3.5 py-3 text-sm ${
-                  stats.totalAttempts === 0
-                    ? 'border-slate-200 bg-slate-50 text-slate-600 dark:border-slate-800 dark:bg-slate-950/60 dark:text-slate-300'
-                    : 'border-emerald-200 bg-emerald-50/70 text-emerald-900 dark:border-emerald-900 dark:bg-emerald-950/30 dark:text-emerald-200'
-                }`}
+                className={`alert mt-5 ${stats.totalAttempts === 0 ? 'alert-info' : 'alert-ok'}`}
               >
                 {stats.totalAttempts === 0
                   ? 'Responda questões no Modo Tutor; se errar alguma, ela aparecerá aqui para você refazer.'
                   : 'Você não tem questões erradas pendentes. Continue praticando no Modo Tutor!'}
               </p>
-            ) : (
-              <ul className="mt-4 divide-y divide-slate-200 overflow-hidden rounded-xl border border-slate-200 dark:divide-slate-800 dark:border-slate-800">
-                {pendingWrongQuestions.map(({ question, lastAttempt }) => (
-                  <li
-                    key={question.id}
-                    className="flex flex-col gap-1.5 px-3.5 py-3 sm:flex-row sm:items-center sm:justify-between sm:gap-4"
-                  >
-                    <div className="min-w-0">
-                      <SubjectBadge subject={question.subject} subjects={subjects} />
-                      <p className="mt-1 line-clamp-2 text-sm leading-relaxed text-slate-700 dark:text-slate-300">
-                        {question.stem}
-                      </p>
-                    </div>
-                    <span className="shrink-0 text-xs tabular-nums text-slate-500 dark:text-slate-400">
-                      Última tentativa: {formatDateBR(lastAttempt.timestamp)}
-                    </span>
-                  </li>
-                ))}
-              </ul>
+            )}
+          </section>
+
+          <section aria-labelledby="qbank-correct-heading" className="card p-5 sm:p-6">
+            <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
+              <div>
+                <h3 id="qbank-correct-heading" className="subsection-title">
+                  Questões corretas
+                </h3>
+                <p className="mt-1 max-w-xl text-sm text-muted">
+                  Questões cuja última tentativa foi correta, da mais recente para a mais antiga.
+                </p>
+              </div>
+              <div className="flex w-full justify-end sm:w-auto">
+                <button
+                  type="button"
+                  onClick={() => handleBrowseHistory('correct')}
+                  disabled={correctQuestions.length === 0}
+                  className="btn-secondary w-full sm:w-80"
+                >
+                  Navegar questões corretas ({correctQuestions.length})
+                </button>
+              </div>
+            </div>
+            {correctQuestions.length === 0 && (
+              <p className="alert alert-info mt-5">
+                As questões que você acertar aparecerão aqui para consulta.
+              </p>
             )}
           </section>
         </section>
       ) : q ? (
-        <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900">
-          <div className="mb-4 flex items-center justify-between gap-2">
-            <div className="flex flex-wrap items-center gap-2">
+        <div className="card p-5 sm:p-7">
+          {viewMode === 'historico' && (
+            <div className="mb-4">
+              <button type="button" onClick={handleBackToMetrics} className="btn-secondary">
+                ← Voltar às métricas
+              </button>
+            </div>
+          )}
+          <div className="mb-5 flex flex-wrap items-center justify-between gap-2">
+            <div className="flex flex-wrap items-center gap-2.5">
               <SubjectBadge subject={q.subject} subjects={subjects} />
-              <span className="rounded-full bg-slate-100 px-2 py-0.5 text-xs font-medium text-slate-600 dark:bg-slate-800 dark:text-slate-300">
-                {q.difficulty}
-              </span>
+              <span className="text-xs text-muted">· {q.difficulty}</span>
               {q.id.startsWith('q-user-') && (
                 <button
                   type="button"
                   onClick={() => handleDeleteUserQuestion(q.id)}
                   aria-label="Excluir questão adicionada"
                   title="Excluir questão adicionada"
-                  className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-slate-500 hover:bg-rose-50 hover:text-rose-700 dark:text-slate-400 dark:hover:bg-rose-950/40 dark:hover:text-rose-300 cursor-pointer"
+                  className="icon-btn h-8 w-8 hover:text-danger"
                 >
                   <Trash2 className="h-4 w-4" />
                 </button>
               )}
             </div>
-            <span className="shrink-0 text-xs text-slate-500 dark:text-slate-400">
-              {selected && !pool.some((item) => item.id === q?.id)
+            <span className="shrink-0 text-xs tabular-nums text-muted">
+              {viewMode === 'historico'
+                ? `Histórico de ${historyResult === 'correct' ? 'acertos' : 'erros'} · Questão ${
+                    currentIdx + 1
+                  } de ${pool.length}`
+                : selected && !pool.some((item) => item.id === q?.id)
                 ? 'Revisão de erro'
                 : `Questão ${(currentIdx % Math.max(1, pool.length)) + 1} de ${pool.length}`}
             </span>
@@ -943,7 +992,7 @@ export function QBank({
           <p
             ref={questionRef}
             tabIndex={-1}
-            className="mb-6 text-base font-medium leading-relaxed text-slate-900 outline-none dark:text-white sm:text-lg"
+            className="mb-6 font-serif text-lg leading-relaxed font-medium text-ink outline-none sm:text-xl"
           >
             {q.stem}
           </p>
@@ -953,52 +1002,55 @@ export function QBank({
               const letter = String.fromCharCode(65 + idx);
               const isChosen = answeredIndex === idx;
               const isCorrect = idx === q.correctIndex;
-
-              let cls =
-                'border-slate-200 dark:border-slate-700 hover:border-teal-500 dark:hover:border-teal-500 bg-white dark:bg-slate-950/40';
-              if (answeredIndex !== null) {
-                if (isCorrect) {
-                  cls =
-                    'border-emerald-600 bg-emerald-50 dark:border-emerald-500 dark:bg-emerald-950/40 text-emerald-900 dark:text-emerald-200';
-                } else if (isChosen && !isCorrect) {
-                  cls =
-                    'border-rose-600 bg-rose-50 dark:border-rose-500 dark:bg-rose-950/40 text-rose-900 dark:text-rose-200';
-                } else {
-                  cls =
-                    'border-slate-200 bg-white text-slate-500 dark:border-slate-800 dark:bg-slate-950/20 dark:text-slate-400';
-                }
-              }
+              const revealed = answeredIndex !== null;
+              const state = !revealed
+                ? 'idle'
+                : isCorrect
+                  ? 'correct'
+                  : isChosen
+                    ? 'wrong'
+                    : 'dimmed';
 
               return (
                 <button
                   type="button"
                   key={idx}
-                  aria-disabled={answeredIndex !== null}
+                  aria-disabled={revealed}
                   onClick={() => handleAnswer(idx)}
-                  className={`flex w-full items-start gap-3 rounded-xl border p-3.5 text-left transition-colors ${
-                    answeredIndex === null ? 'cursor-pointer' : 'cursor-default'
-                  } ${cls}`}
+                  className={`flex w-full items-start gap-3.5 rounded-lg border p-3.5 text-left transition-colors sm:p-4 ${
+                    revealed ? 'cursor-default' : 'cursor-pointer'
+                  } ${
+                    state === 'idle'
+                      ? 'border-line bg-surface hover:border-accent/60 hover:bg-subtle'
+                      : state === 'correct'
+                        ? 'border-ok/50 bg-ok-soft text-ink'
+                        : state === 'wrong'
+                          ? 'border-danger/50 bg-danger-soft text-ink'
+                          : 'border-line bg-surface text-muted'
+                  }`}
                 >
-                  <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-current/25 text-xs font-bold">
+                  <span
+                    className={`mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-md border text-xs font-semibold ${
+                      state === 'correct'
+                        ? 'border-ok/60 text-ok'
+                        : state === 'wrong'
+                          ? 'border-danger/60 text-danger'
+                          : 'border-line-strong text-muted'
+                    }`}
+                  >
                     {letter}
                   </span>
                   <span className="flex-1 text-sm leading-relaxed">{opt}</span>
-                  {answeredIndex !== null && isCorrect && (
+                  {revealed && isCorrect && (
                     <>
                       <span className="sr-only">Resposta correta</span>
-                      <CheckCircle2
-                        className="h-5 w-5 shrink-0 text-emerald-700 dark:text-emerald-400"
-                        aria-hidden="true"
-                      />
+                      <CheckCircle2 className="h-5 w-5 shrink-0 text-ok" aria-hidden="true" />
                     </>
                   )}
-                  {answeredIndex !== null && isChosen && !isCorrect && (
+                  {revealed && isChosen && !isCorrect && (
                     <>
                       <span className="sr-only">Sua resposta, incorreta</span>
-                      <XCircle
-                        className="h-5 w-5 shrink-0 text-rose-700 dark:text-rose-400"
-                        aria-hidden="true"
-                      />
+                      <XCircle className="h-5 w-5 shrink-0 text-danger" aria-hidden="true" />
                     </>
                   )}
                 </button>
@@ -1012,31 +1064,45 @@ export function QBank({
               role="status"
               aria-live="polite"
               tabIndex={-1}
-              className="mt-6 rounded-xl border border-slate-200 bg-slate-50 p-4 outline-none dark:border-slate-800 dark:bg-slate-950"
+              className="mt-7 border-t border-line pt-5 outline-none"
             >
-              <div className="mb-1 text-xs font-bold uppercase tracking-wider text-teal-700 dark:text-teal-400">
-                Comentário / Gabarito ({String.fromCharCode(65 + q.correctIndex)})
+              <div className="font-serif text-lg font-semibold text-ink">
+                Comentário · Gabarito ({String.fromCharCode(65 + q.correctIndex)})
               </div>
-              <p className="text-sm leading-relaxed text-slate-700 dark:text-slate-300">
-                {q.explanation}
-              </p>
-              {q.source && (
-                <p className="mt-2 text-xs font-medium text-slate-500 dark:text-slate-400">
-                  Fonte: {q.source}
-                </p>
-              )}
-              <div className="mt-4 flex justify-end">
-                {hasNextQuestion ? (
+              <p className="mt-2 text-sm leading-relaxed text-ink">{q.explanation}</p>
+              {q.source && <p className="mt-3 text-xs text-muted">Fonte: {q.source}</p>}
+              <div className="mt-5 flex justify-between gap-2">
+                {viewMode === 'historico' ? (
+                  <>
+                    <button
+                      type="button"
+                      onClick={handlePrevious}
+                      disabled={currentIdx === 0}
+                      className="btn-secondary"
+                    >
+                      ← Questão anterior
+                    </button>
+                    <button
+                      ref={nextButtonRef}
+                      type="button"
+                      onClick={handleNext}
+                      disabled={!hasNextQuestion}
+                      className="btn-primary"
+                    >
+                      Próxima questão →
+                    </button>
+                  </>
+                ) : hasNextQuestion ? (
                   <button
                     ref={nextButtonRef}
                     type="button"
                     onClick={handleNext}
-                    className="min-h-10 rounded-lg bg-teal-700 px-4 py-2 text-sm font-semibold text-white hover:bg-teal-800 cursor-pointer"
+                    className="btn-primary"
                   >
                     Próxima questão →
                   </button>
                 ) : (
-                  <p className="text-xs font-medium text-slate-500 dark:text-slate-400">
+                  <p className="ml-auto text-sm font-medium text-muted">
                     {viewMode === 'erros' && pool.length === 0
                       ? 'Você concluiu a fila de erros.'
                       : 'Não há mais questões na fila.'}
@@ -1047,33 +1113,24 @@ export function QBank({
           )}
         </div>
       ) : (
-        <div className="rounded-2xl border border-slate-200 bg-white p-10 text-center dark:border-slate-800 dark:bg-slate-900">
-          <CheckCircle2
-            className="mx-auto mb-2 h-10 w-10 text-teal-600 dark:text-teal-400"
-            aria-hidden="true"
-          />
-          <p className="font-semibold text-slate-900 dark:text-white">
+        <div className="empty">
+          <span className="empty-icon" aria-hidden="true">
+            <CheckCircle2 className="h-5 w-5" />
+          </span>
+          <p className="font-serif text-lg font-semibold text-ink">
             {viewMode === 'erros'
               ? 'Nenhum erro pendente neste filtro!'
               : filterOrigin === 'minhas'
-              ? 'Você ainda não adicionou questões.'
-              : 'Nenhuma questão encontrada para estes filtros.'}
+                ? 'Você ainda não adicionou questões.'
+                : 'Nenhuma questão encontrada para estes filtros.'}
           </p>
-          <div className="mt-4 flex flex-wrap justify-center gap-2">
+          <div className="mt-3 flex flex-wrap justify-center gap-2">
             {hasActiveFilters && (
-              <button
-                type="button"
-                onClick={clearFilters}
-                className="min-h-10 rounded-lg border border-slate-300 px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800 cursor-pointer"
-              >
+              <button type="button" onClick={clearFilters} className="btn-secondary">
                 Limpar filtros
               </button>
             )}
-            <button
-              type="button"
-              onClick={() => setShowCreate(true)}
-              className="inline-flex min-h-10 items-center gap-2 rounded-lg bg-teal-700 px-4 py-2 text-sm font-semibold text-white hover:bg-teal-800 cursor-pointer"
-            >
+            <button type="button" onClick={() => setShowCreate(true)} className="btn-primary">
               <Plus className="h-4 w-4" />
               Nova questão
             </button>

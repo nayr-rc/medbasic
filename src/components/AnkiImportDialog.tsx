@@ -297,22 +297,22 @@ export function AnkiImportDialog({ cards, subjects, onApply, onClose }: AnkiImpo
     : [];
 
   const summaryTiles = (
-    <dl className="grid grid-cols-3 gap-2.5 sm:gap-3">
-      <div className="rounded-xl border border-slate-200 bg-white p-3 dark:border-slate-800 dark:bg-slate-900">
-        <dt className="text-xs font-medium text-slate-500 dark:text-slate-400">Cards encontrados</dt>
-        <dd className="mt-1 text-2xl font-bold tabular-nums text-slate-900 dark:text-white">
+    <dl className="grid grid-cols-3 gap-px overflow-hidden rounded-lg border border-line bg-line">
+      <div className="bg-surface p-3">
+        <dt className="text-xs text-muted">Cards encontrados</dt>
+        <dd className="mt-0.5 font-serif text-2xl font-semibold text-ink tabular-nums">
           {parsed?.cards.length.toLocaleString('pt-BR') ?? 0}
         </dd>
       </div>
-      <div className="rounded-xl border border-slate-200 bg-white p-3 dark:border-slate-800 dark:bg-slate-900">
-        <dt className="text-xs font-medium text-slate-500 dark:text-slate-400">Baralhos</dt>
-        <dd className="mt-1 text-2xl font-bold tabular-nums text-slate-900 dark:text-white">
+      <div className="bg-surface p-3">
+        <dt className="text-xs text-muted">Baralhos</dt>
+        <dd className="mt-0.5 font-serif text-2xl font-semibold text-ink tabular-nums">
           {parsed?.decks.length.toLocaleString('pt-BR') ?? 0}
         </dd>
       </div>
-      <div className="rounded-xl border border-slate-200 bg-white p-3 dark:border-slate-800 dark:bg-slate-900">
-        <dt className="text-xs font-medium text-slate-500 dark:text-slate-400">Ignorados</dt>
-        <dd className="mt-1 text-2xl font-bold tabular-nums text-slate-900 dark:text-white">
+      <div className="bg-surface p-3">
+        <dt className="text-xs text-muted">Ignorados</dt>
+        <dd className="mt-0.5 font-serif text-2xl font-semibold text-ink tabular-nums">
           {totalSkipped.toLocaleString('pt-BR')}
         </dd>
       </div>
@@ -321,9 +321,9 @@ export function AnkiImportDialog({ cards, subjects, onApply, onClose }: AnkiImpo
 
   const skippedNotice =
     parsed && (parsed.warnings.length > 0 || parsed.skipped.length > 0) ? (
-      <div className="rounded-xl border border-amber-200 bg-amber-50 p-3.5 text-sm text-amber-900 dark:border-amber-900/60 dark:bg-amber-950/30 dark:text-amber-200">
+      <div className="alert alert-warn">
         <div className="flex items-start gap-2">
-          <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" />
+          <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
           <div className="min-w-0 space-y-1.5">
             {parsed.warnings.map((warning) => (
               <p key={warning}>{warning}</p>
@@ -344,7 +344,7 @@ export function AnkiImportDialog({ cards, subjects, onApply, onClose }: AnkiImpo
 
   const panel = (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 p-3 sm:p-6"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/55 p-3 sm:p-6"
       onMouseDown={(event) => {
         if (event.target === event.currentTarget) requestClose();
       }}
@@ -355,21 +355,19 @@ export function AnkiImportDialog({ cards, subjects, onApply, onClose }: AnkiImpo
         aria-modal="true"
         aria-labelledby="anki-import-title"
         tabIndex={-1}
-        className="relative flex max-h-[92vh] w-full max-w-3xl flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xl outline-none dark:border-slate-800 dark:bg-slate-900"
+        className="relative flex max-h-[92vh] w-full max-w-3xl flex-col overflow-hidden rounded-lg border border-line bg-surface shadow-2xl outline-none"
       >
-        <div className="flex items-start justify-between gap-3 border-b border-slate-200 px-5 py-4 dark:border-slate-800 sm:px-6">
+        <div className="flex items-start justify-between gap-3 border-b border-line px-5 py-4 sm:px-6">
           <div className="min-w-0">
-            <p className="text-xs font-semibold uppercase tracking-wide text-teal-700 dark:text-teal-400">
-              Flashcards
-            </p>
+            <p className="eyebrow">Flashcards</p>
             <h2
               id="anki-import-title"
-              className="mt-0.5 text-lg font-bold text-slate-900 dark:text-white"
+              className="font-serif text-xl font-semibold text-ink"
             >
               Importar do Anki
             </h2>
             {fileName && stage !== 'done' && (
-              <p className="mt-0.5 truncate text-xs text-slate-500 dark:text-slate-400" title={fileName}>
+              <p className="mt-0.5 truncate text-xs text-muted" title={fileName}>
                 Arquivo: {fileName}
               </p>
             )}
@@ -379,7 +377,7 @@ export function AnkiImportDialog({ cards, subjects, onApply, onClose }: AnkiImpo
             onClick={requestClose}
             disabled={!canClose}
             aria-label="Fechar importação do Anki"
-            className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-slate-500 transition-colors hover:bg-slate-100 hover:text-slate-800 disabled:cursor-not-allowed disabled:opacity-40 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-slate-100 cursor-pointer"
+            className="icon-btn"
           >
             <X className="h-5 w-5" />
           </button>
@@ -389,11 +387,8 @@ export function AnkiImportDialog({ cards, subjects, onApply, onClose }: AnkiImpo
           {stage === 'pick' && (
             <div className="space-y-4">
               {error && (
-                <div
-                  role="alert"
-                  className="flex items-start gap-2 rounded-xl border border-rose-200 bg-rose-50 p-3.5 text-sm text-rose-800 dark:border-rose-900/60 dark:bg-rose-950/30 dark:text-rose-200"
-                >
-                  <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" />
+                <div role="alert" className="alert alert-danger flex items-start gap-2">
+                  <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
                   <p>{error}</p>
                 </div>
               )}
@@ -412,28 +407,32 @@ export function AnkiImportDialog({ cards, subjects, onApply, onClose }: AnkiImpo
                   const file = event.dataTransfer.files?.[0];
                   if (file) void handleFile(file);
                 }}
-                className={`flex flex-col items-center justify-center rounded-2xl border-2 border-dashed px-4 py-8 text-center transition-colors sm:py-10 ${
+                className={`flex flex-col items-center justify-center rounded-lg border border-dashed px-4 py-8 text-center transition-colors sm:py-10 ${
                   dragging
-                    ? 'border-teal-600 bg-teal-50 dark:border-teal-400 dark:bg-teal-950/30'
-                    : 'border-slate-300 bg-slate-50/70 dark:border-slate-700 dark:bg-slate-950/40'
+                    ? 'border-accent bg-accent-soft'
+                    : 'border-line-strong bg-paper'
                 }`}
               >
-                <div className="flex h-12 w-12 items-center justify-center rounded-full bg-teal-100 text-teal-700 dark:bg-teal-950/60 dark:text-teal-300">
+                <span
+                  aria-hidden="true"
+                  className="empty-icon"
+                >
                   <Upload className="h-5 w-5" />
-                </div>
-                <p className="mt-3 text-base font-semibold text-slate-900 dark:text-white">
+                </span>
+                <p className="font-serif text-lg font-semibold text-ink">
                   Arraste o arquivo do Anki aqui
                 </p>
-                <p className="mt-1 max-w-md text-sm text-slate-600 dark:text-slate-400">
-                  Ou escolha um arquivo <span className="font-semibold">.apkg</span> (baralho exportado)
-                  ou <span className="font-semibold">.txt</span> (Notas em texto simples).
+                <p className="mt-1 max-w-md text-sm leading-relaxed text-muted">
+                  Ou escolha um arquivo <span className="font-semibold text-ink">.apkg</span> (baralho
+                  exportado) ou <span className="font-semibold text-ink">.txt</span> (Notas em texto
+                  simples).
                 </p>
                 <button
                   type="button"
                   onClick={() => fileInputRef.current?.click()}
-                  className="mt-4 inline-flex min-h-10 items-center gap-2 rounded-lg bg-teal-700 px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-teal-800 cursor-pointer"
+                  className="btn-primary mt-4"
                 >
-                  <FileText className="h-4 w-4" />
+                  <FileText className="h-4 w-4" aria-hidden="true" />
                   Escolher arquivo
                 </button>
                 <input
@@ -445,15 +444,15 @@ export function AnkiImportDialog({ cards, subjects, onApply, onClose }: AnkiImpo
                 />
               </div>
 
-              <div className="rounded-xl border border-slate-200 bg-white p-4 text-sm text-slate-700 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300">
-                <h3 className="font-semibold text-slate-900 dark:text-white">
+              <div className="rounded-lg border border-line bg-paper p-4 text-sm text-ink">
+                <h3 className="font-semibold text-ink">
                   Tudo é processado neste navegador
                 </h3>
-                <p className="mt-1 text-slate-600 dark:text-slate-400">
+                <p className="mt-1 leading-relaxed text-muted">
                   O arquivo não é enviado para nenhum servidor. Você verá uma prévia para escolher os
                   baralhos e a disciplina de cada um antes de importar.
                 </p>
-                <ul className="mt-3 list-disc space-y-1 pl-5 text-xs text-slate-600 dark:text-slate-400">
+                <ul className="mt-3 list-disc space-y-1 pl-5 text-xs leading-relaxed text-muted">
                   <li>Imagens e áudios não são importados; os cards mantêm os marcadores [imagem] e [som].</li>
                   <li>Image Occlusion é ignorado e aparece no relatório da importação.</li>
                   <li>Cloze vira cards de frente/verso (uma lacuna por card), com a dica entre colchetes.</li>
@@ -466,11 +465,11 @@ export function AnkiImportDialog({ cards, subjects, onApply, onClose }: AnkiImpo
 
           {stage === 'loading' && (
             <div className="flex flex-col items-center justify-center py-12 text-center" role="status" aria-live="polite">
-              <Loader2 className="h-9 w-9 animate-spin text-teal-700 dark:text-teal-400" />
-              <p className="mt-4 text-base font-semibold text-slate-900 dark:text-white">
+              <Loader2 className="h-8 w-8 animate-spin text-accent" aria-hidden="true" />
+              <p className="mt-4 font-serif text-lg font-semibold text-ink">
                 Lendo “{fileName}”…
               </p>
-              <p className="mt-1 max-w-sm text-sm text-slate-600 dark:text-slate-400">
+              <p className="mt-1 max-w-sm text-sm leading-relaxed text-muted">
                 Descompactando e convertendo os cards no seu navegador. Pacotes grandes podem levar alguns
                 segundos.
               </p>
@@ -483,11 +482,11 @@ export function AnkiImportDialog({ cards, subjects, onApply, onClose }: AnkiImpo
                 <div className="space-y-4">
                   {summaryTiles}
                   {skippedNotice}
-                  <div className="rounded-xl border border-slate-200 bg-slate-50 p-4 text-sm text-slate-700 dark:border-slate-800 dark:bg-slate-950/40 dark:text-slate-300">
-                    <p className="font-semibold text-slate-900 dark:text-white">
+                  <div className="rounded-lg border border-line bg-paper p-4 text-sm">
+                    <p className="font-semibold text-ink">
                       Nenhum card compatível encontrado neste arquivo.
                     </p>
-                    <p className="mt-1 text-slate-600 dark:text-slate-400">
+                    <p className="mt-1 leading-relaxed text-muted">
                       Verifique se o arquivo é uma exportação de baralho do Anki (.apkg) ou de notas em texto
                       simples (.txt) com pelo menos frente e verso.
                     </p>
@@ -503,27 +502,27 @@ export function AnkiImportDialog({ cards, subjects, onApply, onClose }: AnkiImpo
                       <div>
                         <h3
                           id="anki-decks-heading"
-                          className="text-sm font-semibold text-slate-900 dark:text-white"
+                          className="text-sm font-semibold text-ink"
                         >
                           Baralhos e disciplinas
                         </h3>
-                        <p className="text-xs text-slate-500 dark:text-slate-400">
+                        <p className="text-xs text-muted">
                           Desmarque o que não quiser importar e ajuste a disciplina de destino.
                         </p>
                       </div>
                       {parsed.decks.length > 1 && (
-                        <div className="flex gap-1.5">
+                        <div className="flex gap-1">
                           <button
                             type="button"
                             onClick={() => setSelectedDecks(new Set(parsed.decks.map((deck) => deck.name)))}
-                            className="min-h-8 rounded-lg px-2.5 py-1 text-xs font-medium text-teal-700 hover:bg-teal-50 dark:text-teal-300 dark:hover:bg-teal-950/40 cursor-pointer"
+                            className="btn-ghost min-h-8 px-2.5 py-1 text-xs"
                           >
                             Selecionar todos
                           </button>
                           <button
                             type="button"
                             onClick={() => setSelectedDecks(new Set())}
-                            className="min-h-8 rounded-lg px-2.5 py-1 text-xs font-medium text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800 cursor-pointer"
+                            className="btn-ghost min-h-8 px-2.5 py-1 text-xs"
                           >
                             Limpar seleção
                           </button>
@@ -532,10 +531,10 @@ export function AnkiImportDialog({ cards, subjects, onApply, onClose }: AnkiImpo
                     </div>
 
                     {unmappedDecks.length > 0 && (
-                      <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 dark:border-slate-800 dark:bg-slate-950/40">
+                      <div className="flex flex-wrap items-center justify-between gap-2 rounded-md border border-line bg-paper px-3.5 py-2.5">
                         <label
                           htmlFor="anki-default-subject"
-                          className="text-xs font-medium text-slate-700 dark:text-slate-300"
+                          className="text-xs font-medium text-ink"
                         >
                           Disciplina padrão para {unmappedDecks.length}{' '}
                           {unmappedDecks.length === 1 ? 'baralho sem correspondência' : 'baralhos sem correspondência'}
@@ -555,7 +554,7 @@ export function AnkiImportDialog({ cards, subjects, onApply, onClose }: AnkiImpo
                       </div>
                     )}
 
-                    <ul className="divide-y divide-slate-100 rounded-xl border border-slate-200 bg-white dark:divide-slate-800 dark:border-slate-800 dark:bg-slate-900">
+                    <ul className="divide-y divide-line rounded-lg border border-line bg-surface">
                       {parsed.decks.map((deck, index) => {
                         const checked = selectedDecks.has(deck.name);
                         const checkboxId = `anki-deck-${index}`;
@@ -568,20 +567,20 @@ export function AnkiImportDialog({ cards, subjects, onApply, onClose }: AnkiImpo
                               type="checkbox"
                               checked={checked}
                               onChange={() => toggleDeck(deck.name)}
-                              className="h-4 w-4 shrink-0 accent-teal-700 dark:accent-teal-500"
+                              className="h-4 w-4 shrink-0 accent-accent-solid"
                             />
                             <label htmlFor={checkboxId} className="min-w-0 flex-1 cursor-pointer">
                               <span
                                 className={`block truncate text-sm font-medium ${
                                   checked
-                                    ? 'text-slate-900 dark:text-white'
-                                    : 'text-slate-500 line-through dark:text-slate-500'
+                                    ? 'text-ink'
+                                    : 'text-muted line-through'
                                 }`}
                                 title={deck.name}
                               >
                                 {deck.name}
                               </span>
-                              <span className="text-xs text-slate-500 tabular-nums dark:text-slate-400">
+                              <span className="text-xs text-muted tabular-nums">
                                 {countCards(deck.count)}
                                 {!hasOwnMapping && checked && subjects.length > 0
                                   ? ' · usando a disciplina padrão'
@@ -615,94 +614,87 @@ export function AnkiImportDialog({ cards, subjects, onApply, onClose }: AnkiImpo
                   <section aria-labelledby="anki-options-heading" className="space-y-3">
                     <h3
                       id="anki-options-heading"
-                      className="text-sm font-semibold text-slate-900 dark:text-white"
+                      className="text-sm font-semibold text-ink"
                     >
                       Opções e resumo
                     </h3>
                     <label
                       htmlFor="anki-update-existing"
-                      className="flex cursor-pointer items-start gap-2.5 rounded-xl border border-slate-200 bg-white p-3.5 dark:border-slate-800 dark:bg-slate-900"
+                      className="flex cursor-pointer items-start gap-2.5 rounded-lg border border-line bg-paper p-3.5"
                     >
                       <input
                         id="anki-update-existing"
                         type="checkbox"
                         checked={updateExisting}
                         onChange={(event) => setUpdateExisting(event.target.checked)}
-                        className="mt-0.5 h-4 w-4 shrink-0 accent-teal-700 dark:accent-teal-500"
+                        className="mt-0.5 h-4 w-4 shrink-0 accent-accent-solid"
                       />
                       <span className="min-w-0">
-                        <span className="block text-sm font-medium text-slate-900 dark:text-white">
+                        <span className="block text-sm font-medium text-ink">
                           Atualizar cards já existentes (mesmo ID)
                         </span>
-                        <span className="mt-0.5 block text-xs text-slate-500 dark:text-slate-400">
+                        <span className="mt-0.5 block text-xs leading-relaxed text-muted">
                           Mantém o progresso de revisão (FSRS) e atualiza frente, verso, fonte, tags e
                           disciplina. Desmarcado, os cards já existentes ficam como estão.
                         </span>
                       </span>
                     </label>
 
-                    <div className="rounded-xl border border-slate-200 bg-slate-50 p-4 dark:border-slate-800 dark:bg-slate-950/40">
-                      <dl className="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
+                    <div className="rounded-lg border border-line bg-paper p-4">
+                      <dl className="grid grid-cols-2 gap-3 sm:grid-cols-4">
                         <div>
-                          <dt className="text-xs font-medium text-slate-500 dark:text-slate-400">Novos</dt>
-                          <dd className="text-xl font-bold tabular-nums text-teal-700 dark:text-teal-400">
+                          <dt className="text-xs text-muted">Novos</dt>
+                          <dd className="mt-0.5 font-serif text-xl font-semibold text-ok tabular-nums">
                             {plan?.newCount.toLocaleString('pt-BR') ?? 0}
                           </dd>
                         </div>
                         <div>
-                          <dt className="text-xs font-medium text-slate-500 dark:text-slate-400">
-                            Atualizados
-                          </dt>
-                          <dd className="text-xl font-bold tabular-nums text-blue-700 dark:text-blue-400">
+                          <dt className="text-xs text-muted">Atualizados</dt>
+                          <dd className="mt-0.5 font-serif text-xl font-semibold text-ink tabular-nums">
                             {plan?.updatedCount.toLocaleString('pt-BR') ?? 0}
                           </dd>
                         </div>
                         <div>
-                          <dt className="text-xs font-medium text-slate-500 dark:text-slate-400">
-                            Já iguais (ignorados)
-                          </dt>
-                          <dd className="text-xl font-bold tabular-nums text-slate-700 dark:text-slate-200">
+                          <dt className="text-xs text-muted">Já iguais (ignorados)</dt>
+                          <dd className="mt-0.5 font-serif text-xl font-semibold text-ink tabular-nums">
                             {plan?.unchangedCount.toLocaleString('pt-BR') ?? 0}
                           </dd>
                         </div>
                         <div>
-                          <dt className="text-xs font-medium text-slate-500 dark:text-slate-400">
-                            Mantidos sem atualizar
-                          </dt>
-                          <dd className="text-xl font-bold tabular-nums text-slate-700 dark:text-slate-200">
+                          <dt className="text-xs text-muted">Mantidos sem atualizar</dt>
+                          <dd className="mt-0.5 font-serif text-xl font-semibold text-ink tabular-nums">
                             {plan?.keptExistingCount.toLocaleString('pt-BR') ?? 0}
                           </dd>
                         </div>
                       </dl>
-                      <p className="mt-3 text-xs text-slate-500 dark:text-slate-400">
-                        Selecionados: <span className="font-semibold tabular-nums text-slate-700 dark:text-slate-200">
-                          {plan?.selectedCount.toLocaleString('pt-BR') ?? 0} de {parsed.cards.length.toLocaleString('pt-BR')}
+                      <p className="mt-3 text-xs leading-relaxed text-muted">
+                        Selecionados:{' '}
+                        <span className="font-semibold text-ink tabular-nums">
+                          {plan?.selectedCount.toLocaleString('pt-BR') ?? 0} de{' '}
+                          {parsed.cards.length.toLocaleString('pt-BR')}
                         </span>{' '}
                         cards · Tamanho estimado no navegador:{' '}
-                        <span className="font-semibold tabular-nums text-slate-700 dark:text-slate-200">
+                        <span className="font-semibold text-ink tabular-nums">
                           {formatBytes(plan?.estimatedBytes ?? 0)}
                         </span>
                         . Cards novos entram com revisão para hoje e sem histórico anterior.
                       </p>
                       {plan && plan.estimatedBytes > 4.5 * 1024 * 1024 && (
-                        <p className="mt-2 flex items-start gap-1.5 text-xs font-medium text-amber-700 dark:text-amber-300">
-                          <AlertTriangle className="mt-0.5 h-3.5 w-3.5 shrink-0" />
+                        <p className="mt-2 flex items-start gap-1.5 text-xs font-medium text-warn">
+                          <AlertTriangle className="mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                           Perto do limite típico do armazenamento local (~5 MB). Se faltar espaço, importe
                           menos baralhos por vez.
                         </p>
                       )}
                     </div>
                     {!subjects.length && (
-                      <p className="text-sm font-medium text-amber-700 dark:text-amber-300">
+                      <p className="text-sm font-medium text-warn">
                         Crie uma disciplina antes de importar os flashcards.
                       </p>
                     )}
                     {importError && (
-                      <div
-                        role="alert"
-                        className="flex items-start gap-2 rounded-xl border border-rose-200 bg-rose-50 p-3.5 text-sm text-rose-800 dark:border-rose-900/60 dark:bg-rose-950/30 dark:text-rose-200"
-                      >
-                        <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" />
+                      <div role="alert" className="alert alert-danger flex items-start gap-2">
+                        <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
                         <p>{importError}</p>
                       </div>
                     )}
@@ -714,41 +706,43 @@ export function AnkiImportDialog({ cards, subjects, onApply, onClose }: AnkiImpo
 
           {stage === 'done' && result && (
             <div className="py-2 text-center">
-              <CheckCircle2 className="mx-auto h-12 w-12 text-teal-600 dark:text-teal-400" />
-              <h3 className="mt-3 text-lg font-bold text-slate-900 dark:text-white">
+              <span className="empty-icon mx-auto text-ok" aria-hidden="true">
+                <CheckCircle2 className="h-5 w-5" />
+              </span>
+              <h3 className="mt-2 font-serif text-xl font-semibold text-ink">
                 Importação concluída
               </h3>
-              <p className="mx-auto mt-1 max-w-md text-sm text-slate-600 dark:text-slate-400">
+              <p className="mx-auto mt-1 max-w-md text-sm leading-relaxed text-muted">
                 Os cards do Anki já estão nos seus flashcards. Os cards novos ficaram disponíveis para
                 revisão hoje.
               </p>
-              <dl className="mx-auto mt-5 grid max-w-lg grid-cols-2 gap-2.5 sm:grid-cols-4">
-                <div className="rounded-xl border border-slate-200 bg-white p-3 dark:border-slate-800 dark:bg-slate-900">
-                  <dt className="text-xs font-medium text-slate-500 dark:text-slate-400">Novos</dt>
-                  <dd className="mt-0.5 text-2xl font-bold tabular-nums text-teal-700 dark:text-teal-400">
+              <dl className="mx-auto mt-5 grid max-w-lg grid-cols-2 gap-px overflow-hidden rounded-lg border border-line bg-line sm:grid-cols-4">
+                <div className="bg-surface p-3">
+                  <dt className="text-xs text-muted">Novos</dt>
+                  <dd className="mt-0.5 font-serif text-2xl font-semibold text-ok tabular-nums">
                     {result.newCount.toLocaleString('pt-BR')}
                   </dd>
                 </div>
-                <div className="rounded-xl border border-slate-200 bg-white p-3 dark:border-slate-800 dark:bg-slate-900">
-                  <dt className="text-xs font-medium text-slate-500 dark:text-slate-400">Atualizados</dt>
-                  <dd className="mt-0.5 text-2xl font-bold tabular-nums text-blue-700 dark:text-blue-400">
+                <div className="bg-surface p-3">
+                  <dt className="text-xs text-muted">Atualizados</dt>
+                  <dd className="mt-0.5 font-serif text-2xl font-semibold text-ink tabular-nums">
                     {result.updatedCount.toLocaleString('pt-BR')}
                   </dd>
                 </div>
-                <div className="rounded-xl border border-slate-200 bg-white p-3 dark:border-slate-800 dark:bg-slate-900">
-                  <dt className="text-xs font-medium text-slate-500 dark:text-slate-400">Já iguais</dt>
-                  <dd className="mt-0.5 text-2xl font-bold tabular-nums text-slate-700 dark:text-slate-200">
+                <div className="bg-surface p-3">
+                  <dt className="text-xs text-muted">Já iguais</dt>
+                  <dd className="mt-0.5 font-serif text-2xl font-semibold text-ink tabular-nums">
                     {result.unchangedCount.toLocaleString('pt-BR')}
                   </dd>
                 </div>
-                <div className="rounded-xl border border-slate-200 bg-white p-3 dark:border-slate-800 dark:bg-slate-900">
-                  <dt className="text-xs font-medium text-slate-500 dark:text-slate-400">Sem atualizar</dt>
-                  <dd className="mt-0.5 text-2xl font-bold tabular-nums text-slate-700 dark:text-slate-200">
+                <div className="bg-surface p-3">
+                  <dt className="text-xs text-muted">Sem atualizar</dt>
+                  <dd className="mt-0.5 font-serif text-2xl font-semibold text-ink tabular-nums">
                     {result.keptExistingCount.toLocaleString('pt-BR')}
                   </dd>
                 </div>
               </dl>
-              <p className="mt-4 text-xs text-slate-500 dark:text-slate-400">
+              <p className="mt-4 text-xs leading-relaxed text-muted">
                 {countCards(result.selectedCount)} selecionados. Os cards importados já aparecem em “Todos” e
                 os novos estão disponíveis na fila de revisão de hoje.
               </p>
@@ -757,14 +751,14 @@ export function AnkiImportDialog({ cards, subjects, onApply, onClose }: AnkiImpo
         </div>
 
         {stage === 'preview' && parsed && parsed.cards.length > 0 && (
-          <div className="flex flex-wrap items-center justify-between gap-2 border-t border-slate-200 px-5 py-4 dark:border-slate-800 sm:px-6">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-t border-line px-5 py-4 sm:px-6">
             <button
               type="button"
               onClick={resetToPick}
               disabled={importing}
-              className="inline-flex min-h-10 items-center gap-1.5 rounded-lg border border-slate-300 px-3.5 py-2 text-sm font-medium text-slate-700 transition-colors hover:bg-slate-100 disabled:cursor-not-allowed disabled:opacity-50 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800 cursor-pointer"
+              className="btn-ghost"
             >
-              <RefreshCw className="h-4 w-4" />
+              <RefreshCw className="h-4 w-4" aria-hidden="true" />
               Escolher outro arquivo
             </button>
             <div className="flex gap-2">
@@ -772,7 +766,7 @@ export function AnkiImportDialog({ cards, subjects, onApply, onClose }: AnkiImpo
                 type="button"
                 onClick={requestClose}
                 disabled={importing}
-                className="min-h-10 rounded-lg border border-slate-300 px-4 py-2 text-sm font-medium text-slate-700 transition-colors hover:bg-slate-100 disabled:cursor-not-allowed disabled:opacity-50 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800 cursor-pointer"
+                className="btn-secondary"
               >
                 Cancelar
               </button>
@@ -780,12 +774,12 @@ export function AnkiImportDialog({ cards, subjects, onApply, onClose }: AnkiImpo
                 type="button"
                 onClick={handleImport}
                 disabled={importing || !plan || actionableCount === 0 || !subjects.length}
-                className="inline-flex min-h-10 items-center gap-1.5 rounded-lg bg-teal-700 px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-teal-800 disabled:cursor-not-allowed disabled:opacity-50 cursor-pointer"
+                className="btn-primary"
               >
                 {importing ? (
-                  <Loader2 className="h-4 w-4 animate-spin" />
+                  <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
                 ) : (
-                  <Upload className="h-4 w-4" />
+                  <Upload className="h-4 w-4" aria-hidden="true" />
                 )}
                 {importing
                   ? 'Importando…'
@@ -798,42 +792,26 @@ export function AnkiImportDialog({ cards, subjects, onApply, onClose }: AnkiImpo
         )}
 
         {stage === 'preview' && parsed && parsed.cards.length === 0 && (
-          <div className="flex flex-wrap justify-end gap-2 border-t border-slate-200 px-5 py-4 dark:border-slate-800 sm:px-6">
-            <button
-              type="button"
-              onClick={resetToPick}
-              className="inline-flex min-h-10 items-center gap-1.5 rounded-lg border border-slate-300 px-3.5 py-2 text-sm font-medium text-slate-700 transition-colors hover:bg-slate-100 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800 cursor-pointer"
-            >
-              <RefreshCw className="h-4 w-4" />
+          <div className="flex flex-wrap justify-end gap-2 border-t border-line px-5 py-4 sm:px-6">
+            <button type="button" onClick={resetToPick} className="btn-secondary">
+              <RefreshCw className="h-4 w-4" aria-hidden="true" />
               Escolher outro arquivo
             </button>
-            <button
-              type="button"
-              onClick={requestClose}
-              className="min-h-10 rounded-lg bg-teal-700 px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-teal-800 cursor-pointer"
-            >
+            <button type="button" onClick={requestClose} className="btn-primary">
               Fechar
             </button>
           </div>
         )}
 
         {stage === 'done' && (
-          <div className="flex flex-wrap justify-end gap-2 border-t border-slate-200 px-5 py-4 dark:border-slate-800 sm:px-6">
-            <button
-              type="button"
-              onClick={resetToPick}
-              className="inline-flex min-h-10 items-center gap-1.5 rounded-lg border border-slate-300 px-3.5 py-2 text-sm font-medium text-slate-700 transition-colors hover:bg-slate-100 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800 cursor-pointer"
-            >
-              <RefreshCw className="h-4 w-4" />
+          <div className="flex flex-wrap justify-end gap-2 border-t border-line px-5 py-4 sm:px-6">
+            <button type="button" onClick={resetToPick} className="btn-secondary">
+              <RefreshCw className="h-4 w-4" aria-hidden="true" />
               Importar outro arquivo
             </button>
-            <button
-              type="button"
-              onClick={onClose}
-              className="inline-flex min-h-10 items-center gap-1.5 rounded-lg bg-teal-700 px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-teal-800 cursor-pointer"
-            >
+            <button type="button" onClick={onClose} className="btn-primary">
               Ver meus flashcards
-              <ArrowRight className="h-4 w-4" />
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </button>
           </div>
         )}

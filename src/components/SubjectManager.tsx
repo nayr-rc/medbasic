@@ -142,26 +142,29 @@ export function SubjectManager({
           setError('');
         }}
         aria-haspopup="dialog"
-        className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm font-medium text-slate-700 transition-colors hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800"
+        className="btn-secondary"
       >
-        <Settings2 className="h-4 w-4" />
+        <Settings2 className="h-4 w-4" aria-hidden="true" />
         Matérias
       </button>
 
       {open && !deletingSubject && (
-        <div className="fixed inset-0 z-[100] flex items-center justify-center bg-slate-950/60 p-4">
+        <div className="fixed inset-0 z-[100] flex items-center justify-center bg-black/50 p-4">
           <section
             role="dialog"
             aria-modal="true"
             aria-labelledby="subject-manager-title"
-            className="max-h-[90vh] w-full max-w-xl overflow-y-auto rounded-2xl border border-slate-200 bg-white p-5 shadow-xl dark:border-slate-700 dark:bg-slate-900"
+            className="max-h-[90vh] w-full max-w-xl overflow-y-auto rounded-lg border border-line bg-surface p-5 shadow-xl sm:p-6"
           >
-            <div className="mb-4 flex items-start justify-between gap-3">
+            <div className="mb-5 flex items-start justify-between gap-3">
               <div>
-                <h2 id="subject-manager-title" className="text-lg font-bold text-slate-900 dark:text-white">
+                <h2
+                  id="subject-manager-title"
+                  className="font-serif text-xl font-semibold text-ink"
+                >
                   Gerenciar matérias
                 </h2>
-                <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
+                <p className="mt-1 text-sm leading-relaxed text-muted">
                   As alterações aparecem nos filtros e formulários dos módulos de estudo.
                 </p>
               </div>
@@ -169,36 +172,30 @@ export function SubjectManager({
                 type="button"
                 onClick={() => setOpen(false)}
                 aria-label="Fechar gerenciamento de matérias"
-                className="rounded-lg p-2 text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800"
+                className="icon-btn h-8 w-8"
               >
                 <X className="h-4 w-4" />
               </button>
             </div>
 
-            <form onSubmit={handleAdd} className="mb-4 flex gap-2">
+            <form onSubmit={handleAdd} className="mb-5 flex gap-2">
               <input
                 aria-label="Nome da nova matéria"
                 value={newName}
                 onChange={(event) => setNewName(event.target.value)}
                 maxLength={48}
                 placeholder="Nova matéria"
-                className="field min-w-0 flex-1 px-3 py-2 text-sm"
+                className="field min-w-0 flex-1"
               />
-              <button
-                type="submit"
-                className="inline-flex shrink-0 items-center gap-1.5 rounded-lg bg-teal-600 px-3 py-2 text-sm font-semibold text-white hover:bg-teal-700"
-              >
-                <Plus className="h-4 w-4" />
+              <button type="submit" className="btn-primary shrink-0">
+                <Plus className="h-4 w-4" aria-hidden="true" />
                 Adicionar
               </button>
             </form>
 
-            <ul className="space-y-2">
+            <ul className="divide-y divide-line border-y border-line">
               {subjects.map((subject) => (
-                <li
-                  key={subject.id}
-                  className="flex items-center gap-2 rounded-xl border border-slate-200 p-3 dark:border-slate-700"
-                >
+                <li key={subject.id} className="flex items-center gap-1.5 py-2">
                   {editingId === subject.id ? (
                     <>
                       <input
@@ -206,13 +203,13 @@ export function SubjectManager({
                         value={editName}
                         onChange={(event) => setEditName(event.target.value)}
                         maxLength={48}
-                        className="field min-w-0 flex-1 px-3 py-2 text-sm"
+                        className="field min-w-0 flex-1"
                       />
                       <button
                         type="button"
                         onClick={() => saveEdit(subject)}
                         aria-label={`Salvar matéria ${subject.name}`}
-                        className="rounded-lg p-2 text-teal-700 hover:bg-teal-50 dark:text-teal-300 dark:hover:bg-teal-950/40"
+                        className="icon-btn text-accent hover:text-accent"
                       >
                         <Check className="h-4 w-4" />
                       </button>
@@ -223,24 +220,29 @@ export function SubjectManager({
                           setError('');
                         }}
                         aria-label={`Cancelar edição de ${subject.name}`}
-                        className="rounded-lg p-2 text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800"
+                        className="icon-btn"
                       >
                         <X className="h-4 w-4" />
                       </button>
                     </>
                   ) : (
                     <>
-                      <span className="min-w-0 flex-1 truncate text-sm font-medium text-slate-800 dark:text-slate-100">
+                      <span
+                        aria-hidden="true"
+                        className="ml-1 h-1.5 w-1.5 shrink-0 rounded-full"
+                        style={{ backgroundColor: subject.accentHex }}
+                      />
+                      <span className="min-w-0 flex-1 truncate text-sm font-medium text-ink">
                         {subject.name}
                       </span>
                       {isBuiltIn(subject.id) && (
-                        <span className="text-xs text-slate-500 dark:text-slate-400">Padrão</span>
+                        <span className="text-xs text-muted">Padrão</span>
                       )}
                       <button
                         type="button"
                         onClick={() => beginEdit(subject)}
                         aria-label={`Renomear matéria ${subject.name}`}
-                        className="rounded-lg p-2 text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800"
+                        className="icon-btn h-8 w-8"
                       >
                         <Pencil className="h-4 w-4" />
                       </button>
@@ -249,7 +251,7 @@ export function SubjectManager({
                           type="button"
                           onClick={() => beginDelete(subject)}
                           aria-label={`Excluir matéria ${subject.name}`}
-                          className="rounded-lg p-2 text-slate-400 hover:bg-rose-50 hover:text-rose-600 dark:hover:bg-rose-950/40"
+                          className="icon-btn h-8 w-8 hover:text-danger"
                         >
                           <Trash2 className="h-4 w-4" />
                         </button>
@@ -261,12 +263,12 @@ export function SubjectManager({
             </ul>
 
             {error && !deletingSubject && (
-              <p role="alert" className="mt-3 text-sm text-rose-600 dark:text-rose-400">
+              <p role="alert" className="mt-3 text-sm text-danger">
                 {error}
               </p>
             )}
 
-            <p className="mt-4 text-xs text-slate-500 dark:text-slate-400">
+            <p className="mt-4 text-xs leading-relaxed text-muted">
               Matérias padrão não podem ser excluídas porque organizam o conteúdo integrado.
             </p>
           </section>
@@ -274,43 +276,46 @@ export function SubjectManager({
       )}
 
       {deletingSubject && (
-        <div className="fixed inset-0 z-[110] flex items-center justify-center bg-slate-950/70 p-4">
+        <div className="fixed inset-0 z-[110] flex items-center justify-center bg-black/60 p-4">
           <section
             role="alertdialog"
             aria-modal="true"
             aria-labelledby="delete-subject-title"
-            className="w-full max-w-lg rounded-2xl border border-slate-200 bg-white p-5 shadow-xl dark:border-slate-700 dark:bg-slate-900"
+            className="w-full max-w-lg rounded-lg border border-line bg-surface p-5 shadow-xl sm:p-6"
           >
-            <h2 id="delete-subject-title" className="text-lg font-bold text-slate-900 dark:text-white">
+            <h2
+              id="delete-subject-title"
+              className="font-serif text-xl font-semibold text-ink"
+            >
               Excluir “{deletingSubject.name}”?
             </h2>
             {(subjectContentCounts[deletingSubject.id] ?? 0) > 0 ? (
-              <div className="mt-3 space-y-3 text-sm text-slate-700 dark:text-slate-300">
-                <p>
+              <div className="mt-3 space-y-3 text-sm text-ink">
+                <p className="leading-relaxed text-muted">
                   Há {subjectContentCounts[deletingSubject.id]}{' '}
                   {subjectContentCounts[deletingSubject.id] === 1
                     ? 'item vinculado'
                     : 'itens vinculados'}
                   . Escolha se quer mantê-los ou apagá-los.
                 </p>
-                <label className="flex items-start gap-2">
+                <label className="flex items-start gap-2.5">
                   <input
                     type="radio"
                     name="keep-subject-content"
                     checked={keepContents}
                     onChange={() => setKeepContents(true)}
-                    className="mt-1"
+                    className="mt-1 accent-accent-solid"
                   />
                   <span>Manter os conteúdos e transferi-los para outra matéria</span>
                 </label>
                 {keepContents && (
-                  <label className="block pl-6 text-xs">
-                    Matéria de destino
+                  <label className="block pl-6">
+                    <span className="label">Matéria de destino</span>
                     <select
                       aria-label="Matéria de destino"
                       value={destinationSubjectId}
                       onChange={(event) => setDestinationSubjectId(event.target.value)}
-                      className="field mt-1 px-3 py-2 text-sm"
+                      className="field"
                     >
                       {subjects
                         .filter((subject) => subject.id !== deletingSubject.id)
@@ -322,48 +327,45 @@ export function SubjectManager({
                     </select>
                   </label>
                 )}
-                <label className="flex items-start gap-2 text-rose-700 dark:text-rose-300">
+                <label className="flex items-start gap-2.5 text-danger">
                   <input
                     type="radio"
                     name="keep-subject-content"
                     checked={!keepContents}
                     onChange={() => setKeepContents(false)}
-                    className="mt-1"
+                    className="mt-1 accent-accent-solid"
                   />
-                  <span>
-                    Não manter: apagar permanentemente flashcards, questões, histórico de respostas, notas, pastas, provas e registros de foco associados.
+                  <span className="leading-relaxed">
+                    Não manter: apagar permanentemente flashcards, questões, histórico de respostas,
+                    notas, pastas, provas e registros de foco associados.
                   </span>
                 </label>
               </div>
             ) : (
-              <p className="mt-3 text-sm text-slate-600 dark:text-slate-400">
+              <p className="mt-3 text-sm text-muted">
                 Não há conteúdos vinculados a esta matéria.
               </p>
             )}
             {error && (
-              <p role="alert" className="mt-3 text-sm text-rose-600 dark:text-rose-400">
+              <p role="alert" className="mt-3 text-sm text-danger">
                 {error}
               </p>
             )}
-            <div className="mt-5 flex justify-end gap-2">
+            <div className="mt-5 flex justify-end gap-2 border-t border-line pt-4">
               <button
                 type="button"
                 onClick={() => {
                   setDeletingSubject(null);
                   setError('');
                 }}
-                className="rounded-lg border border-slate-200 px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800"
+                className="btn-secondary"
               >
                 Cancelar
               </button>
               <button
                 type="button"
                 onClick={confirmDelete}
-                className={`rounded-lg px-3 py-2 text-sm font-semibold text-white ${
-                  keepContents
-                    ? 'bg-teal-600 hover:bg-teal-700'
-                    : 'bg-rose-600 hover:bg-rose-700'
-                }`}
+                className={keepContents ? 'btn-primary' : 'btn-danger'}
               >
                 {(subjectContentCounts[deletingSubject.id] ?? 0) === 0
                   ? 'Excluir matéria'

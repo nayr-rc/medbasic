@@ -349,46 +349,60 @@ export function Notes({
   return (
     <div>
       <ModuleHeader
-        title="Notas Cornell (Markdown)"
-        description="Estrutura Cues + Notas + Resumo com modo active recall (inspirado em cornell-marginalia e Foam)."
+        eyebrow="Estudo diário"
+        title="Notas Cornell"
+        description="Organize pistas, anotações e resumos; use a revisão ativa para testar o que aprendeu."
         actions={
-          <div className="flex flex-wrap gap-2">
+          <>
             <button
               type="button"
               onClick={() => {
                 setFolderFormOpen((current) => !current);
-                  setFolderSubject(active?.subject ?? subjects[0]?.id ?? 'anatomia');
+                setFolderSubject(active?.subject ?? subjects[0]?.id ?? 'anatomia');
                 setFolderError('');
               }}
-              className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-slate-200 px-3 py-2 text-sm font-semibold text-slate-700 transition-colors hover:bg-slate-100 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800"
+              className="btn-secondary"
             >
               <FolderPlus className="h-4 w-4" />
               Nova pasta
             </button>
             <SubjectManager {...subjectManagementProps} subjects={subjects} />
-            <button
-              type="button"
-              onClick={handleNew}
-              className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg bg-teal-600 px-3 py-2 text-sm font-semibold text-white transition-colors hover:bg-teal-700"
-            >
-              <Plus className="h-4 w-4" />
-              Nova Nota
-            </button>
-          </div>
+            {notes.length > 0 && (
+              <button type="button" onClick={handleNew} className="btn-primary">
+                <Plus className="h-4 w-4" />
+                Nova nota
+              </button>
+            )}
+          </>
         }
       />
 
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
-        <div className="lg:col-span-4 space-y-4">
-          <section className="space-y-3 rounded-2xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900">
+      {notes.length === 0 && !folderFormOpen ? (
+        <section className="card mx-auto flex max-w-3xl flex-col items-center gap-3 px-5 py-8 text-center sm:px-8 sm:py-10">
+          <span className="empty-icon" aria-hidden="true">
+            <BookOpen className="h-5 w-5" />
+          </span>
+          <h2 className="subsection-title">Comece sua primeira nota</h2>
+          <p className="max-w-md text-sm leading-relaxed text-muted">
+            Organize perguntas-chave, anotações e um resumo; depois use a revisão ativa.
+          </p>
+          <button type="button" onClick={handleNew} className="btn-primary mt-1">
+            <Plus className="h-4 w-4" />
+            Criar primeira nota
+          </button>
+        </section>
+      ) : (
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
+        <div className="space-y-6 lg:col-span-4">
+          <section className="card space-y-3 p-4 sm:p-5">
             <div className="flex items-center justify-between gap-2">
-              <h3 className="font-semibold text-slate-900 dark:text-white">Pastas</h3>
-              <span className="text-xs text-slate-500 dark:text-slate-400">
+              <h2 className="text-sm font-semibold text-ink">Pastas</h2>
+              <span className="text-xs text-muted">
                 {folders.length} {folders.length === 1 ? 'pasta' : 'pastas'}
               </span>
             </div>
 
-            <nav aria-label="Pastas de notas" className="space-y-1">
+            <nav aria-label="Pastas de notas" className="space-y-0.5">
               <button
                 type="button"
                 aria-pressed={activeFolderFilter === 'all'}
@@ -396,14 +410,14 @@ export function Notes({
                   setFolderFilter('all');
                   setEditing(false);
                 }}
-                className={`flex min-h-10 w-full cursor-pointer items-center justify-between rounded-lg px-3 py-2 text-sm ${
+                className={`flex min-h-9 w-full cursor-pointer items-center justify-between rounded-md px-3 py-2 text-sm transition-colors ${
                   activeFolderFilter === 'all'
-                    ? 'bg-teal-50 font-semibold text-teal-800 dark:bg-teal-950/40 dark:text-teal-200'
-                    : 'text-slate-700 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800'
+                    ? 'bg-accent-soft font-semibold text-ink'
+                    : 'text-muted hover:bg-subtle hover:text-ink'
                 }`}
               >
                 <span>Todas as notas</span>
-                <span className="text-xs tabular-nums">{notes.length}</span>
+                <span className="text-xs tabular-nums opacity-80">{notes.length}</span>
               </button>
               <button
                 type="button"
@@ -412,21 +426,21 @@ export function Notes({
                   setFolderFilter('unfiled');
                   setEditing(false);
                 }}
-                className={`flex min-h-10 w-full cursor-pointer items-center justify-between rounded-lg px-3 py-2 text-sm ${
+                className={`flex min-h-9 w-full cursor-pointer items-center justify-between rounded-md px-3 py-2 text-sm transition-colors ${
                   activeFolderFilter === 'unfiled'
-                    ? 'bg-teal-50 font-semibold text-teal-800 dark:bg-teal-950/40 dark:text-teal-200'
-                    : 'text-slate-700 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800'
+                    ? 'bg-accent-soft font-semibold text-ink'
+                    : 'text-muted hover:bg-subtle hover:text-ink'
                 }`}
               >
                 <span>Sem pasta</span>
-                <span className="text-xs tabular-nums">
+                <span className="text-xs tabular-nums opacity-80">
                   {notes.filter((note) => !note.folderId).length}
                 </span>
               </button>
 
               {subjectsWithFolders.map((subject) => (
-                <div key={subject.id} className="pt-2">
-                  <div className="px-3 pb-1 text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                <div key={subject.id} className="pt-3">
+                  <div className="px-3 pb-1 font-serif text-sm italic text-muted">
                     {subject.name}
                   </div>
                   {folders
@@ -434,7 +448,7 @@ export function Notes({
                     .map((folder) => {
                       const isSelected = activeFolderFilter === folder.id;
                       return (
-                        <div key={folder.id} className="flex items-center gap-1">
+                        <div key={folder.id} className="flex items-center gap-0.5">
                           <button
                             type="button"
                             aria-pressed={isSelected}
@@ -442,15 +456,15 @@ export function Notes({
                               setFolderFilter(folder.id);
                               setEditing(false);
                             }}
-                            className={`flex min-h-10 min-w-0 flex-1 cursor-pointer items-center gap-2 rounded-lg px-3 py-2 text-left text-sm ${
+                            className={`flex min-h-9 min-w-0 flex-1 cursor-pointer items-center gap-2 rounded-md px-3 py-2 text-left text-sm transition-colors ${
                               isSelected
-                                ? 'bg-teal-50 font-semibold text-teal-800 dark:bg-teal-950/40 dark:text-teal-200'
-                                : 'text-slate-700 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800'
+                                ? 'bg-accent-soft font-semibold text-ink'
+                                : 'text-muted hover:bg-subtle hover:text-ink'
                             }`}
                           >
                             <Folder className="h-4 w-4 shrink-0" />
                             <span className="truncate">{folder.name}</span>
-                            <span className="ml-auto text-xs tabular-nums">
+                            <span className="ml-auto text-xs tabular-nums opacity-80">
                               {notes.filter((note) => note.folderId === folder.id).length}
                             </span>
                           </button>
@@ -458,7 +472,7 @@ export function Notes({
                             type="button"
                             aria-label={`Excluir pasta ${folder.name}`}
                             onClick={() => handleDeleteFolder(folder)}
-                            className="inline-flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-lg text-slate-400 transition-colors hover:bg-rose-50 hover:text-rose-600 dark:hover:bg-rose-950/40 dark:hover:text-rose-300"
+                            className="icon-btn h-8 w-8 hover:text-danger"
                           >
                             <Trash2 className="h-4 w-4" />
                           </button>
@@ -470,28 +484,25 @@ export function Notes({
             </nav>
 
             {folderFormOpen && (
-              <form
-                onSubmit={handleCreateFolder}
-                className="space-y-3 border-t border-slate-200 pt-3 dark:border-slate-800"
-              >
-                <label className="block text-sm font-medium text-slate-700 dark:text-slate-300">
-                  Nome da pasta
+              <form onSubmit={handleCreateFolder} className="space-y-3 border-t border-line pt-4">
+                <label className="block">
+                  <span className="label">Nome da pasta</span>
                   <input
                     required
                     maxLength={60}
                     autoFocus
                     value={folderName}
                     onChange={(event) => setFolderName(event.target.value)}
-                    className="field mt-1"
+                    className="field"
                     placeholder="Ex.: Revisão para a P1"
                   />
                 </label>
-                <label className="block text-sm font-medium text-slate-700 dark:text-slate-300">
-                  Matéria
+                <label className="block">
+                  <span className="label">Matéria</span>
                   <select
                     value={activeFolderSubject}
                     onChange={(event) => setFolderSubject(event.target.value as SubjectId)}
-                    className="field mt-1"
+                    className="field"
                   >
                     {subjects.map((subject) => (
                       <option key={subject.id} value={subject.id}>
@@ -501,15 +512,12 @@ export function Notes({
                   </select>
                 </label>
                 {folderError && (
-                  <p role="alert" className="text-xs text-rose-700 dark:text-rose-300">
+                  <p role="alert" className="text-xs text-danger">
                     {folderError}
                   </p>
                 )}
                 <div className="flex gap-2">
-                  <button
-                    type="submit"
-                    className="min-h-10 flex-1 cursor-pointer rounded-lg bg-teal-700 px-3 py-2 text-sm font-semibold text-white hover:bg-teal-800"
-                  >
+                  <button type="submit" className="btn-primary flex-1">
                     Criar pasta
                   </button>
                   <button
@@ -518,7 +526,7 @@ export function Notes({
                       setFolderFormOpen(false);
                       setFolderError('');
                     }}
-                    className="min-h-10 cursor-pointer rounded-lg border border-slate-200 px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800"
+                    className="btn-secondary"
                   >
                     Cancelar
                   </button>
@@ -527,62 +535,59 @@ export function Notes({
             )}
           </section>
 
-          <section className="space-y-2">
-            <h3 className="px-1 text-sm font-semibold text-slate-800 dark:text-slate-200">
-              Notas ({visibleNotes.length})
-            </h3>
-            {visibleNotes.map((note) => (
-              <button
-                type="button"
-                key={note.id}
-                onClick={() => {
-                  setSelectedId(note.id);
-                  setEditing(false);
-                  setRecallBlur(false);
-                }}
-                aria-current={active?.id === note.id ? 'true' : undefined}
-                className={`w-full cursor-pointer rounded-xl border p-3.5 text-left transition-all ${
-                  active?.id === note.id
-                    ? 'border-teal-500 bg-teal-50 dark:border-teal-500 dark:bg-teal-950/40'
-                    : 'border-slate-200 bg-white hover:border-slate-300 dark:border-slate-800 dark:bg-slate-900 dark:hover:border-slate-700'
-                }`}
-              >
-                <div className="mb-1 flex items-center justify-between gap-2">
-                  <SubjectBadge subject={note.subject} subjects={subjects} />
-                  <span className="text-[11px] text-slate-500 dark:text-slate-400">
-                    {formatDateBR(note.updatedAt)}
-                  </span>
-                </div>
-                <div className="truncate text-sm font-semibold text-slate-900 dark:text-white">
-                  {note.title}
-                </div>
-                <div className="mt-0.5 line-clamp-1 text-xs text-slate-500 dark:text-slate-400">
-                  {note.summary}
-                </div>
-              </button>
-            ))}
-            {visibleNotes.length === 0 && (
-              <div className="rounded-xl border border-dashed border-slate-300 p-6 text-center text-sm text-slate-500 dark:border-slate-700 dark:text-slate-400">
-                {notes.length === 0
-                  ? 'Nenhuma nota criada. Clique em “Nova Nota”.'
-                  : 'Nenhuma nota nesta pasta. Crie uma nota ou escolha outra pasta.'}
+          {visibleNotes.length > 0 && (
+            <section className="space-y-2">
+              <h2 className="px-1 text-sm font-semibold text-ink">
+                Notas <span className="font-normal text-muted">({visibleNotes.length})</span>
+              </h2>
+              <div className="card divide-y divide-line overflow-hidden">
+                {visibleNotes.map((note) => (
+                  <button
+                    type="button"
+                    key={note.id}
+                    onClick={() => {
+                      setSelectedId(note.id);
+                      setEditing(false);
+                      setRecallBlur(false);
+                    }}
+                    aria-current={active?.id === note.id ? 'true' : undefined}
+                    className={`relative block w-full cursor-pointer px-4 py-3 text-left transition-colors ${
+                      active?.id === note.id ? 'bg-accent-soft' : 'hover:bg-subtle'
+                    }`}
+                  >
+                    {active?.id === note.id && (
+                      <span
+                        aria-hidden="true"
+                        className="absolute top-2 bottom-2 left-0 w-0.5 rounded-full bg-accent"
+                      />
+                    )}
+                    <div className="mb-1 flex items-center justify-between gap-2">
+                      <SubjectBadge subject={note.subject} subjects={subjects} />
+                      <span className="text-[11px] tabular-nums text-muted">
+                        {formatDateBR(note.updatedAt)}
+                      </span>
+                    </div>
+                    <div className="truncate text-sm font-medium text-ink">{note.title}</div>
+                    <div className="mt-0.5 line-clamp-1 text-xs text-muted">{note.summary}</div>
+                  </button>
+                ))}
               </div>
-            )}
-          </section>
+            </section>
+          )}
         </div>
 
         {/* Cornell viewer/editor */}
         <div className="lg:col-span-8">
           {active ? (
-            <div className="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 overflow-hidden shadow-sm">
-              <div className="p-4 border-b border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2">
+            <div className="card overflow-hidden">
+              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line p-4">
                 {editing ? (
                   <div className="flex flex-1 flex-wrap gap-2">
                     <input
                       aria-label="Título da nota"
                       value={active.title}
                       onChange={(e) => updateActive({ title: e.target.value })}
-                      className="field flex-1 min-w-[180px] py-1.5 font-semibold"
+                      className="field min-w-[180px] flex-1 py-1.5 font-semibold"
                     />
                     <select
                       aria-label="Disciplina da nota"
@@ -613,16 +618,16 @@ export function Notes({
                     </select>
                   </div>
                 ) : (
-                  <div className="flex min-w-0 flex-wrap items-center gap-2.5">
+                  <div className="flex min-w-0 flex-wrap items-center gap-x-2.5 gap-y-1">
                     <SubjectBadge subject={active.subject} subjects={subjects} />
                     {activeFolder && (
-                      <span className="max-w-40 truncate rounded-full bg-slate-100 px-2 py-1 text-[11px] font-medium text-slate-600 dark:bg-slate-800 dark:text-slate-300">
-                        {activeFolder.name}
+                      <span className="max-w-40 truncate text-xs text-muted">
+                        · {activeFolder.name}
                       </span>
                     )}
-                    <h3 className="truncate text-base font-bold text-slate-900 dark:text-white sm:text-lg">
+                    <h2 className="min-w-0 truncate font-serif text-lg font-semibold text-ink sm:text-xl">
                       {active.title}
-                    </h3>
+                    </h2>
                   </div>
                 )}
                 <div className="flex items-center gap-1.5">
@@ -631,19 +636,27 @@ export function Notes({
                       type="button"
                       onClick={() => setRecallBlur((v) => !v)}
                       aria-pressed={recallBlur}
-                      className="inline-flex min-h-9 items-center gap-1.5 rounded-lg border border-slate-200 px-2.5 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800 cursor-pointer"
+                      className="btn-secondary min-h-8 px-2.5 py-1 text-xs"
                       title="Ocultar anotações para tentar lembrar pelas perguntas"
                     >
-                      {recallBlur ? <Eye className="h-3.5 w-3.5" /> : <EyeOff className="h-3.5 w-3.5" />}
+                      {recallBlur ? (
+                        <Eye className="h-3.5 w-3.5" />
+                      ) : (
+                        <EyeOff className="h-3.5 w-3.5" />
+                      )}
                       {recallBlur ? 'Mostrar' : 'Recall'}
                     </button>
                   )}
                   <button
                     type="button"
                     onClick={() => setEditing((v) => !v)}
-                    className="inline-flex min-h-9 items-center gap-1.5 rounded-lg bg-slate-100 px-2.5 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700 cursor-pointer"
+                    className="btn-secondary min-h-8 px-2.5 py-1 text-xs"
                   >
-                    {editing ? <BookOpen className="h-3.5 w-3.5" /> : <Edit3 className="h-3.5 w-3.5" />}
+                    {editing ? (
+                      <BookOpen className="h-3.5 w-3.5" />
+                    ) : (
+                      <Edit3 className="h-3.5 w-3.5" />
+                    )}
                     {editing ? 'Visualizar' : 'Editar'}
                   </button>
                   <button
@@ -651,34 +664,32 @@ export function Notes({
                     onClick={() => handleDelete(active.id, active.title)}
                     aria-label={`Excluir nota: ${active.title}`}
                     title="Excluir nota"
-                    className="inline-flex h-9 w-9 items-center justify-center rounded-lg text-slate-500 hover:bg-rose-50 hover:text-rose-700 dark:text-slate-400 dark:hover:bg-rose-950/40 dark:hover:text-rose-300 cursor-pointer"
+                    className="icon-btn h-8 w-8 hover:text-danger"
                   >
                     <Trash2 className="h-4 w-4" />
                   </button>
                 </div>
               </div>
 
-              <div className="grid grid-cols-1 md:grid-cols-12 divide-y md:divide-y-0 md:divide-x divide-slate-200 dark:divide-slate-800">
+              <div className="grid grid-cols-1 divide-y divide-line md:grid-cols-12 md:divide-x md:divide-y-0">
                 {/* Cues column */}
-                <div className="md:col-span-4 p-4 bg-amber-50/40 dark:bg-amber-950/15">
-                  <div className="text-[11px] font-bold uppercase tracking-wider text-amber-700 dark:text-amber-400 mb-2">
-                    Perguntas / Cues
-                  </div>
+                <div className="bg-paper p-4 sm:p-5 md:col-span-4">
+                  <div className="eyebrow mb-2.5">Perguntas-chave</div>
                   {editing ? (
                     <textarea
                       rows={10}
-                      aria-label="Perguntas e cues"
+                      aria-label="Perguntas-chave"
                       value={active.cues}
                       onChange={(e) => updateActive({ cues: e.target.value })}
                       className="field p-2.5"
                     />
                   ) : (
-                    <ul className="space-y-2 text-sm font-medium text-slate-800 dark:text-slate-200">
+                    <ul className="space-y-2.5 text-sm font-medium text-ink">
                       {active.cues
                         .split('\n')
                         .filter(Boolean)
                         .map((line, i) => (
-                          <li key={i} className="p-2 rounded-lg bg-white/80 dark:bg-slate-900/60 border border-amber-200/60 dark:border-amber-900/40">
+                          <li key={i} className="border-l-2 border-line-strong pl-2.5 leading-relaxed">
                             {line}
                           </li>
                         ))}
@@ -687,34 +698,38 @@ export function Notes({
                 </div>
 
                 {/* Main notes column */}
-                <div className="md:col-span-8 p-4">
-                  <div className="text-[11px] font-bold uppercase tracking-wider text-teal-700 dark:text-teal-400 mb-2">
-                    Anotações Principais (Markdown)
-                  </div>
-                  <section className="mb-4 rounded-xl border border-teal-200 dark:border-teal-900/60 bg-teal-50/60 dark:bg-teal-950/20 p-3">
+                <div className="p-4 sm:p-5 md:col-span-8">
+                  <div className="eyebrow mb-2.5">Anotações principais</div>
+                  <section className="mb-5 rounded-lg border border-line bg-paper p-3.5">
                     <div className="flex flex-wrap items-start justify-between gap-3">
                       <div>
-                        <h3 className="text-sm font-bold text-slate-900 dark:text-white">
-                          Transcrição local
-                        </h3>
-                        <p className="mt-1 text-xs text-slate-600 dark:text-slate-400">
-                          O áudio é processado neste dispositivo. O texto só entra na nota quando você confirmar.
+                        <h3 className="text-sm font-semibold text-ink">Transcrição local</h3>
+                        <p className="mt-1 text-xs leading-relaxed text-muted">
+                          O áudio é processado neste dispositivo. O texto só entra na nota quando
+                          você confirmar.
                         </p>
                       </div>
                       {speechAvailability === 'available' && (
                         <button
                           type="button"
-                          onClick={isTranscribing ? () => recognitionRef.current?.stop() : handleStartTranscription}
-                          disabled={isPreparingTranscript || Boolean(transcriptionDraft.trim() && !isTranscribing)}
-                          className="btn-primary inline-flex items-center gap-1.5 px-3 py-2 text-xs disabled:opacity-50"
+                          onClick={
+                            isTranscribing
+                              ? () => recognitionRef.current?.stop()
+                              : handleStartTranscription
+                          }
+                          disabled={
+                            isPreparingTranscript ||
+                            Boolean(transcriptionDraft.trim() && !isTranscribing)
+                          }
+                          className="btn-primary px-3 py-1.5 text-xs"
                         >
                           {isTranscribing ? (
                             <>
-                              <Square className="w-3.5 h-3.5" /> Parar
+                              <Square className="h-3.5 w-3.5" /> Parar
                             </>
                           ) : (
                             <>
-                              <Mic className="w-3.5 h-3.5" /> Iniciar transcrição
+                              <Mic className="h-3.5 w-3.5" /> Iniciar transcrição
                             </>
                           )}
                         </button>
@@ -724,45 +739,45 @@ export function Notes({
                           type="button"
                           onClick={handleInstallLanguage}
                           disabled={isInstallingLanguage}
-                          className="btn-primary inline-flex items-center gap-1.5 px-3 py-2 text-xs disabled:opacity-50"
+                          className="btn-primary px-3 py-1.5 text-xs"
                         >
-                          <Download className="w-3.5 h-3.5" />
-                          {isInstallingLanguage ? 'Preparando português...' : 'Preparar português no dispositivo'}
+                          <Download className="h-3.5 w-3.5" />
+                          {isInstallingLanguage
+                            ? 'Preparando português...'
+                            : 'Preparar português no dispositivo'}
                         </button>
                       )}
                     </div>
 
                     {speechAvailability === 'checking' && (
-                      <p className="mt-3 text-xs text-slate-500 dark:text-slate-400">
+                      <p className="mt-3 text-xs text-muted">
                         Verificando suporte à transcrição local...
                       </p>
                     )}
                     {speechAvailability === 'downloading' && (
-                      <p className="mt-3 text-xs text-slate-500 dark:text-slate-400">
+                      <p className="mt-3 text-xs text-muted">
                         O pacote local de português está sendo preparado.
                       </p>
                     )}
                     {speechAvailability === 'unavailable' && (
-                      <p className="mt-3 text-xs text-amber-700 dark:text-amber-400" role="status">
-                        Este navegador não oferece transcrição local em português ou o recurso exige uma conexão segura.
+                      <p className="mt-3 text-xs text-warn" role="status">
+                        Este navegador não oferece transcrição local em português ou o recurso exige
+                        uma conexão segura.
                       </p>
                     )}
                     {transcriptionDraft.trim() && !isTranscribing && (
-                      <p className="mt-3 text-xs text-slate-600 dark:text-slate-400">
+                      <p className="mt-3 text-xs text-muted">
                         Anexe ou descarte este rascunho antes de iniciar outra transcrição.
                       </p>
                     )}
                     {transcriptionError && (
-                      <p className="mt-3 text-xs text-red-600 dark:text-red-400" role="alert">
+                      <p className="mt-3 text-xs text-danger" role="alert">
                         {transcriptionError}
                       </p>
                     )}
                     {transcriptionDraft.trim() && (
                       <div className="mt-3 space-y-2">
-                        <label
-                          htmlFor="transcription-draft"
-                          className="block text-xs font-semibold text-slate-700 dark:text-slate-300"
-                        >
+                        <label htmlFor="transcription-draft" className="label">
                           Rascunho editável
                         </label>
                         <textarea
@@ -774,14 +789,14 @@ export function Notes({
                           className="field p-2.5 text-sm disabled:opacity-70"
                         />
                         <div className="flex flex-wrap items-center gap-2">
-                          <span className="mr-auto text-xs text-slate-500 dark:text-slate-400">
+                          <span className="mr-auto text-xs text-muted">
                             Destino: {transcriptionTargetNote?.title ?? 'nota removida'}
                           </span>
                           <button
                             type="button"
                             onClick={handleClearTranscript}
                             disabled={isTranscribing || isPreparingTranscript}
-                            className="btn-secondary px-3 py-2 text-xs disabled:opacity-50"
+                            className="btn-secondary px-3 py-1.5 text-xs"
                           >
                             Descartar rascunho
                           </button>
@@ -794,7 +809,7 @@ export function Notes({
                               !transcriptionTargetNote ||
                               !transcriptionDraft.trim()
                             }
-                            className="btn-primary px-3 py-2 text-xs disabled:opacity-50"
+                            className="btn-primary px-3 py-1.5 text-xs"
                           >
                             {isPreparingTranscript ? 'Preparando...' : 'Anexar à nota'}
                           </button>
@@ -808,7 +823,7 @@ export function Notes({
                       aria-label="Anotações principais em Markdown"
                       value={active.content}
                       onChange={(e) => updateActive({ content: e.target.value })}
-                      className="field font-mono p-2.5 text-xs"
+                      className="field p-2.5 font-mono text-xs"
                     />
                   ) : (
                     <div
@@ -823,10 +838,14 @@ export function Notes({
                       }}
                       role={recallBlur ? 'button' : undefined}
                       tabIndex={recallBlur ? 0 : undefined}
-                      aria-label={recallBlur ? 'Anotações ocultas. Pressione para revelar.' : undefined}
+                      aria-label={
+                        recallBlur ? 'Anotações ocultas. Pressione para revelar.' : undefined
+                      }
                       title={recallBlur ? 'Clique ou toque para revelar' : undefined}
                       className={`note-md rounded-md transition-all ${
-                        recallBlur ? 'cursor-pointer select-none blur-md hover:blur-none focus-visible:blur-none' : ''
+                        recallBlur
+                          ? 'cursor-pointer select-none blur-md hover:blur-none focus-visible:blur-none'
+                          : ''
                       }`}
                     >
                       <ReactMarkdown>{active.content}</ReactMarkdown>
@@ -836,10 +855,8 @@ export function Notes({
               </div>
 
               {/* Summary footer */}
-              <div className="p-4 border-t border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950/50">
-                <div className="text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1.5">
-                  Resumo
-                </div>
+              <div className="border-t border-line bg-paper p-4 sm:px-5">
+                <div className="eyebrow mb-1.5 text-[13px]">Resumo</div>
                 {editing ? (
                   <textarea
                     rows={2}
@@ -853,7 +870,7 @@ export function Notes({
                     onClick={() => {
                       if (recallBlur) setRecallBlur(false);
                     }}
-                    className={`rounded-md text-sm text-slate-700 transition-all dark:text-slate-300 ${
+                    className={`rounded-md text-sm leading-relaxed text-ink transition-all ${
                       recallBlur ? 'cursor-pointer select-none blur-md hover:blur-none' : ''
                     }`}
                   >
@@ -863,24 +880,38 @@ export function Notes({
               </div>
             </div>
           ) : (
-            <div className="rounded-2xl border border-dashed border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 p-12 text-center">
-              <BookOpen className="w-10 h-10 text-teal-500 mx-auto mb-3" />
-              <h3 className="text-lg font-bold text-slate-900 dark:text-white">Nenhuma nota selecionada</h3>
-              <p className="text-sm text-slate-500 dark:text-slate-400 mt-1">
-                Crie uma nota Cornell para organizar cues, anotações em Markdown e resumo.
+            <div className="empty">
+              <span className="empty-icon" aria-hidden="true">
+                <BookOpen className="h-5 w-5" />
+              </span>
+              <h3 className="font-serif text-lg font-semibold text-ink">
+                {notes.length === 0 ? 'Nenhuma nota selecionada' : 'Pasta sem notas'}
+              </h3>
+              <p className="max-w-sm text-sm leading-relaxed text-muted">
+                {notes.length === 0
+                  ? 'Crie uma nota para organizar perguntas-chave, anotações em Markdown e resumo.'
+                  : 'Crie uma nota nesta pasta ou volte à lista completa.'}
               </p>
-              <button
-                type="button"
-                onClick={handleNew}
-                className="mt-5 inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-teal-600 hover:bg-teal-700 text-white text-sm font-semibold cursor-pointer"
-              >
-                <Plus className="w-4 h-4" />
-                Criar primeira nota
-              </button>
+              <div className="mt-3 flex flex-wrap justify-center gap-2">
+                <button type="button" onClick={handleNew} className="btn-primary">
+                  <Plus className="h-4 w-4" />
+                  {notes.length === 0 ? 'Criar primeira nota' : 'Criar nota nesta pasta'}
+                </button>
+                {notes.length > 0 && activeFolderFilter !== 'all' && (
+                  <button
+                    type="button"
+                    onClick={() => setFolderFilter('all')}
+                    className="btn-secondary"
+                  >
+                    Ver todas as notas
+                  </button>
+                )}
+              </div>
             </div>
           )}
         </div>
       </div>
+      )}
     </div>
   );
 }

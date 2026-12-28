@@ -3,6 +3,8 @@ import { test } from 'node:test';
 import {
   computeQBankStats,
   getPendingWrongQuestions,
+  getQuestionHistory,
+  getRecentlyAnsweredQuestionIds,
   getWrongQuestionIds,
 } from '../src/lib/qbankStats.ts';
 import type { Question, QuestionAttempt, Subject } from '../src/types/index.ts';
@@ -111,6 +113,53 @@ test('múltiplas tentativas na mesma questão: só a última define o erro pende
       ['q3', '2026-12-28T10:30:00.000Z'],
       ['q1', '2026-12-28T10:10:00.000Z'],
     ]
+  );
+});
+
+test('histórico separa acertos e erros pela última resposta e ordena pela mais recente', () => {
+  const questions = [
+    question('q1', 'anatomia'),
+    question('q2', 'fisiologia'),
+    question('q3', 'bioquimica'),
+  ];
+  const attempts = [
+    attempt('q1', false, '2026-12-28T09:00:00.000Z'),
+    attempt('q1', true, '2026-12-28T09:10:00.000Z'),
+    attempt('q2', false, '2026-12-28T09:20:00.000Z'),
+    attempt('q3', true, '2026-12-28T09:30:00.000Z'),
+  ];
+
+  assert.deepEqual(
+    getQuestionHistory(questions, attempts, true).map(({ question: item }) => item.id),
+    ['q3', 'q1']
+  );
+  assert.deepEqual(
+    getQuestionHistory(questions, attempts, false).map(({ question: item }) => item.id),
+    ['q2']
+  );
+});
+
+test('cooldown de repetição do Tutor usa a última resposta, cobre acerto e erro e expira após 7 dias', () => {
+  const questions = [
+    question('q-acerto', 'anatomia'),
+    question('q-erro', 'fisiologia'),
+    question('q-repetida', 'bioquimica'),
+    question('q-expirada', 'anatomia'),
+    question('q-sem-resposta', 'fisiologia'),
+  ];
+  const now = Date.parse('2026-12-28T12:00:00.000Z');
+  const attempts = [
+    attempt('q-acerto', true, '2026-12-22T12:00:00.000Z'),
+    attempt('q-erro', false, '2026-12-22T12:00:00.000Z'),
+    attempt('q-repetida', true, '2026-12-20T12:00:00.000Z'),
+    attempt('q-repetida', false, '2026-12-27T12:00:00.000Z'),
+    attempt('q-expirada', true, '2026-12-21T12:00:00.000Z'),
+    attempt('q-removida', true, '2026-12-27T12:00:00.000Z'),
+  ];
+
+  assert.deepEqual(
+    [...getRecentlyAnsweredQuestionIds(questions, attempts, now)].sort(),
+    ['q-acerto', 'q-erro', 'q-repetida']
   );
 });
 

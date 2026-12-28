@@ -13,7 +13,6 @@ import {
   Sparkles,
   ArrowRight,
   Clock,
-  AlertCircle,
   CheckCircle2,
 } from 'lucide-react';
 import type {
@@ -31,6 +30,7 @@ import { formatLocalISO, isDueToday, todayISO } from '../lib/fsrs';
 import { getLatestAttempts, getSubjectProgress } from '../lib/progress';
 import { getSubject } from '../data/subjects';
 import { SubjectManager, type SubjectManagementProps } from '../components/SubjectManager';
+import { ModuleHeader } from '../components/ModuleHeader';
 
 interface DashboardProps {
   onNavigate: (id: ModuleId) => void;
@@ -97,18 +97,18 @@ export function Dashboard({
     return Math.ceil(diff);
   };
 
-  const shortcuts: { id: ModuleId; title: string; desc: string; icon: typeof Layers; color: string }[] = [
-    { id: 'flashcards', title: 'Flashcards (FSRS)', desc: 'Revisão espaçada diária', icon: Layers, color: 'text-teal-600 bg-teal-50 dark:bg-teal-950/60 dark:text-teal-400' },
-    { id: 'qbank', title: 'Banco de Questões', desc: 'Tutor e caderno de erros', icon: ListChecks, color: 'text-blue-600 bg-blue-50 dark:bg-blue-950/60 dark:text-blue-400' },
-    { id: 'anatomia', title: 'Anatomia 3D', desc: 'Explorador interativo de sistemas', icon: Box, color: 'text-rose-600 bg-rose-50 dark:bg-rose-950/60 dark:text-rose-400' },
-    { id: 'radiologia', title: 'Radioanatomia', desc: 'RX e TC esquemáticos + quiz', icon: Scan, color: 'text-indigo-600 bg-indigo-50 dark:bg-indigo-950/60 dark:text-indigo-400' },
-    { id: 'calculadoras', title: 'Calculadoras', desc: 'Fórmulas e referências rápidas', icon: Calculator, color: 'text-amber-600 bg-amber-50 dark:bg-amber-950/60 dark:text-amber-400' },
-    { id: 'simulacoes', title: 'Simulador PK/PD', desc: 'Curva concentração × tempo', icon: Activity, color: 'text-emerald-600 bg-emerald-50 dark:bg-emerald-950/60 dark:text-emerald-400' },
-    { id: 'notas', title: 'Notas Cornell', desc: 'Markdown + modo active recall', icon: BookOpen, color: 'text-purple-600 bg-purple-50 dark:bg-purple-950/60 dark:text-purple-400' },
-    { id: 'planner', title: 'Planner & Pomodoro', desc: 'Provas, metas e foco', icon: CalendarClock, color: 'text-cyan-600 bg-cyan-50 dark:bg-cyan-950/60 dark:text-cyan-400' },
-    { id: 'agenda', title: 'Agenda Acadêmica', desc: 'Atividades, provas e trabalhos', icon: CalendarDays, color: 'text-violet-600 bg-violet-50 dark:bg-violet-950/60 dark:text-violet-400' },
-    { id: 'casos', title: 'Casos Clínicos', desc: 'Raciocínio fisiopatológico', icon: Stethoscope, color: 'text-red-600 bg-red-50 dark:bg-red-950/60 dark:text-red-400' },
-    { id: 'ia', title: 'Estudo com IA', desc: 'Em breve · slot reservado', icon: Sparkles, color: 'text-violet-600 bg-violet-50 dark:bg-violet-950/60 dark:text-violet-400' },
+  const shortcuts: { id: ModuleId; title: string; desc: string; icon: typeof Layers }[] = [
+    { id: 'flashcards', title: 'Flashcards (FSRS)', desc: 'Revisão espaçada diária', icon: Layers },
+    { id: 'qbank', title: 'Banco de Questões', desc: 'Tutor e caderno de erros', icon: ListChecks },
+    { id: 'anatomia', title: 'Anatomia 3D', desc: 'Explorador interativo de sistemas', icon: Box },
+    { id: 'radiologia', title: 'Radioanatomia', desc: 'RX e TC esquemáticos + quiz', icon: Scan },
+    { id: 'calculadoras', title: 'Calculadoras', desc: 'Fórmulas e referências rápidas', icon: Calculator },
+    { id: 'simulacoes', title: 'Simulador PK/PD', desc: 'Curva concentração × tempo', icon: Activity },
+    { id: 'notas', title: 'Notas Cornell', desc: 'Notas estruturadas e revisão ativa', icon: BookOpen },
+    { id: 'planner', title: 'Planner & Pomodoro', desc: 'Provas, metas e foco', icon: CalendarClock },
+    { id: 'agenda', title: 'Agenda Acadêmica', desc: 'Atividades, provas e trabalhos', icon: CalendarDays },
+    { id: 'casos', title: 'Casos Clínicos', desc: 'Raciocínio fisiopatológico', icon: Stethoscope },
+    { id: 'ia', title: 'Estudo com IA', desc: 'Em breve · slot reservado', icon: Sparkles },
   ];
 
   const onboardingSteps = [
@@ -135,43 +135,33 @@ export function Dashboard({
     !examplesActive && !onboardingDismissed && onboardingSteps.some((step) => !step.done);
 
   return (
-    <div className="space-y-6">
-      <div className="rounded-2xl bg-gradient-to-br from-teal-600 to-cyan-700 text-white p-6 shadow-sm">
-        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-          <div>
-            <p className="text-teal-100 text-xs font-semibold uppercase tracking-wider">
-              Painel do Ciclo Básico · Brasil
-            </p>
-            <h2 className="text-2xl sm:text-3xl font-bold mt-1">
-              Bem-vindo ao MedBasic Hub
-            </h2>
-            <p className="text-teal-50/90 text-sm mt-1 max-w-2xl">
-              Flashcards, banco de questões, notas Cornell e ferramentas de apoio ao ciclo básico —{' '}
-              {cloudSyncEnabled
-                ? 'seus dados sincronizados com sua conta.'
-                : 'tudo salvo apenas neste navegador.'}
-            </p>
-          </div>
-          <button
-            type="button"
-            onClick={onReviewAll}
-            className="shrink-0 inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white text-teal-800 font-semibold text-sm hover:bg-teal-50 transition-colors cursor-pointer"
-          >
+    <div className="space-y-8">
+      <ModuleHeader
+        eyebrow="Painel do ciclo básico · Brasil"
+        title="Visão geral"
+        description={`Flashcards, banco de questões, notas Cornell e ferramentas de apoio ao ciclo básico — ${
+          cloudSyncEnabled
+            ? 'seus dados sincronizados com sua conta.'
+            : 'tudo salvo apenas neste navegador.'
+        }`}
+        actions={
+          <button type="button" onClick={onReviewAll} className="btn-primary">
             {dueCards > 0 ? `Revisar agora (${dueCards})` : 'Abrir flashcards'}
-            <ArrowRight className="w-4 h-4" />
+            <ArrowRight className="h-4 w-4" />
           </button>
-        </div>
-      </div>
+        }
+      />
 
       {examplesActive && (
-        <div className="rounded-xl border border-amber-200 dark:border-amber-900 bg-amber-50 dark:bg-amber-950/30 p-3.5 flex flex-wrap items-center justify-between gap-3 text-xs text-amber-900 dark:text-amber-200">
+        <div className="alert alert-warn flex flex-wrap items-center justify-between gap-3 text-xs">
           <span>
-            <strong>Dados de exemplo carregados.</strong> Eles contam nas métricas até você removê-los.
+            <strong className="font-semibold">Dados de exemplo carregados.</strong> Eles contam nas
+            métricas até você removê-los.
           </span>
           <button
             type="button"
             onClick={onClearExamples}
-            className="font-semibold underline underline-offset-2 cursor-pointer"
+            className="cursor-pointer font-semibold underline underline-offset-2"
           >
             Remover dados de exemplo
           </button>
@@ -179,11 +169,11 @@ export function Dashboard({
       )}
 
       {showOnboarding && (
-        <section className="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5">
-          <div className="flex items-start justify-between gap-3 mb-3">
+        <section className="card p-5 sm:p-6">
+          <div className="mb-4 flex items-start justify-between gap-3">
             <div>
-              <h3 className="font-semibold text-slate-900 dark:text-white">Primeiros passos</h3>
-              <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+              <h2 className="subsection-title">Primeiros passos</h2>
+              <p className="mt-1 text-sm text-muted">
                 Você começa com os dados zerados. Faça no seu ritmo —{' '}
                 {cloudSyncEnabled
                   ? 'seus dados ficam sincronizados com sua conta.'
@@ -193,47 +183,46 @@ export function Dashboard({
             <button
               type="button"
               onClick={() => setOnboardingDismissed(true)}
-              className="text-xs text-slate-500 hover:text-slate-700 dark:hover:text-slate-300 cursor-pointer shrink-0"
+              className="btn-ghost min-h-8 shrink-0 px-2.5 py-1 text-xs"
             >
               Agora não
             </button>
           </div>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-2">
+          <div className="grid grid-cols-1 border-y border-line sm:grid-cols-3 sm:divide-x sm:divide-line">
             {onboardingSteps.map((step, index) => (
               <button
                 key={step.title}
                 type="button"
                 onClick={step.onClick}
-                className={`text-left p-3 rounded-xl border transition-colors cursor-pointer ${
-                  step.done
-                    ? 'border-teal-200 dark:border-teal-900 bg-teal-50/60 dark:bg-teal-950/30'
-                    : 'border-slate-200 dark:border-slate-800 hover:border-teal-400 dark:hover:border-teal-600'
+                className={`group flex cursor-pointer flex-col gap-1 px-4 py-3.5 text-left transition-colors hover:bg-subtle ${
+                  index > 0 ? 'border-t border-line sm:border-t-0' : ''
                 }`}
               >
-                <div className="flex items-center gap-2 text-sm font-semibold text-slate-900 dark:text-white">
+                <span className="flex items-center gap-2 text-sm font-semibold text-ink">
                   {step.done ? (
-                    <CheckCircle2 className="w-4 h-4 text-teal-600 dark:text-teal-400 shrink-0" />
+                    <CheckCircle2 className="h-4 w-4 shrink-0 text-accent" />
                   ) : (
-                    <span className="w-5 h-5 rounded-full border border-slate-300 dark:border-slate-700 text-xs flex items-center justify-center text-slate-500 shrink-0">
+                    <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-line-strong text-[11px] font-medium text-muted">
                       {index + 1}
                     </span>
                   )}
                   {step.title}
-                </div>
-                <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
+                </span>
+                <span className="text-xs leading-relaxed text-muted">
                   {step.done ? 'Concluído' : step.desc}
-                </p>
+                </span>
               </button>
             ))}
           </div>
-          <div className="mt-3 pt-3 border-t border-slate-100 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500 dark:text-slate-400">
+          <div className="mt-4 flex flex-wrap items-center justify-between gap-2 text-xs text-muted">
             <span>
-              Quer só explorar antes? Carregue flashcards, notas e um plano de exemplo (dá para remover depois).
+              Quer só explorar antes? Carregue flashcards, notas e um plano de exemplo (dá para
+              remover depois).
             </span>
             <button
               type="button"
               onClick={onLoadExamples}
-              className="font-medium text-teal-700 dark:text-teal-400 hover:underline cursor-pointer"
+              className="cursor-pointer text-sm font-medium text-accent hover:underline"
             >
               Carregar dados de exemplo
             </button>
@@ -242,96 +231,98 @@ export function Dashboard({
       )}
 
       {/* KPIs */}
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+      <section aria-label="Indicadores de hoje" className="card grid grid-cols-2 gap-px overflow-hidden bg-line lg:grid-cols-4">
         <button
           type="button"
           onClick={onReviewAll}
-          className="text-left rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 hover:border-teal-400 dark:hover:border-teal-600 transition-colors cursor-pointer"
+          className="cursor-pointer bg-surface p-5 text-left transition-colors hover:bg-subtle"
         >
-          <div className="text-xs font-medium text-slate-500 dark:text-slate-400">Cards para hoje</div>
-          <div className="text-2xl font-bold mt-1 text-teal-600 dark:text-teal-400">{dueCards}</div>
-          <div className="text-[11px] text-slate-500 dark:text-slate-400 mt-1">de {flashcards.length} no total</div>
+          <span className="block text-xs font-medium text-muted">Cards para hoje</span>
+          <span className="stat-value mt-2 block">{dueCards}</span>
+          <span className="mt-1.5 block text-xs text-muted">de {flashcards.length} no total</span>
         </button>
         <button
           type="button"
           onClick={() => onNavigate('qbank')}
-          className="text-left rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 hover:border-teal-400 dark:hover:border-teal-600 transition-colors cursor-pointer"
+          className="cursor-pointer bg-surface p-5 text-left transition-colors hover:bg-subtle"
         >
-          <div className="text-xs font-medium text-slate-500 dark:text-slate-400">Aproveitamento QBank</div>
-          <div className="text-2xl font-bold mt-1 text-blue-600 dark:text-blue-400">{accuracy}%</div>
-          <div className="text-[11px] text-slate-500 dark:text-slate-400 mt-1">
+          <span className="block text-xs font-medium text-muted">Aproveitamento QBank</span>
+          <span className="stat-value mt-2 block">{accuracy}%</span>
+          <span className="mt-1.5 block text-xs text-muted">
             {answeredCount} de {questions.length} questões · {wrongCount} para revisar
-          </div>
+          </span>
         </button>
         <button
           type="button"
           onClick={() => onNavigate('planner')}
-          className="text-left rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 hover:border-teal-400 dark:hover:border-teal-600 transition-colors cursor-pointer"
+          className="cursor-pointer bg-surface p-5 text-left transition-colors hover:bg-subtle"
         >
-          <div className="text-xs font-medium text-slate-500 dark:text-slate-400">Foco hoje</div>
-          <div className="text-2xl font-bold mt-1 text-amber-600 dark:text-amber-400 flex items-center gap-1.5">
-            <Clock className="w-5 h-5" />
-            {focusMinutesToday} min
-          </div>
-          <div className="text-[11px] text-slate-500 dark:text-slate-400 mt-1">Pomodoro registrado</div>
+          <span className="block text-xs font-medium text-muted">Foco hoje</span>
+          <span className="stat-value mt-2 flex items-baseline gap-1.5">
+            {focusMinutesToday}
+            <span className="font-sans text-sm font-medium tracking-normal text-muted">min</span>
+            <Clock className="h-4 w-4 self-center text-muted" aria-hidden="true" />
+          </span>
+          <span className="mt-1.5 block text-xs text-muted">Pomodoro registrado</span>
         </button>
         <button
           type="button"
           onClick={() => onNavigate('notas')}
-          className="text-left rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 hover:border-teal-400 dark:hover:border-teal-600 transition-colors cursor-pointer"
+          className="cursor-pointer bg-surface p-5 text-left transition-colors hover:bg-subtle"
         >
-          <div className="text-xs font-medium text-slate-500 dark:text-slate-400">Notas Cornell</div>
-          <div className="text-2xl font-bold mt-1 text-purple-600 dark:text-purple-400">{notes.length}</div>
-          <div className="text-[11px] text-slate-500 dark:text-slate-400 mt-1">
+          <span className="block text-xs font-medium text-muted">Notas Cornell</span>
+          <span className="stat-value mt-2 block">{notes.length}</span>
+          <span className="mt-1.5 block text-xs text-muted">
             {cloudSyncEnabled ? 'Sincronizadas na conta' : 'Salvas localmente'}
-          </div>
+          </span>
         </button>
-      </div>
+      </section>
 
       {/* Progress by subject */}
-      <section className="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5">
-        <div className="flex flex-wrap items-baseline justify-between gap-2 mb-1">
-          <h3 className="font-semibold text-slate-900 dark:text-white">Progresso por disciplina</h3>
-          <div className="flex flex-wrap items-center gap-2">
-            <span className="text-xs text-slate-500 dark:text-slate-400">
-              Aproveitamento pelo último attempt de cada questão
-            </span>
-            <SubjectManager {...subjectManagementProps} subjects={subjects} />
+      <section className="card p-5 sm:p-6">
+        <div className="flex flex-wrap items-start justify-between gap-3">
+          <div>
+            <h2 className="subsection-title">Progresso por disciplina</h2>
+            <p className="mt-1 max-w-xl text-sm text-muted">
+              Questões respondidas, desempenho pela resposta mais recente e flashcards pendentes
+              para escolher seu próximo foco.
+            </p>
           </div>
+          <SubjectManager {...subjectManagementProps} subjects={subjects} />
         </div>
-        <p className="text-xs text-slate-500 dark:text-slate-400 mb-3">
-          Veja cobertura do banco, acertos e flashcards pendentes para decidir onde focar.
-        </p>
-        <ul className="divide-y divide-slate-100 dark:divide-slate-800">
+        <ul className="mt-4 divide-y divide-line border-t border-line">
           {subjectProgress.map((row) => {
             const subject = getSubject(row.subject, subjects);
             const pct =
-              row.totalQuestions > 0 ? Math.round((row.answeredQuestions / row.totalQuestions) * 100) : 0;
+              row.totalQuestions > 0
+                ? Math.round((row.answeredQuestions / row.totalQuestions) * 100)
+                : 0;
             return (
-              <li key={row.subject} className="py-3 flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4">
-                <div className="sm:w-32 shrink-0 flex items-center gap-2">
+              <li
+                key={row.subject}
+                className="flex flex-col gap-3 py-4 sm:flex-row sm:items-center sm:gap-5"
+              >
+                <div className="flex shrink-0 items-center gap-2 sm:w-36">
                   <span
-                    className="w-2.5 h-2.5 rounded-full shrink-0"
+                    className="h-1.5 w-1.5 shrink-0 rounded-full"
                     style={{ backgroundColor: subject.accentHex }}
                     aria-hidden="true"
                   />
-                  <span className="text-sm font-semibold text-slate-900 dark:text-white">
-                    {subject.name}
-                  </span>
+                  <span className="text-sm font-medium text-ink">{subject.name}</span>
                 </div>
-                <div className="flex-1 min-w-0">
+                <div className="min-w-0 flex-1">
                   {row.totalQuestions > 0 ? (
                     <>
-                      <div className="flex items-center justify-between gap-2 text-xs text-slate-600 dark:text-slate-300">
-                        <span>
+                      <div className="flex items-center justify-between gap-2 text-xs">
+                        <span className="text-muted">
                           {row.answeredQuestions}/{row.totalQuestions} questões respondidas
                         </span>
-                        <span className="font-medium">
+                        <span className="font-medium text-ink tabular-nums">
                           {row.accuracy !== null ? `${row.accuracy}% de acerto` : 'Sem respostas'}
                         </span>
                       </div>
                       <div
-                        className="mt-1.5 h-1.5 w-full bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden"
+                        className="mt-2 h-1 w-full overflow-hidden rounded-full bg-subtle"
                         role="progressbar"
                         aria-label={`Questões respondidas de ${subject.name}`}
                         aria-valuemin={0}
@@ -339,29 +330,27 @@ export function Dashboard({
                         aria-valuenow={row.answeredQuestions}
                       >
                         <div
-                          className="h-full bg-teal-600 dark:bg-teal-500 rounded-full"
+                          className="h-full rounded-full bg-accent"
                           style={{ width: `${pct}%` }}
                         />
                       </div>
                     </>
                   ) : (
-                    <span className="text-xs text-slate-500 dark:text-slate-400">
-                      Sem questões no banco
-                    </span>
+                    <span className="text-xs text-muted">Sem questões no banco</span>
                   )}
                   {row.totalCards > 0 && (
-                    <div className="text-xs text-slate-500 dark:text-slate-400 mt-1">
+                    <div className="mt-1.5 text-xs text-muted">
                       Flashcards: {row.dueCards > 0 ? `${row.dueCards} para hoje` : 'em dia'} ·{' '}
                       {row.totalCards} no total
                     </div>
                   )}
                 </div>
-                <div className="flex flex-wrap items-center gap-2 shrink-0">
+                <div className="flex shrink-0 flex-wrap items-center gap-2">
                   {row.totalQuestions > 0 && (
                     <button
                       type="button"
                       onClick={() => onPracticeSubject(row.subject)}
-                      className="px-2.5 py-1.5 rounded-lg text-xs font-medium border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:border-teal-400 hover:text-teal-700 dark:hover:text-teal-300 cursor-pointer"
+                      className="btn-secondary min-h-8 px-2.5 py-1 text-xs"
                     >
                       Questões
                     </button>
@@ -370,7 +359,7 @@ export function Dashboard({
                     <button
                       type="button"
                       onClick={() => onReviewSubject(row.subject)}
-                      className="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-teal-700 hover:bg-teal-800 text-white cursor-pointer"
+                      className="btn-primary min-h-8 px-2.5 py-1 text-xs"
                     >
                       Revisar {row.dueCards} {row.dueCards === 1 ? 'card' : 'cards'}
                     </button>
@@ -383,75 +372,80 @@ export function Dashboard({
       </section>
 
       {/* Upcoming exams */}
-      {upcomingExams.length === 0 && (
-        <div className="rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 flex items-center justify-between gap-3 text-xs text-slate-500 dark:text-slate-400">
-          <span>Nenhuma prova futura cadastrada.</span>
+      {upcomingExams.length === 0 ? (
+        <section className="card flex flex-wrap items-center justify-between gap-3 px-5 py-4">
+          <span className="text-sm text-muted">Nenhuma prova futura cadastrada.</span>
           <button
             type="button"
             onClick={() => onNavigate('planner')}
-            className="font-medium text-teal-600 dark:text-teal-400 hover:underline cursor-pointer"
+            className="cursor-pointer text-sm font-medium text-accent hover:underline"
           >
             Cadastrar no Planner →
           </button>
-        </div>
-      )}
-      {upcomingExams.length > 0 && (
-        <div className="rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5">
-          <div className="flex items-center justify-between mb-3">
-            <h3 className="font-semibold text-slate-900 dark:text-white flex items-center gap-2">
-              <AlertCircle className="w-4 h-4 text-teal-600" />
-              Próximas provas
-            </h3>
+        </section>
+      ) : (
+        <section className="card p-5 sm:p-6">
+          <div className="mb-4 flex items-center justify-between gap-3">
+            <h2 className="subsection-title">Próximas provas</h2>
             <button
               type="button"
               onClick={() => onNavigate('planner')}
-              className="text-xs font-medium text-teal-600 dark:text-teal-400 hover:underline cursor-pointer"
+              className="cursor-pointer text-sm font-medium text-accent hover:underline"
             >
-              Ver planner →
+              Abrir planner →
             </button>
           </div>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+          <div className="grid grid-cols-1 gap-px overflow-hidden rounded-md border border-line bg-line md:grid-cols-3">
             {upcomingExams.map((exam) => {
               const s = getSubject(exam.subject, subjects);
               const d = daysUntil(exam.examDate);
               const done = exam.topics.filter((t) => t.done).length;
-              const pct = exam.topics.length ? Math.round((done / exam.topics.length) * 100) : 0;
+              const pct = exam.topics.length
+                ? Math.round((done / exam.topics.length) * 100)
+                : 0;
               return (
-                <div
-                  key={exam.id}
-                  className="p-3.5 rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950/50"
-                >
-                  <div className="flex items-center justify-between gap-2 mb-1.5">
-                    <span className={`text-[10px] px-2 py-0.5 rounded-full font-semibold ${s.color}`}>
+                <div key={exam.id} className="bg-surface p-4">
+                  <div className="mb-2 flex items-center justify-between gap-2">
+                    <span className="inline-flex items-center gap-1.5 text-xs font-medium text-muted">
+                      <span
+                        className="h-1.5 w-1.5 shrink-0 rounded-full"
+                        style={{ backgroundColor: s.accentHex }}
+                        aria-hidden="true"
+                      />
                       {s.name}
                     </span>
-                    <span className="text-xs font-semibold text-slate-600 dark:text-slate-300">
-                      {d > 0 ? `em ${d}d` : d === 0 ? 'Hoje!' : 'Passou'}
+                    <span
+                      className={`text-xs font-semibold tabular-nums ${
+                        d <= 3 ? 'text-accent' : 'text-muted'
+                      }`}
+                    >
+                      {d > 0 ? `em ${d}d` : d === 0 ? 'Hoje' : 'Passou'}
                     </span>
                   </div>
-                  <div className="text-sm font-semibold text-slate-900 dark:text-white line-clamp-1">
-                    {exam.title}
-                  </div>
-                  <div className="mt-2 h-1.5 w-full bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden">
+                  <div className="line-clamp-1 text-sm font-medium text-ink">{exam.title}</div>
+                  <div className="mt-3 h-1 w-full overflow-hidden rounded-full bg-subtle">
                     <div
-                      className="h-full bg-teal-500 rounded-full transition-all"
+                      className="h-full rounded-full bg-accent transition-all"
                       style={{ width: `${pct}%` }}
                     />
                   </div>
-                  <div className="text-[11px] text-slate-500 dark:text-slate-400 mt-1">
+                  <div className="mt-1.5 text-xs text-muted">
                     {done}/{exam.topics.length} tópicos concluídos ({pct}%)
                   </div>
                 </div>
               );
             })}
           </div>
-        </div>
+        </section>
       )}
 
-      {/* All modules grid */}
-      <div>
-        <h3 className="font-semibold text-slate-900 dark:text-white mb-3">Módulos</h3>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-3">
+      {/* Module index */}
+      <section className="card p-5 sm:p-6">
+        <div className="mb-3 flex items-baseline justify-between gap-3">
+          <h2 className="subsection-title">Índice de módulos</h2>
+          <span className="text-xs text-muted">Atalho para todas as seções</span>
+        </div>
+        <div className="grid grid-cols-1 gap-x-6 gap-y-0.5 sm:grid-cols-2 lg:grid-cols-3">
           {shortcuts.map((item) => {
             const Icon = item.icon;
             return (
@@ -459,20 +453,18 @@ export function Dashboard({
                 type="button"
                 key={item.id}
                 onClick={() => onNavigate(item.id)}
-                className="text-left p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-teal-400 dark:hover:border-teal-600 hover:shadow-sm transition-all group cursor-pointer"
+                className="group -mx-2 flex cursor-pointer items-start gap-3 rounded-md px-2 py-2.5 text-left transition-colors hover:bg-subtle"
               >
-                <div className={`w-9 h-9 rounded-lg flex items-center justify-center mb-3 ${item.color}`}>
-                  <Icon className="w-5 h-5" />
-                </div>
-                <div className="font-semibold text-sm text-slate-900 dark:text-white group-hover:text-teal-600 dark:group-hover:text-teal-400">
-                  {item.title}
-                </div>
-                <div className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">{item.desc}</div>
+                <Icon className="mt-0.5 h-4 w-4 shrink-0 text-muted transition-colors group-hover:text-accent" />
+                <span className="min-w-0">
+                  <span className="block text-sm font-medium text-ink">{item.title}</span>
+                  <span className="block text-xs text-muted">{item.desc}</span>
+                </span>
               </button>
             );
           })}
         </div>
-      </div>
+      </section>
     </div>
   );
 }

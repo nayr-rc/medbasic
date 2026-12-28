@@ -207,51 +207,52 @@ export function Radiology() {
   const quizTarget = item.structures.find((s) => s.id === quizTargetId) ?? null;
 
   return (
-    <div className="space-y-5">
+    <div>
       <ModuleHeader
+        eyebrow="Visualização & fórmulas"
         title="Laboratório de Radioanatomia"
         description="Reconheça marcos anatômicos em esquemas de radiografia e tomografia. Imagens ilustrativas, sem finalidade diagnóstica."
         actions={
-          <div className="flex gap-2">
+          <>
             <button
               type="button"
               onClick={() => setShowLabels((v) => !v)}
-              className="inline-flex items-center gap-2 rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm font-medium text-slate-700 shadow-sm transition hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800 cursor-pointer"
+              className="btn-secondary"
             >
-              {showLabels ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+              {showLabels ? (
+                <EyeOff className="h-4 w-4" aria-hidden="true" />
+              ) : (
+                <Eye className="h-4 w-4" aria-hidden="true" />
+              )}
               {showLabels ? 'Ocultar legendas' : 'Mostrar legendas'}
             </button>
-            <button
-              type="button"
-              onClick={startQuiz}
-              className="inline-flex items-center gap-2 rounded-xl bg-teal-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-teal-700 cursor-pointer"
-            >
-              <Activity className="h-4 w-4" />
+            <button type="button" onClick={startQuiz} className="btn-primary">
+              <Activity className="h-4 w-4" aria-hidden="true" />
               Praticar
             </button>
-          </div>
+          </>
         }
       />
 
-      <div className="grid grid-cols-1 items-start gap-5 xl:grid-cols-12">
-        <section className="overflow-hidden rounded-3xl border border-slate-800 bg-slate-950 text-white shadow-xl xl:col-span-7">
-          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 px-5 py-4">
+      <div className="grid grid-cols-1 items-start gap-6 xl:grid-cols-12">
+        <section className="overflow-hidden rounded-lg border border-line bg-[#080f18] text-white xl:col-span-7">
+          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 px-5 py-3.5">
             <div className="flex items-center gap-3">
-              <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-sky-400/10 text-sky-300">
-                <ScanLine className="h-5 w-5" />
-              </div>
+              <span className="flex h-9 w-9 items-center justify-center rounded-md border border-white/10 text-slate-300">
+                <ScanLine className="h-4 w-4" aria-hidden="true" />
+              </span>
               <div>
                 <div className="text-sm font-semibold">Visualizador didático</div>
                 <div className="text-xs text-slate-400">Orientação e marcos anatômicos</div>
               </div>
             </div>
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-amber-300/20 bg-amber-300/10 px-3 py-1.5 text-[10px] font-semibold uppercase tracking-wider text-amber-200">
-              <Info className="h-3.5 w-3.5" />
+            <span className="inline-flex items-center gap-1.5 rounded-md border border-white/15 px-2.5 py-1 text-[10px] font-semibold tracking-wider text-slate-300 uppercase">
+              <Info className="h-3.5 w-3.5" aria-hidden="true" />
               Esquema sintético
             </span>
           </div>
 
-          <div className="flex gap-2 overflow-x-auto border-b border-white/10 px-5 py-3">
+          <div className="flex gap-1.5 overflow-x-auto border-b border-white/10 px-5 py-3">
             {RADIOLOGY_ITEMS.map((r) => (
               <button
                 type="button"
@@ -263,10 +264,10 @@ export function Radiology() {
                   setShowLabels(true);
                 }}
                 aria-pressed={selectedId === r.id}
-                className={`rounded-xl border px-3.5 py-2 text-xs font-semibold whitespace-nowrap transition cursor-pointer ${
+                className={`min-h-8 cursor-pointer rounded-md border px-3 py-1.5 text-xs font-medium whitespace-nowrap transition-colors ${
                   selectedId === r.id
-                    ? 'border-teal-400/50 bg-teal-500/15 text-teal-200'
-                    : 'border-white/10 bg-white/5 text-slate-400 hover:bg-white/10 hover:text-white'
+                    ? 'border-teal-400/50 bg-teal-500/15 text-teal-100'
+                    : 'border-white/10 text-slate-400 hover:bg-white/10 hover:text-white'
                 }`}
               >
                 {r.modality}
@@ -282,91 +283,103 @@ export function Radiology() {
             />
           </div>
           <div className="flex flex-wrap items-center justify-between gap-2 border-t border-white/10 px-5 py-3 text-[11px] text-slate-400">
-            <span>{item.region} · {item.modality}</span>
-            <span className="font-medium uppercase tracking-[0.16em] text-slate-500">Não representa imagem clínica real</span>
+            <span>
+              {item.region} · {item.modality}
+            </span>
+            <span className="font-medium tracking-[0.12em] text-slate-500 uppercase">
+              Não representa imagem clínica real
+            </span>
           </div>
         </section>
 
-        <div className="space-y-4 xl:col-span-5">
-          <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900">
-            <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-teal-600 dark:text-teal-400">
-              <span className="h-2 w-2 rounded-full bg-teal-500" />
+        <div className="space-y-5 xl:col-span-5">
+          <section className="card p-5">
+            <div className="eyebrow flex items-center gap-2">
+              <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-accent" />
               {item.modality}
             </div>
-            <h3 className="mt-1 text-lg font-bold text-slate-900 dark:text-white">{item.title}</h3>
-            <p className="text-sm text-slate-600 dark:text-slate-400 mt-2 leading-relaxed">
-              {item.teachingPoint}
-            </p>
-          </div>
+            <h2 className="mt-1 font-serif text-xl font-semibold text-ink">{item.title}</h2>
+            <p className="mt-2 text-sm leading-relaxed text-muted">{item.teachingPoint}</p>
+          </section>
 
           {quizMode && quizTarget ? (
-            <div className="rounded-2xl bg-indigo-50 dark:bg-indigo-950/30 border border-indigo-200 dark:border-indigo-900 p-5">
-              <div className="text-sm font-bold text-indigo-900 dark:text-indigo-200">
-                Onde está: <span className="underline">{quizTarget.label}</span>?
-              </div>
-              <p className="text-xs text-indigo-700 dark:text-indigo-300 mt-1 mb-3">
-                Dica: {quizTarget.hint}
-              </p>
-              <div className="space-y-2">
-                {item.structures.map((s) => (
-                  <button
-                    type="button"
-                    key={s.id}
-                    disabled={quizResult !== null}
-                    onClick={() => submitQuiz(s.id)}
-                    className={`w-full text-left px-3 py-2 rounded-lg text-sm border cursor-pointer disabled:cursor-default ${
-                      quizResult && s.id === quizTargetId
-                        ? 'bg-emerald-100 dark:bg-emerald-950/50 border-emerald-500 text-emerald-900 dark:text-emerald-200'
-                        : quizResult && quizAnswer === s.id && s.id !== quizTargetId
-                        ? 'bg-rose-100 dark:bg-rose-950/50 border-rose-500 text-rose-900 dark:text-rose-200'
-                        : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-700 hover:border-indigo-400'
-                    }`}
-                  >
-                    <span className="flex items-center justify-between">
-                      {s.label}
-                      {quizResult && s.id === quizTargetId && <CheckCircle2 className="w-4 h-4 text-emerald-600" />}
-                      {quizResult && quizAnswer === s.id && s.id !== quizTargetId && <XCircle className="w-4 h-4 text-rose-600" />}
-                    </span>
-                  </button>
-                ))}
+            <section className="card p-5">
+              <div className="eyebrow">Prática · identificar estrutura</div>
+              <h2 className="mt-1 font-serif text-lg font-semibold text-ink">
+                Onde está: <span className="underline decoration-accent/60 underline-offset-4">{quizTarget.label}</span>?
+              </h2>
+              <p className="mt-1.5 text-xs leading-relaxed text-muted">Dica: {quizTarget.hint}</p>
+              <div className="mt-4 space-y-2">
+                {item.structures.map((s) => {
+                  const state =
+                    quizResult && s.id === quizTargetId
+                      ? 'correct'
+                      : quizResult && quizAnswer === s.id
+                        ? 'wrong'
+                        : 'idle';
+                  return (
+                    <button
+                      type="button"
+                      key={s.id}
+                      disabled={quizResult !== null}
+                      onClick={() => submitQuiz(s.id)}
+                      className={`flex min-h-10 w-full cursor-pointer items-center justify-between gap-2 rounded-md border px-3 py-2 text-left text-sm transition-colors disabled:cursor-default ${
+                        state === 'correct'
+                          ? 'border-ok/50 bg-ok-soft font-medium text-ok'
+                          : state === 'wrong'
+                            ? 'border-danger/50 bg-danger-soft font-medium text-danger'
+                            : 'border-line bg-surface text-ink hover:border-line-strong hover:bg-subtle'
+                      }`}
+                    >
+                      <span>{s.label}</span>
+                      {quizResult && s.id === quizTargetId && (
+                        <CheckCircle2 className="h-4 w-4 shrink-0 text-ok" aria-hidden="true" />
+                      )}
+                      {quizResult && quizAnswer === s.id && s.id !== quizTargetId && (
+                        <XCircle className="h-4 w-4 shrink-0 text-danger" aria-hidden="true" />
+                      )}
+                    </button>
+                  );
+                })}
               </div>
               {quizResult && (
-                <button
-                  type="button"
-                  onClick={startQuiz}
-                  className="mt-4 w-full py-2 rounded-lg bg-indigo-600 text-white text-sm font-semibold cursor-pointer"
-                >
+                <button type="button" onClick={startQuiz} className="btn-primary mt-4 w-full">
                   Próxima pergunta
                 </button>
               )}
-            </div>
+            </section>
           ) : (
-            <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm dark:border-slate-800 dark:bg-slate-900">
-              <div className="border-b border-slate-100 px-5 py-4 dark:border-slate-800">
-                <div className="text-xs font-semibold uppercase tracking-wider text-slate-500">Guia de leitura</div>
-                <div className="mt-1 text-sm font-semibold text-slate-900 dark:text-white">Marcos anatômicos</div>
+            <section className="card overflow-hidden">
+              <div className="border-b border-line px-5 py-3.5">
+                <div className="eyebrow">Guia de leitura</div>
+                <h2 className="mt-0.5 text-sm font-semibold text-ink">Marcos anatômicos</h2>
               </div>
-              <ul className="divide-y divide-slate-100 dark:divide-slate-800">
+              <ul className="divide-y divide-line">
                 {item.structures.map((s) => (
                   <li key={s.id} className="flex gap-3 px-5 py-3">
-                    <span className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-teal-500 shadow-[0_0_0_4px_rgba(20,184,166,0.12)]" />
+                    <span aria-hidden="true" className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" />
                     <div>
-                      <div className="text-sm font-semibold text-slate-900 dark:text-white">{s.label}</div>
-                      <div className="mt-0.5 text-xs leading-relaxed text-slate-500 dark:text-slate-400">{s.hint}</div>
+                      <div className="text-sm font-medium text-ink">{s.label}</div>
+                      <div className="mt-0.5 text-xs leading-relaxed text-muted">{s.hint}</div>
                     </div>
                   </li>
                 ))}
               </ul>
-            </div>
+            </section>
           )}
 
-          <div className="rounded-2xl border border-slate-200 bg-slate-50 p-4 text-xs leading-relaxed text-slate-600 dark:border-slate-800 dark:bg-slate-900/70 dark:text-slate-400">
-            <div className="mb-1 flex items-center gap-2 font-semibold text-slate-800 dark:text-slate-200">
-              <Info className="h-4 w-4 text-sky-600 dark:text-sky-400" />
+          <div className="rounded-lg border border-line bg-subtle/60 p-4 text-xs leading-relaxed text-muted">
+            <div className="mb-1 flex items-center gap-2 text-[13px] font-semibold text-ink">
+              <Info className="h-4 w-4 text-muted" aria-hidden="true" />
               Referência e segurança
             </div>
             Orientação didática sintetizada a partir do{' '}
-            <a className="font-medium text-teal-700 underline dark:text-teal-400" href="https://radiologyassistant.nl/chest/chest-x-ray/basic-interpretation" target="_blank" rel="noreferrer">
+            <a
+              className="font-medium text-accent underline underline-offset-2"
+              href="https://radiologyassistant.nl/chest/chest-x-ray/basic-interpretation"
+              target="_blank"
+              rel="noreferrer"
+            >
               Radiology Assistant: Chest X-Ray
             </a>
             . Este módulo não contém exames reais e não deve ser usado para diagnóstico.

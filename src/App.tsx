@@ -73,19 +73,19 @@ function getInitialTheme(): boolean {
 
 function ModuleLoading() {
   return (
-    <div role="status" className="mx-auto flex max-w-3xl flex-col gap-3 py-10">
+    <div role="status" className="flex flex-col gap-3 py-6">
       <span className="sr-only">Carregando módulo…</span>
       <div
         aria-hidden="true"
-        className="h-7 w-1/2 rounded-lg bg-slate-200/80 motion-safe:animate-pulse dark:bg-slate-800"
+        className="h-8 w-1/2 rounded-md bg-subtle motion-safe:animate-pulse"
       />
       <div
         aria-hidden="true"
-        className="h-4 w-3/4 rounded-lg bg-slate-200/60 motion-safe:animate-pulse dark:bg-slate-800/70"
+        className="h-4 w-3/4 rounded-md bg-subtle/70 motion-safe:animate-pulse"
       />
       <div
         aria-hidden="true"
-        className="h-40 w-full rounded-2xl bg-slate-200/50 motion-safe:animate-pulse dark:bg-slate-800/50"
+        className="mt-2 h-40 w-full rounded-lg bg-subtle/60 motion-safe:animate-pulse"
       />
     </div>
   );
@@ -101,11 +101,11 @@ function AppStatus({
   children?: ReactNode;
 }) {
   return (
-    <main className="flex min-h-screen items-center justify-center bg-slate-50 px-4 py-10 dark:bg-slate-950">
-      <section className="w-full max-w-lg rounded-2xl border border-slate-200 bg-white p-6 shadow-xl dark:border-slate-800 dark:bg-slate-900">
-        <h1 className="text-xl font-bold text-slate-900 dark:text-white">{title}</h1>
-        <p className="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-300">{detail}</p>
-        {children && <div className="mt-5 flex flex-wrap gap-3">{children}</div>}
+    <main className="flex min-h-screen items-center justify-center bg-paper px-4 py-10">
+      <section className="card w-full max-w-lg p-6 sm:p-8">
+        <h1 className="font-serif text-xl font-semibold text-ink">{title}</h1>
+        <p className="mt-2 text-sm leading-relaxed text-muted">{detail}</p>
+        {children && <div className="mt-5 flex flex-wrap gap-2.5">{children}</div>}
       </section>
     </main>
   );
@@ -152,7 +152,7 @@ function AuthenticatedWorkspace({ userId, email }: { userId: string; email: stri
             setStatus('loading');
             setAttempt((value) => value + 1);
           }}
-          className="min-h-10 cursor-pointer rounded-lg bg-teal-700 px-4 py-2 text-sm font-semibold text-white hover:bg-teal-800"
+          className="btn-primary"
         >
           Tentar novamente
         </button>
@@ -168,7 +168,7 @@ function AuthenticatedWorkspace({ userId, email }: { userId: string; email: stri
             link.click();
             window.setTimeout(() => URL.revokeObjectURL(url), 1000);
           }}
-          className="min-h-10 cursor-pointer rounded-lg border border-slate-300 px-4 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800"
+          className="btn-secondary"
         >
           Baixar cópia local
         </button>
@@ -185,7 +185,7 @@ function AuthenticatedWorkspace({ userId, email }: { userId: string; email: stri
               );
             }
           }}
-          className="min-h-10 cursor-pointer rounded-lg border border-slate-300 px-4 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800"
+          className="btn-secondary"
         >
           Sair da conta
         </button>
