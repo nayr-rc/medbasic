@@ -101,7 +101,7 @@ export function Dashboard({
     { id: 'flashcards', title: 'Flashcards (FSRS)', desc: 'Revisão espaçada diária', icon: Layers },
     { id: 'qbank', title: 'Banco de Questões', desc: 'Tutor e caderno de erros', icon: ListChecks },
     { id: 'anatomia', title: 'Anatomia 3D', desc: 'Explorador interativo de sistemas', icon: Box },
-    { id: 'radiologia', title: 'Radioanatomia', desc: 'RX e TC esquemáticos + quiz', icon: Scan },
+    { id: 'radiologia', title: 'Radioanatomia', desc: 'Tomografias reais, raio X e quiz', icon: Scan },
     { id: 'calculadoras', title: 'Calculadoras', desc: 'Fórmulas e referências rápidas', icon: Calculator },
     { id: 'simulacoes', title: 'Simulador PK/PD', desc: 'Curva concentração × tempo', icon: Activity },
     { id: 'notas', title: 'Notas Cornell', desc: 'Notas estruturadas e revisão ativa', icon: BookOpen },
