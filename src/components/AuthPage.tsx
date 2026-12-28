@@ -1,5 +1,6 @@
 import { useState, type FormEvent } from 'react';
 import { Stethoscope } from 'lucide-react';
+import { authErrorMessage } from '../lib/authErrors';
 import { supabase } from '../lib/supabase';
 
 type AuthView = 'login' | 'signup' | 'forgot' | 'recovery';
@@ -74,9 +75,7 @@ export function AuthPage({ recovery = false, initialView = 'login', onPasswordUp
         onPasswordUpdated?.();
       }
     } catch (submitError) {
-      setError(
-        submitError instanceof Error ? submitError.message : 'Não foi possível concluir a operação.'
-      );
+      setError(authErrorMessage(submitError));
     } finally {
       setBusy(false);
     }
