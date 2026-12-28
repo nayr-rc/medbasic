@@ -3,6 +3,7 @@ import { SEED_QUESTIONS } from '../seedQuestions';
 import { QUESTIONS_ANATOMIA } from './anatomia';
 import { QUESTIONS_BIOQUIMICA } from './bioquimica';
 import { QUESTIONS_EMBRIOLOGIA } from './embriologia';
+import { QUESTIONS_ENAMED } from './enamed';
 import { QUESTIONS_FARMACOLOGIA } from './farmacologia';
 import { QUESTIONS_FISIOLOGIA } from './fisiologia';
 import { QUESTIONS_HISTOLOGIA } from './histologia';
@@ -19,7 +20,8 @@ import { QUESTIONS_AULAS_BIOQ_LIPIDIOS_PROTEINAS_UFRB } from './aulasBioquimicaL
 
 /**
  * Built-in question bank: original didactic MCQs covering the 9 ciclo-básico
- * subjects, plus questions authored from the student's own class materials.
+ * subjects, questions authored from the student's own class materials and
+ * Enamed-style clinical vignettes.
  * User-created questions live alongside these in localStorage.
  */
 export const BUILT_IN_QUESTIONS: Question[] = [
@@ -40,6 +42,7 @@ export const BUILT_IN_QUESTIONS: Question[] = [
   ...QUESTIONS_AULAS_BIOQ_TAMPAO_MEMBRANA_UFRB,
   ...QUESTIONS_AULAS_BIOQ_CARBOIDRATOS_UFRB,
   ...QUESTIONS_AULAS_BIOQ_LIPIDIOS_PROTEINAS_UFRB,
+  ...QUESTIONS_ENAMED,
 ];
 
 /**

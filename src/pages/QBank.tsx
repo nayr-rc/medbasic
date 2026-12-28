@@ -31,7 +31,7 @@ interface QBankProps extends SubjectManagementProps {
 
 const INPUT_CLS = 'field';
 
-type OriginFilter = 'all' | 'aulas' | 'geral' | 'minhas';
+type OriginFilter = 'all' | 'enamed' | 'aulas' | 'geral' | 'minhas';
 type ViewMode = 'tutor' | 'erros' | 'metricas';
 
 function formatRate(value: number | null): string {
@@ -41,6 +41,7 @@ function formatRate(value: number | null): string {
 function originOf(q: Question): Exclude<OriginFilter, 'all'> {
   if (q.id.startsWith('q-user-')) return 'minhas';
   if (q.id.startsWith('q-aufrb-')) return 'aulas';
+  if (q.id.startsWith('q-enamed-')) return 'enamed';
   return 'geral';
 }
 
@@ -413,8 +414,9 @@ export function QBank({
           Origem e uso do banco
         </summary>
         <p className="px-3 pb-3">
-          O banco reúne questões didáticas originais do ciclo básico e questões montadas a partir dos
-          slides/resumos das suas aulas (filtro <strong>Minhas aulas · UFRB</strong>), todas com
+          O banco reúne questões didáticas originais do ciclo básico, questões montadas a partir dos
+          slides/resumos das suas aulas (filtro <strong>Minhas aulas · UFRB</strong>) e casos inéditos
+          sobre temas cobrados no Enamed (filtro <strong>Estilo Enamed</strong>), todas com
           gabarito comentado e fonte. Para o dia a dia, adicione questões das próprias listas,
           resumos e grupos de estudo pelo botão <strong>Nova questão</strong>, ou restaure seu JSON
           via <strong>Backup / Restaurar</strong> no menu lateral. Não distribuímos nem incentivamos
@@ -580,6 +582,7 @@ export function QBank({
             {(
               [
                 ['all', 'Todas'],
+                ['enamed', 'Estilo Enamed'],
                 ['aulas', 'Minhas aulas · UFRB'],
                 ['geral', 'Banco geral'],
                 ['minhas', 'Adicionadas por mim'],

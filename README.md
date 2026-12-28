@@ -59,12 +59,15 @@ O decodificador Draco está sob Apache 2.0 em `public/draco/`; a licença comple
 
 ## Banco de questões
 
-O QBank já abre com **445 questões** embutidas, todas com 5 alternativas, gabarito comentado e fonte:
+O QBank já abre com **496 questões** embutidas, com 4 ou 5 alternativas, gabarito comentado e fonte:
 
 | Origem (filtro no QBank) | Qtd. | Onde fica |
 |---|---:|---|
-| Banco geral do ciclo básico (9 disciplinas) | 220 | `src/data/seedQuestions.ts` + `src/data/questions/*.ts` (exceto `aulas*`) |
+| Banco geral do ciclo básico (9 disciplinas) | 220 | `src/data/seedQuestions.ts` + `src/data/questions/*.ts` (exceto `aulas*` e `enamed.ts`) |
+| **Estilo Enamed** (casos clínicos, 4 alternativas) | 51 | `src/data/questions/enamed.ts` |
 | **Minhas aulas · UFRB** (1º e 2º semestres) | 225 | `src/data/questions/aulas*.ts` |
+
+As questões **Estilo Enamed** são inéditas e cobram o mecanismo do ciclo básico por trás de temas que caíram em 2025 e 2026 (indicados em cada fonte). Não reproduzem itens do Inep nem preveem a próxima prova, e devem ser revisadas por alguém da área.
 
 As questões de **Minhas aulas** foram montadas a partir dos seus próprios arquivos:
 - **Farmacologia — Biointeração I (UFRB):** 30 questões de Farmacocinética, Farmacodinâmica e Introdução à Farmacologia.
@@ -74,9 +77,9 @@ As questões de **Minhas aulas** foram montadas a partir dos seus próprios arqu
 - **Bioquímica — Lipídios e Proteínas:** 35 questões originais dos Super Materiais de Lipídios/Proteínas (Introdução e Metabolismo/Catabolismo) e de `Lipídios.pdf` (classificação, ácidos graxos, lipoproteínas, beta-oxidação, aminoácidos, estrutura de proteínas, hemoglobina, colágeno).
 - **Sistema Tampão e Transporte pela Membrana:** 20 questões originais (12 de Sistema Tampão + 8 de Transporte através da membrana celular).
 
-Distribuição atual por disciplina: Bioquímica 120 · Embriologia 93 · Farmacologia 55 · Fisiologia 42 · Histologia 37 · Anatomia 26 · Patologia 25 · Microbiologia 24 · Imunologia 23.
+Distribuição atual por disciplina: Bioquímica 125 · Embriologia 98 · Farmacologia 62 · Fisiologia 48 · Histologia 42 · Anatomia 33 · Patologia 30 · Microbiologia 29 · Imunologia 29.
 
-**Para ampliar no futuro:** cada questão é um objeto `Question` (`id`, `subject`, `difficulty`, `stem`, `options[5]`, `correctIndex`, `explanation`, `source`). Basta adicionar um arquivo em `src/data/questions/` e importá-lo em `src/data/questions/index.ts` — o app mescla automaticamente apenas os IDs novos no `localStorage` de quem já usa, sem sobrescrever questões próprias. Para o filtro “Minhas aulas”, use IDs com prefixo `q-aufrb-`.
+**Para ampliar no futuro:** cada questão é um objeto `Question` (`id`, `subject`, `difficulty`, `stem`, `options[5]`, `correctIndex`, `explanation`, `source`). Basta adicionar um arquivo em `src/data/questions/` e importá-lo em `src/data/questions/index.ts` — o app mescla automaticamente apenas os IDs novos no `localStorage` de quem já usa, sem sobrescrever questões próprias. Para o filtro “Minhas aulas”, use IDs com prefixo `q-aufrb-`; para “Estilo Enamed”, `q-enamed-`.
 
 ### Métricas e revisão de erros
 
@@ -86,7 +89,7 @@ Distribuição atual por disciplina: Bioquímica 120 · Embriologia 93 · Farmac
 
 ## Como conseguir / adicionar questões
 
-- Use o filtro **Origem** no topo do QBank (`Todas`, `Minhas aulas · UFRB`, `Banco geral`, `Adicionadas por mim`) e o filtro por disciplina.
+- Use o filtro **Origem** no topo do QBank (`Todas`, `Estilo Enamed`, `Minhas aulas · UFRB`, `Banco geral`, `Adicionadas por mim`) e o filtro por disciplina.
 - Para o dia a dia, adicione questões das suas listas, professor e grupos de estudo pelo botão **Nova questão** (disciplina, dificuldade, enunciado, 4–5 alternativas, gabarito, comentário e fonte). Questões adicionadas por você podem ser excluídas no próprio card.
 - Você também pode restaurar seu JSON via **Backup / Restaurar** no menu lateral (somente chaves conhecidas e formatos válidos são aceitos; backup inválido é recusado sem apagar seus dados).
 - Este projeto **não distribui nem incentiva copiar bancos comerciais protegidos** (UWorld/AMBOSS/etc.). Use fontes que você tem direito de estudar e sempre confira o gabarito com o material oficial.
@@ -94,7 +97,7 @@ Distribuição atual por disciplina: Bioquímica 120 · Embriologia 93 · Farmac
 
 ## Primeiro uso e dados de exemplo
 
-- O app abre **limpo**: `flashcards`, `notes`, `exams`, `pomodoro_logs`, `attempts`, `note_folders` e `agenda_items` começam vazios. O QBank já vem com as 445 questões embutidas.
+- O app abre **limpo**: `flashcards`, `notes`, `exams`, `pomodoro_logs`, `attempts`, `note_folders` e `agenda_items` começam vazios. O QBank já vem com as 496 questões embutidas.
 - Na Visão Geral, o botão **Carregar dados de exemplo** adiciona um conjunto pequeno de flashcards, notas, provas e sessões de exemplo (sem sobrescrever itens seus). Enquanto houver exemplos, aparece um banner com **Remover dados de exemplo**, que pede confirmação e exclui somente os itens de exemplo.
 - Os dados ficam no `localStorage` com o prefixo `medbasic_hub_v1_` (separados por usuário quando há conta). O tema claro/escuro é persistido e aplicado antes da primeira pintura, sem "flash" de tema.
 - A IA continua apenas como placeholder "Em breve" em `src/lib/ai.ts`, sem chamadas externas nem chaves.
