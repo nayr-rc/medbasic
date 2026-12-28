@@ -1,0 +1,65 @@
+name: Deploy to Cloudflare Pages
+
+# Publica em https://<projeto>.pages.dev a cada push na main.
+# Requer o secret CLOUDFLARE_API_TOKEN (permissao "Cloudflare Pages: Edit").
+# Sem o secret, o deploy e ignorado e o GitHub Pages continua funcionando.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cloudflare-pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      PROJECT_NAME: ${{ vars.CLOUDFLARE_PAGES_PROJECT || 'medbasic' }}
+      # Valores publicos por design (vao no bundle); o acesso aos dados e protegido por RLS.
+      VITE_SUPABASE_URL: ${{ vars.VITE_SUPABASE_URL || 'https://wmissldjunkkmmlqoupl.supabase.co' }}
+      VITE_SUPABASE_ANON_KEY: ${{ vars.VITE_SUPABASE_ANON_KEY || 'sb_publishable_IQuf3o_z7YMD7_J3yQ0oMg_FKkES4Ju' }}
+    steps:
+      - name: Check token
+        id: token
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: |
+          if [ -n "$CLOUDFLARE_API_TOKEN" ]; then
+            echo "present=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "::notice::CLOUDFLARE_API_TOKEN ausente; deploy na Cloudflare ignorado."
+          fi
+
+      - name: Checkout
+        if: steps.token.outputs.present == 'true'
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        if: steps.token.outputs.present == 'true'
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install, check and build
+        if: steps.token.outputs.present == 'true'
+        run: |
+          npm ci
+          npm run lint
+          npm test
+          # Na Cloudflare o site fica na raiz do dominio, e nao em /medbasic/.
+          npm run build -- --base=/
+
+      - name: Deploy
+        if: steps.token.outputs.present == 'true'
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: |
+          # Falha quando o projeto ja existe; nesse caso, segue para o deploy.
+          npx --yes wrangler@4 pages project create "$PROJECT_NAME" --production-branch=main || true
+          npx --yes wrangler@4 pages deploy dist --project-name="$PROJECT_NAME" --branch=main
