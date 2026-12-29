@@ -508,14 +508,14 @@ export function Landing() {
             >
               CC BY 4.0
             </a>
-            . Modelo 3D:{' '}
+            . Modelo anatômico 3D:{' '}
             <a
               className="underline underline-offset-2 hover:text-white focus-visible:outline-white"
-              href="https://molforge.github.io/human-body/"
+              href="https://github.com/MervinR07/open-anatomy-3d"
             >
-              MolForge
+              Open Anatomy 3D
             </a>
-            , CC BY 4.0.
+            , baseado em BodyParts3D © DBCLS, CC BY 4.0.
           </p>
           </div>
         </footer>

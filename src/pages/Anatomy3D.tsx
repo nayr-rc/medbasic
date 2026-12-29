@@ -1,6 +1,10 @@
 import { useState, useMemo, type KeyboardEvent } from 'react';
 import { Activity, BookOpen, Eye, EyeOff, Layers3, RotateCw, Search, Sparkles } from 'lucide-react';
-import { ANATOMY_MODEL_GROUP_BY_KEY } from '../data/anatomyModelGroups';
+import {
+  ANATOMY_MODEL_LAYERS,
+  ANATOMY_MODEL_STRUCTURES,
+  type AnatomyModelLayerKey,
+} from '../data/anatomyModelGroups';
 import { ANATOMY_STRUCTURES } from '../data/anatomyStructures';
 import { AnatomyGLBViewer } from '../components/AnatomyGLBViewer';
 import { ModuleHeader } from '../components/ModuleHeader';
@@ -177,72 +181,142 @@ function SimplifiedBodyModel({ visibleParts, activeId, onSelect }: ModelProps) {
   );
 }
 
+const CATEGORY_LABELS: Record<string, string> = {
+  Cardiovascular: 'Cardiovascular',
+  Respiratory: 'Respiratório',
+  Digestive: 'Digestório',
+  'Renal / Urinary': 'Urinário',
+  Neurological: 'Nervoso',
+  Musculoskeletal: 'Musculoesquelético',
+  Endocrine: 'Endócrino',
+  'Immune / Lymphatic': 'Imune / Linfático',
+  'Eye / Sensory': 'Órgãos dos sentidos',
+  Reproductive: 'Reprodutor',
+  'Oral / ENT': 'Oral / ORL',
+};
+
+const MODEL_LAYER_LABEL_BY_KEY = new Map(
+  ANATOMY_MODEL_LAYERS.map(({ key, label }) => [key, label])
+);
+
+const MODEL_STRUCTURES = ANATOMY_MODEL_STRUCTURES.map((entry) => {
+  const details = ANATOMY_STRUCTURES.find((structure) => structure.meshKey === entry.key);
+  const system = details?.system ?? CATEGORY_LABELS[entry.category] ?? entry.category;
+  const region = details?.region ?? MODEL_LAYER_LABEL_BY_KEY.get(entry.system) ?? '';
+  return {
+    id: details?.id ?? entry.key,
+    meshKey: entry.key,
+    name: details?.name ?? entry.label,
+    catalogLabel: entry.label,
+    latinName: details?.latinName ?? '',
+    system,
+    layer: entry.system,
+    region,
+    description: details?.description ?? '',
+    clinicalPearl: details?.clinicalPearl ?? '',
+    color: details?.color ?? entry.color,
+    searchText: `${details?.name ?? entry.label} ${entry.label} ${entry.key} ${
+      details?.latinName ?? ''
+    } ${system} ${region} ${entry.category}`.toLowerCase(),
+  };
+}).sort((left, right) => left.name.localeCompare(right.name, 'pt-BR'));
+
+const MODEL_STRUCTURE_BY_KEY = new Map(
+  MODEL_STRUCTURES.map((structure) => [structure.meshKey, structure])
+);
+
 export function Anatomy3D() {
   const [query, setQuery] = useState('');
   const [selectedSystem, setSelectedSystem] = useState('');
-  const [activeId, setActiveId] = useState<string | null>(ANATOMY_STRUCTURES[0]?.meshKey ?? null);
-  const [visibleSystems, setVisibleSystems] = useState<Set<string>>(
-    new Set(ANATOMY_STRUCTURES.map((s) => s.meshKey))
+  const [activeId, setActiveId] = useState<string | null>('heart');
+  const [visibleLayers, setVisibleLayers] = useState<Set<AnatomyModelLayerKey>>(
+    new Set(['organs', 'skeleton'])
   );
+  const [visibleStructures, setVisibleStructures] = useState<Set<string>>(
+    new Set(ANATOMY_MODEL_STRUCTURES.map((structure) => structure.key))
+  );
+  const [isolatedStructureId, setIsolatedStructureId] = useState<string | null>(null);
   const [quizMode, setQuizMode] = useState(false);
   const [quizReveal, setQuizReveal] = useState(false);
   const [quizDeck, setQuizDeck] = useState<string[]>([]);
 
   const filtered = useMemo(() => {
     const q = query.toLowerCase().trim();
-    return ANATOMY_STRUCTURES.filter((s) => {
-      const matchesQuery =
-        !q ||
-        s.name.toLowerCase().includes(q) ||
-        s.latinName.toLowerCase().includes(q) ||
-        s.system.toLowerCase().includes(q) ||
-        s.region.toLowerCase().includes(q);
+    return MODEL_STRUCTURES.filter((s) => {
+      const matchesQuery = !q || s.searchText.includes(q);
       return (!selectedSystem || s.system === selectedSystem) && matchesQuery;
     });
   }, [query, selectedSystem]);
 
-  const active = ANATOMY_STRUCTURES.find((s) => s.meshKey === activeId) ?? null;
+  const active = activeId ? MODEL_STRUCTURE_BY_KEY.get(activeId) ?? null : null;
   const visibleModelParts = useMemo(() => {
-    if (!selectedSystem) return visibleSystems;
+    if (!visibleLayers.has('organs')) return new Set<string>();
     return new Set(
-      ANATOMY_STRUCTURES.filter((s) => s.system === selectedSystem && visibleSystems.has(s.meshKey)).map((s) => s.meshKey)
+      ANATOMY_STRUCTURES.filter((structure) => visibleStructures.has(structure.meshKey)).map(
+        (structure) => structure.meshKey
+      )
     );
-  }, [selectedSystem, visibleSystems]);
-  const visibleModelGroups = useMemo(
-    () => new Set([...visibleModelParts].map((key) => ANATOMY_MODEL_GROUP_BY_KEY[key]).filter(Boolean)),
-    [visibleModelParts]
+  }, [visibleLayers, visibleStructures]);
+  const visibleModelStructures = useMemo(
+    () =>
+      new Set(
+        MODEL_STRUCTURES.filter(
+          (structure) =>
+            visibleStructures.has(structure.meshKey) &&
+            visibleLayers.has(structure.layer) &&
+            (!selectedSystem || structure.system === selectedSystem)
+        ).map((structure) => structure.meshKey)
+      ),
+    [selectedSystem, visibleLayers, visibleStructures]
+  );
+  const quizKeys = useMemo(
+    () =>
+      MODEL_STRUCTURES.filter(
+        (structure) =>
+          visibleLayers.has(structure.layer) &&
+          visibleStructures.has(structure.meshKey) &&
+          (!selectedSystem || structure.system === selectedSystem)
+      ).map((structure) => structure.meshKey),
+    [selectedSystem, visibleLayers, visibleStructures]
   );
 
   const toggleVisibility = (meshKey: string) => {
-    const modelGroup = ANATOMY_MODEL_GROUP_BY_KEY[meshKey];
-    const linkedKeys = ANATOMY_STRUCTURES
-      .filter((structure) => ANATOMY_MODEL_GROUP_BY_KEY[structure.meshKey] === modelGroup)
-      .map((structure) => structure.meshKey);
-    setVisibleSystems((prev) => {
+    const shouldHide = visibleStructures.has(meshKey);
+    setVisibleStructures((prev) => {
       const next = new Set(prev);
-      const shouldHide = linkedKeys.every((key) => next.has(key));
-      for (const key of linkedKeys) {
-        if (shouldHide) next.delete(key);
-        else next.add(key);
-      }
+      if (shouldHide) next.delete(meshKey);
+      else next.add(meshKey);
+      return next;
+    });
+    if (shouldHide && isolatedStructureId === meshKey) setIsolatedStructureId(null);
+  };
+
+  const toggleLayer = (key: AnatomyModelLayerKey) => {
+    setVisibleLayers((prev) => {
+      const next = new Set(prev);
+      if (next.has(key)) next.delete(key);
+      else next.add(key);
       return next;
     });
   };
 
   const showAll = () => {
-    setVisibleSystems(new Set(ANATOMY_STRUCTURES.map((s) => s.meshKey)));
+    setVisibleLayers(new Set(ANATOMY_MODEL_LAYERS.map(({ key }) => key)));
+    setVisibleStructures(new Set(ANATOMY_MODEL_STRUCTURES.map((structure) => structure.key)));
+    setIsolatedStructureId(null);
     setSelectedSystem('');
   };
 
   const handleSelect = (meshKey: string) => {
     setActiveId(meshKey);
     setQuizReveal(false);
+    if (isolatedStructureId) setIsolatedStructureId(meshKey);
   };
 
   const selectSystem = (system: string) => {
     setSelectedSystem(system);
-    if (system && !ANATOMY_STRUCTURES.some((s) => s.system === system && s.meshKey === activeId)) {
-      const firstStructure = ANATOMY_STRUCTURES.find((s) => s.system === system);
+    if (system && !MODEL_STRUCTURES.some((s) => s.system === system && s.meshKey === activeId)) {
+      const firstStructure = MODEL_STRUCTURES.find((s) => s.system === system);
       if (firstStructure) handleSelect(firstStructure.meshKey);
     }
   };
@@ -258,16 +332,14 @@ export function Anatomy3D() {
   };
 
   const randomQuiz = () => {
-    const allKeys = ANATOMY_STRUCTURES
-      .filter((s) => !selectedSystem || s.system === selectedSystem)
-      .map((s) => s.meshKey);
-    let deck = quizDeck.filter((k) => k !== activeId && allKeys.includes(k));
+    if (quizKeys.length === 0) return;
+    let deck = quizDeck.filter((key) => key !== activeId && quizKeys.includes(key));
     if (deck.length === 0) {
-      deck = shuffleKeys(allKeys.filter((k) => k !== activeId));
+      deck = shuffleKeys(quizKeys.filter((key) => key !== activeId));
     }
     const [next, ...rest] = deck;
     setQuizDeck(rest);
-    if (next) setActiveId(next);
+    if (next) handleSelect(next);
     setQuizReveal(false);
     setQuizMode(true);
   };
@@ -280,7 +352,12 @@ export function Anatomy3D() {
         description="Gire e aproxime um modelo corporal 3D, explore camadas por sistema e revise descrições anatômicas sintetizadas. Uso didático; não substitui atlas ou avaliação profissional."
         actions={
           <>
-            <button type="button" onClick={randomQuiz} className="btn-primary">
+            <button
+              type="button"
+              onClick={randomQuiz}
+              disabled={quizKeys.length === 0}
+              className="btn-primary"
+            >
               <Sparkles className="h-4 w-4" />
               Identificar estrutura
             </button>
@@ -318,8 +395,26 @@ export function Anatomy3D() {
               className="inline-flex min-h-8 shrink-0 cursor-pointer items-center gap-1.5 rounded-md border border-white/15 px-2.5 py-1.5 text-xs font-medium text-slate-200 transition-colors hover:bg-white/10"
             >
               <RotateCw className="h-3.5 w-3.5" aria-hidden="true" />
-              Restaurar camadas
+              Mostrar tudo
             </button>
+          </div>
+
+          <div className="flex flex-wrap gap-1.5 border-b border-white/10 px-5 py-3">
+            {ANATOMY_MODEL_LAYERS.map(({ key, label }) => (
+              <button
+                key={key}
+                type="button"
+                aria-pressed={visibleLayers.has(key)}
+                onClick={() => toggleLayer(key)}
+                className={`inline-flex min-h-8 cursor-pointer items-center rounded-md border px-2.5 py-1.5 text-xs font-medium transition-colors ${
+                  visibleLayers.has(key)
+                    ? 'border-teal-300/40 bg-teal-700/30 text-teal-100'
+                    : 'border-white/10 text-slate-400 hover:bg-white/5 hover:text-slate-200'
+                }`}
+              >
+                {label}
+              </button>
+            ))}
           </div>
 
           <div className="relative flex min-h-[480px] items-center justify-center overflow-hidden bg-[radial-gradient(ellipse_at_50%_45%,rgba(20,184,166,0.10),transparent_58%),linear-gradient(145deg,#0b1721,#101a28_52%,#08111a)] px-3 py-5 sm:px-7">
@@ -329,7 +424,10 @@ export function Anatomy3D() {
             />
             <AnatomyGLBViewer
               activeId={activeId}
-              visibleParts={visibleModelParts}
+              activeLabel={active?.name ?? null}
+              visibleLayers={visibleLayers}
+              visibleStructures={visibleModelStructures}
+              isolatedStructureId={isolatedStructureId}
               onSelect={handleSelect}
               fallback={
                 <SimplifiedBodyModel
@@ -341,7 +439,7 @@ export function Anatomy3D() {
             />
             <div className="absolute bottom-4 left-4 flex items-center gap-2 rounded-md border border-white/10 bg-[#0b1418]/85 px-2.5 py-1.5 text-[11px] text-slate-300">
               <Activity className="h-3.5 w-3.5 text-teal-300" aria-hidden="true" />
-              {visibleModelGroups.size} estruturas internas visíveis
+              {visibleModelStructures.size} estruturas visíveis
             </div>
           </div>
 
@@ -404,7 +502,7 @@ export function Anatomy3D() {
             role="group"
             aria-label="Filtrar por sistema"
           >
-            {['Todos', ...Array.from(new Set(ANATOMY_STRUCTURES.map((s) => s.system)))].map(
+            {['Todos', ...Array.from(new Set(MODEL_STRUCTURES.map((s) => s.system)))].map(
               (system) => {
                 const value = system === 'Todos' ? '' : system;
                 return (
@@ -449,14 +547,14 @@ export function Anatomy3D() {
                     type="button"
                     onClick={() => toggleVisibility(s.meshKey)}
                     aria-label={
-                      visibleSystems.has(s.meshKey)
+                      visibleStructures.has(s.meshKey)
                         ? `Ocultar ${s.name}`
                         : `Mostrar ${s.name}`
                     }
                     className="icon-btn h-8 w-8"
-                    title={visibleSystems.has(s.meshKey) ? 'Ocultar' : 'Mostrar'}
+                    title={visibleStructures.has(s.meshKey) ? 'Ocultar' : 'Mostrar'}
                   >
-                    {visibleSystems.has(s.meshKey) ? (
+                    {visibleStructures.has(s.meshKey) ? (
                       <Eye className="h-4 w-4" aria-hidden="true" />
                     ) : (
                       <EyeOff className="h-4 w-4" aria-hidden="true" />
@@ -494,7 +592,9 @@ export function Anatomy3D() {
                   <h2 className="mt-0.5 font-serif text-xl font-semibold text-ink">
                     {active.name}
                   </h2>
-                  <p className="font-serif text-sm text-muted italic">{active.latinName}</p>
+                  {active.latinName && (
+                    <p className="font-serif text-sm text-muted italic">{active.latinName}</p>
+                  )}
                 </div>
                 <span
                   aria-hidden="true"
@@ -502,14 +602,35 @@ export function Anatomy3D() {
                   style={{ backgroundColor: active.color }}
                 />
               </div>
-              <p className="mt-3 text-sm leading-relaxed text-ink">{active.description}</p>
-              <div className="mt-4 border-t border-line pt-4">
-                <div className="eyebrow mb-1.5 inline-flex items-center gap-1.5 text-[13px]">
-                  <BookOpen className="h-3.5 w-3.5" aria-hidden="true" />
-                  Pérola clínica · anatômica
+              <button
+                type="button"
+                onClick={() =>
+                  setIsolatedStructureId((current) =>
+                    current === active.meshKey ? null : active.meshKey
+                  )
+                }
+                className="btn-secondary mt-3"
+              >
+                {isolatedStructureId === active.meshKey
+                  ? 'Mostrar outras estruturas'
+                  : 'Isolar estrutura no modelo'}
+              </button>
+              {active.description ? (
+                <p className="mt-3 text-sm leading-relaxed text-ink">{active.description}</p>
+              ) : (
+                <p className="mt-3 text-sm leading-relaxed text-muted">
+                  {active.catalogLabel} · {active.region}. Ficha detalhada ainda não disponível.
+                </p>
+              )}
+              {active.clinicalPearl && (
+                <div className="mt-4 border-t border-line pt-4">
+                  <div className="eyebrow mb-1.5 inline-flex items-center gap-1.5 text-[13px]">
+                    <BookOpen className="h-3.5 w-3.5" aria-hidden="true" />
+                    Pérola clínica · anatômica
+                  </div>
+                  <p className="text-sm leading-relaxed text-muted">{active.clinicalPearl}</p>
                 </div>
-                <p className="text-sm leading-relaxed text-muted">{active.clinicalPearl}</p>
-              </div>
+              )}
             </article>
           )}
           <div className="rounded-lg border border-line bg-subtle/60 p-4 text-xs leading-relaxed text-muted">
@@ -538,22 +659,14 @@ export function Anatomy3D() {
             .{' '}
             <a
               className="font-medium text-accent underline underline-offset-2"
-              href="https://molforge.github.io/human-body/"
+              href="https://github.com/MervinR07/open-anatomy-3d"
               target="_blank"
               rel="noreferrer"
             >
-              Human body 3D model
-            </a>{' '}
-            por{' '}
-            <a
-              className="font-medium text-accent underline underline-offset-2"
-              href="https://molforge.ai"
-              target="_blank"
-              rel="noreferrer"
-            >
-              MolForge
+              Open Anatomy 3D
             </a>
-            , sob{' '}
+            : modelo masculino baseado em BodyParts3D (© DBCLS), com órgãos, músculos, esqueleto,
+            vasos e nervos em camadas separadas. Créditos da obra adaptada e dos dados de origem em{' '}
             <a
               className="font-medium text-accent underline underline-offset-2"
               href="https://creativecommons.org/licenses/by/4.0/"
@@ -561,18 +674,18 @@ export function Anatomy3D() {
               rel="noreferrer"
             >
               CC BY 4.0
-            </a>{' '}
-            (
+            </a>
+            . Modelo distribuído sem alterações; realces, rótulos e controles são da interface.
+            Uso educacional, não serve para diagnóstico.{' '}
             <a
               className="font-medium text-accent underline underline-offset-2"
               href={`${import.meta.env.BASE_URL}models/LICENSE-MODEL.txt`}
               target="_blank"
               rel="noreferrer"
             >
-              termos
+              créditos e termos
             </a>
-            ); arquivo 3D sem alterações, com destaques interativos adicionados pela interface. O
-            fornecedor descreve o modelo como diagrama didático, não referência médica.{' '}
+            .{' '}
             <a
               className="font-medium text-accent underline underline-offset-2"
               href={`${import.meta.env.BASE_URL}licenses/THIRD-PARTY-NOTICES.txt`}
