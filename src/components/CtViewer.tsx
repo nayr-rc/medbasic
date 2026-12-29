@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Activity, Eye, EyeOff, Minus, Plus, Search } from 'lucide-react';
-import type { RadiologyExam } from '../data/radiologyExams';
+import type { VolumeExam } from '../data/radiologyExams';
 import {
   extractSlice,
   loadCtCase,
@@ -49,7 +49,7 @@ const chip = (active: boolean) =>
       : 'border-white/10 text-slate-300 hover:bg-white/10 hover:text-white'
   }`;
 
-export function CtViewer({ exam }: { exam: RadiologyExam }) {
+export function CtViewer({ exam }: { exam: VolumeExam }) {
   const [data, setData] = useState<CtCase | null>(null);
   const [progress, setProgress] = useState(0);
   const [error, setError] = useState<string | null>(null);
@@ -91,7 +91,7 @@ export function CtViewer({ exam }: { exam: RadiologyExam }) {
       ) : (
         <>
           <p className="text-sm" role="status">
-            Baixando a tomografia ({exam.megabytes?.toLocaleString('pt-BR')} MB)
+            Baixando o exame ({exam.megabytes.toLocaleString('pt-BR')} MB)
           </p>
           <progress className="h-2 w-56 accent-teal-500" value={progress} max={1} aria-label="Progresso do download" />
         </>
@@ -100,7 +100,7 @@ export function CtViewer({ exam }: { exam: RadiologyExam }) {
   );
 }
 
-function LoadedViewer({ exam, data }: { exam: RadiologyExam; data: CtCase }) {
+function LoadedViewer({ exam, data }: { exam: VolumeExam; data: CtCase }) {
   const { meta } = data;
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const frameRef = useRef<HTMLDivElement>(null);
@@ -208,7 +208,11 @@ function LoadedViewer({ exam, data }: { exam: RadiologyExam; data: CtCase }) {
 
   const changePlane = (next: Plane, at?: number) => {
     setPlane(next);
-    setIndex(at ?? Math.floor(sliceCount(meta.dims, next) / 2));
+    setIndex(
+      at ??
+        meta.start?.[next === 'axial' ? 0 : next === 'coronal' ? 1 : 2] ??
+        Math.floor(sliceCount(meta.dims, next) / 2)
+    );
     setZoom(1);
     setPan({ x: 0, y: 0 });
   };
