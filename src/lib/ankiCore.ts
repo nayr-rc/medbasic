@@ -372,6 +372,8 @@ const SUBJECT_SYNONYMS: Record<string, string[]> = {
   patologia: ['patologia', 'pato', 'pathology', 'patologica'],
   imunologia: ['imunologia', 'imuno', 'immunology', 'imunologica'],
   embriologia: ['embriologia', 'embrio', 'embryology', 'embriologica'],
+  genetica: ['genetica', 'genet', 'genetics', 'genetico'],
+  parasitologia: ['parasitologia', 'parasito', 'parasitology', 'parasitas', 'parasitos'],
 };
 
 function normalizeForMatch(value: string): string {

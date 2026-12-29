@@ -45,7 +45,7 @@ import type {
 
 import { appendMissingExamples, EXAMPLE_DATA, EXAMPLE_IDS, hasExampleData } from './data/examples';
 import { BUILT_IN_QUESTIONS, mergeBuiltInQuestions } from './data/questions';
-import { DEFAULT_SUBJECTS } from './data/subjects';
+import { DEFAULT_SUBJECTS, mergeDefaultSubjects } from './data/subjects';
 import type { SubjectManagementProps } from './components/SubjectManager';
 
 const USER_DATA_DEFAULTS: Record<UserDataKey, unknown> = {
@@ -322,10 +322,11 @@ function Workspace({
     handleSyncState
   );
 
-  // When new built-in questions are shipped, add only the missing ones to older saves.
+  // When new built-in questions or subjects are shipped, add only the missing ones to older saves.
   useEffect(() => {
     setQuestions((prev) => mergeBuiltInQuestions(prev));
-  }, [setQuestions]);
+    setSubjects((prev) => mergeDefaultSubjects(prev));
+  }, [setQuestions, setSubjects]);
   const [notes, setNotes] = useSyncedUserStorageState<CornellNote[]>(
     'notes',
     [],

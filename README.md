@@ -59,11 +59,11 @@ O modelo usa compressão Meshopt decodificada pelo Three.js no navegador. Three.
 
 ## Banco de questões
 
-O QBank já abre com **518 questões** embutidas, com 4 ou 5 alternativas, gabarito comentado e fonte:
+O QBank já abre com **568 questões** embutidas, com 4 ou 5 alternativas, gabarito comentado e fonte:
 
 | Origem (filtro no QBank) | Qtd. | Onde fica |
 |---|---:|---|
-| Banco geral do ciclo básico (9 disciplinas) | 220 | `src/data/seedQuestions.ts` + `src/data/questions/*.ts` (exceto `aulas*`, `enamed.ts` e `enamedProvas.ts`) |
+| Banco geral do ciclo básico (11 disciplinas) | 270 | `src/data/seedQuestions.ts` + `src/data/questions/*.ts` (exceto `aulas*`, `enamed.ts` e `enamedProvas.ts`) |
 | **Enamed · oficiais (INEP)** (2025 Caderno 2 e 2026 Caderno 1, 4 alternativas) | 26 | `src/data/questions/enamedProvas.ts` |
 | **Enamed · inéditas** (casos clínicos, 4 alternativas) | 47 | `src/data/questions/enamed.ts` |
 | **Minhas aulas · UFRB** (1º e 2º semestres) | 225 | `src/data/questions/aulas*.ts` |
@@ -82,7 +82,7 @@ As questões de **Minhas aulas** foram montadas a partir dos seus próprios arqu
 - **Bioquímica — Lipídios e Proteínas:** 35 questões originais dos Super Materiais de Lipídios/Proteínas (Introdução e Metabolismo/Catabolismo) e de `Lipídios.pdf` (classificação, ácidos graxos, lipoproteínas, beta-oxidação, aminoácidos, estrutura de proteínas, hemoglobina, colágeno).
 - **Sistema Tampão e Transporte pela Membrana:** 20 questões originais (12 de Sistema Tampão + 8 de Transporte através da membrana celular).
 
-Distribuição atual por disciplina: Bioquímica 126 · Embriologia 100 · Farmacologia 68 · Fisiologia 52 · Histologia 42 · Microbiologia 35 · Anatomia 34 · Patologia 31 · Imunologia 30.
+Distribuição atual por disciplina: Bioquímica 126 · Embriologia 100 · Farmacologia 68 · Fisiologia 52 · Histologia 42 · Microbiologia 35 · Anatomia 34 · Patologia 31 · Imunologia 30 · Genética 25 · Parasitologia 25.
 
 **Para ampliar no futuro:** cada questão é um objeto `Question` (`id`, `subject`, `difficulty`, `stem`, `options[5]`, `correctIndex`, `explanation`, `source`). Basta adicionar um arquivo em `src/data/questions/` e importá-lo em `src/data/questions/index.ts` — o app mescla automaticamente apenas os IDs novos no `localStorage` de quem já usa, sem sobrescrever questões próprias. Para o filtro “Minhas aulas”, use IDs com prefixo `q-aufrb-`; para o filtro “Enamed”, `q-enamed-` (as oficiais usam `q-enamed-oficial-AAAA-NNN`). IDs embutidos retirados do banco entram em `RETIRED_BUILT_IN_IDS` e são removidos das cópias salvas no carregamento/sincronização; as tentativas órfãs já são ignoradas nas métricas. Quebras de linha no `stem` (tabelas de exames, por exemplo) são exibidas no QBank e na página inicial.
 

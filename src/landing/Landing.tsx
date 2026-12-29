@@ -96,7 +96,7 @@ const FAQ = [
   ['Quanto custa?', 'O cadastro é gratuito e não pede cartão.'],
   [
     'Para quem é o MedBasic?',
-    'Para quem está no ciclo básico de Medicina: anatomia, fisiologia, bioquímica, histologia, farmacologia, microbiologia, patologia, imunologia e embriologia.',
+    'Para quem está no ciclo básico de Medicina: anatomia, fisiologia, bioquímica, histologia, farmacologia, microbiologia, parasitologia, patologia, imunologia, embriologia e genética.',
   ],
   [
     'As questões são de provas oficiais?',

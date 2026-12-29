@@ -7,9 +7,11 @@ import { QUESTIONS_ENAMED } from './enamed';
 import { QUESTIONS_ENAMED_PROVAS } from './enamedProvas';
 import { QUESTIONS_FARMACOLOGIA } from './farmacologia';
 import { QUESTIONS_FISIOLOGIA } from './fisiologia';
+import { QUESTIONS_GENETICA } from './genetica';
 import { QUESTIONS_HISTOLOGIA } from './histologia';
 import { QUESTIONS_IMUNOLOGIA } from './imunologia';
 import { QUESTIONS_MICROBIOLOGIA } from './microbiologia';
+import { QUESTIONS_PARASITOLOGIA } from './parasitologia';
 import { QUESTIONS_PATOLOGIA } from './patologia';
 import { QUESTIONS_AULAS_1SEMESTRE_UFRB } from './aulasPrimeiroSemestreUfrb';
 import { QUESTIONS_AULAS_FARMACOLOGIA_UFRB } from './aulasFarmacologiaUfrb';
@@ -20,7 +22,7 @@ import { QUESTIONS_AULAS_BIOQ_CARBOIDRATOS_UFRB } from './aulasBioquimicaCarboid
 import { QUESTIONS_AULAS_BIOQ_LIPIDIOS_PROTEINAS_UFRB } from './aulasBioquimicaLipidiosProteinasUfrb';
 
 /**
- * Built-in question bank: original didactic MCQs covering the 9 ciclo-básico
+ * Built-in question bank: original didactic MCQs covering the 11 ciclo-básico
  * subjects, questions authored from the student's own class materials,
  * Enamed-style clinical vignettes and official Enamed items (INEP) whose
  * resolution depends on ciclo-básico mechanisms.
@@ -33,9 +35,11 @@ export const BUILT_IN_QUESTIONS: Question[] = [
   ...QUESTIONS_EMBRIOLOGIA,
   ...QUESTIONS_FARMACOLOGIA,
   ...QUESTIONS_FISIOLOGIA,
+  ...QUESTIONS_GENETICA,
   ...QUESTIONS_HISTOLOGIA,
   ...QUESTIONS_IMUNOLOGIA,
   ...QUESTIONS_MICROBIOLOGIA,
+  ...QUESTIONS_PARASITOLOGIA,
   ...QUESTIONS_PATOLOGIA,
   ...QUESTIONS_AULAS_1SEMESTRE_UFRB,
   ...QUESTIONS_AULAS_FARMACOLOGIA_UFRB,
