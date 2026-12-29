@@ -7,22 +7,6 @@ import type { Question } from '../../types';
  */
 export const QUESTIONS_ENAMED: Question[] = [
   {
-    id: 'q-enamed-farma-01',
-    subject: 'farmacologia',
-    difficulty: 'Difícil',
-    stem: "Homem de 58 anos, em uso crônico de propranolol, tem anafilaxia após picada de abelha. Persiste hipotenso e bradicárdico depois de doses repetidas de adrenalina intramuscular e de expansão volêmica. O glucagon é indicado nesse contexto porque:",
-    options: [
-      "eleva o AMPc cardíaco por um receptor próprio, sem depender do receptor beta",
-      "estimula receptores alfa-1 dos vasos, com vasoconstrição mais potente que a da adrenalina",
-      "desloca o propranolol do receptor beta-1, por ter maior afinidade pelo mesmo sítio",
-      "bloqueia os receptores H1 e H2, impedindo a vasodilatação causada pela histamina",
-    ],
-    correctIndex: 0,
-    explanation:
-      "O betabloqueador impede que a adrenalina exerça seus efeitos beta (inotropismo, cronotropismo e broncodilatação). O receptor de glucagon também é acoplado à proteína Gs e ativa a adenilil ciclase por uma via paralela, elevando o AMPc mesmo com o receptor beta bloqueado. A adrenalina continua sendo a primeira escolha na anafilaxia; o glucagon é o recurso para o quadro refratário em quem usa betabloqueador.",
-    source: "Questão inédita · Tema Enamed: Intoxicações e anafilaxia · Base: Katzung — Farmacologia Básica e Clínica",
-  },
-  {
     id: 'q-enamed-farma-02',
     subject: 'farmacologia',
     difficulty: 'Média',
@@ -37,22 +21,6 @@ export const QUESTIONS_ENAMED: Question[] = [
     explanation:
       "Em dose tóxica, as vias de glicuronidação e sulfatação saturam e mais paracetamol é oxidado pelo CYP2E1 a NAPQI. Quando a glutationa se esgota, o NAPQI liga-se a proteínas do hepatócito e causa necrose centrolobular. A N-acetilcisteína fornece cisteína para repor a glutationa. A ausência de sintomas nas primeiras horas não exclui lesão hepática.",
     source: "Questão inédita · Tema Enamed: Intoxicações e anafilaxia · Base: Katzung — Farmacologia Básica e Clínica",
-  },
-  {
-    id: 'q-enamed-farma-03',
-    subject: 'farmacologia',
-    difficulty: 'Média',
-    stem: "Trabalhador rural exposto a organofosforado apresenta miose, sialorreia, broncorreia, bradicardia, fasciculações e fraqueza muscular. Após doses adequadas de atropina, qual achado tende a persistir?",
-    options: [
-      "Broncorreia, por ser mediada por receptores nicotínicos",
-      "Fraqueza e fasciculações, por serem efeitos nicotínicos",
-      "Sialorreia, por depender da junção neuromuscular",
-      "Bradicardia, por resultar da ativação de receptores beta-1",
-    ],
-    correctIndex: 1,
-    explanation:
-      "O organofosforado inibe a acetilcolinesterase e acumula acetilcolina em sinapses muscarínicas e nicotínicas. A atropina é antagonista apenas muscarínico: seca secreções e corrige a bradicardia, mas não age na placa motora. A pralidoxima pode reativar a enzima antes do seu 'envelhecimento'. O caso também exige notificação e avaliação da exposição ocupacional.",
-    source: "Questão inédita · Tema Enamed: Intoxicações e saúde do trabalhador · Base: Katzung — Farmacologia Básica e Clínica",
   },
   {
     id: 'q-enamed-farma-04',
@@ -119,26 +87,10 @@ export const QUESTIONS_ENAMED: Question[] = [
     source: "Questão inédita · Tema Enamed: Diabetes e emergências hiperglicêmicas · Base: Katzung — Farmacologia Básica e Clínica",
   },
   {
-    id: 'q-enamed-fisio-01',
-    subject: 'fisiologia',
-    difficulty: 'Média',
-    stem: "Jovem com cetoacidose diabética tem potássio sérico de 4,8 mEq/L na admissão. Quatro horas após o início da insulina, o valor cai para 3,0 mEq/L. A melhor explicação é que:",
-    options: [
-      "havia déficit corporal de potássio, mascarado pela saída do íon das células",
-      "a hidratação dilui o potássio, sem que exista perda corporal verdadeira",
-      "a correção da acidose desloca o potássio do intracelular para o plasma",
-      "a insulina aumenta a excreção renal de potássio ao estimular a aldosterona",
-    ],
-    correctIndex: 0,
-    explanation:
-      "A falta de insulina, a hiperosmolaridade e a acidose deslocam potássio para fora das células, enquanto a diurese osmótica o elimina na urina. O potássio sérico pode estar normal apesar de um grande déficit corporal. A insulina ativa a Na⁺/K⁺-ATPase e devolve o íon às células, revelando o déficit. Por isso, o potássio deve ser conhecido antes da insulina e monitorado durante o tratamento.",
-    source: "Questão inédita · Tema Enamed: Diabetes e emergências hiperglicêmicas · Base: Guyton & Hall — Fisiologia Médica",
-  },
-  {
     id: 'q-enamed-fisio-02',
     subject: 'fisiologia',
     difficulty: 'Difícil',
-    stem: "Gasometria arterial de um paciente com vômitos e confusão: pH 7,27, pCO₂ 27 mmHg, HCO₃⁻ 12 mEq/L. Na⁺ 140 e Cl⁻ 104 mEq/L. Albumina normal. Qual é a interpretação?",
+    stem: "Paciente com náuseas, respiração profunda e confusão apresenta gasometria arterial com pH 7,27, pCO₂ 27 mmHg e HCO₃⁻ 12 mEq/L. Na⁺ 140 mEq/L e Cl⁻ 104 mEq/L; albumina normal. Qual é a interpretação?",
     options: [
       "Acidose metabólica com ânion gap alto e compensação respiratória adequada",
       "Alcalose respiratória com queda compensatória do bicarbonato plasmático",
@@ -147,7 +99,7 @@ export const QUESTIONS_ENAMED: Question[] = [
     ],
     correctIndex: 0,
     explanation:
-      "O pH baixo com bicarbonato baixo indica acidose metabólica. Ânion gap = 140 − (104 + 12) = 24, elevado. Pela fórmula de Winter, a pCO₂ esperada é 1,5 × 12 + 8 = 26 ± 2 mmHg; os 27 mmHg medidos estão na faixa, portanto a compensação é adequada. Se a pCO₂ estivesse acima do esperado, haveria acidose respiratória associada.",
+      "O pH baixo com bicarbonato baixo indica acidose metabólica. O ânion gap é 140 − (104 + 12) = 24 mEq/L, elevado. A respiração profunda e a confusão são manifestações da própria acidose, e as náuseas ocorrem em várias causas de acidose de alto ânion gap — cetoacidose diabética, intoxicação por metanol ou etilenoglicol, acidose lática e uremia; já os vômitos persistentes causam acidose de ânion gap normal (por perda de bicarbonato) ou alcalose metabólica. Pela fórmula de Winter, a pCO₂ esperada é 1,5 × 12 + 8 = 26 ± 2 mmHg; os 27 mmHg medidos estão na faixa, portanto a compensação respiratória é adequada. Se a pCO₂ estivesse acima do esperado, haveria acidose respiratória associada.",
     source: "Questão inédita · Tema Enamed: Nefrologia e distúrbios ácido-básicos · Base: Guyton & Hall — Fisiologia Médica",
   },
   {
@@ -421,22 +373,6 @@ export const QUESTIONS_ENAMED: Question[] = [
     explanation:
       "Polissacarídeos são antígenos T-independentes: induzem sobretudo IgM, com pouca memória, e a resposta é fraca em lactentes. Na vacina conjugada, a célula B reconhece o polissacarídeo, internaliza o conjunto e apresenta peptídeos da proteína ao linfócito T CD4. Essa ajuda gera centro germinativo, troca de classe, maior afinidade e memória.",
     source: "Questão inédita · Tema Enamed: Imunizações · Base: Abbas — Imunologia Celular e Molecular",
-  },
-  {
-    id: 'q-enamed-imuno-04',
-    subject: 'imunologia',
-    difficulty: 'Média',
-    stem: "Menina de 9 anos apresenta artrite migratória e sopro cardíaco novo três semanas após uma faringite. Qual mecanismo liga a infecção à lesão da valva?",
-    options: [
-      "Reação cruzada entre antígenos do estreptococo e do coração",
-      "Reação alérgica mediada por IgE contra o estreptococo",
-      "Depósito de toxina estreptocócica no tecido valvar",
-      "Colonização da valva por estreptococos da orofaringe",
-    ],
-    correctIndex: 0,
-    explanation:
-      "Na febre reumática, anticorpos e linfócitos T dirigidos contra a proteína M do estreptococo do grupo A reagem com proteínas cardíacas (mimetismo molecular). Não há bactéria viável na valva, ao contrário da endocardite infecciosa. O intervalo de 2 a 4 semanas corresponde ao tempo da resposta adaptativa. A profilaxia com penicilina evita novos episódios.",
-    source: "Questão inédita · Tema Enamed: Cardiologia pediátrica e febre reumática · Base: Abbas — Imunologia Celular e Molecular",
   },
   {
     id: 'q-enamed-imuno-05',

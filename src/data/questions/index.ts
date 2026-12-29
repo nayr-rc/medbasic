@@ -4,6 +4,7 @@ import { QUESTIONS_ANATOMIA } from './anatomia';
 import { QUESTIONS_BIOQUIMICA } from './bioquimica';
 import { QUESTIONS_EMBRIOLOGIA } from './embriologia';
 import { QUESTIONS_ENAMED } from './enamed';
+import { QUESTIONS_ENAMED_PROVAS } from './enamedProvas';
 import { QUESTIONS_FARMACOLOGIA } from './farmacologia';
 import { QUESTIONS_FISIOLOGIA } from './fisiologia';
 import { QUESTIONS_HISTOLOGIA } from './histologia';
@@ -20,8 +21,9 @@ import { QUESTIONS_AULAS_BIOQ_LIPIDIOS_PROTEINAS_UFRB } from './aulasBioquimicaL
 
 /**
  * Built-in question bank: original didactic MCQs covering the 9 ciclo-básico
- * subjects, questions authored from the student's own class materials and
- * Enamed-style clinical vignettes.
+ * subjects, questions authored from the student's own class materials,
+ * Enamed-style clinical vignettes and official Enamed items (INEP) whose
+ * resolution depends on ciclo-básico mechanisms.
  * User-created questions live alongside these in localStorage.
  */
 export const BUILT_IN_QUESTIONS: Question[] = [
@@ -43,10 +45,24 @@ export const BUILT_IN_QUESTIONS: Question[] = [
   ...QUESTIONS_AULAS_BIOQ_CARBOIDRATOS_UFRB,
   ...QUESTIONS_AULAS_BIOQ_LIPIDIOS_PROTEINAS_UFRB,
   ...QUESTIONS_ENAMED,
+  ...QUESTIONS_ENAMED_PROVAS,
 ];
 
 /**
+ * Built-in questions withdrawn from the bank (e.g. inéditas replaced by the
+ * official Enamed item on the same scenario). They are dropped from saved
+ * copies on load/sync; orphan attempts are already ignored by the QBank stats.
+ */
+const RETIRED_BUILT_IN_IDS = new Set([
+  'q-enamed-farma-01',
+  'q-enamed-farma-03',
+  'q-enamed-fisio-01',
+  'q-enamed-imuno-04',
+]);
+
+/**
  * Sync built-in questions with the shipped bank:
+ * - retired built-in IDs are removed from saved copies;
  * - built-in IDs (`q-*` except `q-user-*`) are reserved; stale saved copies are
  *   replaced by the current definition (e.g. fixed stem, source or answer key);
  * - newly shipped built-in questions are appended;
@@ -55,9 +71,17 @@ export const BUILT_IN_QUESTIONS: Question[] = [
 export function mergeBuiltInQuestions(stored: Question[]): Question[] {
   const canonicalById = new Map(BUILT_IN_QUESTIONS.map((q) => [q.id, q]));
   let changed = false;
-  const refreshed = stored.map((saved) => {
+  const refreshed: Question[] = [];
+  for (const saved of stored) {
+    if (RETIRED_BUILT_IN_IDS.has(saved.id)) {
+      changed = true;
+      continue;
+    }
     const current = canonicalById.get(saved.id);
-    if (!current) return saved;
+    if (!current) {
+      refreshed.push(saved);
+      continue;
+    }
     const upToDate =
       saved.subject === current.subject &&
       saved.difficulty === current.difficulty &&
@@ -67,11 +91,14 @@ export function mergeBuiltInQuestions(stored: Question[]): Question[] {
       (saved.source ?? '') === (current.source ?? '') &&
       saved.options.length === current.options.length &&
       saved.options.every((option, index) => option === current.options[index]);
-    if (upToDate) return saved;
+    if (upToDate) {
+      refreshed.push(saved);
+      continue;
+    }
     changed = true;
-    return current;
-  });
-  const storedIds = new Set(stored.map((q) => q.id));
+    refreshed.push(current);
+  }
+  const storedIds = new Set(refreshed.map((q) => q.id));
   const missing = BUILT_IN_QUESTIONS.filter((q) => !storedIds.has(q.id));
   return changed || missing.length > 0 ? [...refreshed, ...missing] : stored;
 }

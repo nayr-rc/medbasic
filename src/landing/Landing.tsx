@@ -31,8 +31,12 @@ const TONES: Record<CtTone, string> = {
 const FIRST_FRAME = 4;
 const RESTING_FRAME = 16;
 
-const ENAMED_COUNT = BUILT_IN_QUESTIONS.filter((q) => q.id.startsWith('q-enamed-')).length;
-const SAMPLE_QUESTION = BUILT_IN_QUESTIONS.find((q) => q.id === 'q-enamed-farma-01')!;
+const ENAMED_OFFICIAL_COUNT = BUILT_IN_QUESTIONS.filter((q) =>
+  q.id.startsWith('q-enamed-oficial-')
+).length;
+const ENAMED_INEDITAS_COUNT =
+  BUILT_IN_QUESTIONS.filter((q) => q.id.startsWith('q-enamed-')).length - ENAMED_OFFICIAL_COUNT;
+const SAMPLE_QUESTION = BUILT_IN_QUESTIONS.find((q) => q.id === 'q-enamed-oficial-2026-041')!;
 
 const NUMBERS = [
   [String(BUILT_IN_QUESTIONS.length), 'questões com gabarito comentado'],
@@ -46,7 +50,7 @@ const SCREENS = [
     id: 'questoes',
     tab: 'Questões',
     title: 'Responda e entenda o porquê na hora',
-    text: 'Filtre por disciplina ou só pelas de estilo Enamed. Cada resposta abre o comentário, e o que você errou vai para um caderno à parte.',
+    text: 'Filtre por disciplina ou só pelo Enamed. Cada resposta abre o comentário, e o que você errou vai para um caderno à parte.',
     alt: 'Banco de questões com uma questão de patologia respondida corretamente',
   },
   {
@@ -96,7 +100,7 @@ const FAQ = [
   ],
   [
     'As questões são de provas oficiais?',
-    `Não. São questões escritas para o MedBasic. As ${ENAMED_COUNT} de estilo Enamed seguem o formato de caso clínico com quatro alternativas, mas não reproduzem a prova. Use junto com seus livros e professores.`,
+    `Em parte. O banco traz ${ENAMED_OFFICIAL_COUNT} questões oficiais do Enamed 2025 e 2026 (INEP), com fonte e gabarito oficial, escolhidas porque a resolução depende de mecanismos do ciclo básico, além de ${ENAMED_INEDITAS_COUNT} questões inéditas escritas para o MedBasic no formato de caso clínico com quatro alternativas. As demais questões são autorais e não reproduzem provas. Use junto com seus livros e professores.`,
   ],
   [
     'Dá para trazer meus baralhos do Anki?',
@@ -297,11 +301,14 @@ function PlatformTabs() {
 
 function SampleQuestion() {
   const [answer, setAnswer] = useState<number | null>(null);
-  const { stem, options, correctIndex, explanation } = SAMPLE_QUESTION;
+  const { stem, options, correctIndex, explanation, source } = SAMPLE_QUESTION;
   const answered = answer !== null;
   return (
     <div>
-      <p id="questao-exemplo" className="font-serif text-xl leading-relaxed text-white">
+      <p
+        id="questao-exemplo"
+        className="font-serif text-xl leading-relaxed whitespace-pre-line text-white"
+      >
         {stem}
       </p>
       <div role="group" aria-labelledby="questao-exemplo" className="mt-6 space-y-2.5">
@@ -340,7 +347,8 @@ function SampleQuestion() {
             <p className="font-semibold text-white">
               {answer === correctIndex ? 'Você acertou.' : `A resposta é ${'ABCD'[correctIndex]}.`}
             </p>
-            <p className="mt-2 leading-relaxed text-[#d6e8e5]">{explanation}</p>
+            <p className="mt-2 leading-relaxed whitespace-pre-line text-[#d6e8e5]">{explanation}</p>
+            {source && <p className="mt-3 text-sm text-[#a9c9c4]">Fonte: {source}</p>}
           </div>
         )}
       </div>
@@ -427,8 +435,8 @@ export function Landing() {
               O Enamed também cobra o básico
             </h2>
             <p className="mt-4 leading-relaxed">
-              São {ENAMED_COUNT} casos clínicos inéditos que pedem o mecanismo por trás da conduta.
-              Tente este.
+              São {ENAMED_OFFICIAL_COUNT} questões oficiais do Enamed 2025 e 2026, com fonte, e{' '}
+              {ENAMED_INEDITAS_COUNT} inéditas que pedem o mecanismo por trás da conduta. Tente esta.
             </p>
           </div>
           <SampleQuestion />

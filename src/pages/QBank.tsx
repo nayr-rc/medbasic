@@ -478,10 +478,10 @@ export function QBank({
         <p className="px-4 pb-4 text-[13px] leading-relaxed">
           O banco reúne questões didáticas originais do ciclo básico, questões montadas a partir dos
           slides/resumos das suas aulas (filtro{' '}
-          <strong className="font-semibold text-ink">Minhas aulas · UFRB</strong>) e questões inéditas
-          sobre temas cobrados no Enamed (filtro{' '}
-          <strong className="font-semibold text-ink">Estilo Enamed</strong>), todas com
-          gabarito comentado e fonte. Para o dia a dia, adicione questões das próprias listas,
+          <strong className="font-semibold text-ink">Minhas aulas · UFRB</strong>) e questões do
+          Enamed (filtro <strong className="font-semibold text-ink">Enamed</strong>): itens oficiais
+          de 2025 e 2026 do INEP, com fonte e gabarito oficial, e questões inéditas sobre temas
+          cobrados na prova, todas com comentário autoral. Para o dia a dia, adicione questões das próprias listas,
           resumos e grupos de estudo pelo botão{' '}
           <strong className="font-semibold text-ink">Nova questão</strong>, ou restaure seu JSON via{' '}
           <strong className="font-semibold text-ink">Backup / Restaurar</strong> no menu lateral. Não
@@ -649,7 +649,7 @@ export function QBank({
             {(
               [
                 ['all', 'Todas'],
-                ['enamed', 'Estilo Enamed'],
+                ['enamed', 'Enamed'],
                 ['aulas', 'Minhas aulas · UFRB'],
                 ['geral', 'Banco geral'],
                 ['minhas', 'Adicionadas por mim'],
@@ -992,7 +992,7 @@ export function QBank({
           <p
             ref={questionRef}
             tabIndex={-1}
-            className="mb-6 font-serif text-lg leading-relaxed font-medium text-ink outline-none sm:text-xl"
+            className="mb-6 font-serif text-lg leading-relaxed font-medium whitespace-pre-line text-ink outline-none sm:text-xl"
           >
             {q.stem}
           </p>
@@ -1069,7 +1069,7 @@ export function QBank({
               <div className="font-serif text-lg font-semibold text-ink">
                 Comentário · Gabarito ({String.fromCharCode(65 + q.correctIndex)})
               </div>
-              <p className="mt-2 text-sm leading-relaxed text-ink">{q.explanation}</p>
+              <p className="mt-2 text-sm leading-relaxed whitespace-pre-line text-ink">{q.explanation}</p>
               {q.source && <p className="mt-3 text-xs text-muted">Fonte: {q.source}</p>}
               <div className="mt-5 flex justify-between gap-2">
                 {viewMode === 'historico' ? (
