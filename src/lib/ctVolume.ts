@@ -1,7 +1,15 @@
-/** Leitura e corte dos volumes de tomografia de `public/radiology` (sem DOM, testável no Node). */
+/** Leitura e corte dos volumes de tomografia e ressonância de `public/radiology` (sem DOM, testável no Node). */
 
 export type Plane = 'axial' | 'coronal' | 'sagital';
-export type WindowKey = 'brain' | 'soft' | 'mediastinum' | 'liver' | 'lung' | 'bone';
+export type WindowKey =
+  | 'brain'
+  | 'soft'
+  | 'mediastinum'
+  | 'liver'
+  | 'lung'
+  | 'bone'
+  | 'mr'
+  | 'mrContrast';
 
 export interface CtStructure {
   id: number;
@@ -27,7 +35,7 @@ export interface CtMeta {
   id: string;
   dims: [number, number, number];
   spacing: number;
-  /** Pares [HU, valor de 8 bits] da compressão por partes. */
+  /** Pares [HU, valor de 8 bits] da compressão por partes. Na ressonância, o próprio sinal (0 a 255). */
   knots: [number, number][];
   parts: { file: string; from: number; to: number; bytes: number }[];
   labelBytes: number;
@@ -36,6 +44,8 @@ export interface CtMeta {
   structures: CtStructure[];
   points: CtPoint[];
   levels: { name: string; z: number }[];
+  /** Corte inicial de cada plano, quando o do meio não é o melhor: [axial, coronal, sagital]. */
+  start?: [number, number, number];
 }
 
 export interface CtCase {
@@ -51,6 +61,9 @@ export const WINDOWS: Record<WindowKey, { name: string; center: number; width: n
   liver: { name: 'Fígado', center: 60, width: 160 },
   lung: { name: 'Pulmão', center: -600, width: 1500 },
   bone: { name: 'Osso', center: 400, width: 1800 },
+  // Ressonância não usa HU: o centro e a largura são do sinal, de 0 a 255.
+  mr: { name: 'Padrão', center: 128, width: 255 },
+  mrContrast: { name: 'Cinzenta e branca', center: 195, width: 110 },
 };
 
 /** Desfaz a codificação por diferença ao longo de cada linha (eixo x). */

@@ -19,4 +19,20 @@ Alterações feitas no MedBasic
   - Inclusão de pontos de referência próprios no crânio, no tórax e no raio X.
   - rx-torax.webp: radiografia simulada, calculada a partir da tomografia s0739.
 
+Ressonância do encéfalo (rm-encefalo)
+  Imagem: ICBM 152 Nonlinear Symmetric 2009b, McConnell Brain Imaging Centre, Montreal Neurological Institute.
+  Copyright (C) 1993-2009 Louis Collins, McConnell Brain Imaging Centre, Montreal Neurological Institute,
+  McGill University. Uso, cópia, modificação e distribuição permitidos com a manutenção deste aviso.
+  Fonov V. et al. NeuroImage, 2011.
+  https://www.bic.mni.mcgill.ca/ServicesAtlases/ICBM152NLin2009
+  Contornos: Allen Human Reference Atlas, 3D, 2020. Ding SL et al. J Comp Neurol, 2016.
+  https://community.brain-map.org/t/allen-human-reference-atlas-3d-2020-new/405
+  Licença: CC BY 4.0. Versão obtida em https://github.com/niivue/niivue-demo-images
+  Alterações: redução para 0,8 mm, regiões agrupadas, nomes em português e novas cores.
+
+Radiografias (rx-mao, rx-cotovelo-ap, rx-cotovelo-perfil, rx-joelho-ap, rx-joelho-perfil, rx-pe-ap, rx-pe-perfil)
+  Mikael Häggström, M.D., via Wikimedia Commons. Domínio público (CC0 1.0).
+  https://commons.wikimedia.org/wiki/File:X-ray_of_normal_hand_by_dorsoplantar_projection.jpg
+  Alterações: recorte, redução e inclusão de pontos de referência próprios.
+
 Uso didático. Não serve para diagnóstico.

@@ -14,7 +14,7 @@ import {
 import { Logo } from '../components/Logo';
 import { CT_FRAMES, CT_SHEET, type CtTone } from './ctFrames';
 import { BUILT_IN_QUESTIONS } from '../data/questions';
-import { CT_EXAMS } from '../data/radiologyExams';
+import { CT_EXAMS, MRI_EXAMS, XRAY_EXAMS } from '../data/radiologyExams';
 import { DEFAULT_SUBJECTS } from '../data/subjects';
 import { LOGIN_HASH, SIGNUP_HASH } from './authRoute';
 
@@ -41,7 +41,10 @@ const SAMPLE_QUESTION = BUILT_IN_QUESTIONS.find((q) => q.id === 'q-enamed-oficia
 const NUMBERS = [
   [String(BUILT_IN_QUESTIONS.length), 'questões com gabarito comentado'],
   [String(DEFAULT_SUBJECTS.length), 'disciplinas do ciclo básico'],
-  [String(CT_EXAMS.length), 'tomografias para percorrer corte a corte'],
+  [
+    String(XRAY_EXAMS.length + CT_EXAMS.length + MRI_EXAMS.length),
+    'exames de imagem: raio X, tomografia e ressonância',
+  ],
   ['1', 'corpo humano em 3D, separado por sistemas'],
 ];
 
@@ -63,8 +66,8 @@ const SCREENS = [
   {
     id: 'radiologia',
     tab: 'Radioanatomia',
-    title: 'Aprenda a ler tomografia desde o básico',
-    text: 'Crânio, pescoço, tórax e abdome em três planos, com as estruturas identificadas e um modo para praticar os nomes.',
+    title: 'Aprenda a ler exames desde o básico',
+    text: 'Raio X, tomografia e ressonância, com as estruturas identificadas e um modo para praticar os nomes.',
     alt: 'Tomografia de tórax com lobos pulmonares e vasos coloridos e numerados',
   },
   {

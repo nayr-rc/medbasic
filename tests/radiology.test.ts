@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { gunzipSync } from 'node:zlib';
+import { CT_EXAMS, MRI_EXAMS, XRAY_EXAMS } from '../src/data/radiologyExams.ts';
 import {
   extractSlice,
   mergeIntoParents,
@@ -13,7 +14,7 @@ import {
 } from '../src/lib/ctVolume.ts';
 
 const BASE = new URL('../public/radiology/', import.meta.url);
-const EXAMS = ['cranio', 'pescoco', 'torax', 'abdome'];
+const EXAMS = [...CT_EXAMS, ...MRI_EXAMS].map((exam) => exam.id);
 const read = (path: string) => readFileSync(new URL(path, BASE));
 const metaOf = (id: string) => JSON.parse(read(`${id}/meta.json`).toString()) as CtMeta;
 
@@ -56,7 +57,7 @@ for (const id of EXAMS) {
       const data = new Uint8Array(gunzipSync(file));
       assert.equal(data.length, (part.to - part.from) * X * Y);
       undoRowDelta(data, X);
-      assert.ok(data.some((v) => v > 200), 'sem osso');
+      assert.ok(data.some((v) => v > 200), 'sem sinal forte');
       next = part.to;
     }
     assert.equal(next, Z);
@@ -74,5 +75,15 @@ for (const id of EXAMS) {
       );
       assert.ok(regionsInSlice(slice, X).some((r) => r.id === s.id), s.name);
     }
+  });
+}
+
+for (const exam of XRAY_EXAMS) {
+  test(`raio X ${exam.id}: imagem existe e pontos são válidos`, () => {
+    assert.ok(read(`${exam.id}.webp`).length > 10_000);
+    assert.equal(new Set(exam.points.map((p) => p.id)).size, exam.points.length);
+    assert.equal(new Set(exam.points.map((p) => p.name)).size, exam.points.length);
+    assert.ok(exam.points.length >= 4);
+    for (const { name, x, y } of exam.points) assert.ok(x > 0 && x < 100 && y > 0 && y < 100, name);
   });
 }
