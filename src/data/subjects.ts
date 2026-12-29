@@ -64,9 +64,44 @@ export const DEFAULT_SUBJECTS: Subject[] = [
     color: 'bg-cyan-100 text-cyan-800 dark:bg-cyan-950/60 dark:text-cyan-300',
     accentHex: '#0891b2',
   },
+  {
+    id: 'genetica',
+    name: 'Genética',
+    short: 'GENET',
+    color: 'bg-fuchsia-100 text-fuchsia-800 dark:bg-fuchsia-950/60 dark:text-fuchsia-300',
+    accentHex: '#c026d3',
+  },
+  {
+    id: 'parasitologia',
+    name: 'Parasitologia',
+    short: 'PARASITO',
+    color: 'bg-lime-100 text-lime-800 dark:bg-lime-950/60 dark:text-lime-300',
+    accentHex: '#65a30d',
+  },
 ];
 
 export const SUBJECTS = DEFAULT_SUBJECTS;
+
+/**
+ * Lists saved before a new built-in subject shipped do not contain it. Append what is missing,
+ * keeping the user's order, renames and custom subjects. If the user already has a custom subject
+ * with the same name, the built-in one gets a suffix, because names must be unique.
+ */
+export function mergeDefaultSubjects(stored: Subject[]): Subject[] {
+  const ids = new Set(stored.map((subject) => subject.id));
+  const missing = DEFAULT_SUBJECTS.filter((subject) => !ids.has(subject.id));
+  if (missing.length === 0) return stored;
+
+  const normalize = (name: string) => name.trim().toLocaleLowerCase('pt-BR');
+  const taken = new Set(stored.map((subject) => normalize(subject.name)));
+  const added = missing.map((subject) => {
+    let name = subject.name;
+    for (let suffix = 2; taken.has(normalize(name)); suffix += 1) name = `${subject.name} (${suffix})`;
+    taken.add(normalize(name));
+    return { ...subject, name };
+  });
+  return [...stored, ...added];
+}
 
 export function getSubject(id: SubjectId, subjects: readonly Subject[] = DEFAULT_SUBJECTS): Subject {
   return (
