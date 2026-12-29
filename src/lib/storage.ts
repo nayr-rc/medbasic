@@ -195,8 +195,8 @@ export function isValidPersisted(key: string, value: unknown): boolean {
     const names = validSubjects.map((subject) => subject.name.trim().toLocaleLowerCase('pt-BR'));
     return (
       ids.size === validSubjects.length &&
-      new Set(names).size === names.length &&
-      DEFAULT_SUBJECTS.every((subject) => ids.has(subject.id))
+      new Set(names).size === names.length
+      // Missing built-in subjects are not an error: mergeDefaultSubjects adds them after loading.
     );
   }
   const itemValidator = ITEM_VALIDATORS[key];

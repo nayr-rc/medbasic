@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef } from 'react';
-import type { Question } from '../types';
+import type { Question, Subject } from '../types';
 import { mergeBuiltInQuestions } from '../data/questions';
+import { mergeDefaultSubjects } from '../data/subjects';
 import {
   clearLegacyData,
   IMPORTABLE_KEYS,
@@ -92,6 +93,9 @@ function clearDirtyMarkerIfCurrent(userId: string, key: UserDataKey, value: unkn
 function normalizeUserData(key: UserDataKey, value: unknown): unknown {
   if (key === 'questions') {
     return mergeBuiltInQuestions(value as Question[]);
+  }
+  if (key === 'subjects') {
+    return mergeDefaultSubjects(value as Subject[]);
   }
   return value;
 }
@@ -251,11 +255,14 @@ export async function initializeUserData(
       value = await saveToCloud(legacyValue ?? defaults[key], undefined);
     }
 
+    // The base is what the cloud has. Subjects added by normalization count as local additions,
+    // otherwise the next merge would read them as deleted in the cloud.
+    const cloudValue = toCloudValue(key, value);
     value = normalizeUserData(key, value);
     if (!saveStorage(key, value, userId)) {
       throw new Error(`Não foi possível salvar a cópia local de "${key}". Verifique o espaço do navegador.`);
     }
-    saveSyncBase(userId, key, toCloudValue(key, value));
+    saveSyncBase(userId, key, cloudValue);
     localStorage.removeItem(syncStateKey(userId, key));
   }
 
