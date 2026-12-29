@@ -49,7 +49,7 @@ export const QUESTIONS_PATOLOGIA: Question[] = [
     ],
     correctIndex: 1,
     explanation:
-      "Sem oxigênio, a fosforilação oxidativa cai e o ATP se esgota, comprometendo a Na⁺/K⁺-ATPase: Na⁺ e água entram na célula, causando tumefação hidrópica, perda de microvilosidades e mioxidade. A falha das bombas de Ca²⁺ eleva o cálcio citosólico e ativa fosfolipases, endonucleases e proteases; se a lesão persistir, a ruptura de membranas e a lesão mitocondrial irreversível levam à necrose com inflamação, em contraste com a apoptose, que é programada e não inflamatória.",
+      "Sem oxigênio, a fosforilação oxidativa cai e o ATP se esgota, comprometendo a Na⁺/K⁺-ATPase: Na⁺ e água entram na célula, causando tumefação hidrópica, perda de microvilosidades e formação de blebs. A falha das bombas de Ca²⁺ eleva o cálcio citosólico e ativa fosfolipases, endonucleases e proteases; se a lesão persistir, a ruptura de membranas e a lesão mitocondrial irreversível levam à necrose com inflamação, em contraste com a apoptose, que é programada e não inflamatória.",
     source: "Robbins & Cotran — Bases Patológicas das Doenças",
   },
   {

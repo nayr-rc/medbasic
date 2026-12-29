@@ -432,15 +432,15 @@ export const QUESTIONS_AULAS_FARMACOLOGIA_UFRB: Question[] = [
     difficulty: "Média",
     stem: "Sobre etnofarmacologia e as plantas como fontes de substâncias farmacológicas, qual associação está correta na aula?",
     options: [
-      "Etnofarmacologia estuda o conhecimento popular sobre fármacos de determinado grupo étnico ou social; Papaver somniferum é fonte de morfina e papaverina, e Salix alba, de salicilina",
-      "Etnofarmacologia estuda apenas síntese química em laboratório; Salix alba é fonte de morfina e Papaver somniferum, de salicilina",
+      "Etnofarmacologia estuda o conhecimento popular sobre fármacos de determinado grupo étnico ou social; Papaver somniferum é fonte de morfina e papaverina, e Salix alba, de salicina",
+      "Etnofarmacologia estuda apenas síntese química em laboratório; Salix alba é fonte de morfina e Papaver somniferum, de salicina",
       "Etnofarmacologia restringe-se ao uso histórico de fármacos sintéticos; o ácido acetilsalicílico foi obtido diretamente da papoula",
       "Etnofarmacologia estuda o conhecimento popular, mas a aula não cita plantas como fontes de fármacos",
       "Papaver somniferum é associado à cocaína e Erythroxylum coca à morfina, ambas descritas como relaxantes",
     ],
     correctIndex: 0,
     explanation:
-      "A aula define etnofarmacologia como a ciência que estuda o conhecimento popular sobre fármacos de determinado grupo étnico ou social, ligado a sistemas tradicionais de medicina, e cita o uso histórico e empírico de papoula (analgésica), maconha (relaxante) e coca (estimulante). No slide de plantas como fontes, Papaver somniferum aparece com morfina e papaverina, e Salix alba (salgueiro-branco) com salicilina. O ácido acetilsalicílico (1897, Felix Hoffman) é apresentado como o primeiro fármaco sintetizado, a partir da salicina (1829) e do ácido salicílico (1839).",
+      "A aula define etnofarmacologia como a ciência que estuda o conhecimento popular sobre fármacos de determinado grupo étnico ou social, ligado a sistemas tradicionais de medicina, e cita o uso histórico e empírico de papoula (analgésica), maconha (relaxante) e coca (estimulante). No slide de plantas como fontes, Papaver somniferum aparece com morfina e papaverina, e Salix alba (salgueiro-branco) com salicina. O ácido acetilsalicílico (1897, Felix Hoffmann) é apresentado como o primeiro fármaco sintetizado, a partir da salicina (1829) e do ácido salicílico (1839).",
     source: "Aula UFRB — Introdução à Farmacologia (Ciências da Biointeração I, 2026.2)",
   },
   {

@@ -126,7 +126,7 @@ export const QUESTIONS_AULAS_BIOQ_TAMPAO_MEMBRANA_UFRB: Question[] = [
     difficulty: "Média",
     stem: "Sobre o efeito tamponante das proteínas e da hemoglobina, qual alternativa está de acordo com o material?",
     options: [
-      "As proteínas tamponam pelos grupos ionizáveis de resíduos de aminoácidos, com destaque para histidina e cisteína; a hemoglobina é a principal responsável pelo pH plasmático ao lado do bicarbonato",
+      "As proteínas tamponam pelos grupos ionizáveis de resíduos de aminoácidos, com destaque para histidina; a hemoglobina tampona principalmente o sangue intracelular, enquanto o bicarbonato é o principal tampão extracelular",
       "As proteínas tamponam porque todos os seus resíduos de aminoácidos têm pKa próximo de 7,4, o que as torna o tampão plasmático mais importante",
       "As proteínas são o principal tampão plasmático porque circulam em concentração muito elevada no plasma, superando a hemoglobina",
       "A hemoglobina é um tampão intracelular sem relação com o pH plasmático, que depende exclusivamente do tampão fosfato",
@@ -134,7 +134,7 @@ export const QUESTIONS_AULAS_BIOQ_TAMPAO_MEMBRANA_UFRB: Question[] = [
     ],
     correctIndex: 0,
     explanation:
-      "O efeito tamponante das proteínas decorre dos grupos ionizáveis (carboxila e amina) de seus resíduos de aminoácidos, que são ácidos fracos. A maioria desses grupos tem pKa muito distante de 7,4, mas a histidina (pKa da cadeia lateral 6,0) e a cisteína apresentam pKa compatível com o tamponamento fisiológico. No plasma, as proteínas exercem efeito discreto por estarem em baixa concentração; a exceção é a hemoglobina, principal responsável pela manutenção do pH plasmático junto com o tampão bicarbonato, enquanto nas células as proteínas ganham importância por atingirem concentrações mais altas.",
+      "O efeito tamponante das proteínas decorre dos grupos ionizáveis de seus resíduos de aminoácidos. Entre eles, os grupos imidazol da histidina apresentam pKa próximo da faixa fisiológica e são especialmente importantes. No plasma, as proteínas têm participação menor que o sistema bicarbonato, principal tampão extracelular. Dentro das hemácias, a hemoglobina é um importante tampão, em grande parte por seus resíduos de histidina.",
     source: "Aula UFRB — Super Material Sistema Tampão",
   },
   {

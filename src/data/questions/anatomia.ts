@@ -296,7 +296,7 @@ export const QUESTIONS_ANATOMIA: Question[] = [
     difficulty: 'Média',
     stem: 'Qual trato ascendente cruza para o lado oposto na comissura branca da medula, poucos segmentos acima da entrada do neurônio sensitivo, explicando a perda contralateral de dor e temperatura em uma lesão hemimedular?',
     options: [
-      'Trato espinotalâmico anterior',
+      'Trato espinotalâmico lateral',
       'Fascículo grácil e fascículo cuneiforme',
       'Trato espinocerebeloso posterior',
       'Fascículo corticoespinhal lateral',
@@ -304,7 +304,7 @@ export const QUESTIONS_ANATOMIA: Question[] = [
     ],
     correctIndex: 0,
     explanation:
-      'Os neurônios de segunda ordem do trato espinotalâmico anterior cruzam na comissura branca anterior cerca de um a dois segmentos acima do nível de entrada da fibra sensitiva e ascendem contralateralmente como lemnisco espinhal. As colunas dorsais (grácil e cuneiforme) permanecem ipsilaterais na medula e só decussam no bulbo para formar o lemnisco medial; o trato espinocerebeloso posterior também ascende ipsilateralmente. O fascículo corticoespinhal lateral é descendente e cruza na decussação das pirâmides.',
+      'Os neurônios de segunda ordem do trato espinotalâmico lateral cruzam na comissura branca anterior cerca de um a dois segmentos acima do nível de entrada da fibra sensitiva e ascendem contralateralmente como lemnisco espinhal. Esse trato conduz dor e temperatura. As colunas dorsais (grácil e cuneiforme) conduzem tato discriminativo e propriocepção e só decussam no bulbo; o trato espinocerebeloso posterior também ascende ipsilateralmente. O fascículo corticoespinhal lateral é descendente e cruza na decussação das pirâmides.',
     source: 'Machado — Anatomia Humana, Sistema Nervoso Central',
   },
   {

@@ -94,13 +94,13 @@ export const QUESTIONS_BIOQUIMICA: Question[] = [
     options: [
       "O músculo possui glicose-6-fosfatase e libera glicose livre na corrente sanguínea",
       "O fígado possui glicose-6-fosfatase e pode liberar glicose livre; o músculo usa a glicose-6-fosfato apenas na própria glicólise",
-      "Ambos liberam glicose livre pela ação da glicogenase",
-      "A glicogenase degrada o glicogênio e a fosforilase o sintetiza",
+      "Ambos liberam glicose livre pela ação da glicogênio sintase",
+      "A glicogênio sintase degrada o glicogênio e a fosforilase o sintetiza",
       "O fígado armazena glicogênio apenas após exercício intenso, sem responder à insulina",
     ],
     correctIndex: 1,
     explanation:
-      "A glicogenase sintetiza e a fosforilase degrada o glicogênio nos dois tecidos. A glicose-1-fosfato gerada pela fosforilase converte-se em glicose-6-fosfato, e somente o fígado (e o rim) expressa glicose-6-fosfatase para produzir glicose livre. No músculo, a ausência dessa enzima reserva o combustível para o próprio ATP, e a degradação do glicogênio é estimulada pela adrenalina, não pelo glucagon.",
+      "A glicogênio sintase sintetiza e a fosforilase degrada o glicogênio nos dois tecidos. A glicose-1-fosfato gerada pela fosforilase converte-se em glicose-6-fosfato, e somente o fígado (e o rim) expressa glicose-6-fosfatase para produzir glicose livre. No músculo, a ausência dessa enzima reserva o combustível para o próprio ATP, e a degradação do glicogênio é estimulada pela adrenalina, não pelo glucagon.",
     source: "Harper — Bioquímica Ilustrada",
   },
   {
@@ -365,7 +365,7 @@ export const QUESTIONS_BIOQUIMICA: Question[] = [
     stem: "Lactente com hepatomegalia, hipoglicemia de jejum intensa, acidose láctica, hiperlipidemia e hiperuricemia. Qual déficit enzimático unifica o quadro e por que o ácido úrico está aumentado?",
     options: [
       "Deficiência de glicose-6-fosfatase (doença de von Gierke): a glicose-6-fosfato acumulada não gera glicose livre e é desviada para glicólise e via das pentoses fosfato, elevando lactato e PRPP e, consequentemente, a síntese de ácido úrico",
-      "Deficiência de glicogenase: há falha na síntese do glicogênio, com hipoglicemia pós-prandial e ausência de hepatomegalia",
+      "Deficiência de glicogênio sintase hepática (glicogenose tipo 0): há falha na síntese do glicogênio, com hipoglicemia pós-prandial",
       "Deficiência de fosforilase hepática (doença de Hers): a glicose-6-fosfato acumula-se e provoca acidose láctica idêntica à da doença de von Gierke",
       "Deficiência de frutose-1,6-bisfosfatase: a hipoglicemia surge apenas após ingestão de frutose, sem acidose láctica",
       "Deficiência de carnitina palmitoiltransferase II: a hipoglicemia decorre da impossibilidade de formar corpos cetônicos, com cetose intensa",

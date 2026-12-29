@@ -262,7 +262,7 @@ export const QUESTIONS_AULAS_BIOQ_LIPIDIOS_PROTEINAS_UFRB: Question[] = [
     difficulty: "Difícil",
     stem: "No transporte reverso do colesterol, qual sequência de eventos está de acordo com o material?",
     options: [
-      "O colesterol livre captado das células pelas HDL é esterificado pela LCAT, formando HDL-3; a CETP troca ésteres de colesterol por triacilgliceróis de VLDL/IDL, originando HDL-2, que entrega colesterol ao fígado",
+      "O colesterol livre captado pelas HDL é esterificado pela LCAT, formando partículas HDL maduras; a CETP transfere ésteres de colesterol da HDL para lipoproteínas apoB em troca de triacilgliceróis",
       "A LDL capta colesterol das células periféricas e o entrega diretamente ao fígado, enquanto a HDL distribui colesterol aos tecidos",
       "A HMG-CoA redutase esterifica o colesterol nas células periféricas, e a lipoproteína lipase transporta esse colesterol ao fígado",
       "A HDL é sintetizada nos adipócitos, capta triacilgliceróis das células e os esterifica pela CETP para excreção biliar",
@@ -270,7 +270,7 @@ export const QUESTIONS_AULAS_BIOQ_LIPIDIOS_PROTEINAS_UFRB: Question[] = [
     ],
     correctIndex: 0,
     explanation:
-      "As HDL são sintetizadas no fígado e no intestino e captam colesterol livre das células periféricas por meio de proteínas de membrana como ABCA1 e ABCG1. Esse colesterol é esterificado pela LCAT (lecitina-colesterol aciltransferase), enzima que produz ésteres de colesterol e faz a partícula tornar-se HDL-3. A CETP transfere ésteres de colesterol da HDL-3 para lipoproteínas ricas em triacilgliceróis (VLDL e IDL) em troca de triacilgliceróis, formando a HDL-2, que leva o colesterol restante ao fígado.",
+      "As HDL são sintetizadas no fígado e no intestino e captam colesterol livre das células periféricas por meio de proteínas de membrana como ABCA1 e ABCG1. Esse colesterol é esterificado pela LCAT (lecitina-colesterol aciltransferase), formando ésteres de colesterol e partículas HDL maduras. A CETP transfere ésteres de colesterol da HDL para lipoproteínas ricas em apoB, como VLDL e LDL, em troca de triacilgliceróis. O fígado também pode remover colesterol diretamente das HDL, principalmente pela captação mediada pelo receptor scavenger SR-B1.",
     source: "Aula UFRB — Super Material Lipídios e Proteínas (Introdução); Aula UFRB — Lipídios",
   },
   {
@@ -372,7 +372,7 @@ export const QUESTIONS_AULAS_BIOQ_LIPIDIOS_PROTEINAS_UFRB: Question[] = [
     ],
     correctIndex: 2,
     explanation:
-      "A síntese do colesterol parte do acetil-CoA, que fornece todos os 27 carbonos, e utiliza NADPH como agente redutor em reações localizadas no citosol e no retículo endoplasmático. A via envolve mais de 20 reações, passando por condensação em mevalonato, formação de unidades de isopreno, polimerização em esqualeno (C30) e ciclização para formar o núcleo esteroide; para cada colesterol são gastos 18 ATP e dezenas de NADPH. A HMG-CoA redutase, que forma o mevalonato, é o principal ponto de regulação: é inativada por fosforilação dependente de glucagon e adrenalina e ativada por desfosforilação promovida pela insulina, além de sofrer inibição por colesterol e mevalonato. As estatinas inibem competitivamente essa enzima, reduzindo o colesterol intracelular hepático, o que aumenta a expressão de receptores de LDL e diminui o LDL circulante.",
+      "A síntese do colesterol parte do acetil-CoA, que fornece todos os 27 carbonos, e utiliza NADPH como agente redutor em reações localizadas no citosol e no retículo endoplasmático. A via envolve mais de 20 reações, passando por condensação em mevalonato, formação de unidades de isopreno, polimerização em esqualeno (C30) e ciclização para formar o núcleo esteroide. A HMG-CoA redutase, que forma o mevalonato, é o principal ponto de regulação: é inativada por fosforilação dependente de glucagon e adrenalina e ativada por desfosforilação promovida pela insulina, além de sofrer inibição por colesterol e mevalonato. As estatinas inibem competitivamente essa enzima, reduzindo o colesterol intracelular hepático, o que aumenta a expressão de receptores de LDL e diminui o LDL circulante.",
     source: "Aula UFRB — Super Material Lipídios e Proteínas (Metabolismo e Catabolismo)",
   },
   {
@@ -555,11 +555,11 @@ export const QUESTIONS_AULAS_BIOQ_LIPIDIOS_PROTEINAS_UFRB: Question[] = [
       "Colágeno: proteína globular solúvel, com diferentes tipos de estrutura secundária; α-queratina: proteína exclusiva do tecido nervoso; fibroína: proteína plasmática",
       "Colágeno: formado por duas cadeias em hélice dupla rica em glicina, com 3,6 resíduos por volta; α-queratina: formada por folhas β paralelas; fibroína: rica em prolina e hidroxiprolina",
       "Todas as proteínas fibrosas são solúveis em água devido à alta concentração de aminoácidos hidrofóbicos na superfície",
-      "Colágeno: três cadeias em tripla hélice voltada para a esquerda, com cerca de 3 resíduos por volta e alta concentração de prolina e hidroxiprolina; α-queratina: α-hélices enroladas em super-hélice, com pontes dissulfeto frequentes; fibroína da seda: folhas β antiparalelas ricas em alanina e glicina",
+      "Colágeno: cada cadeia forma uma hélice esquerda e três cadeias formam uma super-hélice tripla voltada à direita, com alta concentração de prolina e hidroxiprolina; α-queratina: α-hélices enroladas em super-hélice, com pontes dissulfeto frequentes; fibroína da seda: folhas β antiparalelas ricas em alanina e glicina",
     ],
     correctIndex: 4,
     explanation:
-      "O colágeno é a proteína mais abundante dos vertebrados e forma fibras fortes e insolúveis: cada molécula reúne três cadeias em uma tripla hélice voltada para a esquerda, com cerca de 3 resíduos por volta, e os resíduos de prolina e hidroxiprolina conferem rigidez à estrutura. A α-queratina, presente em cabelos, unhas, chifres e camada superficial da pele, é formada por α-hélices enroladas em super-hélice e estabilizada por pontes dissulfeto frequentes. A fibroína da seda, produzida por insetos e aranhas, baseia-se em folhas β antiparalelas bem empacotadas, ricas em alanina e glicina. As proteínas fibrosas são geralmente insolúveis em água e apresentam apenas um tipo de estrutura secundária.",
+      "O colágeno é a proteína mais abundante dos vertebrados e forma fibras fortes e insolúveis: cada cadeia adota uma hélice esquerda semelhante à hélice de poliprolina, com cerca de 3 resíduos por volta, e três cadeias se enrolam em uma super-hélice tripla voltada à direita. Prolina e hidroxiprolina conferem rigidez à estrutura. A α-queratina, presente em cabelos, unhas, chifres e camada superficial da pele, é formada por α-hélices enroladas em super-hélice e estabilizada por pontes dissulfeto frequentes. A fibroína da seda, produzida por insetos e aranhas, baseia-se em folhas β antiparalelas bem empacotadas, ricas em alanina e glicina. As proteínas fibrosas são geralmente insolúveis em água.",
     source: "Aula UFRB — Super Material Lipídios e Proteínas (Introdução)",
   },
   {
@@ -576,7 +576,7 @@ export const QUESTIONS_AULAS_BIOQ_LIPIDIOS_PROTEINAS_UFRB: Question[] = [
     ],
     correctIndex: 1,
     explanation:
-      "A hemoglobina A, principal hemoglobina das hemácias, é um heterotetrâmero formado por duas cadeias α e duas cadeias β, com quatro grupos heme, cada um com Fe2+ capaz de ligar oxigênio de forma reversível; assim, transporta quatro moléculas de O2 por vez. A mioglobina é monomérica, contém 153 aminoácidos, um grupo heme e oito α-hélices, sendo encontrada no coração e no músculo esquelético, onde armazena e transporta oxigênio entre as células musculares. O heme é um grupo prostético que também pode ligar-se ao CO2, o que auxilia seu transporte, e ao monóxido de carbono, que apresenta maior afinidade que o oxigênio e é tóxico.",
+      "A hemoglobina A, principal hemoglobina das hemácias, é um heterotetrâmero formado por duas cadeias α e duas cadeias β, com quatro grupos heme, cada um com Fe2+ capaz de ligar oxigênio de forma reversível; assim, transporta quatro moléculas de O2 por vez. A mioglobina é monomérica, contém 153 aminoácidos, um grupo heme e oito α-hélices, sendo encontrada no coração e no músculo esquelético, onde armazena oxigênio. O monóxido de carbono se liga ao Fe2+ do heme com afinidade muito maior que o oxigênio e é tóxico; o CO2 é transportado principalmente pela reação com grupos amina das proteínas para formar carbamino-hemoglobina e como bicarbonato.",
     source: "Aula UFRB — Super Material Lipídios e Proteínas (Introdução)",
   },
   {

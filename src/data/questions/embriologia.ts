@@ -24,7 +24,7 @@ export const QUESTIONS_EMBRIOLOGIA: Question[] = [
     difficulty: 'Fácil',
     stem: 'Em qual local ocorre normalmente a fecundação humana e qual mecanismo impede a entrada de mais de um espermatozoide no ovócito?',
     options: [
-      'No útero, junto ao local da futura implantação; reação acromossômica com liberação de hialuronidase',
+      'No útero, junto ao local da futura implantação; reação acrossômica com liberação de hialuronidase',
       'No ovário, dentro do folículo de Graaf; formação do segundo corpúsculo polar',
       'Na ampola da tuba uterina; reação cortical com modificação da zona pelúcida, bloqueando a polispermia',
       'No istmo da tuba uterina; aumento da motilidade flagelar dos espermatozoides remanescentes',
@@ -32,7 +32,7 @@ export const QUESTIONS_EMBRIOLOGIA: Question[] = [
     ],
     correctIndex: 2,
     explanation:
-      'A fecundação ocorre na ampola da tuba uterina, onde o espermatozoide sofre a reação acromossômica e atravessa a corona radiata e a zona pelúcida. A fusão com a membrana do ovócito dispara a reação cortical, que altera a zona pelúcida (reação zonal) e impede a polispermia, preservando o complemento diploide de 46 cromossomos.',
+      'A fecundação ocorre na ampola da tuba uterina, onde o espermatozoide sofre a reação acrossômica e atravessa a corona radiata e a zona pelúcida. A fusão com a membrana do ovócito dispara a reação cortical, que altera a zona pelúcida (reação zonal) e impede a polispermia, preservando o complemento diploide de 46 cromossomos.',
     source: 'Moore — Embriologia Clínica',
   },
   {

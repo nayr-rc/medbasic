@@ -93,14 +93,14 @@ export const QUESTIONS_AULAS_EMBRIOLOGIA_UFRB_1: Question[] = [
     stem: "Na ovogênese, em que estágio os ovócitos primários permanecem parados desde o período fetal até a puberdade, e qual substância produzida pelas células foliculares mantém esse bloqueio?",
     options: [
       "Metáfase I, mantida por progesterona secretada pelo corpo lúteo",
-      "Prófase I no estágio diplóteno, mantida pelo inibidor de maturação do oócito (IMO)",
+      "Prófase I no estágio diplóteno, mantida pelos mecanismos de bloqueio folicular",
       "Anáfase II, mantida por FSH produzido pelo ovário fetal",
       "Metáfase II, mantida por estrogênio das células da teca interna",
       "Telófase I, mantida por gonadotrofina coriônica humana (hCG)",
     ],
     correctIndex: 1,
     explanation:
-      "Os ovócitos primários iniciam a prófase da meiose I antes do nascimento, mas entram em repouso no estágio diplóteno. Esse bloqueio é mantido pelo inibidor de maturação do oócito (IMO), um pequeno peptídeo secretado pelas células foliculares, e persiste até a puberdade.",
+      "Os ovócitos primários iniciam a prófase da meiose I antes do nascimento e entram em repouso no estágio diplóteno. O bloqueio é mantido pelas sinalizações foliculares que controlam o AMPc/cGMP do ovócito e evita a entrada em metáfase I antes da seleção folicular, persistindo até a puberdade.",
     source: "Aula UFRB — Super Material Primeira Semana do Desenvolvimento (Morfofuncionais II, 2026.2)",
   },
   {
@@ -297,14 +297,14 @@ export const QUESTIONS_AULAS_EMBRIOLOGIA_UFRB_1: Question[] = [
     stem: "Qual é a origem e a importância clínica da gonadotrofina coriônica humana (hCG) no início da gestação, segundo os materiais da segunda semana?",
     options: [
       "É produzida pelo hipoblasto e induz a formação do celoma intraembrionário",
-      "É produzida nas lacunas do sinciciotrofoblasto, mantém o corpo lúteo e pode ser detectada no sangue no final da segunda semana",
+      "É produzida pelo sinciciotrofoblasto, mantém o corpo lúteo e pode ser detectada no sangue no final da segunda semana",
       "É produzida pelo epiblasto e promove o fechamento do tubo neural",
       "É secretada pela decídua parietal para impedir a implantação ectópica",
       "É produzida pelo saco vitelino secundário e substitui a progesterona ovariana no primeiro dia",
     ],
     correctIndex: 1,
     explanation:
-      "A hCG é produzida nas lacunas do sinciciotrofoblasto e mantém a atividade hormonal do corpo lúteo no ovário durante a gravidez. O corpo lúteo secreta estrogênio e progesterona, sustentando a gestação; no final da segunda semana a hCG já pode ser detectada no sangue por radioimunoensaio.",
+      "A hCG é produzida pelo sinciciotrofoblasto e mantém a atividade hormonal do corpo lúteo no ovário durante a gravidez. O corpo lúteo secreta estrogênio e progesterona, sustentando a gestação; no final da segunda semana a hCG já pode ser detectada no sangue por radioimunoensaio.",
     source: "Aula UFRB — Super Material Segunda Semana do Desenvolvimento (Morfofuncionais II, 2026.2)",
   },
   {

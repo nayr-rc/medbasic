@@ -226,7 +226,7 @@ export const SEED_QUESTIONS: Question[] = [
     id: 'q-14',
     subject: 'microbiologia',
     difficulty: 'Média',
-    stem: 'Qual componente da parede celular das bactérias Gram-negativas é responsável pelo efeito endotóxico (Libre ou LPS) e pela reação de Schwarzman?',
+    stem: 'Qual componente da parede celular das bactérias Gram-negativas é responsável pelo efeito endotóxico (LPS) e pela reação de Shwartzman?',
     options: [
       'Ácido teicoico',
       'Lipopolissacarídeo (LPS), especificamente o lipídeo A',

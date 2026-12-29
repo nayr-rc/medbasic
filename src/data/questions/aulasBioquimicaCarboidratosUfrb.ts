@@ -32,7 +32,7 @@ export const QUESTIONS_AULAS_BIOQ_CARBOIDRATOS_UFRB: Question[] = [
     ],
     correctIndex: 3,
     explanation:
-      "A afirmativa I é falsa porque D-gulose e D-idose diferem apenas na configuração do C2, sendo epímeros, e não isômeros de função (que diferem no grupo funcional, como glicose e frutose). A II é falsa: gliceraldeído e diidroxiacetona são isômeros de função (aldotriose e cetotriose), com fórmula C3H6O3, e a diidroxiacetona é aquiral. A III é falsa porque duas α-D-glicopiranoses formam, por condensação com eliminação de água e ligação glicosídica, a maltose, e não amido por ligação amídica a partir de galactose.",
+      "A afirmativa I é falsa porque D-gulose e D-idose diferem na configuração dos carbonos quirais C2 e C3, não sendo epímeros nem isômeros de função (que diferem no grupo funcional, como glicose e frutose). A II é falsa: gliceraldeído e diidroxiacetona são isômeros de função (aldotriose e cetotriose), com fórmula C3H6O3, e a diidroxiacetona é aquiral. A III é falsa porque duas α-D-glicopiranoses formam, por condensação com eliminação de água e ligação glicosídica, a maltose, e não amido por ligação amídica a partir de galactose.",
     source: "Prova antiga UFRB — Bioquímica Básica 2026.1 (2ª Avaliação)",
   },
   {
@@ -219,7 +219,7 @@ export const QUESTIONS_AULAS_BIOQ_CARBOIDRATOS_UFRB: Question[] = [
     ],
     correctIndex: 0,
     explanation:
-      "O ácido oleico (Z-9-octadecenóico) tem 18 carbonos e uma única ligação dupla cis, sendo portanto monoinsaturado, e não poli-insaturado; por isso a afirmativa A é a falsa. As demais estão corretas: o butírico é saturado de 4 carbonos, o palmítico é saturado de 16 carbonos, o araquidônico é poli-insaturado cis da família ômega 6 e o valérico é saturado com 5 carbonos (número ímpar).",
+      "O ácido oleico (Z-9-octadecenóico) tem 18 carbonos e uma única ligação dupla cis, sendo monoinsaturado, com ponto de fusão em torno de 13–14 °C. Por isso, a afirmativa A é falsa porque declara 4 °C e caráter poli-insaturado. As demais estão corretas: o butírico é saturado de 4 carbonos, o palmítico é saturado de 16 carbonos, o araquidônico é poli-insaturado cis da família ômega 6 e o valérico é saturado com 5 carbonos (número ímpar).",
     source: "Prova antiga UFRB — Ciências Morfofuncionais I 2024.1 (2ª Avaliação)",
   },
   {
