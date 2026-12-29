@@ -17,6 +17,7 @@ export const ANATOMY_MODEL_LAYERS = [
   { key: 'skin', label: 'Pele' },
   { key: 'muscles', label: 'Músculos' },
   { key: 'skeleton', label: 'Esqueleto' },
+  { key: 'joints', label: 'Articulações' },
   { key: 'organs', label: 'Órgãos' },
   { key: 'vessels', label: 'Vasos' },
   { key: 'nerves', label: 'Nervos' },
@@ -25,8 +26,8 @@ export const ANATOMY_MODEL_LAYERS = [
 export type AnatomyModelLayerKey = (typeof ANATOMY_MODEL_LAYERS)[number]['key'];
 
 export const ANATOMY_MODEL_STRUCTURES = ANATOMY_MODEL_CATALOG.filter(
-  (entry): entry is AnatomyModelCatalogEntry & { system: AnatomyModelLayerKey } =>
-    entry.system !== 'joints' && entry.system !== 'skin' && entry.sex !== 'female'
+  (entry): entry is AnatomyModelCatalogEntry & { system: Exclude<AnatomyModelLayerKey, 'skin'> } =>
+    entry.system !== 'skin' && entry.sex !== 'female'
 );
 
 export const ANATOMY_MODEL_REGION_STRUCTURE_KEYS = {

@@ -1,5 +1,5 @@
 import { useState, useMemo, type KeyboardEvent } from 'react';
-import { Activity, BookOpen, Eye, EyeOff, Layers3, RotateCw, Search, Sparkles } from 'lucide-react';
+import { BookOpen, Eye, EyeOff, Layers3, RotateCw, Search, Sparkles } from 'lucide-react';
 import {
   ANATOMY_MODEL_LAYERS,
   ANATOMY_MODEL_STRUCTURES,
@@ -228,9 +228,9 @@ const MODEL_STRUCTURE_BY_KEY = new Map(
 export function Anatomy3D() {
   const [query, setQuery] = useState('');
   const [selectedSystem, setSelectedSystem] = useState('');
-  const [activeId, setActiveId] = useState<string | null>('heart');
+  const [activeId, setActiveId] = useState<string | null>(null);
   const [visibleLayers, setVisibleLayers] = useState<Set<AnatomyModelLayerKey>>(
-    new Set(['organs', 'skeleton'])
+    new Set(['skin', 'skeleton', 'joints', 'organs', 'vessels', 'nerves'])
   );
   const [visibleStructures, setVisibleStructures] = useState<Set<string>>(
     new Set(ANATOMY_MODEL_STRUCTURES.map((structure) => structure.key))
@@ -385,7 +385,7 @@ export function Anatomy3D() {
               <div className="min-w-0">
                 <div className="text-sm font-semibold">Modelo humano em 3D</div>
                 <div className="text-xs text-slate-400">
-                  Arraste para girar · roda ou pinça para aproximar
+                  Arraste para girar · Ctrl+roda ou pinça para aproximar
                 </div>
               </div>
             </div>
@@ -417,11 +417,7 @@ export function Anatomy3D() {
             ))}
           </div>
 
-          <div className="relative flex min-h-[480px] items-center justify-center overflow-hidden bg-[radial-gradient(ellipse_at_50%_45%,rgba(20,184,166,0.10),transparent_58%),linear-gradient(145deg,#0b1721,#101a28_52%,#08111a)] px-3 py-5 sm:px-7">
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-0 opacity-[0.08] [background-image:linear-gradient(rgba(148,163,184,.45)_1px,transparent_1px),linear-gradient(90deg,rgba(148,163,184,.45)_1px,transparent_1px)] [background-size:34px_34px]"
-            />
+          <div className="relative flex min-h-[480px] items-center justify-center overflow-hidden bg-[radial-gradient(ellipse_at_50%_42%,#1f1f23_0%,#141417_100%)] px-3 py-5 sm:px-7">
             <AnatomyGLBViewer
               activeId={activeId}
               activeLabel={active?.name ?? null}
@@ -437,10 +433,6 @@ export function Anatomy3D() {
                 />
               }
             />
-            <div className="absolute bottom-4 left-4 flex items-center gap-2 rounded-md border border-white/10 bg-[#0b1418]/85 px-2.5 py-1.5 text-[11px] text-slate-300">
-              <Activity className="h-3.5 w-3.5 text-teal-300" aria-hidden="true" />
-              {visibleModelStructures.size} estruturas visíveis
-            </div>
           </div>
 
           {quizMode && active && (

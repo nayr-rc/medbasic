@@ -38,3 +38,8 @@ Licensed under the MIT License (same terms as above).
 sql.js
 Copyright (c) 2017 sql.js authors (see AUTHORS)
 Licensed under the MIT License (same terms as above).
+
+Open Anatomy 3D React viewer rendering settings and skin shader
+Copyright (c) 2026 MervinR07
+Adapted from https://github.com/MervinR07/open-anatomy-3d/tree/main/packages/open-anatomy-3d-react
+Licensed under the MIT License; see OPEN-ANATOMY-3D-REACT-MIT.txt.

@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
-import { Info, LoaderCircle, RotateCcw } from 'lucide-react';
+import { Info, LoaderCircle, Minus, Plus, RotateCcw } from 'lucide-react';
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { CSS2DObject, CSS2DRenderer } from 'three/addons/renderers/CSS2DRenderer.js';
@@ -14,12 +14,41 @@ import {
 } from '../data/anatomyModelGroups';
 
 const MODEL_LAYER_NAMES = new Set<string>(ANATOMY_MODEL_LAYERS.map(({ key }) => key));
+const MODEL_MESH_LAYER_NAMES = new Set(
+  ANATOMY_MODEL_LAYERS.map(({ key }) => key).filter((key) => key !== 'joints')
+);
 const STRUCTURE_LAYER_BY_KEY = new Map(
   ANATOMY_MODEL_STRUCTURES.map(({ key, system }) => [key, system])
 );
-const STRUCTURE_COLOR_BY_KEY = new Map(
-  ANATOMY_MODEL_CATALOG.map(({ key, color }) => [key, color])
+const MODEL_ENTRY_BY_KEY = new Map(
+  ANATOMY_MODEL_CATALOG.filter((entry) => entry.sex !== 'female').map((entry) => [entry.key, entry])
 );
+const TARGET = new THREE.Vector3(0, 0.92, 0);
+const DEFAULT_DISTANCE = 3.55;
+const MIN_DISTANCE = 0.6;
+const MAX_DISTANCE = 6;
+const JOINT_RADIUS = 0.038;
+const noRaycast: THREE.Mesh['raycast'] = () => {};
+
+type SystemMaterialKey = Exclude<AnatomyModelLayerKey, 'skin' | 'joints'>;
+const SYSTEM_MATERIAL: Record<SystemMaterialKey | 'joints', { color: string; opacity: number; roughness: number }> = {
+  joints: { color: '#ff9a3c', opacity: 0, roughness: 0.4 },
+  skeleton: { color: '#efe6d2', opacity: 0.55, roughness: 0.7 },
+  muscles: { color: '#b5463d', opacity: 0.85, roughness: 0.6 },
+  organs: { color: '#c96f5d', opacity: 1, roughness: 0.45 },
+  vessels: { color: '#c0392b', opacity: 1, roughness: 0.35 },
+  nerves: { color: '#f2c14e', opacity: 1, roughness: 0.5 },
+};
+const PICK_PRIORITY: Record<AnatomyModelLayerKey, number> = {
+  skin: -1,
+  skeleton: 0,
+  vessels: 1,
+  nerves: 1,
+  muscles: 2,
+  organs: 3,
+  joints: 4,
+};
+
 function isModelLayerKey(name: string): name is AnatomyModelLayerKey {
   return MODEL_LAYER_NAMES.has(name);
 }
@@ -64,22 +93,65 @@ function frameObjects(
 
   const verticalFov = THREE.MathUtils.degToRad(camera.fov);
   const horizontalFov = 2 * Math.atan(Math.tan(verticalFov / 2) * camera.aspect);
-  const distance =
+  const distance = THREE.MathUtils.clamp(
     Math.max(
       sphere.radius / Math.sin(verticalFov / 2),
       sphere.radius / Math.sin(horizontalFov / 2)
-    ) * 1.15;
+    ) * 1.15,
+    MIN_DISTANCE,
+    MAX_DISTANCE
+  );
   const direction = camera.position.clone().sub(controls.target);
   if (direction.lengthSq() === 0) direction.set(0, 0, 1);
   direction.normalize();
 
   controls.target.copy(sphere.center);
   camera.position.copy(sphere.center).addScaledVector(direction, distance);
-  camera.near = Math.max(0.001, distance / 1000);
-  camera.far = Math.max(100, distance * 20);
-  camera.updateProjectionMatrix();
   camera.lookAt(sphere.center);
   controls.update();
+}
+
+function resetView(camera: THREE.PerspectiveCamera, controls: OrbitControls) {
+  controls.target.copy(TARGET);
+  camera.position.set(TARGET.x, TARGET.y + 0.1, TARGET.z + DEFAULT_DISTANCE);
+  controls.update();
+}
+
+function createSkinMaterial() {
+  return new THREE.ShaderMaterial({
+    transparent: true,
+    depthWrite: false,
+    side: THREE.FrontSide,
+    uniforms: {
+      uColor: { value: new THREE.Color('#e9b596') },
+      uRim: { value: new THREE.Color('#d98c6a') },
+    },
+    vertexShader: `
+      varying vec3 vNormal;
+      varying vec3 vView;
+
+      void main() {
+        vec4 mv = modelViewMatrix * vec4(position, 1.0);
+        vNormal = normalize(normalMatrix * normal);
+        vView = normalize(-mv.xyz);
+        gl_Position = projectionMatrix * mv;
+      }
+    `,
+    fragmentShader: `
+      uniform vec3 uColor;
+      uniform vec3 uRim;
+      varying vec3 vNormal;
+      varying vec3 vView;
+
+      void main() {
+        float f = 1.0 - abs(dot(normalize(vNormal), normalize(vView)));
+        float rim = pow(f, 2.2);
+        vec3 color = mix(uColor, uRim, rim);
+        float light = 0.75 + 0.25 * max(dot(normalize(vNormal), normalize(vec3(0.3, 0.6, 0.8))), 0.0);
+        gl_FragColor = vec4(color * light, 0.07 + 0.5 * rim);
+      }
+    `,
+  });
 }
 
 function isEffectivelyVisible(object: THREE.Object3D) {
@@ -104,21 +176,27 @@ export function AnatomyGLBViewer({
   const controlsRef = useRef<OrbitControls | null>(null);
   const cameraRef = useRef<THREE.PerspectiveCamera | null>(null);
   const sceneRef = useRef<THREE.Scene | null>(null);
-  const modelRootRef = useRef<THREE.Group | null>(null);
   const layerGroupsRef = useRef(new Map<string, THREE.Object3D>());
   const structuresRef = useRef(new Map<string, THREE.Object3D>());
   const onSelectRef = useRef(onSelect);
-  const originalEmissive = useRef(new WeakMap<THREE.Material, { color: THREE.Color; intensity: number }>());
-  const originalMaterialState = useRef(
-    new WeakMap<THREE.Material, { opacity: number; transparent: boolean; depthWrite: boolean }>()
-  );
+  const activeIdRef = useRef(activeId);
+  const hoveredIdRef = useRef<string | null>(null);
   const [status, setStatus] = useState<'loading' | 'ready' | 'error'>('loading');
   const [error, setError] = useState('');
+  const [hoveredId, setHoveredId] = useState<string | null>(null);
   const [focusedRegion, setFocusedRegion] = useState<ModelRegion>('body');
 
   useEffect(() => {
     onSelectRef.current = onSelect;
   }, [onSelect]);
+
+  useEffect(() => {
+    activeIdRef.current = activeId;
+  }, [activeId]);
+
+  useEffect(() => {
+    hoveredIdRef.current = hoveredId;
+  }, [hoveredId]);
 
   useEffect(() => {
     const host = hostRef.current;
@@ -128,21 +206,25 @@ export function AnatomyGLBViewer({
     structuresRef.current.clear();
 
     const scene = new THREE.Scene();
-    const camera = new THREE.PerspectiveCamera(34, 1, 0.01, 100);
-    camera.position.set(0, 0.8, 3.9);
-    scene.add(new THREE.HemisphereLight(0xe5efff, 0x18232b, 1.6));
+    const camera = new THREE.PerspectiveCamera(30, 1, 0.05, 50);
+    camera.position.set(TARGET.x, TARGET.y + 0.1, TARGET.z + DEFAULT_DISTANCE);
+    scene.add(new THREE.HemisphereLight(0xffffff, 0xb9a58f, 1.1));
 
-    const keyLight = new THREE.DirectionalLight(0xffefdc, 2);
-    keyLight.position.set(3, 4, 5);
+    const keyLight = new THREE.DirectionalLight(0xffffff, 1.8);
+    keyLight.position.set(2, 4, 3);
     scene.add(keyLight);
 
-    const fillLight = new THREE.DirectionalLight(0xb4d5df, 0.7);
-    fillLight.position.set(-4, 1.5, -3);
+    const fillLight = new THREE.DirectionalLight(0xffffff, 0.7);
+    fillLight.position.set(-3, 2, -2);
     scene.add(fillLight);
+
+    const rimLight = new THREE.DirectionalLight(0xffffff, 0.5);
+    rimLight.position.set(0, 1, -4);
+    scene.add(rimLight);
 
     let renderer: THREE.WebGLRenderer;
     try {
-      renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true, powerPreference: 'low-power' });
+      renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
     } catch (rendererError) {
       // oxlint-disable-next-line react/set-state-in-effect -- Surface WebGL setup failures in the viewer.
       setError(rendererError instanceof Error ? rendererError.message : 'WebGL não está disponível neste navegador.');
@@ -151,13 +233,13 @@ export function AnatomyGLBViewer({
       return;
     }
 
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.setPixelRatio(Math.max(1, Math.min(window.devicePixelRatio || 1, 2)));
     renderer.setClearColor(0x000000, 0);
     renderer.outputColorSpace = THREE.SRGBColorSpace;
-    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMapping = THREE.NoToneMapping;
     renderer.toneMappingExposure = 1;
     host.appendChild(renderer.domElement);
-    renderer.domElement.setAttribute('aria-label', 'Modelo anatômico tridimensional. Arraste para girar e use a roda para aproximar.');
+    renderer.domElement.setAttribute('aria-label', 'Modelo anatômico tridimensional. Arraste para girar e use Ctrl+roda, os botões ou pinça para aproximar.');
     renderer.domElement.setAttribute('role', 'img');
 
     const labelRenderer = new CSS2DRenderer();
@@ -168,11 +250,17 @@ export function AnatomyGLBViewer({
     cameraRef.current = camera;
 
     const controls = new OrbitControls(camera, renderer.domElement);
-    controls.target.set(0, 0.8, 0);
+    controls.target.copy(TARGET);
     controls.enableDamping = true;
-    controls.minDistance = 0.08;
-    controls.maxDistance = 10;
-    controls.maxPolarAngle = Math.PI;
+    controls.dampingFactor = 0.08;
+    controls.minDistance = MIN_DISTANCE;
+    controls.maxDistance = MAX_DISTANCE;
+    controls.minPolarAngle = Math.PI * 0.12;
+    controls.maxPolarAngle = Math.PI * 0.88;
+    controls.rotateSpeed = 0.7;
+    controls.enableZoom = false;
+    controls.enablePan = true;
+    controls.screenSpacePanning = true;
     controlsRef.current = controls;
 
     const resize = () => {
@@ -200,12 +288,12 @@ export function AnatomyGLBViewer({
         }
 
         const layers = new Map<string, THREE.Object3D>();
-        for (const name of MODEL_LAYER_NAMES) {
+        for (const name of MODEL_MESH_LAYER_NAMES) {
           const object = gltf.scene.getObjectByName(name);
           if (object) layers.set(name, object);
         }
 
-        const missingLayers = [...MODEL_LAYER_NAMES].filter((name) => !layers.has(name));
+        const missingLayers = [...MODEL_MESH_LAYER_NAMES].filter((name) => !layers.has(name));
         if (missingLayers.length > 0) {
           disposeModel(gltf.scene);
           renderer.setAnimationLoop(null);
@@ -214,49 +302,77 @@ export function AnatomyGLBViewer({
           return;
         }
 
+        const jointsGroup = new THREE.Group();
+        jointsGroup.name = 'joints';
+        gltf.scene.add(jointsGroup);
+        layers.set('joints', jointsGroup);
+
         const structures = new Map<string, THREE.Object3D>();
-        for (const entry of ANATOMY_MODEL_CATALOG) {
-          if (!STRUCTURE_LAYER_BY_KEY.has(entry.key)) continue;
+        const jointGeometry = new THREE.SphereGeometry(JOINT_RADIUS, 24, 16);
+        for (const entry of ANATOMY_MODEL_STRUCTURES) {
+          if (entry.system !== 'joints') continue;
+          if (!entry.anchor) continue;
+          const joint = new THREE.Mesh(
+            jointGeometry,
+            new THREE.MeshStandardMaterial({
+              color: entry.color,
+              roughness: SYSTEM_MATERIAL.joints.roughness,
+              transparent: true,
+              opacity: SYSTEM_MATERIAL.joints.opacity,
+              depthWrite: false,
+            })
+          );
+          joint.name = entry.key;
+          joint.userData.anatomyKey = entry.key;
+          joint.userData.system = 'joints';
+          joint.position.fromArray(entry.anchor);
+          joint.renderOrder = 5;
+          jointsGroup.add(joint);
+          structures.set(entry.key, joint);
+        }
+
+        for (const entry of ANATOMY_MODEL_STRUCTURES) {
+          if (entry.system === 'joints') continue;
           const object = gltf.scene.getObjectByName(entry.key);
           if (object) structures.set(entry.key, object);
         }
 
+        const skinMaterial = createSkinMaterial();
         gltf.scene.traverse((object) => {
           if (!(object instanceof THREE.Mesh)) return;
-          object.castShadow = true;
-          object.receiveShadow = true;
-          const structureColor = STRUCTURE_COLOR_BY_KEY.get(object.name);
-          const cloneMaterial = (material: THREE.Material) => {
-            const clone = material.clone();
-            if (clone instanceof THREE.MeshStandardMaterial) {
-              if (structureColor) clone.color.set(structureColor);
-              originalMaterialState.current.set(clone, {
-                opacity: clone.opacity,
-                transparent: clone.transparent,
-                depthWrite: clone.depthWrite,
-              });
-              originalEmissive.current.set(clone, {
-                color: clone.emissive.clone(),
-                intensity: clone.emissiveIntensity,
-              });
-            }
-            return clone;
-          };
-          object.material = Array.isArray(object.material)
-            ? object.material.map(cloneMaterial)
-            : cloneMaterial(object.material);
+          let owner: THREE.Object3D | null = object;
+          while (owner && !MODEL_ENTRY_BY_KEY.has(owner.name)) owner = owner.parent;
+          if (!owner) return;
+
+          const entry = MODEL_ENTRY_BY_KEY.get(owner.name);
+          if (!entry) return;
+          object.userData.anatomyKey = entry.key;
+          object.userData.system = entry.system;
+          if (entry.system === 'skin') {
+            object.material = skinMaterial;
+            object.raycast = noRaycast;
+            object.renderOrder = 10;
+            return;
+          }
+          if (entry.system === 'joints') return;
+
+          const systemMaterial = SYSTEM_MATERIAL[entry.system];
+          object.material = new THREE.MeshStandardMaterial({
+            color: new THREE.Color(entry.color ?? systemMaterial.color),
+            roughness: systemMaterial.roughness,
+            metalness: 0,
+            transparent: systemMaterial.opacity < 1,
+            opacity: systemMaterial.opacity,
+            depthWrite: systemMaterial.opacity >= 1,
+          });
         });
 
-        const originalBounds = new THREE.Box3().setFromObject(gltf.scene);
-        gltf.scene.position.sub(originalBounds.getCenter(new THREE.Vector3()));
         gltf.scene.updateMatrixWorld(true);
         modelRoot = gltf.scene;
-        modelRootRef.current = modelRoot;
         layerGroupsRef.current = layers;
         structuresRef.current = structures;
         scene.add(modelRoot);
-        frameObjects([modelRoot], camera, controls);
-        controls.saveState();
+        resetView(camera, controls);
         setStatus('ready');
       },
       undefined,
@@ -271,45 +387,129 @@ export function AnatomyGLBViewer({
     let pointerStart: { x: number; y: number } | null = null;
     const raycaster = new THREE.Raycaster();
     const pointer = new THREE.Vector2();
+    const pickStructureAt = (clientX: number, clientY: number) => {
+      const root = modelRoot;
+      if (!root) return null;
+      const rect = renderer.domElement.getBoundingClientRect();
+      pointer.set(
+        ((clientX - rect.left) / rect.width) * 2 - 1,
+        -((clientY - rect.top) / rect.height) * 2 + 1
+      );
+      raycaster.setFromCamera(pointer, camera);
+
+      let best: THREE.Intersection | null = null;
+      for (const hit of raycaster.intersectObject(root, true)) {
+        const system = hit.object.userData.system as AnatomyModelLayerKey | undefined;
+        if (!system || system === 'skin' || !isEffectivelyVisible(hit.object)) continue;
+        if (!best) {
+          best = hit;
+          continue;
+        }
+        const bestSystem = best.object.userData.system as AnatomyModelLayerKey;
+        if (
+          PICK_PRIORITY[system] > PICK_PRIORITY[bestSystem] &&
+          (system === 'organs' || system === 'joints')
+        ) {
+          best = hit;
+        }
+      }
+      const key: unknown = best?.object.userData.anatomyKey;
+      return typeof key === 'string' ? key : null;
+    };
+    const onWheel = (event: WheelEvent) => {
+      if (!event.ctrlKey && !event.metaKey) return;
+      event.preventDefault();
+      const cameraOffset = camera.position.clone().sub(controls.target);
+      const distance = THREE.MathUtils.clamp(
+        cameraOffset.length() * Math.exp(event.deltaY * 0.0025),
+        MIN_DISTANCE,
+        MAX_DISTANCE
+      );
+      camera.position.copy(controls.target).add(cameraOffset.setLength(distance));
+      controls.update();
+    };
     const onPointerDown = (event: PointerEvent) => {
       pointerStart = null;
       if (event.button !== 0) return;
       pointerStart = { x: event.clientX, y: event.clientY };
     };
+    const onPointerMove = (event: PointerEvent) => {
+      if (event.buttons) {
+        setHoveredId(null);
+        return;
+      }
+      const key = pickStructureAt(event.clientX, event.clientY);
+      setHoveredId((current) => (current === key ? current : key));
+    };
+    const onPointerLeave = () => setHoveredId(null);
     const onPointerUp = (event: PointerEvent) => {
       const start = pointerStart;
       pointerStart = null;
-      const root = modelRootRef.current;
-      if (!start || !root) return;
+      if (!start) return;
       const moved = Math.hypot(event.clientX - start.x, event.clientY - start.y);
       if (moved > 6) return;
-
-      const rect = renderer.domElement.getBoundingClientRect();
-      pointer.set(
-        ((event.clientX - rect.left) / rect.width) * 2 - 1,
-        -((event.clientY - rect.top) / rect.height) * 2 + 1
-      );
-      raycaster.setFromCamera(pointer, camera);
-      const hit = raycaster.intersectObject(root, true).find((intersection) => {
-        let object: THREE.Object3D | null = intersection.object;
-        while (object && object !== root && !STRUCTURE_LAYER_BY_KEY.has(object.name)) {
-          object = object.parent;
-        }
-        return Boolean(object && object !== root && isEffectivelyVisible(object));
-      });
-      if (!hit) return;
-
-      let object: THREE.Object3D | null = hit.object;
-      while (object && object !== root && !STRUCTURE_LAYER_BY_KEY.has(object.name)) {
-        object = object.parent;
-      }
-      if (object && object !== root) onSelectRef.current(object.name);
+      const key = pickStructureAt(event.clientX, event.clientY);
+      if (key) onSelectRef.current(key);
     };
 
     renderer.domElement.addEventListener('pointerdown', onPointerDown);
+    renderer.domElement.addEventListener('pointermove', onPointerMove);
     renderer.domElement.addEventListener('pointerup', onPointerUp);
+    renderer.domElement.addEventListener('pointerleave', onPointerLeave);
+    host.addEventListener('wheel', onWheel, { passive: false });
+    const animationStart = performance.now();
+    let previousActiveId: string | null = null;
+    let previousHoveredId: string | null = null;
+    const updateHighlight = (
+      key: string,
+      mode: 'selected' | 'hovered' | 'clear',
+      intensity = 0
+    ) => {
+      const object = structuresRef.current.get(key);
+      const system = STRUCTURE_LAYER_BY_KEY.get(key);
+      if (!object || !system) return;
+      const systemMaterial = SYSTEM_MATERIAL[system];
+      const highlighted = mode !== 'clear';
+      const opacity = highlighted ? (system === 'joints' ? 0.55 : 1) : systemMaterial.opacity;
+      object.traverse((child) => {
+        if (!(child instanceof THREE.Mesh)) return;
+        const materials = Array.isArray(child.material) ? child.material : [child.material];
+        for (const material of materials) {
+          if (!(material instanceof THREE.MeshStandardMaterial)) continue;
+          material.emissive.set(
+            mode === 'hovered' ? '#ff7a2f' : mode === 'selected' ? '#e5391b' : '#000000'
+          );
+          material.emissiveIntensity = mode === 'hovered' ? 0.75 : intensity;
+          if (material.opacity !== opacity) {
+            material.opacity = opacity;
+            material.needsUpdate = true;
+          }
+          const transparent = opacity < 1;
+          const depthWrite = opacity >= 1 && system !== 'joints';
+          if (material.transparent !== transparent || material.depthWrite !== depthWrite) {
+            material.transparent = transparent;
+            material.depthWrite = depthWrite;
+            material.needsUpdate = true;
+          }
+        }
+      });
+    };
     renderer.setAnimationLoop(() => {
       controls.update();
+      const elapsed = (performance.now() - animationStart) / 1000;
+      const pulse = 0.35 + 0.25 * Math.sin(elapsed * 3);
+      const activeKey = activeIdRef.current;
+      const hoveredKey = hoveredIdRef.current;
+      if (previousActiveId && previousActiveId !== activeKey && previousActiveId !== hoveredKey) {
+        updateHighlight(previousActiveId, 'clear');
+      }
+      if (previousHoveredId && previousHoveredId !== hoveredKey && previousHoveredId !== activeKey) {
+        updateHighlight(previousHoveredId, 'clear');
+      }
+      if (activeKey && activeKey !== hoveredKey) updateHighlight(activeKey, 'selected', pulse);
+      if (hoveredKey) updateHighlight(hoveredKey, 'hovered');
+      previousActiveId = activeKey;
+      previousHoveredId = hoveredKey;
       renderer.render(scene, camera);
       labelRenderer.render(scene, camera);
     });
@@ -318,7 +518,10 @@ export function AnatomyGLBViewer({
       disposed = true;
       renderer.setAnimationLoop(null);
       renderer.domElement.removeEventListener('pointerdown', onPointerDown);
+      renderer.domElement.removeEventListener('pointermove', onPointerMove);
       renderer.domElement.removeEventListener('pointerup', onPointerUp);
+      renderer.domElement.removeEventListener('pointerleave', onPointerLeave);
+      host.removeEventListener('wheel', onWheel);
       resizeObserver.disconnect();
       controls.dispose();
       if (modelRoot) disposeModel(modelRoot);
@@ -330,7 +533,6 @@ export function AnatomyGLBViewer({
       controlsRef.current = null;
       cameraRef.current = null;
       sceneRef.current = null;
-      modelRootRef.current = null;
       layerGroupsRef.current.clear();
       structuresRef.current.clear();
     };
@@ -340,18 +542,6 @@ export function AnatomyGLBViewer({
     for (const [name, object] of layerGroupsRef.current) {
       // oxlint-disable-next-line react/immutability -- Three.js layer nodes are updated imperatively.
       object.visible = isModelLayerKey(name) && visibleLayers.has(name);
-      const translucent = visibleLayers.has('organs') && (name === 'skeleton' || name === 'skin');
-      object.traverse((child) => {
-        if (!(child instanceof THREE.Mesh)) return;
-        const materials = Array.isArray(child.material) ? child.material : [child.material];
-        for (const material of materials) {
-          const original = originalMaterialState.current.get(material);
-          if (!(material instanceof THREE.MeshStandardMaterial) || !original) continue;
-          material.transparent = translucent || original.transparent;
-          material.opacity = translucent ? (name === 'skin' ? 0.12 : 0.18) : original.opacity;
-          material.depthWrite = translucent ? false : original.depthWrite;
-        }
-      });
     }
     for (const [key, object] of structuresRef.current) {
       // oxlint-disable-next-line react/immutability -- Three.js structure nodes are updated imperatively.
@@ -362,41 +552,36 @@ export function AnatomyGLBViewer({
   }, [visibleLayers, visibleStructures, isolatedStructureId, status]);
 
   useEffect(() => {
-    const activeObject = activeId ? structuresRef.current.get(activeId) : null;
-    for (const [key, object] of structuresRef.current) {
-      object.traverse((child) => {
-        if (!(child instanceof THREE.Mesh)) return;
-        const materials = Array.isArray(child.material) ? child.material : [child.material];
-        for (const material of materials) {
-          if (!(material instanceof THREE.MeshStandardMaterial)) continue;
-          const original = originalEmissive.current.get(material);
-          if (!original) continue;
-          if (key === activeId) {
-            material.emissive.set('#5eead4');
-            material.emissiveIntensity = 0.35;
-          } else {
-            material.emissive.copy(original.color);
-            material.emissiveIntensity = original.intensity;
-          }
-        }
-      });
-    }
-
+    const displayedId = hoveredId ?? activeId;
+    const activeObject = displayedId ? structuresRef.current.get(displayedId) : null;
+    const labelText = hoveredId
+      ? MODEL_ENTRY_BY_KEY.get(hoveredId)?.label ?? activeLabel
+      : activeLabel;
     const scene = sceneRef.current;
     const oldLabel = scene?.getObjectByName('active-anatomy-label');
     if (oldLabel instanceof CSS2DObject) oldLabel.element.remove();
     oldLabel?.removeFromParent();
-    if (!scene || !activeObject || !activeLabel || !isEffectivelyVisible(activeObject)) return;
+    if (!scene || !activeObject || !labelText || !isEffectivelyVisible(activeObject)) return;
 
     const element = document.createElement('div');
-    element.className = 'rounded-md border border-teal-300/40 bg-[#0b1418]/90 px-2.5 py-1.5 text-xs font-semibold text-white shadow-lg backdrop-blur';
-    element.textContent = activeLabel;
+    element.className = 'rounded-md border border-[#e5391b]/50 bg-[#141417]/90 px-2.5 py-1.5 text-xs font-semibold text-white shadow-lg backdrop-blur';
+    element.textContent = labelText;
     element.setAttribute('role', 'status');
     const label = new CSS2DObject(element);
     label.name = 'active-anatomy-label';
     label.position.copy(new THREE.Box3().setFromObject(activeObject).getCenter(new THREE.Vector3()));
     scene.add(label);
-  }, [activeId, activeLabel, visibleLayers, visibleStructures, isolatedStructureId, status]);
+  }, [activeId, activeLabel, hoveredId, visibleLayers, visibleStructures, isolatedStructureId, status]);
+
+  const zoomBy = (factor: number) => {
+    const camera = cameraRef.current;
+    const controls = controlsRef.current;
+    if (!camera || !controls) return;
+    const offset = camera.position.clone().sub(controls.target);
+    const distance = THREE.MathUtils.clamp(offset.length() * factor, MIN_DISTANCE, MAX_DISTANCE);
+    camera.position.copy(controls.target).add(offset.setLength(distance));
+    controls.update();
+  };
 
   const focusRegion = (region: ModelRegion) => {
     setFocusedRegion(region);
@@ -405,8 +590,7 @@ export function AnatomyGLBViewer({
     if (!camera || !controls) return;
 
     if (region === 'body') {
-      const root = modelRootRef.current;
-      if (root) frameObjects([root], camera, controls);
+      resetView(camera, controls);
       return;
     }
 
@@ -417,63 +601,85 @@ export function AnatomyGLBViewer({
   };
 
   return (
-    <div className="relative h-[480px] w-full sm:h-[560px]">
-      <div ref={hostRef} className="absolute inset-0 cursor-grab touch-none active:cursor-grabbing" />
-      {status === 'loading' && (
-        <div role="status" className="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-[#0b1418]/60 text-sm text-slate-200 backdrop-blur-[2px]">
-          <LoaderCircle className="h-6 w-6 animate-spin text-teal-300" aria-hidden="true" />
-          Carregando modelo anatômico…
-        </div>
-      )}
-      {status === 'error' && (
-        <div className="absolute inset-0 overflow-y-auto bg-[#0b1418]/95 p-4">
-          <div role="alert" className="mx-auto max-w-md rounded-lg border border-amber-300/25 bg-[#141c21] p-4 text-sm text-slate-200">
-            <div className="mb-1.5 flex items-center gap-2 font-semibold text-amber-200">
-              <Info className="h-4 w-4" aria-hidden="true" />
-              Visualizador 3D indisponível
-            </div>
-            <p className="text-xs leading-relaxed text-slate-400">{error}</p>
-          </div>
-          <div className="mx-auto mt-4 max-w-sm overflow-hidden rounded-lg border border-white/10">{fallback}</div>
-        </div>
-      )}
+    <div className="w-full">
       {status === 'ready' && (
-        <>
-          <div className="absolute top-3 right-3 z-10">
+        <div className="mb-3 flex gap-1.5 overflow-x-auto" role="group" aria-label="Focar região">
+          {([
+            ['body', 'Corpo'],
+            ['head', 'Cabeça'],
+            ['thorax', 'Tórax'],
+            ['abdomen', 'Abdome'],
+            ['pelvis', 'Pelve'],
+          ] as const).map(([region, label]) => (
             <button
+              key={region}
               type="button"
-              onClick={() => focusRegion('body')}
-              className="inline-flex min-h-8 cursor-pointer items-center gap-1.5 rounded-md border border-white/15 bg-[#0b1418]/80 px-2.5 py-1.5 text-xs font-medium text-slate-200 backdrop-blur transition-colors hover:bg-white/10"
+              aria-pressed={focusedRegion === region}
+              onClick={() => focusRegion(region)}
+              className={`inline-flex min-h-8 shrink-0 cursor-pointer items-center rounded-md border px-2.5 py-1.5 text-xs font-medium transition-colors ${
+                focusedRegion === region
+                  ? 'border-teal-300/50 bg-teal-700/80 text-white'
+                  : 'border-white/15 text-slate-200 hover:bg-white/10'
+              }`}
             >
-              <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
-              Corpo inteiro
+              {label}
             </button>
-          </div>
-          <div className="absolute right-3 bottom-3 left-3 z-10 flex gap-1.5 overflow-x-auto">
-            {([
-              ['body', 'Corpo'],
-              ['head', 'Cabeça'],
-              ['thorax', 'Tórax'],
-              ['abdomen', 'Abdome'],
-              ['pelvis', 'Pelve'],
-            ] as const).map(([region, label]) => (
-              <button
-                key={region}
-                type="button"
-                aria-pressed={focusedRegion === region}
-                onClick={() => focusRegion(region)}
-                className={`inline-flex min-h-8 shrink-0 cursor-pointer items-center rounded-md border px-2.5 py-1.5 text-xs font-medium backdrop-blur transition-colors ${
-                  focusedRegion === region
-                    ? 'border-teal-300/50 bg-teal-700/80 text-white'
-                    : 'border-white/15 bg-[#0b1418]/80 text-slate-200 hover:bg-white/10'
-                }`}
-              >
-                {label}
-              </button>
-            ))}
-          </div>
-        </>
+          ))}
+        </div>
       )}
+      <div className="relative aspect-[1/1.08] min-h-[460px] max-h-[700px] w-full overflow-hidden rounded-xl">
+        <div ref={hostRef} className="absolute inset-0 cursor-grab touch-none active:cursor-grabbing" />
+        {status === 'loading' && (
+          <div role="status" className="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-[#0b1418]/60 text-sm text-slate-200 backdrop-blur-[2px]">
+            <LoaderCircle className="h-6 w-6 animate-spin text-teal-300" aria-hidden="true" />
+            Carregando modelo anatômico…
+          </div>
+        )}
+        {status === 'error' && (
+          <div className="absolute inset-0 overflow-y-auto bg-[#0b1418]/95 p-4">
+            <div role="alert" className="mx-auto max-w-md rounded-lg border border-amber-300/25 bg-[#141c21] p-4 text-sm text-slate-200">
+              <div className="mb-1.5 flex items-center gap-2 font-semibold text-amber-200">
+                <Info className="h-4 w-4" aria-hidden="true" />
+                Visualizador 3D indisponível
+              </div>
+              <p className="text-xs leading-relaxed text-slate-400">{error}</p>
+            </div>
+            <div className="mx-auto mt-4 max-w-sm overflow-hidden rounded-lg border border-white/10">{fallback}</div>
+          </div>
+        )}
+        {status === 'ready' && (
+          <>
+            <div className="absolute top-3 right-3 z-10">
+              <button
+                type="button"
+                onClick={() => focusRegion('body')}
+                className="inline-flex min-h-8 cursor-pointer items-center gap-1.5 rounded-md border border-white/15 bg-[#141417]/80 px-2.5 py-1.5 text-xs font-medium text-slate-200 backdrop-blur transition-colors hover:bg-white/10"
+              >
+                <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
+                Corpo inteiro
+              </button>
+            </div>
+            <div className="absolute top-1/2 right-3 z-10 flex -translate-y-1/2 flex-col gap-1">
+              <button
+                type="button"
+                aria-label="Afastar"
+                onClick={() => zoomBy(1.2)}
+                className="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-md border border-white/15 bg-[#141417]/80 text-slate-200 backdrop-blur transition-colors hover:bg-white/10"
+              >
+                <Minus className="h-4 w-4" aria-hidden="true" />
+              </button>
+              <button
+                type="button"
+                aria-label="Aproximar"
+                onClick={() => zoomBy(1 / 1.2)}
+                className="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-md border border-white/15 bg-[#141417]/80 text-slate-200 backdrop-blur transition-colors hover:bg-white/10"
+              >
+                <Plus className="h-4 w-4" aria-hidden="true" />
+              </button>
+            </div>
+          </>
+        )}
+      </div>
     </div>
   );
 }
