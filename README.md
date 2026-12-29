@@ -18,7 +18,7 @@ npm run dev       # servidor de desenvolvimento (http://localhost:5173/)
 npm run build     # checagem TypeScript + build de produção (base /medbasic/)
 npm run preview   # prévia do build (http://localhost:4173/medbasic/)
 npm run lint      # oxlint
-npm test          # testes de mesclagem entre aparelhos, métricas do QBank, importação do Anki e questões do Enamed (node --test)
+npm test          # testes de mesclagem entre aparelhos, métricas do QBank, importação do Anki, questões do Enamed e painel administrativo (node --test)
 ```
 
 ## Módulos
@@ -35,6 +35,7 @@ npm test          # testes de mesclagem entre aparelhos, métricas do QBank, imp
 10. **Simulador PK/PD** — curva concentração plasmática × tempo (Cmax, Ctrough pré-dose, steady state, Ke).
 11. **Casos Clínicos** — raciocínio fisiopatológico em etapas com pistas e feedback.
 12. **Estudo com IA (Em breve)** — slot reservado para futura integração; o contrato tipado está em `src/lib/ai.ts` (`AiDraft`, `AiGenerateRequest`, `AiGenerateResult`, `StudyAiProvider`, `NOT_CONFIGURED`). Nenhuma chamada de LLM, geração local ou chave de API está ativa.
+13. **Painel Administrativo (somente admins)** — aba visível apenas para contas em `public.app_admins`, com visão geral somente leitura (contas cadastradas, novos cadastros, logins recentes e questões respondidas), lista de usuários com busca por e-mail e paginação e espaço reservado para receita. A promoção é feita exclusivamente por SQL no banco; veja [Painel administrativo](#painel-administrativo-somente-leitura).
 
 Em Flashcards, QBank, Notas e Planner, o botão de disciplinas permite **criar, renomear e excluir matérias** (as embutidas podem ser renomeadas; ao excluir, você escolhe manter os conteúdos, movê-los para outra matéria ou removê-los junto).
 
@@ -115,9 +116,45 @@ Ao entrar pela primeira vez, os dados anônimos existentes neste navegador são 
 
 O **Backup** exporta os dados da conta atual (ou locais) em JSON. **Restaurar** valida o arquivo inteiro antes de tocar no armazenamento, faz um snapshot das chaves atuais, grava as novas, remove chaves obsoletas e desfaz tudo em caso de falha (transacional); um backup sem `theme` mantém o tema atual. Com conta, a restauração também atualiza o backend de forma transacional, com rollback local se a sincronização falhar. A interface distingue JSON inválido, backup fora do formato esperado, erro de leitura e falha de gravação no navegador (armazenamento cheio/bloqueado) sem apagar seus dados.
 
+### Painel administrativo (somente leitura)
+
+O acesso ao painel é definido **apenas no banco**, pela tabela `public.app_admins` (uma linha por conta administradora). Não existe botão, rota ou RPC no aplicativo para promover ninguém: a chave publicável usada no frontend não altera schema nem grava nessa tabela. A tabela tem RLS ligada e nenhum privilégio direto para `anon`/`authenticated`; toda leitura passa por funções `security definer` que verificam `public.is_admin()` e revogam execução de `public`/`anon`.
+
+1. Execute [supabase/migrations/20261229000000_create_admin_panel.sql](./supabase/migrations/20261229000000_create_admin_panel.sql) no **SQL Editor** (depois da migração de `user_data`). Ela cria `app_admins`, `is_admin()`, `admin_overview()`, `admin_list_users(p_search, p_limit, p_offset)` e recarrega o cache do PostgREST.
+2. Para promover uma conta **já existente** (não é preciso criar outra conta), rode no SQL Editor trocando o e-mail:
+   ```sql
+   insert into public.app_admins (user_id)
+   select id
+   from auth.users
+   where lower(email) = lower('email@exemplo.com')
+   on conflict (user_id) do nothing;
+
+   select u.email, a.created_at as admin_desde
+   from public.app_admins as a
+   join auth.users as u on u.id = a.user_id
+   order by a.created_at;
+   ```
+   O `insert` deve afetar **1 linha** e a consulta abaixo mostra a conta promovida. Se afetar 0 linhas, confira se o e-mail está grafado corretamente e se a conta já foi criada pelo cadastro normal do app (ou se já era admin).
+3. A conta promovida passa a ver o grupo **Administração → Painel Administrativo** no menu após entrar novamente ou recarregar a página (o status é consultado ao abrir a sessão). Para remover o acesso:
+   ```sql
+   delete from public.app_admins
+   where user_id = (
+     select id from auth.users where lower(email) = lower('email@exemplo.com')
+   );
+   ```
+
+O painel é somente leitura e mostra:
+
+- **Usuários ativos** = total de contas cadastradas na plataforma; **Novos (30 dias)** e **Logins (30 dias)** com os recortes de 7 dias. “Logins” conta contas cujo `last_sign_in_at` (Supabase Auth) está no período — não há heartbeat nem rastreamento contínuo de uso.
+- **Questões respondidas** = soma das tentativas salvas no QBank em `user_data` (`key = 'attempts'`); inclui repetições da mesma questão.
+- **Usuários** = e-mail, data de cadastro, último login, questões respondidas e plano (`Gratuito` por enquanto), com busca por trecho do e-mail (sem diferenciar maiúsculas/minúsculas), paginação de 25 em 25 e atualização manual.
+- **Receita** = espaço reservado “Em breve”, sem números fictícios. Quando houver assinatura, a seção passa a exibir métricas financeiras vindas de uma tabela própria e de webhooks validados no servidor (a decisão de provedor e planos fica para depois).
+
+As funções administrativas retornam apenas os campos necessários acima. O painel não permite excluir usuários, alterar dados de estudo, mudar planos nem gerenciar administradores.
+
 ### Configurar o Supabase
 
-1. Crie um projeto Supabase e execute [supabase/migrations/20261227000000_create_user_data.sql](./supabase/migrations/20261227000000_create_user_data.sql) no SQL Editor. A migração cria a tabela, políticas RLS e a função transacional usada para restaurar backups.
+1. Crie um projeto Supabase e execute, nesta ordem, no SQL Editor: [supabase/migrations/20261227000000_create_user_data.sql](./supabase/migrations/20261227000000_create_user_data.sql) (tabela `user_data`, políticas RLS e função transacional usada para restaurar backups) e [supabase/migrations/20261229000000_create_admin_panel.sql](./supabase/migrations/20261229000000_create_admin_panel.sql) (painel administrativo).
 2. Em **Authentication → URL Configuration**, adicione `https://nayr-rc.github.io/medbasic/` como URL permitida para confirmação e recuperação de senha. Configure essa URL como Site URL.
 3. Em **Project Settings → API**, copie a URL do projeto e a chave publicável/anon. A chave publicável é usada no navegador e não concede acesso aos dados sem autenticação e RLS. **Nunca** coloque a `service_role` no frontend.
 4. Para desenvolvimento, copie `.env.example` para `.env.local` e preencha `VITE_SUPABASE_URL` e `VITE_SUPABASE_ANON_KEY`. `.env.local` é ignorado pelo Git.

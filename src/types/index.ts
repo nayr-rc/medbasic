@@ -20,7 +20,8 @@ export type ModuleId =
   | 'planner'
   | 'agenda'
   | 'casos'
-  | 'ia';
+  | 'ia'
+  | 'admin';
 
 export type FsrsRating = 1 | 2 | 3 | 4; // 1=Errei, 2=Difícil, 3=Bom, 4=Fácil
 

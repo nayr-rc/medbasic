@@ -24,6 +24,7 @@ import {
   CircleCheck,
   LoaderCircle,
   LogOut,
+  ShieldCheck,
 } from 'lucide-react';
 import { Logo } from './Logo';
 import type { ModuleId } from '../types';
@@ -31,7 +32,7 @@ import { exportAllData, IMPORTABLE_KEYS, importAllData } from '../lib/storage';
 import { syncUserBackup } from '../lib/userData';
 import { formatLocalISO } from '../lib/fsrs';
 
-type NavGroup = 'principal' | 'ferramentas' | 'pratica';
+type NavGroup = 'principal' | 'ferramentas' | 'pratica' | 'administracao';
 
 interface NavItem {
   id: ModuleId;
@@ -58,10 +59,18 @@ const NAV_ITEMS: NavItem[] = [
   { id: 'ia', label: 'Estudo com IA', icon: Sparkles, group: 'pratica', badge: 'Em breve' },
 ];
 
+const ADMIN_NAV_ITEM: NavItem = {
+  id: 'admin',
+  label: 'Painel Administrativo',
+  icon: ShieldCheck,
+  group: 'administracao',
+};
+
 const GROUP_LABELS: Record<NavGroup, string> = {
   principal: 'Estudo Diário',
   ferramentas: 'Visualização & Fórmulas',
   pratica: 'Raciocínio & IA',
+  administracao: 'Administração',
 };
 
 const GROUP_ORDER: NavGroup[] = ['principal', 'ferramentas', 'pratica'];
@@ -76,6 +85,7 @@ interface LayoutProps {
   dueCount: number;
   userId: string | null;
   userEmail?: string;
+  isAdmin: boolean;
   syncStatus: { state: 'saved' | 'syncing' | 'error'; message?: string };
   onSignOut?: () => Promise<void>;
   children: React.ReactNode;
@@ -92,11 +102,14 @@ export function Layout({
   dueCount,
   userId,
   userEmail,
+  isAdmin,
   syncStatus,
   onSignOut,
   children,
 }: LayoutProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
+  const navItems = isAdmin ? [...NAV_ITEMS, ADMIN_NAV_ITEM] : NAV_ITEMS;
+  const navGroups = isAdmin ? [...GROUP_ORDER, 'administracao' as const] : GROUP_ORDER;
   const [backupError, setBackupError] = useState<string | null>(null);
   const [accountError, setAccountError] = useState<string | null>(null);
   const drawerRef = useRef<HTMLDivElement>(null);
@@ -290,7 +303,7 @@ export function Layout({
         {GROUP_LABELS[group]}
       </div>
       <div className="space-y-0.5">
-        {NAV_ITEMS.filter((i) => i.group === group).map((item) => {
+        {navItems.filter((i) => i.group === group).map((item) => {
           const Icon = item.icon;
           const isActive = active === item.id;
           return (
@@ -364,7 +377,7 @@ export function Layout({
       </div>
 
       <nav aria-label="Navegação principal" className="flex-1 overflow-y-auto px-3 py-5">
-        {GROUP_ORDER.map((group) => renderGroup(group))}
+        {navGroups.map((group) => renderGroup(group))}
       </nav>
 
       <div className="space-y-3 border-t border-line p-3">
@@ -451,7 +464,7 @@ export function Layout({
     </div>
   );
 
-  const activeItem = NAV_ITEMS.find((i) => i.id === active);
+  const activeItem = navItems.find((i) => i.id === active);
   const activeLabel = activeItem?.label ?? 'MedBasic Hub';
   const activeGroupLabel = activeItem ? GROUP_LABELS[activeItem.group] : '';
 

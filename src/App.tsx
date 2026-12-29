@@ -15,7 +15,9 @@ const Anatomy3D = lazy(() => import('./pages/Anatomy3D').then((m) => ({ default:
 const Radiology = lazy(() => import('./pages/Radiology').then((m) => ({ default: m.Radiology })));
 const Simulations = lazy(() => import('./pages/Simulations').then((m) => ({ default: m.Simulations })));
 const StudyAI = lazy(() => import('./pages/StudyAI').then((m) => ({ default: m.StudyAI })));
+const Admin = lazy(() => import('./pages/Admin').then((m) => ({ default: m.Admin })));
 
+import { checkIsAdmin } from './lib/adminApi';
 import { exportAllData, loadStorage, saveStorage, storageKey } from './lib/storage';
 import { useSupabaseAuth } from './lib/auth';
 import { authRouteFromHash, LOGIN_HASH, SIGNUP_HASH } from './landing/authRoute';
@@ -117,6 +119,18 @@ function AuthenticatedWorkspace({ userId, email }: { userId: string; email: stri
   const [attempt, setAttempt] = useState(0);
   const [status, setStatus] = useState<'loading' | 'ready' | 'error'>('loading');
   const [errorMessage, setErrorMessage] = useState('');
+  const [isAdmin, setIsAdmin] = useState(false);
+
+  // O papel vem do banco (RPC is_admin); o frontend apenas decide se mostra a aba.
+  useEffect(() => {
+    let current = true;
+    void checkIsAdmin().then((result) => {
+      if (current) setIsAdmin(result);
+    });
+    return () => {
+      current = false;
+    };
+  }, [userId]);
 
   useEffect(() => {
     let current = true;
@@ -195,7 +209,7 @@ function AuthenticatedWorkspace({ userId, email }: { userId: string; email: stri
     );
   }
 
-  return <Workspace key={userId} userId={userId} userEmail={email} />;
+  return <Workspace key={userId} userId={userId} userEmail={email} isAdmin={isAdmin} />;
 }
 
 /** Página inicial, login ou cadastro, para quem não está logado. */
@@ -264,9 +278,11 @@ export default function App() {
 function Workspace({
   userId,
   userEmail,
+  isAdmin = false,
 }: {
   userId: string | null;
   userEmail?: string;
+  isAdmin?: boolean;
 }) {
   const [active, setActive] = useState<ModuleId>('dashboard');
   const [visited, setVisited] = useState<Set<ModuleId>>(() => new Set<ModuleId>(['dashboard']));
@@ -556,6 +572,7 @@ function Workspace({
       dueCount={dueCount}
       userId={userId}
       userEmail={userEmail}
+      isAdmin={isAdmin}
       syncStatus={syncStatus}
       onSignOut={userId ? handleSignOut : undefined}
     >
@@ -661,6 +678,14 @@ function Workspace({
           <StudyAI />
         </Suspense>
       )}
+
+      {isAdmin &&
+        renderModule(
+          'admin',
+          <Suspense fallback={<ModuleLoading />}>
+            <Admin />
+          </Suspense>
+        )}
     </Layout>
   );
 }
