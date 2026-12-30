@@ -107,7 +107,7 @@ export function Simulations() {
               step={25}
               value={params.doseMg}
               onChange={(e) => setParams((p) => ({ ...p, doseMg: Number(e.target.value) }))}
-              className="w-full accent-accent-solid"
+              className="w-full accent-accent"
             />
           </label>
 
@@ -125,7 +125,7 @@ export function Simulations() {
               step={1}
               value={params.intervalHours}
               onChange={(e) => setParams((p) => ({ ...p, intervalHours: Number(e.target.value) }))}
-              className="w-full accent-accent-solid"
+              className="w-full accent-accent"
             />
           </label>
 
@@ -143,7 +143,7 @@ export function Simulations() {
               step={0.5}
               value={params.halfLifeHours}
               onChange={(e) => setParams((p) => ({ ...p, halfLifeHours: Number(e.target.value) }))}
-              className="w-full accent-accent-solid"
+              className="w-full accent-accent"
             />
           </label>
 
@@ -161,7 +161,7 @@ export function Simulations() {
               step={1}
               value={params.vdLiters}
               onChange={(e) => setParams((p) => ({ ...p, vdLiters: Number(e.target.value) }))}
-              className="w-full accent-accent-solid"
+              className="w-full accent-accent"
             />
           </label>
 
@@ -182,7 +182,7 @@ export function Simulations() {
                 onChange={(e) =>
                   setParams((p) => ({ ...p, bioavailability: Number(e.target.value) }))
                 }
-                className="w-full accent-accent-solid"
+                className="w-full accent-accent"
               />
             </label>
           )}
@@ -199,7 +199,7 @@ export function Simulations() {
               step={1}
               value={params.numDoses}
               onChange={(e) => setParams((p) => ({ ...p, numDoses: Number(e.target.value) }))}
-              className="w-full accent-accent-solid"
+              className="w-full accent-accent"
             />
           </label>
         </section>
@@ -254,19 +254,19 @@ export function Simulations() {
                 <AreaChart data={summary.points} margin={{ top: 10, right: 16, left: 0, bottom: 0 }}>
                   <defs>
                     <linearGradient id="pkGrad" x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="5%" stopColor="#0d9488" stopOpacity={0.35} />
-                      <stop offset="95%" stopColor="#0d9488" stopOpacity={0.02} />
+                      <stop offset="5%" stopColor="var(--color-accent)" stopOpacity={0.35} />
+                      <stop offset="95%" stopColor="var(--color-accent)" stopOpacity={0.02} />
                     </linearGradient>
                   </defs>
-                  <CartesianGrid strokeDasharray="3 3" stroke="#94a3b8" strokeOpacity={0.2} />
-                  <XAxis dataKey="hour" tick={{ fontSize: 11, fill: '#94a3b8' }} unit="h" />
-                  <YAxis tick={{ fontSize: 11, fill: '#94a3b8' }} />
+                  <CartesianGrid strokeDasharray="3 3" stroke="var(--color-muted)" strokeOpacity={0.2} />
+                  <XAxis dataKey="hour" tick={{ fontSize: 11, fill: 'var(--color-muted)' }} unit="h" />
+                  <YAxis tick={{ fontSize: 11, fill: 'var(--color-muted)' }} />
                   <Tooltip
                     contentStyle={{
-                      backgroundColor: '#1c1917',
-                      border: '1px solid #44403c',
+                      backgroundColor: 'var(--color-surface)',
+                      border: '1px solid var(--color-line)',
                       borderRadius: 8,
-                      color: '#f5f5f4',
+                      color: 'var(--color-ink)',
                       fontSize: 12,
                     }}
                     formatter={(v: unknown) => [`${v} mg/L`, 'Concentração']}
@@ -274,20 +274,20 @@ export function Simulations() {
                   />
                   <ReferenceLine
                     y={mtc}
-                    stroke="#e11d48"
+                    stroke="var(--color-danger)"
                     strokeDasharray="5 5"
-                    label={{ value: 'CMT (tóxico)', fill: '#e11d48', fontSize: 11, position: 'insideTopRight' }}
+                    label={{ value: 'CMT (tóxico)', fill: 'var(--color-danger)', fontSize: 11, position: 'insideTopRight' }}
                   />
                   <ReferenceLine
                     y={mec}
-                    stroke="#10b981"
+                    stroke="var(--color-ok)"
                     strokeDasharray="5 5"
-                    label={{ value: 'CME (efetivo)', fill: '#10b981', fontSize: 11, position: 'insideBottomRight' }}
+                    label={{ value: 'CME (efetivo)', fill: 'var(--color-ok)', fontSize: 11, position: 'insideBottomRight' }}
                   />
                   <Area
                     type="monotone"
                     dataKey="concMgL"
-                    stroke="#0d9488"
+                    stroke="var(--color-accent)"
                     strokeWidth={2.5}
                     fillOpacity={1}
                     fill="url(#pkGrad)"

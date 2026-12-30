@@ -52,23 +52,23 @@
 
   html.dark {
     color-scheme: dark;
-    --color-paper: #0b1212;
-    --color-surface: #121b1b;
-    --color-subtle: #1b2727;
-    --color-ink: #eaf1f0;
-    --color-muted: #9fb0ae;
-    --color-line: #243231;
-    --color-line-strong: #5d716f;
-    --color-accent: #6fd6c5;
-    --color-accent-solid: #0f766e;
-    --color-accent-solid-hover: #12897f;
-    --color-accent-soft: #14302c;
-    --color-ok: #86d3ae;
-    --color-ok-soft: #152a21;
-    --color-warn: #e6b36b;
-    --color-warn-soft: #2a2114;
-    --color-danger: #f0a1a6;
-    --color-danger-soft: #2d181a;
+    --color-paper: #0d2221;
+    --color-surface: #163130;
+    --color-subtle: #1f403e;
+    --color-ink: #eff6f5;
+    --color-muted: #abc2bf;
+    --color-line: #375c58;
+    --color-line-strong: #6f938f;
+    --color-accent: #7fe0d0;
+    --color-accent-solid: #0f7a70;
+    --color-accent-solid-hover: #0c675f;
+    --color-accent-soft: #1b4a45;
+    --color-ok: #93dcb8;
+    --color-ok-soft: #17402f;
+    --color-warn: #efc17f;
+    --color-warn-soft: #3b3019;
+    --color-danger: #f7b0b4;
+    --color-danger-soft: #47252a;
   }
 
   /* Painel escuro da marca (menu e destaque da Visão Geral): troca os tokens só ali dentro. */
@@ -164,6 +164,15 @@
 
   .btn-primary {
     @apply bg-accent-solid text-white hover:bg-accent-solid-hover;
+  }
+
+  /* Tema escuro: o que está ativo ou em destaque fica mais claro que o fundo, nunca mais escuro. */
+  .dark .segment-active {
+    @apply border-line-strong/60 bg-line;
+  }
+
+  .dark .panel-hero {
+    background: #11433e;
   }
 
   .panel-dark .btn-primary {
@@ -338,6 +347,11 @@
   .note-md hr {
     @apply border-line;
   }
+}
+
+/* Bolinhas das matérias: as cores foram escolhidas para fundo branco. */
+.dark .h-1\.5.w-1\.5.rounded-full {
+  filter: brightness(1.5) saturate(0.85);
 }
 
 /* Custom scrollbar for dense study panels */

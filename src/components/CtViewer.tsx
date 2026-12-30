@@ -70,7 +70,7 @@ export function CtViewer({ exam }: { exam: VolumeExam }) {
 
   if (data) return <LoadedViewer exam={exam} data={data} />;
   return (
-    <section className="flex min-h-80 flex-col items-center justify-center gap-4 rounded-lg border border-line bg-[#080f18] p-6 text-center text-slate-200">
+    <section className="flex min-h-80 flex-col items-center justify-center gap-4 rounded-lg border border-line bg-[#051412] p-6 text-center text-slate-200">
       {error ? (
         <>
           <p role="alert" className="text-sm">
@@ -93,7 +93,7 @@ export function CtViewer({ exam }: { exam: VolumeExam }) {
           <p className="text-sm" role="status">
             Baixando o exame ({exam.megabytes.toLocaleString('pt-BR')} MB)
           </p>
-          <progress className="h-2 w-56 accent-teal-500" value={progress} max={1} aria-label="Progresso do download" />
+          <progress className="h-2 w-56 accent-teal-300" value={progress} max={1} aria-label="Progresso do download" />
         </>
       )}
     </section>
@@ -289,7 +289,7 @@ function LoadedViewer({ exam, data }: { exam: VolumeExam; data: CtCase }) {
 
   return (
     <div className="grid grid-cols-1 items-start gap-6 xl:grid-cols-12">
-      <section className="min-w-0 overflow-hidden rounded-lg border border-line bg-[#080f18] text-white xl:col-span-8">
+      <section className="min-w-0 overflow-hidden rounded-lg border border-line bg-[#051412] text-white xl:col-span-8">
         <div className="flex flex-wrap items-center gap-2 border-b border-white/10 px-3 py-3 sm:px-5">
           <div className="flex gap-1.5" role="group" aria-label="Plano de corte">
             {PLANES.map((p) => (
@@ -303,7 +303,7 @@ function LoadedViewer({ exam, data }: { exam: VolumeExam; data: CtCase }) {
             <select
               value={windowKey}
               onChange={(event) => setWindowKey(event.target.value as WindowKey)}
-              className="min-h-9 rounded-md border border-white/15 bg-[#0f1a28] px-2 text-xs text-white"
+              className="min-h-9 rounded-md border border-white/15 bg-[#0d2523] px-2 text-xs text-white"
             >
               {meta.windows.map((w) => (
                 <option key={w} value={w}>
@@ -397,7 +397,7 @@ function LoadedViewer({ exam, data }: { exam: VolumeExam; data: CtCase }) {
               value={index}
               onChange={(event) => setIndex(Number(event.target.value))}
               aria-label={`Corte ${plane}`}
-              className="h-9 min-w-0 flex-1 cursor-pointer accent-teal-500"
+              className="h-9 min-w-0 flex-1 cursor-pointer accent-teal-300"
             />
             <button type="button" aria-label="Próximo corte" onClick={() => moveSlice(1)} className={chip(false)}>
               <Plus className="h-4 w-4" aria-hidden="true" />

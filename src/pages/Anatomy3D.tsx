@@ -375,7 +375,7 @@ export function Anatomy3D() {
       />
 
       <div className="grid grid-cols-1 items-start gap-6 xl:grid-cols-12">
-        <section className="overflow-hidden rounded-lg border border-line bg-[#0d1418] text-white xl:col-span-7">
+        <section className="overflow-hidden rounded-lg border border-line bg-[#051412] text-white xl:col-span-7">
           <div className="flex items-center justify-between gap-3 border-b border-white/10 px-5 py-3.5">
             <div className="flex min-w-0 items-center gap-3">
               <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md border border-white/10 text-teal-300">
