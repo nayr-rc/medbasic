@@ -525,7 +525,7 @@ function Workspace({
     saveStorage('theme', isDark ? 'dark' : 'light');
     document
       .querySelector('meta[name="theme-color"]')
-      ?.setAttribute('content', isDark ? '#0d2221' : '#f3f6f6');
+      ?.setAttribute('content', isDark ? '#0e1213' : '#f3f6f6');
   }, [isDark]);
 
   // Keep theme in sync across open tabs.
