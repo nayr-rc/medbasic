@@ -599,7 +599,7 @@ export function QBank({
         actions={
           <>
             <div
-              className="segmented"
+              className="segmented max-sm:flex max-sm:w-full max-sm:flex-nowrap"
               role="group"
               aria-label="Modos do Banco de Questões"
             >
@@ -608,7 +608,7 @@ export function QBank({
                 onClick={() => handleSelectMode('tutor')}
                 aria-pressed={viewMode === 'tutor'}
                 disabled={examRunning}
-                className={`segment ${viewMode === 'tutor' ? 'segment-active' : ''}`}
+                className={`segment max-sm:min-h-10 max-sm:flex-auto max-sm:justify-center max-sm:px-1.5 max-sm:text-xs ${viewMode === 'tutor' ? 'segment-active' : ''}`}
               >
                 Responder
               </button>
@@ -617,9 +617,9 @@ export function QBank({
                 onClick={() => handleSelectMode('erros')}
                 aria-pressed={viewMode === 'erros'}
                 disabled={examRunning}
-                className={`segment ${viewMode === 'erros' ? 'segment-active' : ''}`}
+                className={`segment max-sm:min-h-10 max-sm:flex-auto max-sm:justify-center max-sm:px-1.5 max-sm:text-xs ${viewMode === 'erros' ? 'segment-active' : ''}`}
               >
-                <BookMarked className="h-3.5 w-3.5" aria-hidden="true" />
+                <BookMarked className="h-3.5 w-3.5 max-sm:hidden" aria-hidden="true" />
                 Erros ({actionableErrorCount})
               </button>
               <button
@@ -627,20 +627,20 @@ export function QBank({
                 onClick={() => handleSelectMode('metricas')}
                 aria-pressed={viewMode === 'metricas' || viewMode === 'historico'}
                 disabled={examRunning}
-                className={`segment ${
+                className={`segment max-sm:min-h-10 max-sm:flex-auto max-sm:justify-center max-sm:px-1.5 max-sm:text-xs ${
                   viewMode === 'metricas' || viewMode === 'historico' ? 'segment-active' : ''
                 }`}
               >
-                <BarChart3 className="h-3.5 w-3.5" aria-hidden="true" />
+                <BarChart3 className="h-3.5 w-3.5 max-sm:hidden" aria-hidden="true" />
                 Desempenho
               </button>
               <button
                 type="button"
                 onClick={() => handleSelectMode('simulado')}
                 aria-pressed={viewMode === 'simulado'}
-                className={`segment ${viewMode === 'simulado' ? 'segment-active' : ''}`}
+                className={`segment max-sm:min-h-10 max-sm:flex-auto max-sm:justify-center max-sm:px-1.5 max-sm:text-xs ${viewMode === 'simulado' ? 'segment-active' : ''}`}
               >
-                <Timer className="h-3.5 w-3.5" aria-hidden="true" />
+                <Timer className="h-3.5 w-3.5 max-sm:hidden" aria-hidden="true" />
                 Simulado
               </button>
             </div>
