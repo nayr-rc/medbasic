@@ -40,7 +40,7 @@ export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundarySt
           <span className="empty-icon mx-auto text-danger" aria-hidden="true">
             <TriangleAlert className="h-5 w-5" />
           </span>
-          <h1 className="font-serif text-xl font-semibold text-ink">
+          <h1 className="text-xl font-semibold text-ink">
             Algo deu errado ao abrir o MedBasic Hub
           </h1>
           <p className="mt-2 text-sm leading-relaxed text-muted">

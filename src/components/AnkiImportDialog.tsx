@@ -300,19 +300,19 @@ export function AnkiImportDialog({ cards, subjects, onApply, onClose }: AnkiImpo
     <dl className="grid grid-cols-3 gap-px overflow-hidden rounded-lg border border-line bg-line">
       <div className="bg-surface p-3">
         <dt className="text-xs text-muted">Cards encontrados</dt>
-        <dd className="mt-0.5 font-serif text-2xl font-semibold text-ink tabular-nums">
+        <dd className="mt-0.5 text-2xl font-semibold text-ink tabular-nums">
           {parsed?.cards.length.toLocaleString('pt-BR') ?? 0}
         </dd>
       </div>
       <div className="bg-surface p-3">
         <dt className="text-xs text-muted">Baralhos</dt>
-        <dd className="mt-0.5 font-serif text-2xl font-semibold text-ink tabular-nums">
+        <dd className="mt-0.5 text-2xl font-semibold text-ink tabular-nums">
           {parsed?.decks.length.toLocaleString('pt-BR') ?? 0}
         </dd>
       </div>
       <div className="bg-surface p-3">
         <dt className="text-xs text-muted">Ignorados</dt>
-        <dd className="mt-0.5 font-serif text-2xl font-semibold text-ink tabular-nums">
+        <dd className="mt-0.5 text-2xl font-semibold text-ink tabular-nums">
           {totalSkipped.toLocaleString('pt-BR')}
         </dd>
       </div>
@@ -359,10 +359,10 @@ export function AnkiImportDialog({ cards, subjects, onApply, onClose }: AnkiImpo
       >
         <div className="flex items-start justify-between gap-3 border-b border-line px-5 py-4 sm:px-6">
           <div className="min-w-0">
-            <p className="eyebrow">Flashcards</p>
+            <p className="block-label">Flashcards</p>
             <h2
               id="anki-import-title"
-              className="font-serif text-xl font-semibold text-ink"
+              className="text-xl font-semibold text-ink"
             >
               Importar do Anki
             </h2>
@@ -419,7 +419,7 @@ export function AnkiImportDialog({ cards, subjects, onApply, onClose }: AnkiImpo
                 >
                   <Upload className="h-5 w-5" />
                 </span>
-                <p className="font-serif text-lg font-semibold text-ink">
+                <p className="text-lg font-semibold text-ink">
                   Arraste o arquivo do Anki aqui
                 </p>
                 <p className="mt-1 max-w-md text-sm leading-relaxed text-muted">
@@ -466,7 +466,7 @@ export function AnkiImportDialog({ cards, subjects, onApply, onClose }: AnkiImpo
           {stage === 'loading' && (
             <div className="flex flex-col items-center justify-center py-12 text-center" role="status" aria-live="polite">
               <Loader2 className="h-8 w-8 animate-spin text-accent" aria-hidden="true" />
-              <p className="mt-4 font-serif text-lg font-semibold text-ink">
+              <p className="mt-4 text-lg font-semibold text-ink">
                 Lendo “{fileName}”…
               </p>
               <p className="mt-1 max-w-sm text-sm leading-relaxed text-muted">
@@ -633,7 +633,7 @@ export function AnkiImportDialog({ cards, subjects, onApply, onClose }: AnkiImpo
                         <span className="block text-sm font-medium text-ink">
                           Atualizar cards já existentes (mesmo ID)
                         </span>
-                        <span className="mt-0.5 block text-xs leading-relaxed text-muted">
+                        <span className="mt-0.5 block text-sm leading-relaxed text-muted">
                           Mantém o progresso de revisão (FSRS) e atualiza frente, verso, fonte, tags e
                           disciplina. Desmarcado, os cards já existentes ficam como estão.
                         </span>
@@ -644,30 +644,30 @@ export function AnkiImportDialog({ cards, subjects, onApply, onClose }: AnkiImpo
                       <dl className="grid grid-cols-2 gap-3 sm:grid-cols-4">
                         <div>
                           <dt className="text-xs text-muted">Novos</dt>
-                          <dd className="mt-0.5 font-serif text-xl font-semibold text-ok tabular-nums">
+                          <dd className="mt-0.5 text-xl font-semibold text-ok tabular-nums">
                             {plan?.newCount.toLocaleString('pt-BR') ?? 0}
                           </dd>
                         </div>
                         <div>
                           <dt className="text-xs text-muted">Atualizados</dt>
-                          <dd className="mt-0.5 font-serif text-xl font-semibold text-ink tabular-nums">
+                          <dd className="mt-0.5 text-xl font-semibold text-ink tabular-nums">
                             {plan?.updatedCount.toLocaleString('pt-BR') ?? 0}
                           </dd>
                         </div>
                         <div>
                           <dt className="text-xs text-muted">Já iguais (ignorados)</dt>
-                          <dd className="mt-0.5 font-serif text-xl font-semibold text-ink tabular-nums">
+                          <dd className="mt-0.5 text-xl font-semibold text-ink tabular-nums">
                             {plan?.unchangedCount.toLocaleString('pt-BR') ?? 0}
                           </dd>
                         </div>
                         <div>
                           <dt className="text-xs text-muted">Mantidos sem atualizar</dt>
-                          <dd className="mt-0.5 font-serif text-xl font-semibold text-ink tabular-nums">
+                          <dd className="mt-0.5 text-xl font-semibold text-ink tabular-nums">
                             {plan?.keptExistingCount.toLocaleString('pt-BR') ?? 0}
                           </dd>
                         </div>
                       </dl>
-                      <p className="mt-3 text-xs leading-relaxed text-muted">
+                      <p className="mt-3 text-sm leading-relaxed text-muted">
                         Selecionados:{' '}
                         <span className="font-semibold text-ink tabular-nums">
                           {plan?.selectedCount.toLocaleString('pt-BR') ?? 0} de{' '}
@@ -709,7 +709,7 @@ export function AnkiImportDialog({ cards, subjects, onApply, onClose }: AnkiImpo
               <span className="empty-icon mx-auto text-ok" aria-hidden="true">
                 <CheckCircle2 className="h-5 w-5" />
               </span>
-              <h3 className="mt-2 font-serif text-xl font-semibold text-ink">
+              <h3 className="mt-2 text-xl font-semibold text-ink">
                 Importação concluída
               </h3>
               <p className="mx-auto mt-1 max-w-md text-sm leading-relaxed text-muted">
@@ -719,30 +719,30 @@ export function AnkiImportDialog({ cards, subjects, onApply, onClose }: AnkiImpo
               <dl className="mx-auto mt-5 grid max-w-lg grid-cols-2 gap-px overflow-hidden rounded-lg border border-line bg-line sm:grid-cols-4">
                 <div className="bg-surface p-3">
                   <dt className="text-xs text-muted">Novos</dt>
-                  <dd className="mt-0.5 font-serif text-2xl font-semibold text-ok tabular-nums">
+                  <dd className="mt-0.5 text-2xl font-semibold text-ok tabular-nums">
                     {result.newCount.toLocaleString('pt-BR')}
                   </dd>
                 </div>
                 <div className="bg-surface p-3">
                   <dt className="text-xs text-muted">Atualizados</dt>
-                  <dd className="mt-0.5 font-serif text-2xl font-semibold text-ink tabular-nums">
+                  <dd className="mt-0.5 text-2xl font-semibold text-ink tabular-nums">
                     {result.updatedCount.toLocaleString('pt-BR')}
                   </dd>
                 </div>
                 <div className="bg-surface p-3">
                   <dt className="text-xs text-muted">Já iguais</dt>
-                  <dd className="mt-0.5 font-serif text-2xl font-semibold text-ink tabular-nums">
+                  <dd className="mt-0.5 text-2xl font-semibold text-ink tabular-nums">
                     {result.unchangedCount.toLocaleString('pt-BR')}
                   </dd>
                 </div>
                 <div className="bg-surface p-3">
                   <dt className="text-xs text-muted">Sem atualizar</dt>
-                  <dd className="mt-0.5 font-serif text-2xl font-semibold text-ink tabular-nums">
+                  <dd className="mt-0.5 text-2xl font-semibold text-ink tabular-nums">
                     {result.keptExistingCount.toLocaleString('pt-BR')}
                   </dd>
                 </div>
               </dl>
-              <p className="mt-4 text-xs leading-relaxed text-muted">
+              <p className="mt-4 text-sm leading-relaxed text-muted">
                 {countCards(result.selectedCount)} selecionados. Os cards importados já aparecem em “Todos” e
                 os novos estão disponíveis na fila de revisão de hoje.
               </p>

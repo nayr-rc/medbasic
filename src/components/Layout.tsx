@@ -18,8 +18,6 @@ import {
   Moon,
   Download,
   Upload,
-  ChevronRight,
-  Cloud,
   CircleAlert,
   CircleCheck,
   LoaderCircle,
@@ -44,7 +42,7 @@ interface NavItem {
 
 const NAV_ITEMS: NavItem[] = [
   { id: 'dashboard', label: 'Visão Geral', icon: LayoutDashboard, group: 'principal' },
-  { id: 'flashcards', label: 'Flashcards (FSRS)', icon: Layers, group: 'principal' },
+  { id: 'flashcards', label: 'Flashcards', icon: Layers, group: 'principal' },
   { id: 'qbank', label: 'Banco de Questões', icon: ListChecks, group: 'principal' },
   { id: 'notas', label: 'Notas Cornell', icon: BookOpen, group: 'principal' },
   { id: 'planner', label: 'Planner & Pomodoro', icon: CalendarClock, group: 'principal' },
@@ -67,9 +65,9 @@ const ADMIN_NAV_ITEM: NavItem = {
 };
 
 const GROUP_LABELS: Record<NavGroup, string> = {
-  principal: 'Estudo Diário',
-  ferramentas: 'Visualização & Fórmulas',
-  pratica: 'Raciocínio & IA',
+  principal: 'Estudo diário',
+  ferramentas: 'Atlas e ferramentas',
+  pratica: 'Raciocínio clínico',
   administracao: 'Administração',
 };
 
@@ -298,8 +296,8 @@ export function Layout({
   };
 
   const renderGroup = (group: NavGroup) => (
-    <div key={group} className="mb-6">
-      <div className="mb-2 px-3 text-xs font-semibold tracking-wider text-muted uppercase">
+    <div key={group} className="mb-5">
+      <div className="mb-2 px-3 text-xs font-semibold text-muted">
         {GROUP_LABELS[group]}
       </div>
       <div className="space-y-0.5">
@@ -312,7 +310,7 @@ export function Layout({
               key={item.id}
               onClick={() => handleSelect(item.id)}
               aria-current={isActive ? 'page' : undefined}
-              className={`relative flex min-h-11 w-full cursor-pointer items-center justify-between gap-2.5 rounded-md px-3 py-2 text-sm transition-colors ${
+              className={`relative flex min-h-11 w-full cursor-pointer lg:min-h-9 items-center justify-between gap-2.5 rounded-md px-3 py-1.5 text-sm transition-colors ${
                 isActive
                   ? 'bg-accent-soft font-semibold text-ink'
                   : 'font-medium text-muted hover:bg-subtle hover:text-ink'
@@ -351,18 +349,30 @@ export function Layout({
     </div>
   );
 
+  const themeToggle = (
+    <button
+      type="button"
+      onClick={onToggleTheme}
+      aria-label={isDark ? 'Mudar para tema claro' : 'Mudar para tema escuro'}
+      title={isDark ? 'Tema claro' : 'Tema escuro'}
+      className="icon-btn"
+    >
+      {isDark ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
+    </button>
+  );
+
   const sidebarContent = (closeRef?: React.Ref<HTMLButtonElement>) => (
     <div className="flex h-full flex-col">
       <div className="flex items-center justify-between border-b border-line px-5 py-4">
         <div className="flex items-center gap-2.5">
-          <div className="flex h-9 w-9 items-center justify-center rounded-md bg-[#06211f] text-[#c9efe7]">
+          <div className="flex h-9 w-9 items-center justify-center rounded-md bg-accent-soft text-accent-solid">
             <Logo className="h-[22px] w-[22px]" />
           </div>
           <div>
-            <div className="font-serif text-[17px] leading-tight font-semibold tracking-tight text-ink">
+            <div className="text-[17px] leading-tight font-semibold tracking-tight text-ink">
               MedBasic Hub
             </div>
-            <div className="text-xs text-muted">Ciclo Básico · BR</div>
+            <div className="text-xs text-muted">Ciclo básico</div>
           </div>
         </div>
         <button
@@ -374,9 +384,10 @@ export function Layout({
         >
           <X className="h-5 w-5" />
         </button>
+        {!closeRef && themeToggle}
       </div>
 
-      <nav aria-label="Navegação principal" className="flex-1 overflow-y-auto px-3 py-5">
+      <nav aria-label="Navegação principal" className="flex-1 overflow-y-auto px-3 py-4">
         {navGroups.map((group) => renderGroup(group))}
       </nav>
 
@@ -454,24 +465,18 @@ export function Layout({
         >
           {backupError}
         </div>
-        <div className="space-y-0.5 text-center text-[11px] leading-relaxed text-muted">
-          <div>
-            Uso educacional · {userEmail ? <><Cloud className="inline h-3 w-3" /> Dados na sua conta</> : 'Dados neste navegador'}
-          </div>
-          <div>Não substitui orientação profissional.</div>
-        </div>
+        <p className="px-1 text-xs text-muted">
+          {userEmail ? 'Dados na sua conta.' : 'Dados só neste navegador.'} Uso educacional, não
+          substitui orientação profissional.
+        </p>
       </div>
     </div>
   );
 
-  const activeItem = navItems.find((i) => i.id === active);
-  const activeLabel = activeItem?.label ?? 'MedBasic Hub';
-  const activeGroupLabel = activeItem ? GROUP_LABELS[activeItem.group] : '';
-
   return (
     <div className="flex min-h-screen bg-paper text-ink">
       {/* Desktop Sidebar */}
-      <aside className="sticky top-0 hidden h-screen w-64 shrink-0 border-r border-line bg-surface lg:block">
+      <aside className="panel-dark sticky top-0 hidden h-screen w-64 shrink-0 border-r border-line bg-surface lg:block">
         {sidebarContent()}
       </aside>
 
@@ -491,7 +496,7 @@ export function Layout({
             role="dialog"
             aria-modal="true"
             aria-label="Menu de navegação"
-            className="relative h-full w-72 max-w-[85vw] border-r border-line bg-surface shadow-xl"
+            className="panel-dark relative h-full w-72 max-w-[85vw] border-r border-line bg-surface shadow-xl"
           >
             {sidebarContent(drawerCloseRef)}
           </div>
@@ -500,7 +505,7 @@ export function Layout({
 
       {/* Main Content: inert while the mobile drawer is open so focus and clicks stay in the dialog */}
       <div className="flex min-w-0 flex-1 flex-col" inert={mobileOpen}>
-        <header className="sticky top-0 z-30 flex h-14 items-center justify-between gap-3 border-b border-line bg-paper/90 px-4 backdrop-blur-sm lg:px-8">
+        <header className="sticky top-0 z-30 flex h-14 items-center justify-between gap-3 border-b border-line bg-paper/90 px-4 backdrop-blur-sm lg:hidden">
           <div className="flex min-w-0 items-center gap-2">
             <button
               ref={menuToggleRef}
@@ -513,32 +518,18 @@ export function Layout({
             >
               <Menu className="h-5 w-5" />
             </button>
-            {/* Mobile: compact brand. Desktop: breadcrumb context (the page owns the only <h1>). */}
             <span className="flex min-w-0 items-center gap-2 lg:hidden">
               <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md bg-[#06211f] text-[#c9efe7]">
                 <Logo className="h-[18px] w-[18px]" />
               </span>
-              <span className="truncate font-serif text-[15px] font-semibold text-ink">
+              <span className="truncate text-base font-semibold text-ink">
                 MedBasic Hub
               </span>
             </span>
-            <p className="hidden min-w-0 items-center gap-1.5 text-sm lg:flex">
-              <span className="shrink-0 text-muted">{activeGroupLabel}</span>
-              <ChevronRight className="h-3.5 w-3.5 shrink-0 text-muted/70" aria-hidden="true" />
-              <span className="truncate font-medium text-ink">{activeLabel}</span>
-            </p>
           </div>
 
           <div className="flex items-center gap-2">
-            <button
-              type="button"
-              onClick={onToggleTheme}
-              aria-label={isDark ? 'Mudar para tema claro' : 'Mudar para tema escuro'}
-              title={isDark ? 'Tema claro' : 'Tema escuro'}
-              className="icon-btn icon-btn-bordered"
-            >
-              {isDark ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
-            </button>
+            {themeToggle}
           </div>
         </header>
 

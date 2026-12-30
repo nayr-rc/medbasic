@@ -354,7 +354,7 @@ function LoadedViewer({ exam, data }: { exam: VolumeExam; data: CtCase }) {
                 className={`pointer-events-none absolute flex items-center justify-center rounded-full font-semibold ${
                   question
                     ? 'h-7 w-7 border-[3px] border-amber-300'
-                    : `h-[18px] min-w-[18px] border border-black/60 text-[10px] leading-none text-black ${pin.id === selectedId ? 'ring-2 ring-white' : ''}`
+                    : `h-[18px] min-w-[18px] border border-black/60 text-xs leading-none text-black ${pin.id === selectedId ? 'ring-2 ring-white' : ''}`
                 }`}
                 style={{
                   left: `${((pin.col + 0.5) / width) * 100}%`,
@@ -453,8 +453,8 @@ function LoadedViewer({ exam, data }: { exam: VolumeExam; data: CtCase }) {
         ) : (
           <>
             <section className="card p-5">
-              <div className="eyebrow">{exam.detail}</div>
-              <h2 className="mt-1 font-serif text-xl font-semibold text-ink">{exam.name}</h2>
+              <div className="block-label">{exam.detail}</div>
+              <h2 className="mt-1 text-xl font-semibold text-ink">{exam.name}</h2>
               <p className="mt-2 text-sm leading-relaxed text-muted">{exam.teachingPoint}</p>
               <button type="button" onClick={nextQuestion} className="btn-primary mt-4">
                 <Activity className="h-4 w-4" aria-hidden="true" />
@@ -510,7 +510,7 @@ function LoadedViewer({ exam, data }: { exam: VolumeExam; data: CtCase }) {
                     >
                       <span
                         aria-hidden="true"
-                        className="flex h-[18px] min-w-[18px] items-center justify-center rounded-full text-[10px] font-semibold text-black"
+                        className="flex h-[18px] min-w-[18px] items-center justify-center rounded-full text-xs font-semibold text-black"
                         style={{ backgroundColor: 'color' in item ? item.color : POINT_COLOR }}
                       >
                         {normalized ? '' : i + 1}

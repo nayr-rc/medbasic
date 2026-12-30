@@ -114,12 +114,12 @@ export function AuthPage({ recovery = false, initialView = 'login', onPasswordUp
             <Logo className="h-6 w-6" />
           </div>
           <div>
-            <p className="font-serif text-sm font-semibold text-ink">MedBasic Hub</p>
-            <p className="text-xs text-muted">Ciclo Básico · BR</p>
+            <p className="text-sm font-semibold text-ink">MedBasic Hub</p>
+            <p className="text-xs text-muted">Ciclo básico</p>
           </div>
         </div>
 
-        <h1 className="font-serif text-2xl leading-tight font-semibold text-ink">{title}</h1>
+        <h1 className="text-2xl leading-tight font-semibold text-ink">{title}</h1>
         <p className="mt-2 text-sm leading-relaxed text-muted">
           {view === 'signup'
             ? 'Crie uma conta para acessar seus estudos em diferentes dispositivos.'
@@ -221,7 +221,7 @@ export function AuthPage({ recovery = false, initialView = 'login', onPasswordUp
           )}
         </div>
 
-        <p className="mt-6 border-t border-line pt-4 text-xs leading-relaxed text-muted">
+        <p className="mt-6 border-t border-line pt-4 text-sm leading-relaxed text-muted">
           Seus dados de estudo são privados à sua conta. O acesso é controlado por autenticação e
           políticas de segurança do banco.
         </p>
