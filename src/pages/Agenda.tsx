@@ -125,7 +125,6 @@ export function Agenda({ items, setItems }: AgendaProps) {
   return (
     <div>
       <ModuleHeader
-        eyebrow="Estudo diário"
         title="Agenda acadêmica"
         description="Organize atividades, provas, trabalhos e outros compromissos da sua rotina."
       />
@@ -135,7 +134,7 @@ export function Agenda({ items, setItems }: AgendaProps) {
           <Bell className="mt-0.5 h-4 w-4 shrink-0 text-muted" aria-hidden="true" />
           <div>
             <h2 className="text-sm font-semibold text-ink">Lembretes no navegador</h2>
-            <p className="mt-0.5 text-xs leading-relaxed text-muted">
+            <p className="mt-0.5 text-sm leading-relaxed text-muted">
               3, 2 e 1 dia antes às 9h; no dia, 1 hora antes. O site precisa permanecer aberto e ter
               permissão para notificar.
             </p>
@@ -267,7 +266,7 @@ export function Agenda({ items, setItems }: AgendaProps) {
               <span className="empty-icon" aria-hidden="true">
                 <CalendarDays className="h-5 w-5" />
               </span>
-              <p className="font-serif text-lg font-semibold text-ink">
+              <p className="text-lg font-semibold text-ink">
                 {showPast ? 'Nenhum compromisso passado.' : 'Sua agenda está livre por enquanto.'}
               </p>
               <p className="max-w-sm text-sm leading-relaxed text-muted">
@@ -295,7 +294,7 @@ export function Agenda({ items, setItems }: AgendaProps) {
                           {formatStartsAt(item.startsAt)}
                         </span>
                       </div>
-                      <h3 className="font-serif text-lg leading-snug font-semibold break-words text-ink">
+                      <h3 className="text-lg leading-snug font-semibold break-words text-ink">
                         {item.title}
                       </h3>
                     </div>

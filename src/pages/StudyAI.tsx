@@ -6,9 +6,8 @@ export function StudyAI() {
   return (
     <div>
       <ModuleHeader
-        eyebrow="Raciocínio & IA"
         title="Estudo com IA"
-        description="Espaço reservado para uma futura integração de IA no MedBasic Hub."
+        description="Ainda não disponível."
       />
 
       <div className="card max-w-2xl space-y-6 p-6 sm:p-8">
@@ -18,7 +17,7 @@ export function StudyAI() {
               <Sparkles className="h-5 w-5" aria-hidden="true" />
             </span>
             <div>
-              <h2 className="font-serif text-xl font-semibold text-ink">Em breve</h2>
+              <h2 className="text-xl font-semibold text-ink">Em breve</h2>
               <p className="text-xs text-muted">
                 Módulo de geração assistida ainda não configurado
               </p>
@@ -33,7 +32,7 @@ export function StudyAI() {
         </div>
 
         <div className="rounded-lg border border-line bg-paper p-4">
-          <div className="eyebrow mb-2">Contrato planejado</div>
+          <div className="block-label mb-2">Contrato planejado</div>
           <p className="text-sm leading-relaxed text-ink">
             texto/slides → rascunhos revisáveis de flashcards e MCQs, sempre com fonte/citação
             obrigatória → enviar para Flashcards/QBank
@@ -47,7 +46,7 @@ export function StudyAI() {
           </div>
         </div>
 
-        <div className="flex items-start gap-2.5 border-t border-line pt-4 text-xs leading-relaxed text-muted">
+        <div className="flex items-start gap-2.5 border-t border-line pt-4 text-sm leading-relaxed text-muted">
           <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-muted" aria-hidden="true" />
           <p>
             Nenhuma geração automática, chamada de API ou chave de acesso está ativa nesta versão.

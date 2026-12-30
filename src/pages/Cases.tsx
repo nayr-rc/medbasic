@@ -25,9 +25,8 @@ export function Cases({ subjects }: { subjects: Subject[] }) {
   return (
     <div>
       <ModuleHeader
-        eyebrow="Raciocínio & IA"
         title="Casos Clínicos"
-        description="Treino em etapas: vinheta → hipóteses → mecanismo esperado → feedback (inspirado em Stanford MedCaseReasoning)."
+        description="Leia o caso, escreva suas hipóteses e só então compare com o raciocínio esperado."
       />
 
       <div className="alert alert-warn mb-6">
@@ -36,7 +35,7 @@ export function Cases({ subjects }: { subjects: Subject[] }) {
 
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
         <nav aria-label="Lista de casos clínicos" className="lg:col-span-4">
-          <div className="eyebrow mb-2 px-1">Casos disponíveis · {SEED_CASES.length}</div>
+          <div className="block-label mb-2 px-1">{SEED_CASES.length} casos disponíveis</div>
           <div className="card divide-y divide-line overflow-hidden">
             {SEED_CASES.map((c) => {
               const isActive = active.id === c.id;
@@ -57,7 +56,7 @@ export function Cases({ subjects }: { subjects: Subject[] }) {
                     />
                   )}
                   <SubjectBadge subject={c.subject} subjects={subjects} />
-                  <span className="mt-1.5 block font-serif text-[15px] leading-snug font-semibold text-ink">
+                  <span className="mt-1.5 block text-base leading-snug font-semibold text-ink">
                     {c.title}
                   </span>
                 </button>
@@ -69,12 +68,12 @@ export function Cases({ subjects }: { subjects: Subject[] }) {
         <div className="lg:col-span-8">
           <article className="card p-5 sm:p-6">
             <SubjectBadge subject={active.subject} subjects={subjects} />
-            <h2 className="mt-1.5 font-serif text-2xl leading-tight font-semibold text-ink">
+            <h2 className="mt-1.5 text-2xl leading-tight font-semibold text-ink">
               {active.title}
             </h2>
-            <p className="mt-3 text-[15px] leading-relaxed text-ink">{active.vignette}</p>
+            <p className="mt-3 text-base leading-relaxed text-ink">{active.vignette}</p>
             {active.vitals && (
-              <div className="mt-4 rounded-md border border-line bg-paper px-3.5 py-2.5 font-mono text-xs leading-relaxed text-muted">
+              <div className="mt-4 rounded-md border border-line bg-paper px-3.5 py-2.5 text-sm tabular-nums leading-relaxed text-muted">
                 {active.vitals}
               </div>
             )}
@@ -130,7 +129,7 @@ export function Cases({ subjects }: { subjects: Subject[] }) {
 
             {showClues && (
               <div className="alert alert-warn mt-4">
-                <div className="eyebrow mb-1.5 text-[13px] text-warn">Pistas-chave</div>
+                <div className="block-label mb-1.5 text-sm text-warn">Pistas-chave</div>
                 <ul className="list-disc space-y-1 pl-5 text-sm">
                   {active.keyClues.map((clue, i) => (
                     <li key={i}>{clue}</li>
@@ -147,8 +146,8 @@ export function Cases({ subjects }: { subjects: Subject[] }) {
                     aria-hidden="true"
                   />
                   <div>
-                    <div className="eyebrow">Raciocínio esperado</div>
-                    <h3 className="mt-0.5 font-serif text-xl leading-snug font-semibold text-ink">
+                    <div className="block-label">Raciocínio esperado</div>
+                    <h3 className="mt-0.5 text-xl leading-snug font-semibold text-ink">
                       Diagnóstico mais provável: {active.finalDiagnosis}
                     </h3>
                   </div>
@@ -156,13 +155,13 @@ export function Cases({ subjects }: { subjects: Subject[] }) {
 
                 <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-[minmax(0,1fr)_minmax(0,1.6fr)]">
                   <div>
-                    <div className="eyebrow mb-1 text-xs">Diferenciais relevantes</div>
+                    <div className="block-label mb-1 text-xs">Diferenciais relevantes</div>
                     <p className="text-sm leading-relaxed text-muted">
                       {active.differentialList.join(' · ')}
                     </p>
                   </div>
                   <div>
-                    <div className="eyebrow mb-1 text-xs">Mecanismo fisiopatológico esperado</div>
+                    <div className="block-label mb-1 text-xs">Mecanismo fisiopatológico esperado</div>
                     <p className="text-sm leading-relaxed text-ink">{active.expectedMechanism}</p>
                   </div>
                 </div>

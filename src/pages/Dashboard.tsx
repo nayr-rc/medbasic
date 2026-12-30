@@ -13,7 +13,6 @@ import {
   Sparkles,
   ArrowRight,
   Clock,
-  CheckCircle2,
 } from 'lucide-react';
 import type {
   CornellNote,
@@ -30,7 +29,7 @@ import { formatLocalISO, isDueToday, todayISO } from '../lib/fsrs';
 import { getLatestAttempts, getSubjectProgress } from '../lib/progress';
 import { getSubject } from '../data/subjects';
 import { SubjectManager, type SubjectManagementProps } from '../components/SubjectManager';
-import { ModuleHeader } from '../components/ModuleHeader';
+import { getNextStep } from '../lib/nextStep';
 
 interface DashboardProps {
   onNavigate: (id: ModuleId) => void;
@@ -97,8 +96,40 @@ export function Dashboard({
     return Math.ceil(diff);
   };
 
+  const next = getNextStep(questions, attempts, flashcards);
+  const hero =
+    next.kind === 'cards'
+      ? {
+          title: `${next.due} ${next.due === 1 ? 'card' : 'cards'} para revisar hoje`,
+          text: 'Comece por eles: são os que você está mais perto de esquecer.',
+          action: 'Revisar agora',
+          onClick: onReviewAll,
+        }
+      : next.kind === 'subject'
+        ? {
+            title: `Continue em ${getSubject(next.subject, subjects).name}`,
+            text: `Você já respondeu ${next.answered} de ${next.total} questões desta matéria.`,
+            action: 'Continuar',
+            onClick: () => onPracticeSubject(next.subject),
+          }
+        : next.kind === 'questions'
+          ? {
+              title: 'Escolha a próxima matéria',
+              text: `Você já respondeu ${next.answered} de ${next.total} questões do banco.`,
+              action: 'Ir para as questões',
+              onClick: () => onNavigate('qbank'),
+            }
+          : {
+              title: 'Comece com uma questão',
+              text: `São ${next.totalQuestions} questões comentadas do ciclo básico. Responda uma e veja a explicação.`,
+              action: 'Responder a primeira',
+              onClick: () => onNavigate('qbank'),
+            };
+  const hasActivity =
+    answeredCount > 0 || flashcards.length > 0 || focusMinutesToday > 0 || notes.length > 0;
+
   const shortcuts: { id: ModuleId; title: string; desc: string; icon: typeof Layers }[] = [
-    { id: 'flashcards', title: 'Flashcards (FSRS)', desc: 'Revisão espaçada diária', icon: Layers },
+    { id: 'flashcards', title: 'Flashcards', desc: 'Revisão espaçada diária', icon: Layers },
     { id: 'qbank', title: 'Banco de Questões', desc: 'Tutor e caderno de erros', icon: ListChecks },
     { id: 'anatomia', title: 'Anatomia 3D', desc: 'Explorador interativo de sistemas', icon: Box },
     { id: 'radiologia', title: 'Radioanatomia', desc: 'Tomografias reais, raio X e quiz', icon: Scan },
@@ -108,49 +139,53 @@ export function Dashboard({
     { id: 'planner', title: 'Planner & Pomodoro', desc: 'Provas, metas e foco', icon: CalendarClock },
     { id: 'agenda', title: 'Agenda Acadêmica', desc: 'Atividades, provas e trabalhos', icon: CalendarDays },
     { id: 'casos', title: 'Casos Clínicos', desc: 'Raciocínio fisiopatológico', icon: Stethoscope },
-    { id: 'ia', title: 'Estudo com IA', desc: 'Em breve · slot reservado', icon: Sparkles },
+    { id: 'ia', title: 'Estudo com IA', desc: 'Em breve', icon: Sparkles },
   ];
 
   const onboardingSteps = [
     {
-      title: 'Responder 1 questão',
-      desc: `${questions.length} questões do ciclo básico e das aulas UFRB`,
-      done: answeredCount > 0,
-      onClick: () => onNavigate('qbank'),
-    },
-    {
-      title: 'Criar 1 flashcard',
-      desc: 'Monte seu próprio baralho de revisão espaçada',
+      title: 'Crie um flashcard',
+      desc: 'Ou traga seus baralhos do Anki',
       done: flashcards.length > 0,
       onClick: () => onNavigate('flashcards'),
     },
     {
-      title: 'Cadastrar 1 prova',
-      desc: 'Organize tópicos e confiança no Planner',
+      title: 'Cadastre sua próxima prova',
+      desc: 'E liste os tópicos que caem nela',
       done: exams.length > 0,
       onClick: () => onNavigate('planner'),
     },
   ];
-  const showOnboarding =
-    !examplesActive && !onboardingDismissed && onboardingSteps.some((step) => !step.done);
+  const pendingSteps = onboardingSteps.filter((step) => !step.done);
+  const showOnboarding = !examplesActive && !onboardingDismissed && pendingSteps.length > 0;
 
   return (
-    <div className="space-y-8">
-      <ModuleHeader
-        eyebrow="Painel do ciclo básico · Brasil"
-        title="Visão geral"
-        description={`Flashcards, banco de questões, notas Cornell e ferramentas de apoio ao ciclo básico — ${
-          cloudSyncEnabled
-            ? 'seus dados sincronizados com sua conta.'
-            : 'tudo salvo apenas neste navegador.'
-        }`}
-        actions={
-          <button type="button" onClick={onReviewAll} className="btn-primary">
-            {dueCards > 0 ? `Revisar agora (${dueCards})` : 'Abrir flashcards'}
-            <ArrowRight className="h-4 w-4" />
+    <div className="space-y-10">
+      <h1 className="sr-only">Visão geral</h1>
+
+      <section
+        aria-labelledby="next-step"
+        className="panel-dark relative isolate flex min-h-64 flex-col justify-end overflow-hidden rounded-xl p-6 sm:min-h-72 sm:p-9"
+      >
+        <img
+          src={`${import.meta.env.BASE_URL}radiology/rx-mao.webp`}
+          alt=""
+          className="absolute inset-y-0 right-0 -z-10 h-full w-3/5 object-cover object-[50%_18%] opacity-35 mix-blend-screen [mask-image:linear-gradient(to_right,transparent,black_55%)] sm:w-1/2 sm:opacity-80"
+        />
+        <h2
+          id="next-step"
+          className="max-w-md text-3xl leading-[1.08] font-bold tracking-[-0.02em] sm:text-5xl"
+        >
+          {hero.title}
+        </h2>
+        <p className="mt-3 max-w-sm leading-relaxed text-muted">{hero.text}</p>
+        <div className="mt-6">
+          <button type="button" onClick={hero.onClick} className="btn-primary min-h-11 px-5 text-base">
+            {hero.action}
+            <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </button>
-        }
-      />
+        </div>
+      </section>
 
       {examplesActive && (
         <div className="alert alert-warn flex flex-wrap items-center justify-between gap-3 text-xs">
@@ -169,68 +204,53 @@ export function Dashboard({
       )}
 
       {showOnboarding && (
-        <section className="card p-5 sm:p-6">
-          <div className="mb-4 flex items-start justify-between gap-3">
-            <div>
-              <h2 className="subsection-title">Primeiros passos</h2>
-              <p className="mt-1 text-sm text-muted">
-                Você começa com os dados zerados. Faça no seu ritmo —{' '}
-                {cloudSyncEnabled
-                  ? 'seus dados ficam sincronizados com sua conta.'
-                  : 'tudo fica salvo só neste navegador.'}
-              </p>
-            </div>
+        <section aria-labelledby="first-steps">
+          <div className="flex items-baseline justify-between gap-3">
+            <h2 id="first-steps" className="subsection-title">
+              Depois disso
+            </h2>
             <button
               type="button"
               onClick={() => setOnboardingDismissed(true)}
-              className="btn-ghost min-h-8 shrink-0 px-2.5 py-1 text-xs"
+              className="btn-ghost min-h-8 px-2.5 py-1 text-xs"
             >
-              Agora não
+              Dispensar
             </button>
           </div>
-          <div className="grid grid-cols-1 border-y border-line sm:grid-cols-3 sm:divide-x sm:divide-line">
-            {onboardingSteps.map((step, index) => (
-              <button
-                key={step.title}
-                type="button"
-                onClick={step.onClick}
-                className={`group flex cursor-pointer flex-col gap-1 px-4 py-3.5 text-left transition-colors hover:bg-subtle ${
-                  index > 0 ? 'border-t border-line sm:border-t-0' : ''
-                }`}
-              >
-                <span className="flex items-center gap-2 text-sm font-semibold text-ink">
-                  {step.done ? (
-                    <CheckCircle2 className="h-4 w-4 shrink-0 text-accent" />
-                  ) : (
-                    <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-line-strong text-[11px] font-medium text-muted">
-                      {index + 1}
+          <ul className="mt-2 divide-y divide-line border-y border-line">
+            {pendingSteps.map((step) => (
+              <li key={step.title}>
+                <button
+                  type="button"
+                  onClick={step.onClick}
+                  className="group flex w-full cursor-pointer items-center justify-between gap-4 py-3.5 text-left"
+                >
+                  <span>
+                    <span className="block font-semibold text-ink group-hover:text-accent">
+                      {step.title}
                     </span>
-                  )}
-                  {step.title}
-                </span>
-                <span className="text-xs leading-relaxed text-muted">
-                  {step.done ? 'Concluído' : step.desc}
-                </span>
-              </button>
+                    <span className="block text-sm text-muted">{step.desc}</span>
+                  </span>
+                  <ArrowRight className="h-4 w-4 shrink-0 text-muted" aria-hidden="true" />
+                </button>
+              </li>
             ))}
-          </div>
-          <div className="mt-4 flex flex-wrap items-center justify-between gap-2 text-xs text-muted">
-            <span>
-              Quer só explorar antes? Carregue flashcards, notas e um plano de exemplo (dá para
-              remover depois).
-            </span>
+          </ul>
+          <p className="mt-3 text-sm text-muted">
+            Quer ver o site preenchido antes?{' '}
             <button
               type="button"
               onClick={onLoadExamples}
-              className="cursor-pointer text-sm font-medium text-accent hover:underline"
+              className="cursor-pointer font-medium text-accent hover:underline"
             >
               Carregar dados de exemplo
             </button>
-          </div>
+          </p>
         </section>
       )}
 
-      {/* KPIs */}
+      {/* Números só depois que existe algo para contar */}
+      {hasActivity && (
       <section aria-label="Indicadores de hoje" className="card grid grid-cols-2 gap-px overflow-hidden bg-line lg:grid-cols-4">
         <button
           type="button"
@@ -246,7 +266,7 @@ export function Dashboard({
           onClick={() => onNavigate('qbank')}
           className="cursor-pointer bg-surface p-5 text-left transition-colors hover:bg-subtle"
         >
-          <span className="block text-xs font-medium text-muted">Aproveitamento QBank</span>
+          <span className="block text-xs font-medium text-muted">Acerto nas questões</span>
           <span className="stat-value mt-2 block">{accuracy}%</span>
           <span className="mt-1.5 block text-xs text-muted">
             {answeredCount} de {questions.length} questões · {wrongCount} para revisar
@@ -277,16 +297,13 @@ export function Dashboard({
           </span>
         </button>
       </section>
+      )}
 
       {/* Progress by subject */}
-      <section className="card p-5 sm:p-6">
+      <section>
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
             <h2 className="subsection-title">Progresso por disciplina</h2>
-            <p className="mt-1 max-w-xl text-sm text-muted">
-              Questões respondidas, desempenho pela resposta mais recente e flashcards pendentes
-              para escolher seu próximo foco.
-            </p>
           </div>
           <SubjectManager {...subjectManagementProps} subjects={subjects} />
         </div>
@@ -308,7 +325,7 @@ export function Dashboard({
                     style={{ backgroundColor: subject.accentHex }}
                     aria-hidden="true"
                   />
-                  <span className="text-sm font-medium text-ink">{subject.name}</span>
+                  <span className="font-semibold text-ink">{subject.name}</span>
                 </div>
                 <div className="min-w-0 flex-1">
                   {row.totalQuestions > 0 ? (
@@ -359,7 +376,7 @@ export function Dashboard({
                     <button
                       type="button"
                       onClick={() => onReviewSubject(row.subject)}
-                      className="btn-primary min-h-8 px-2.5 py-1 text-xs"
+                      className="btn-secondary min-h-8 px-2.5 py-1 text-xs"
                     >
                       Revisar {row.dueCards} {row.dueCards === 1 ? 'card' : 'cards'}
                     </button>
@@ -373,7 +390,7 @@ export function Dashboard({
 
       {/* Upcoming exams */}
       {upcomingExams.length === 0 ? (
-        <section className="card flex flex-wrap items-center justify-between gap-3 px-5 py-4">
+        <section className="flex flex-wrap items-center justify-between gap-3">
           <span className="text-sm text-muted">Nenhuma prova futura cadastrada.</span>
           <button
             type="button"
@@ -384,7 +401,7 @@ export function Dashboard({
           </button>
         </section>
       ) : (
-        <section className="card p-5 sm:p-6">
+        <section>
           <div className="mb-4 flex items-center justify-between gap-3">
             <h2 className="subsection-title">Próximas provas</h2>
             <button
@@ -439,11 +456,10 @@ export function Dashboard({
         </section>
       )}
 
-      {/* Module index */}
-      <section className="card p-5 sm:p-6">
+      {/* No computador o menu lateral já faz este papel */}
+      <section className="lg:hidden">
         <div className="mb-3 flex items-baseline justify-between gap-3">
-          <h2 className="subsection-title">Índice de módulos</h2>
-          <span className="text-xs text-muted">Atalho para todas as seções</span>
+          <h2 className="subsection-title">Todas as seções</h2>
         </div>
         <div className="grid grid-cols-1 gap-x-6 gap-y-0.5 sm:grid-cols-2 lg:grid-cols-3">
           {shortcuts.map((item) => {
