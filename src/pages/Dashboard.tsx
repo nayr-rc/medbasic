@@ -165,7 +165,7 @@ export function Dashboard({
 
       <section
         aria-labelledby="next-step"
-        className="panel-dark relative isolate flex min-h-64 flex-col justify-end overflow-hidden rounded-xl p-6 sm:min-h-72 sm:p-9"
+        className="panel-dark panel-hero relative isolate flex min-h-64 flex-col justify-end overflow-hidden rounded-xl p-6 sm:min-h-72 sm:p-9"
       >
         <img
           src={`${import.meta.env.BASE_URL}radiology/rx-mao.webp`}

@@ -26,7 +26,7 @@ function XrayViewer({ exam }: { exam: XrayExam }) {
 
   return (
     <div className="grid grid-cols-1 items-start gap-6 xl:grid-cols-12">
-      <section className="min-w-0 overflow-hidden rounded-lg border border-line bg-[#080f18] text-white xl:col-span-8">
+      <section className="min-w-0 overflow-hidden rounded-lg border border-line bg-[#051412] text-white xl:col-span-8">
         <div
           className="relative mx-auto"
           style={{ maxWidth: `min(48rem, calc(85vh * ${exam.width / exam.height}))` }}
@@ -150,15 +150,15 @@ export function Radiology() {
         title="Radioanatomia"
         description="Raio X, tomografia e ressonância com as estruturas identificadas. Uso didático, sem finalidade diagnóstica."
       />
-      <div className="mb-4 flex w-fit max-w-full rounded-lg bg-subtle p-1" role="group" aria-label="Tipo de exame">
+      <div className="segmented mb-4 w-fit max-w-full" role="group" aria-label="Tipo de exame">
         {MODALITIES.map((m) => (
           <button
             key={m.key}
             type="button"
             aria-pressed={modalityKey === m.key}
             onClick={() => setModalityKey(m.key)}
-            className={`min-h-10 cursor-pointer rounded-md px-4 text-sm font-medium transition-colors ${
-              modalityKey === m.key ? 'bg-surface text-ink shadow-sm' : 'text-muted hover:text-ink'
+            className={`segment min-h-10 px-4 ${
+              modalityKey === m.key ? 'segment-active' : ''
             }`}
           >
             {m.name}
