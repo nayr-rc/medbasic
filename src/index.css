@@ -52,23 +52,23 @@
 
   html.dark {
     color-scheme: dark;
-    --color-paper: #0d2221;
-    --color-surface: #163130;
-    --color-subtle: #1f403e;
-    --color-ink: #eff6f5;
-    --color-muted: #abc2bf;
-    --color-line: #375c58;
-    --color-line-strong: #6f938f;
-    --color-accent: #7fe0d0;
-    --color-accent-solid: #0f7a70;
-    --color-accent-solid-hover: #0c675f;
-    --color-accent-soft: #1b4a45;
-    --color-ok: #93dcb8;
-    --color-ok-soft: #17402f;
-    --color-warn: #efc17f;
-    --color-warn-soft: #3b3019;
-    --color-danger: #f7b0b4;
-    --color-danger-soft: #47252a;
+    --color-paper: #0e1213;
+    --color-surface: #1c2325;
+    --color-subtle: #2a3336;
+    --color-ink: #f5f8f8;
+    --color-muted: #b8c4c5;
+    --color-line: #4b5a5d;
+    --color-line-strong: #84979a;
+    --color-accent: #7fe3d2;
+    --color-accent-solid: #7fe3d2;
+    --color-accent-solid-hover: #a9f0e4;
+    --color-accent-soft: #173f3b;
+    --color-ok: #8ee6b4;
+    --color-ok-soft: #143a29;
+    --color-warn: #f5c677;
+    --color-warn-soft: #3a2d12;
+    --color-danger: #ffb0b5;
+    --color-danger-soft: #4a2024;
   }
 
   /* Painel escuro da marca (menu e destaque da Visão Geral): troca os tokens só ali dentro. */
@@ -168,13 +168,14 @@
 
   /* Tema escuro: o que está ativo ou em destaque fica mais claro que o fundo, nunca mais escuro. */
   .dark .segment-active {
-    @apply border-line-strong/60 bg-line;
+    @apply border-line-strong bg-[#465558];
   }
 
   .dark .panel-hero {
-    background: #11433e;
+    background: #0b3d38;
   }
 
+  .dark .btn-primary,
   .panel-dark .btn-primary {
     @apply text-[#06211f];
   }
