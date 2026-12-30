@@ -52,7 +52,7 @@ function XrayViewer({ exam }: { exam: XrayExam }) {
               aria-label={question ? 'Estrutura destacada' : point.name}
               aria-pressed={selectedId === point.id}
               onClick={() => setSelectedId(selectedId === point.id ? null : point.id)}
-              className={`absolute flex h-7 w-7 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full text-[11px] font-semibold ${
+              className={`absolute flex h-7 w-7 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full text-xs font-semibold ${
                 question
                   ? 'border-[3px] border-amber-300'
                   : selectedId === point.id
@@ -92,8 +92,8 @@ function XrayViewer({ exam }: { exam: XrayExam }) {
         ) : (
           <>
             <section className="card p-5">
-              <div className="eyebrow">{exam.detail}</div>
-              <h2 className="mt-1 font-serif text-xl font-semibold text-ink">{exam.name}</h2>
+              <div className="block-label">{exam.detail}</div>
+              <h2 className="mt-1 text-xl font-semibold text-ink">{exam.name}</h2>
               <p className="mt-2 text-sm leading-relaxed text-muted">{exam.teachingPoint}</p>
               <button type="button" onClick={nextQuestion} className="btn-primary mt-4">
                 <Activity className="h-4 w-4" aria-hidden="true" />
@@ -114,7 +114,7 @@ function XrayViewer({ exam }: { exam: XrayExam }) {
                       <span className="w-5 shrink-0 text-sm font-semibold text-accent tabular-nums">{i + 1}</span>
                       <span>
                         <span className="block text-sm font-medium text-ink">{point.name}</span>
-                        <span className="mt-0.5 block text-xs leading-relaxed text-muted">{point.hint}</span>
+                        <span className="mt-0.5 block text-sm leading-relaxed text-muted">{point.hint}</span>
                       </span>
                     </button>
                   </li>
@@ -147,8 +147,7 @@ export function Radiology() {
   return (
     <div>
       <ModuleHeader
-        eyebrow="Visualização & fórmulas"
-        title="Laboratório de Radioanatomia"
+        title="Radioanatomia"
         description="Raio X, tomografia e ressonância com as estruturas identificadas. Uso didático, sem finalidade diagnóstica."
       />
       <div className="mb-4 flex w-fit max-w-full rounded-lg bg-subtle p-1" role="group" aria-label="Tipo de exame">
@@ -190,7 +189,7 @@ export function Radiology() {
       {xray && <XrayViewer key={xray.id} exam={xray} />}
       {volume && <CtViewer key={volume.id} exam={volume} />}
 
-      <div className="mt-6 flex gap-2.5 rounded-lg border border-line bg-subtle/60 p-4 text-xs leading-relaxed text-muted">
+      <div className="mt-6 flex gap-2.5 rounded-lg border border-line bg-subtle/60 p-4 text-sm leading-relaxed text-muted">
         <Info className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
         {modalityKey === 'rm' ? (
           <p>

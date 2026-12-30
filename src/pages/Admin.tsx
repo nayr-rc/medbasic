@@ -93,7 +93,7 @@ function LoadError({
         <CircleAlert className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
         <div className="min-w-0">
           <p className="font-semibold">{title}</p>
-          <p className="mt-0.5 text-xs leading-relaxed break-words">{message}</p>
+          <p className="mt-0.5 text-sm leading-relaxed break-words">{message}</p>
         </div>
       </div>
       <button
@@ -367,7 +367,6 @@ export function Admin() {
     return (
       <div>
         <ModuleHeader
-          eyebrow="Administração"
           title="Painel administrativo"
           description="Área restrita a administradores do MedBasic Hub."
         />
@@ -380,7 +379,7 @@ export function Admin() {
           </span>
           <h2
             id="admin-restricted-heading"
-            className="mt-3 font-serif text-xl font-semibold text-ink"
+            className="mt-3 text-xl font-semibold text-ink"
           >
             Acesso restrito
           </h2>
@@ -445,7 +444,6 @@ export function Admin() {
   return (
     <div className="space-y-8">
       <ModuleHeader
-        eyebrow="Administração · acesso restrito"
         title="Painel administrativo"
         description="Visão somente leitura das contas cadastradas, da atividade de estudo e da receita da plataforma."
         actions={
@@ -504,12 +502,12 @@ export function Admin() {
                       <span>{card.label}</span>
                     </div>
                     <div className="stat-value mt-2">{card.value}</div>
-                    <div className="mt-1.5 text-xs leading-relaxed text-muted">{card.hint}</div>
+                    <div className="mt-1.5 text-sm leading-relaxed text-muted">{card.hint}</div>
                   </div>
                 );
               })}
             </div>
-            <p className="text-xs leading-relaxed text-muted">
+            <p className="text-sm leading-relaxed text-muted">
               Usuários ativos considera todas as contas cadastradas. Novos = contas criadas no
               período. Logins = contas com último acesso registrado no período. Questões
               respondidas = tentativas salvas no QBank de todas as contas. Não há rastreamento
@@ -623,7 +621,7 @@ export function Admin() {
             <span className="empty-icon" aria-hidden="true">
               {query ? <Search className="h-5 w-5" /> : <Users className="h-5 w-5" />}
             </span>
-            <h3 className="font-serif text-lg font-semibold text-ink">
+            <h3 className="text-lg font-semibold text-ink">
               {query ? 'Nenhuma conta encontrada' : 'Nenhuma conta cadastrada ainda'}
             </h3>
             <p className="max-w-md text-sm leading-relaxed break-words text-muted">

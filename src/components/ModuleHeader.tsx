@@ -2,27 +2,23 @@ import React from 'react';
 
 interface ModuleHeaderProps {
   title: string;
-  description: string;
-  /** Small editorial kicker above the title (e.g. section of the notebook). */
-  eyebrow?: string;
+  /** Só quando acrescenta algo que o título não diz. */
+  description?: string;
   actions?: React.ReactNode;
 }
 
-/** Single <h1> owner for every page; Layout's top bar only shows a breadcrumb. */
-export function ModuleHeader({ title, description, eyebrow, actions }: ModuleHeaderProps) {
+/** Único dono do <h1> de cada página. */
+export function ModuleHeader({ title, description, actions }: ModuleHeaderProps) {
   return (
-    <header className="mb-8 flex flex-col gap-5 border-b border-line pb-6 lg:flex-row lg:items-end lg:justify-between">
+    <header className="mb-6 flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
       <div className="min-w-0 max-w-2xl">
-        {eyebrow && <p className="eyebrow mb-1.5">{eyebrow}</p>}
-        <h1 className="font-serif text-3xl font-semibold leading-[1.1] tracking-[-0.015em] text-ink sm:text-[2.125rem]">
+        <h1 className="text-3xl leading-[1.1] font-bold tracking-[-0.02em] text-ink 2xl:text-4xl">
           {title}
         </h1>
-        <p className="mt-2 text-sm leading-relaxed text-muted sm:text-[0.9375rem]">
-          {description}
-        </p>
+        {description && <p className="mt-2 leading-relaxed text-muted">{description}</p>}
       </div>
       {actions && (
-        <div className="flex flex-wrap items-center gap-2 lg:max-w-[30rem] lg:shrink-0 lg:justify-end xl:max-w-[42rem]">
+        <div className="flex flex-wrap items-center gap-2 lg:shrink-0 lg:justify-end">
           {actions}
         </div>
       )}

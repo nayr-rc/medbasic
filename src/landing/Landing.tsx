@@ -125,7 +125,7 @@ function Brand() {
       <span className="flex h-9 w-9 items-center justify-center rounded-md bg-[#c9efe7] text-[#06211f]">
         <Logo className="h-[22px] w-[22px]" />
       </span>
-      <span className="font-serif text-lg font-semibold text-white">MedBasic</span>
+      <span className="text-lg font-semibold text-white">MedBasic</span>
     </span>
   );
 }
@@ -186,7 +186,7 @@ function CtScroller() {
 
       <label className="mt-1 block">
         <span className="flex items-baseline justify-between gap-4">
-          <span className="font-serif text-xl font-semibold text-white">{level}</span>
+          <span className="text-xl font-semibold text-white">{level}</span>
           <span className="text-sm text-[#a9c9c4] tabular-nums">
             Corte {frame + 1} de {CT_FRAMES.length}
           </span>
@@ -285,7 +285,7 @@ function PlatformTabs() {
         className="mt-8 grid items-start gap-8 lg:grid-cols-[minmax(0,18rem)_1fr] lg:gap-12"
       >
         <div>
-          <h3 className="font-serif text-2xl leading-tight font-semibold text-ink">{screen.title}</h3>
+          <h3 className="text-2xl leading-tight font-semibold text-ink">{screen.title}</h3>
           <p className="mt-3 leading-relaxed text-muted">{screen.text}</p>
         </div>
         <img
@@ -310,7 +310,7 @@ function SampleQuestion() {
     <div>
       <p
         id="questao-exemplo"
-        className="font-serif text-xl leading-relaxed whitespace-pre-line text-white"
+        className="text-xl leading-relaxed whitespace-pre-line text-white"
       >
         {stem}
       </p>
@@ -388,7 +388,7 @@ export function Landing() {
 
           <section className="mx-auto grid max-w-6xl items-center gap-10 px-5 pt-8 pb-14 sm:px-8 lg:grid-cols-[1fr_1.08fr] lg:gap-14 lg:pt-12 lg:pb-20">
             <div>
-              <h1 className="font-serif text-4xl leading-[1.08] font-semibold tracking-[-0.02em] text-white sm:text-5xl lg:text-[3.5rem]">
+              <h1 className="text-4xl leading-[1.08] font-semibold tracking-[-0.02em] text-white sm:text-5xl lg:text-[3.5rem]">
                 O ciclo básico de Medicina, corte a corte
               </h1>
               <p className="mt-6 max-w-lg text-lg leading-relaxed">
@@ -416,7 +416,7 @@ export function Landing() {
           {NUMBERS.map(([value, label]) => (
             <div key={label} className="flex flex-col-reverse justify-end">
               <dt className="mt-2 max-w-48 text-sm leading-snug text-muted">{label}</dt>
-              <dd className="font-serif text-4xl leading-none font-semibold text-accent tabular-nums sm:text-5xl">
+              <dd className="text-4xl leading-none font-semibold text-accent tabular-nums sm:text-5xl">
                 {value}
               </dd>
             </div>
@@ -425,7 +425,7 @@ export function Landing() {
       </section>
 
       <section id="plataforma" className="mx-auto max-w-6xl scroll-mt-4 px-5 py-16 sm:px-8 lg:py-24">
-        <h2 className="max-w-2xl font-serif text-3xl leading-tight font-semibold tracking-[-0.015em] sm:text-4xl">
+        <h2 className="max-w-2xl text-3xl leading-tight font-semibold tracking-[-0.015em] sm:text-4xl">
           Tudo o que você usa para estudar, em um lugar só
         </h2>
         <PlatformTabs />
@@ -434,7 +434,7 @@ export function Landing() {
       <section id="enamed" className="scroll-mt-0 bg-[#06211f] text-[#d6e8e5]">
         <div className="mx-auto grid max-w-6xl gap-10 px-5 py-16 sm:px-8 lg:grid-cols-[minmax(0,20rem)_1fr] lg:gap-16 lg:py-24">
           <div>
-            <h2 className="font-serif text-3xl leading-tight font-semibold tracking-[-0.015em] text-white sm:text-4xl">
+            <h2 className="text-3xl leading-tight font-semibold tracking-[-0.015em] text-white sm:text-4xl">
               O Enamed também cobra o básico
             </h2>
             <p className="mt-4 leading-relaxed">
@@ -447,7 +447,7 @@ export function Landing() {
       </section>
 
       <section className="mx-auto max-w-6xl px-5 py-16 sm:px-8 lg:py-24">
-        <h2 className="max-w-2xl font-serif text-3xl leading-tight font-semibold tracking-[-0.015em] sm:text-4xl">
+        <h2 className="max-w-2xl text-3xl leading-tight font-semibold tracking-[-0.015em] sm:text-4xl">
           E o que faltava para organizar o semestre
         </h2>
         <ul className="mt-10 grid gap-x-12 sm:grid-cols-2">
@@ -469,7 +469,7 @@ export function Landing() {
 
       <section id="duvidas" className="scroll-mt-0 border-y border-line bg-surface">
         <div className="mx-auto grid max-w-6xl gap-8 px-5 py-16 sm:px-8 lg:grid-cols-[minmax(0,20rem)_1fr] lg:gap-16 lg:py-24">
-          <h2 className="font-serif text-3xl leading-tight font-semibold tracking-[-0.015em] sm:text-4xl">
+          <h2 className="text-3xl leading-tight font-semibold tracking-[-0.015em] sm:text-4xl">
             Dúvidas frequentes
           </h2>
           <div className="border-t border-line">
@@ -491,7 +491,7 @@ export function Landing() {
 
       <div className="bg-[#06211f] text-[#a9c9c4]">
         <section className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-6 px-5 py-14 sm:px-8 lg:py-20">
-          <h2 className="max-w-xl font-serif text-3xl leading-tight font-semibold tracking-[-0.015em] text-white sm:text-4xl">
+          <h2 className="max-w-xl text-3xl leading-tight font-semibold tracking-[-0.015em] text-white sm:text-4xl">
             Comece pela matéria da próxima prova
           </h2>
           <a href={SIGNUP_HASH} className={SIGNUP_LIGHT}>

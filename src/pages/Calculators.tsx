@@ -23,7 +23,7 @@ function ResultBox({ result, formula }: { result: CalcResult; formula: string })
   return (
     <div className={`mt-4 rounded-md border px-4 py-3 ${tone}`} role="status" aria-live="polite">
       <div className="flex items-baseline gap-1.5">
-        <span className="font-serif text-2xl leading-none font-semibold tabular-nums">
+        <span className="text-2xl leading-none font-semibold tabular-nums">
           {result.value}
         </span>
         {result.unit && <span className="text-sm font-medium opacity-80">{result.unit}</span>}
@@ -69,9 +69,8 @@ export function Calculators() {
   return (
     <div>
       <ModuleHeader
-        eyebrow="Visualização & fórmulas"
-        title="Calculadoras & Fórmulas"
-        description="Cálculos essenciais do ciclo básico sempre com fórmula, unidades e aviso educacional (inspirado em OpenMedCalc e Medimetry)."
+        title="Calculadoras"
+        description="Resultado com a fórmula e as unidades, para você entender a conta."
       />
 
       <div className="alert alert-warn mb-6">

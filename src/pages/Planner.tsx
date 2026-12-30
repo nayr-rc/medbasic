@@ -5,9 +5,8 @@ import { formatLocalDateTime, todayISO } from '../lib/fsrs';
 import { daysUntilISO, formatDateBR, parseISODate } from '../lib/format';
 import { ModuleHeader } from '../components/ModuleHeader';
 import { SubjectBadge } from '../components/SubjectBadge';
-import { SubjectManager, type SubjectManagementProps } from '../components/SubjectManager';
 
-interface PlannerProps extends SubjectManagementProps {
+interface PlannerProps {
   exams: ExamPlan[];
   setExams: React.Dispatch<React.SetStateAction<ExamPlan[]>>;
   logs: PomodoroLog[];
@@ -23,7 +22,6 @@ export function Planner({
   logs,
   setLogs,
   subjects,
-  ...subjectManagementProps
 }: PlannerProps) {
   // Pomodoro state: endsAt is an absolute timestamp so background-tab throttling
   // cannot make the timer drift; remaining seconds are always derived from the clock.
@@ -209,17 +207,15 @@ export function Planner({
   return (
     <div>
       <ModuleHeader
-        eyebrow="Estudo diário"
         title="Planner & Pomodoro"
-        description="Organize provas e tópicos por confiança com um timer Pomodoro etiquetado por disciplina."
-        actions={<SubjectManager {...subjectManagementProps} subjects={subjects} />}
+        description="Veja o que falta para cada prova e cronometre o tempo de estudo."
       />
 
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
         {/* Pomodoro column */}
         <div className="space-y-6 lg:col-span-4">
           <section className="card p-5 text-center sm:p-6">
-            <div className="eyebrow">Timer de foco</div>
+            <div className="block-label">Timer de foco</div>
             <div
               role="timer"
               aria-label="Tempo restante do Pomodoro"
@@ -372,7 +368,7 @@ export function Planner({
         <div className="space-y-5 lg:col-span-8">
           {exams.length === 0 && (
             <div className="empty">
-              <h3 className="font-serif text-lg font-semibold text-ink">
+              <h3 className="text-lg font-semibold text-ink">
                 Nenhum plano de prova ainda
               </h3>
               <p className="max-w-sm text-sm leading-relaxed text-muted">
@@ -406,7 +402,7 @@ export function Planner({
                         </span>
                       </span>
                     </div>
-                    <h3 className="mt-1 font-serif text-xl font-semibold text-ink">{exam.title}</h3>
+                    <h3 className="mt-1 text-xl font-semibold text-ink">{exam.title}</h3>
                   </div>
                   <button
                     type="button"

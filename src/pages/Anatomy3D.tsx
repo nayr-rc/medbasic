@@ -347,8 +347,7 @@ export function Anatomy3D() {
   return (
     <div>
       <ModuleHeader
-        eyebrow="Visualização & fórmulas"
-        title="Atlas de Anatomia"
+        title="Anatomia 3D"
         description="Gire e aproxime um modelo corporal 3D, explore camadas por sistema e revise descrições anatômicas sintetizadas. Uso didático; não substitui atlas ou avaliação profissional."
         actions={
           <>
@@ -465,9 +464,9 @@ export function Anatomy3D() {
               </div>
             </div>
           )}
-          <div className="flex flex-wrap items-center justify-between gap-2 border-t border-white/10 px-5 py-3 text-[11px] text-slate-400">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-t border-white/10 px-5 py-3 text-xs text-slate-400">
             <span>Toque ou clique em uma estrutura para abrir sua ficha.</span>
-            <span className="font-medium tracking-[0.12em] text-slate-500 uppercase">
+            <span className="font-medium tracking-[0.12em] text-slate-500">
               Modelo didático · sem valor diagnóstico
             </span>
           </div>
@@ -520,7 +519,7 @@ export function Anatomy3D() {
                   {filtered.length} resultado{filtered.length === 1 ? '' : 's'}
                 </div>
               </div>
-              <span className="eyebrow text-xs">Anatomia</span>
+              <span className="text-xs font-semibold text-muted">Anatomia</span>
             </div>
             <div className="max-h-[300px] divide-y divide-line overflow-y-auto">
               {filtered.length === 0 && (
@@ -566,7 +565,7 @@ export function Anatomy3D() {
                       <span className="block truncate text-sm font-medium text-ink">
                         {s.name}
                       </span>
-                      <span className="block truncate text-[11px] text-muted">
+                      <span className="block truncate text-xs text-muted">
                         {s.system} · {s.region}
                       </span>
                     </span>
@@ -580,12 +579,12 @@ export function Anatomy3D() {
             <article className="card p-5">
               <div className="flex items-start justify-between gap-3">
                 <div className="min-w-0">
-                  <div className="eyebrow">{active.system}</div>
-                  <h2 className="mt-0.5 font-serif text-xl font-semibold text-ink">
+                  <div className="block-label">{active.system}</div>
+                  <h2 className="mt-0.5 text-xl font-semibold text-ink">
                     {active.name}
                   </h2>
                   {active.latinName && (
-                    <p className="font-serif text-sm text-muted italic">{active.latinName}</p>
+                    <p className="text-sm text-muted italic">{active.latinName}</p>
                   )}
                 </div>
                 <span
@@ -616,7 +615,7 @@ export function Anatomy3D() {
               )}
               {active.clinicalPearl && (
                 <div className="mt-4 border-t border-line pt-4">
-                  <div className="eyebrow mb-1.5 inline-flex items-center gap-1.5 text-[13px]">
+                  <div className="block-label mb-1.5 inline-flex items-center gap-1.5 text-sm">
                     <BookOpen className="h-3.5 w-3.5" aria-hidden="true" />
                     Pérola clínica · anatômica
                   </div>
@@ -625,8 +624,8 @@ export function Anatomy3D() {
               )}
             </article>
           )}
-          <div className="rounded-lg border border-line bg-subtle/60 p-4 text-xs leading-relaxed text-muted">
-            <div className="mb-1.5 flex items-center gap-2 text-[13px] font-semibold text-ink">
+          <div className="rounded-lg border border-line bg-subtle/60 p-4 text-sm leading-relaxed text-muted">
+            <div className="mb-1.5 flex items-center gap-2 text-sm font-semibold text-ink">
               <BookOpen className="h-4 w-4 text-muted" aria-hidden="true" />
               Leituras de referência
             </div>

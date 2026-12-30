@@ -5,10 +5,9 @@ import { isDueToday, previewIntervalLabel, scheduleCard, todayISO } from '../lib
 import { formatDateBR } from '../lib/format';
 import { ModuleHeader } from '../components/ModuleHeader';
 import { SubjectBadge } from '../components/SubjectBadge';
-import { SubjectManager, type SubjectManagementProps } from '../components/SubjectManager';
 import { AnkiImportDialog } from '../components/AnkiImportDialog';
 
-interface FlashcardsProps extends SubjectManagementProps {
+interface FlashcardsProps {
   cards: Flashcard[];
   setCards: React.Dispatch<React.SetStateAction<Flashcard[]>>;
   subjects: Subject[];
@@ -27,7 +26,6 @@ export function Flashcards({
   setCards,
   subjects,
   initialSubject,
-  ...subjectManagementProps
 }: FlashcardsProps) {
   const [filterSubject, setFilterSubject] = useState<'all' | SubjectId>(
     initialSubject ?? 'all'
@@ -144,9 +142,8 @@ export function Flashcards({
   return (
     <div>
       <ModuleHeader
-        eyebrow="Estudo diário"
         title="Flashcards"
-        description="Revisão espaçada no estilo FSRS, organizada pelas disciplinas do ciclo básico."
+        description="Revise um pouco por dia: cada card volta na hora em que você está quase esquecendo."
         actions={
           <>
             <div
@@ -183,17 +180,17 @@ export function Flashcards({
               type="button"
               onClick={() => setMode('create')}
               aria-pressed={mode === 'create'}
-              className={mode === 'create' ? 'btn-secondary' : 'btn-primary'}
+              className="btn-secondary"
             >
               <Plus className="h-4 w-4" />
               Novo card
             </button>
-            <SubjectManager {...subjectManagementProps} subjects={subjects} />
           </>
         }
       />
 
-      {/* Subject filter */}
+      {/* Filtrar só faz sentido quando há cards */}
+      {cards.length > 0 && (
       <div
         className="mb-6 flex flex-wrap gap-1.5"
         role="group"
@@ -224,6 +221,7 @@ export function Flashcards({
           </button>
         ))}
       </div>
+      )}
 
       {mode === 'review' && (
         <div className="mx-auto max-w-2xl">
@@ -237,7 +235,7 @@ export function Flashcards({
               </div>
 
               <div className="flex min-h-[130px] items-center justify-center py-2 text-center">
-                <p className="font-serif text-xl leading-snug font-medium text-ink sm:text-2xl">
+                <p className="text-xl leading-snug font-medium text-ink sm:text-2xl">
                   {currentCard.front}
                 </p>
               </div>
@@ -286,7 +284,7 @@ export function Flashcards({
               <span className="empty-icon" aria-hidden="true">
                 <Layers className="h-5 w-5" />
               </span>
-              <h3 className="font-serif text-lg font-semibold text-ink">
+              <h3 className="text-lg font-semibold text-ink">
                 Nenhum flashcard ainda
               </h3>
               <p className="max-w-sm text-sm leading-relaxed text-muted">
@@ -305,7 +303,7 @@ export function Flashcards({
             </div>
           ) : filtered.length === 0 ? (
             <div className="empty">
-              <h3 className="font-serif text-lg font-semibold text-ink">
+              <h3 className="text-lg font-semibold text-ink">
                 Nenhum card nesta disciplina
               </h3>
               <p className="text-sm text-muted">Escolha outra disciplina ou limpe o filtro.</p>
@@ -322,7 +320,7 @@ export function Flashcards({
               <span className="empty-icon" aria-hidden="true">
                 <CheckCircle2 className="h-5 w-5" />
               </span>
-              <h3 className="font-serif text-lg font-semibold text-ink">
+              <h3 className="text-lg font-semibold text-ink">
                 Tudo revisado por hoje
               </h3>
               <p className="max-w-sm text-sm leading-relaxed text-muted">
@@ -357,7 +355,7 @@ export function Flashcards({
         <>
           {filtered.length === 0 ? (
             <div className="empty">
-              <p className="font-serif text-lg font-semibold text-ink">
+              <p className="text-lg font-semibold text-ink">
                 {cards.length === 0
                   ? 'Nenhum flashcard criado ainda.'
                   : 'Nenhum card nesta disciplina.'}

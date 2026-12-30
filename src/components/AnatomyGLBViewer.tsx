@@ -642,7 +642,7 @@ export function AnatomyGLBViewer({
                 <Info className="h-4 w-4" aria-hidden="true" />
                 Visualizador 3D indisponível
               </div>
-              <p className="text-xs leading-relaxed text-slate-400">{error}</p>
+              <p className="text-sm leading-relaxed text-slate-400">{error}</p>
             </div>
             <div className="mx-auto mt-4 max-w-sm overflow-hidden rounded-lg border border-white/10">{fallback}</div>
           </div>

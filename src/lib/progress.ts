@@ -1,5 +1,5 @@
 import type { CornellNote, Flashcard, Question, QuestionAttempt, SubjectId } from '../types';
-import { isDueToday } from './fsrs';
+import { isDueToday } from './fsrs.ts';
 
 export interface SubjectProgress {
   subject: SubjectId;

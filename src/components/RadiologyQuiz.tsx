@@ -19,8 +19,8 @@ export function QuizPanel({
   const correct = answerId === question.targetId;
   return (
     <section className="card p-5">
-      <div className="eyebrow">Prática</div>
-      <h2 className="mt-1 font-serif text-lg font-semibold text-ink">Qual é a estrutura destacada?</h2>
+      <div className="block-label">Prática</div>
+      <h2 className="mt-1 text-lg font-semibold text-ink">Qual é a estrutura destacada?</h2>
       <div className="mt-4 space-y-2">
         {question.options.map((option) => {
           const isTarget = answerId !== null && option.id === question.targetId;

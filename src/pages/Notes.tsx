@@ -18,7 +18,6 @@ import { formatLocalISO } from '../lib/fsrs';
 import { formatDateBR } from '../lib/format';
 import { ModuleHeader } from '../components/ModuleHeader';
 import { SubjectBadge } from '../components/SubjectBadge';
-import { SubjectManager, type SubjectManagementProps } from '../components/SubjectManager';
 import {
   createLocalSpeechRecognition,
   getLocalSpeechAvailability,
@@ -29,7 +28,7 @@ import {
   type TranscriptRefiner,
 } from '../lib/transcription';
 
-interface NotesProps extends SubjectManagementProps {
+interface NotesProps {
   notes: CornellNote[];
   setNotes: React.Dispatch<React.SetStateAction<CornellNote[]>>;
   folders: NoteFolder[];
@@ -54,7 +53,6 @@ export function Notes({
   subjects,
   isActive,
   transcriptRefiner,
-  ...subjectManagementProps
 }: NotesProps) {
   const [selectedId, setSelectedId] = useState<string>(notes[0]?.id ?? '');
   const [editing, setEditing] = useState(false);
@@ -349,9 +347,8 @@ export function Notes({
   return (
     <div>
       <ModuleHeader
-        eyebrow="Estudo diário"
         title="Notas Cornell"
-        description="Organize pistas, anotações e resumos; use a revisão ativa para testar o que aprendeu."
+        description="Anote a aula com perguntas ao lado e depois se teste com as respostas escondidas."
         actions={
           <>
             <button
@@ -366,7 +363,6 @@ export function Notes({
               <FolderPlus className="h-4 w-4" />
               Nova pasta
             </button>
-            <SubjectManager {...subjectManagementProps} subjects={subjects} />
             {notes.length > 0 && (
               <button type="button" onClick={handleNew} className="btn-primary">
                 <Plus className="h-4 w-4" />
@@ -440,7 +436,7 @@ export function Notes({
 
               {subjectsWithFolders.map((subject) => (
                 <div key={subject.id} className="pt-3">
-                  <div className="px-3 pb-1 font-serif text-sm italic text-muted">
+                  <div className="px-3 pb-1 text-sm italic text-muted">
                     {subject.name}
                   </div>
                   {folders
@@ -563,7 +559,7 @@ export function Notes({
                     )}
                     <div className="mb-1 flex items-center justify-between gap-2">
                       <SubjectBadge subject={note.subject} subjects={subjects} />
-                      <span className="text-[11px] tabular-nums text-muted">
+                      <span className="text-xs tabular-nums text-muted">
                         {formatDateBR(note.updatedAt)}
                       </span>
                     </div>
@@ -625,7 +621,7 @@ export function Notes({
                         · {activeFolder.name}
                       </span>
                     )}
-                    <h2 className="min-w-0 truncate font-serif text-lg font-semibold text-ink sm:text-xl">
+                    <h2 className="min-w-0 truncate text-lg font-semibold text-ink sm:text-xl">
                       {active.title}
                     </h2>
                   </div>
@@ -674,7 +670,7 @@ export function Notes({
               <div className="grid grid-cols-1 divide-y divide-line md:grid-cols-12 md:divide-x md:divide-y-0">
                 {/* Cues column */}
                 <div className="bg-paper p-4 sm:p-5 md:col-span-4">
-                  <div className="eyebrow mb-2.5">Perguntas-chave</div>
+                  <div className="block-label mb-2.5">Perguntas-chave</div>
                   {editing ? (
                     <textarea
                       rows={10}
@@ -699,12 +695,12 @@ export function Notes({
 
                 {/* Main notes column */}
                 <div className="p-4 sm:p-5 md:col-span-8">
-                  <div className="eyebrow mb-2.5">Anotações principais</div>
+                  <div className="block-label mb-2.5">Anotações principais</div>
                   <section className="mb-5 rounded-lg border border-line bg-paper p-3.5">
                     <div className="flex flex-wrap items-start justify-between gap-3">
                       <div>
                         <h3 className="text-sm font-semibold text-ink">Transcrição local</h3>
-                        <p className="mt-1 text-xs leading-relaxed text-muted">
+                        <p className="mt-1 text-sm leading-relaxed text-muted">
                           O áudio é processado neste dispositivo. O texto só entra na nota quando
                           você confirmar.
                         </p>
@@ -856,7 +852,7 @@ export function Notes({
 
               {/* Summary footer */}
               <div className="border-t border-line bg-paper p-4 sm:px-5">
-                <div className="eyebrow mb-1.5 text-[13px]">Resumo</div>
+                <div className="block-label mb-1.5 text-sm">Resumo</div>
                 {editing ? (
                   <textarea
                     rows={2}
@@ -884,7 +880,7 @@ export function Notes({
               <span className="empty-icon" aria-hidden="true">
                 <BookOpen className="h-5 w-5" />
               </span>
-              <h3 className="font-serif text-lg font-semibold text-ink">
+              <h3 className="text-lg font-semibold text-ink">
                 {notes.length === 0 ? 'Nenhuma nota selecionada' : 'Pasta sem notas'}
               </h3>
               <p className="max-w-sm text-sm leading-relaxed text-muted">

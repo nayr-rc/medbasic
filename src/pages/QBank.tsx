@@ -6,6 +6,7 @@ import {
   Info,
   Plus,
   RotateCcw,
+  SlidersHorizontal,
   Trash2,
   XCircle,
 } from 'lucide-react';
@@ -48,6 +49,14 @@ function originOf(q: Question): Exclude<OriginFilter, 'all'> {
   return 'geral';
 }
 
+const ORIGIN_LABELS: Record<OriginFilter, string> = {
+  all: 'Todas',
+  enamed: 'Enamed',
+  aulas: 'Aulas da UFRB',
+  geral: 'Banco geral',
+  minhas: 'Adicionadas por mim',
+};
+
 export function QBank({
   questions,
   setQuestions,
@@ -67,6 +76,7 @@ export function QBank({
   const [historyResult, setHistoryResult] = useState<HistoryResult>('correct');
   const [selected, setSelected] = useState<{ questionId: string; selectedIndex: number } | null>(null);
   const [showCreate, setShowCreate] = useState(false);
+  const [filtersOpen, setFiltersOpen] = useState(false);
 
   const answerLockRef = useRef(false);
   const focusQuestionRef = useRef(false);
@@ -373,6 +383,14 @@ export function QBank({
     resetPosition();
   };
 
+  const filterSummary =
+    [
+      filterOrigin !== 'all' && ORIGIN_LABELS[filterOrigin],
+      activeFilterSubject !== 'all' && subjects.find((s) => s.id === activeFilterSubject)?.name,
+    ]
+      .filter(Boolean)
+      .join(', ') || 'Filtrar';
+
   const hasActiveFilters =
     activeFilterSubject !== 'all' || filterOrigin !== 'all' || viewMode !== 'tutor';
 
@@ -408,9 +426,7 @@ export function QBank({
   return (
     <div>
       <ModuleHeader
-        eyebrow="Estudo diário"
         title="Banco de Questões"
-        description={`Modo Tutor com gabarito comentado, caderno de erros e métricas de desempenho · ${questions.length} questões disponíveis.`}
         actions={
           <>
             <div
@@ -424,7 +440,7 @@ export function QBank({
                 aria-pressed={viewMode === 'tutor'}
                 className={`segment ${viewMode === 'tutor' ? 'segment-active' : ''}`}
               >
-                Modo Tutor
+                Responder
               </button>
               <button
                 type="button"
@@ -444,52 +460,33 @@ export function QBank({
                 }`}
               >
                 <BarChart3 className="h-3.5 w-3.5" aria-hidden="true" />
-                Métricas
+                Desempenho
               </button>
             </div>
+            {viewMode !== 'metricas' && (
+              <button
+                type="button"
+                onClick={() => setFiltersOpen((open) => !open)}
+                aria-expanded={filtersOpen}
+                aria-controls="qbank-filters"
+                className="btn-secondary"
+              >
+                <SlidersHorizontal className="h-4 w-4" aria-hidden="true" />
+                {filterSummary}
+              </button>
+            )}
             <button
               type="button"
               onClick={() => setShowCreate((v) => !v)}
               aria-expanded={showCreate}
-              className="btn-primary"
+              className="btn-ghost"
             >
               <Plus className="h-4 w-4" />
               Nova questão
             </button>
-            <button
-              type="button"
-              onClick={handleClearHistory}
-              aria-label="Limpar histórico de respostas"
-              title="Limpar histórico"
-              className="icon-btn icon-btn-bordered"
-            >
-              <RotateCcw className="h-4 w-4" />
-            </button>
-            <SubjectManager {...subjectManagementProps} subjects={subjects} />
           </>
         }
       />
-
-      <details className="mb-6 rounded-lg border border-line bg-surface text-xs leading-relaxed text-muted">
-        <summary className="flex cursor-pointer items-center gap-2 rounded-lg px-4 py-3 text-sm font-medium text-ink">
-          <Info className="h-4 w-4 shrink-0 text-muted" aria-hidden="true" />
-          Origem e uso do banco
-        </summary>
-        <p className="px-4 pb-4 text-[13px] leading-relaxed">
-          O banco reúne questões didáticas originais do ciclo básico, questões montadas a partir dos
-          slides/resumos das suas aulas (filtro{' '}
-          <strong className="font-semibold text-ink">Minhas aulas · UFRB</strong>) e questões do
-          Enamed (filtro <strong className="font-semibold text-ink">Enamed</strong>): itens oficiais
-          de 2025 e 2026 do INEP, com fonte e gabarito oficial, e questões inéditas sobre temas
-          cobrados na prova, todas com comentário autoral. Para o dia a dia, adicione questões das próprias listas,
-          resumos e grupos de estudo pelo botão{' '}
-          <strong className="font-semibold text-ink">Nova questão</strong>, ou restaure seu JSON via{' '}
-          <strong className="font-semibold text-ink">Backup / Restaurar</strong> no menu lateral. Não
-          distribuímos nem incentivamos copiar bancos comerciais protegidos (UWorld/AMBOSS/etc.);
-          use fontes que você tem direito de estudar e sempre confira o gabarito com o material
-          oficial.
-        </p>
-      </details>
 
       {showCreate && (
         <form onSubmit={handleCreate} className="card mb-6 space-y-5 p-5 sm:p-6">
@@ -642,18 +639,12 @@ export function QBank({
         </form>
       )}
 
-      {viewMode !== 'metricas' && (
-        <div className="mb-5 space-y-3">
+      {viewMode !== 'metricas' && filtersOpen && (
+        <div id="qbank-filters" className="mb-6 space-y-4 rounded-lg bg-subtle p-4">
           <div className="flex flex-wrap items-center gap-1.5" role="group" aria-label="Filtrar por origem">
             <span className="w-full text-xs font-medium text-muted sm:mr-1 sm:w-16">Origem</span>
             {(
-              [
-                ['all', 'Todas'],
-                ['enamed', 'Enamed'],
-                ['aulas', 'Minhas aulas · UFRB'],
-                ['geral', 'Banco geral'],
-                ['minhas', 'Adicionadas por mim'],
-              ] as const
+              Object.entries(ORIGIN_LABELS) as [OriginFilter, string][]
             ).map(([value, label]) => (
               <button
                 key={value}
@@ -696,10 +687,10 @@ export function QBank({
           </div>
           {viewMode === 'tutor' && (
             <p className="text-xs text-muted">
-              Questões respondidas ficam fora do Modo Tutor por 7 dias. Você ainda pode revisar
-              questões erradas na aba Erros.
+              Questões respondidas voltam depois de 7 dias. As que você errou ficam na aba Erros.
             </p>
           )}
+          <SubjectManager {...subjectManagementProps} subjects={subjects} />
         </div>
       )}
 
@@ -716,7 +707,7 @@ export function QBank({
             className="btn-secondary min-h-8 shrink-0 px-2.5 py-1 text-xs"
           >
             <BarChart3 className="h-3.5 w-3.5" aria-hidden="true" />
-            Ver métricas
+            Ver desempenho
           </button>
         </div>
       )}
@@ -730,7 +721,7 @@ export function QBank({
               tabIndex={-1}
               className="section-title outline-none"
             >
-              Métricas de desempenho
+              Seu desempenho
             </h2>
             <p className="mt-1 text-sm text-muted">
               Taxas calculadas com base em {stats.totalAttempts}{' '}
@@ -743,14 +734,14 @@ export function QBank({
               <span className="empty-icon" aria-hidden="true">
                 <BarChart3 className="h-5 w-5" />
               </span>
-              <h3 className="font-serif text-lg font-semibold text-ink">
+              <h3 className="text-lg font-semibold text-ink">
                 Ainda não há tentativas registradas
               </h3>
               <p className="max-w-md text-sm leading-relaxed text-muted">
-                Responda algumas questões no Modo Tutor para ver suas métricas.
+                Responda algumas questões para acompanhar seu desempenho aqui.
               </p>
               <button type="button" onClick={handleGoToTutor} className="btn-primary mt-3">
-                Ir para o Modo Tutor
+                Responder questões
               </button>
             </div>
           )}
@@ -919,8 +910,8 @@ export function QBank({
                 className={`alert mt-5 ${stats.totalAttempts === 0 ? 'alert-info' : 'alert-ok'}`}
               >
                 {stats.totalAttempts === 0
-                  ? 'Responda questões no Modo Tutor; se errar alguma, ela aparecerá aqui para você refazer.'
-                  : 'Você não tem questões erradas pendentes. Continue praticando no Modo Tutor!'}
+                  ? 'Responda questões; se errar alguma, ela aparecerá aqui para você refazer.'
+                  : 'Você não tem questões erradas pendentes. Continue praticando.'}
               </p>
             )}
           </section>
@@ -952,13 +943,20 @@ export function QBank({
               </p>
             )}
           </section>
+
+          {stats.totalAttempts > 0 && (
+            <button type="button" onClick={handleClearHistory} className="btn-danger">
+              <RotateCcw className="h-4 w-4" aria-hidden="true" />
+              Limpar histórico de respostas
+            </button>
+          )}
         </section>
       ) : q ? (
-        <div className="card p-5 sm:p-7">
+        <div className="card p-5 sm:p-8">
           {viewMode === 'historico' && (
             <div className="mb-4">
               <button type="button" onClick={handleBackToMetrics} className="btn-secondary">
-                ← Voltar às métricas
+                ← Voltar ao desempenho
               </button>
             </div>
           )}
@@ -984,7 +982,9 @@ export function QBank({
                     currentIdx + 1
                   } de ${pool.length}`
                 : selected && !pool.some((item) => item.id === q?.id)
-                ? 'Revisão de erro'
+                ? viewMode === 'erros'
+                  ? 'Erro corrigido'
+                  : 'Respondida'
                 : `Questão ${(currentIdx % Math.max(1, pool.length)) + 1} de ${pool.length}`}
             </span>
           </div>
@@ -992,7 +992,7 @@ export function QBank({
           <p
             ref={questionRef}
             tabIndex={-1}
-            className="mb-6 font-serif text-lg leading-relaxed font-medium whitespace-pre-line text-ink outline-none sm:text-xl"
+            className="mb-6 text-xl leading-snug font-semibold whitespace-pre-line text-ink outline-none sm:text-2xl sm:leading-snug"
           >
             {q.stem}
           </p>
@@ -1040,7 +1040,7 @@ export function QBank({
                   >
                     {letter}
                   </span>
-                  <span className="flex-1 text-sm leading-relaxed">{opt}</span>
+                  <span className="flex-1 text-base leading-relaxed">{opt}</span>
                   {revealed && isCorrect && (
                     <>
                       <span className="sr-only">Resposta correta</span>
@@ -1066,10 +1066,10 @@ export function QBank({
               tabIndex={-1}
               className="mt-7 border-t border-line pt-5 outline-none"
             >
-              <div className="font-serif text-lg font-semibold text-ink">
-                Comentário · Gabarito ({String.fromCharCode(65 + q.correctIndex)})
+              <div className="text-lg font-semibold text-ink">
+                Gabarito: letra {String.fromCharCode(65 + q.correctIndex)}
               </div>
-              <p className="mt-2 text-sm leading-relaxed whitespace-pre-line text-ink">{q.explanation}</p>
+              <p className="mt-2 max-w-3xl text-base leading-relaxed whitespace-pre-line text-ink">{q.explanation}</p>
               {q.source && <p className="mt-3 text-xs text-muted">Fonte: {q.source}</p>}
               <div className="mt-5 flex justify-between gap-2">
                 {viewMode === 'historico' ? (
@@ -1117,7 +1117,7 @@ export function QBank({
           <span className="empty-icon" aria-hidden="true">
             <CheckCircle2 className="h-5 w-5" />
           </span>
-          <p className="font-serif text-lg font-semibold text-ink">
+          <p className="text-lg font-semibold text-ink">
             {viewMode === 'erros'
               ? 'Nenhum erro pendente neste filtro!'
               : filterOrigin === 'minhas'
@@ -1137,6 +1137,27 @@ export function QBank({
           </div>
         </div>
       )}
+
+      <details className="mt-10 border-t border-line text-muted">
+        <summary className="flex cursor-pointer items-center gap-2 py-4 text-sm font-medium">
+          <Info className="h-4 w-4 shrink-0 text-muted" aria-hidden="true" />
+          Origem e uso do banco
+        </summary>
+        <p className="max-w-3xl pb-4 text-sm leading-relaxed">
+          O banco reúne questões didáticas originais do ciclo básico, questões montadas a partir dos
+          slides/resumos das suas aulas (filtro{' '}
+          <strong className="font-semibold text-ink">Aulas da UFRB</strong>) e questões do
+          Enamed (filtro <strong className="font-semibold text-ink">Enamed</strong>): itens oficiais
+          de 2025 e 2026 do INEP, com fonte e gabarito oficial, e questões inéditas sobre temas
+          cobrados na prova, todas com comentário autoral. Para o dia a dia, adicione questões das próprias listas,
+          resumos e grupos de estudo pelo botão{' '}
+          <strong className="font-semibold text-ink">Nova questão</strong>, ou restaure seu JSON via{' '}
+          <strong className="font-semibold text-ink">Backup / Restaurar</strong> no menu lateral. Não
+          distribuímos nem incentivamos copiar bancos comerciais protegidos (UWorld/AMBOSS/etc.);
+          use fontes que você tem direito de estudar e sempre confira o gabarito com o material
+          oficial.
+        </p>
+      </details>
     </div>
   );
 }

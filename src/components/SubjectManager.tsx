@@ -160,7 +160,7 @@ export function SubjectManager({
               <div>
                 <h2
                   id="subject-manager-title"
-                  className="font-serif text-xl font-semibold text-ink"
+                  className="text-xl font-semibold text-ink"
                 >
                   Gerenciar matérias
                 </h2>
@@ -268,7 +268,7 @@ export function SubjectManager({
               </p>
             )}
 
-            <p className="mt-4 text-xs leading-relaxed text-muted">
+            <p className="mt-4 text-sm leading-relaxed text-muted">
               Matérias padrão não podem ser excluídas porque organizam o conteúdo integrado.
             </p>
           </section>
@@ -285,7 +285,7 @@ export function SubjectManager({
           >
             <h2
               id="delete-subject-title"
-              className="font-serif text-xl font-semibold text-ink"
+              className="text-xl font-semibold text-ink"
             >
               Excluir “{deletingSubject.name}”?
             </h2>

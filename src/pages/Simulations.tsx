@@ -49,9 +49,8 @@ export function Simulations() {
   return (
     <div>
       <ModuleHeader
-        eyebrow="Visualização & fórmulas"
-        title="Simulador PK/PD Interativo"
-        description="Modelo monocompartimental de concentração plasmática × tempo (inspirado em stanpumpR e gPKPDviz)."
+        title="Simulador PK/PD"
+        description="Mude dose, intervalo e meia-vida e veja a concentração do fármaco ao longo do tempo."
       />
 
       <div className="alert alert-warn mb-6">
@@ -209,35 +208,35 @@ export function Simulations() {
         <div className="space-y-5 lg:col-span-8">
           <div className="grid grid-cols-2 gap-px overflow-hidden rounded-lg border border-line bg-line sm:grid-cols-4">
             <div className="bg-surface p-4">
-              <div className="text-[11px] font-medium tracking-wide text-muted uppercase">
+              <div className="text-xs font-medium text-muted">
                 Cmax (pico)
               </div>
-              <div className="mt-1 font-serif text-xl font-semibold text-ink tabular-nums">
+              <div className="mt-1 text-xl font-semibold text-ink tabular-nums">
                 {summary.cmax} <span className="font-sans text-xs font-normal text-muted">mg/L</span>
               </div>
             </div>
             <div className="bg-surface p-4">
-              <div className="text-[11px] font-medium tracking-wide text-muted uppercase">
+              <div className="text-xs font-medium text-muted">
                 Ctrough (pré-dose)
               </div>
-              <div className="mt-1 font-serif text-xl font-semibold text-ink tabular-nums">
+              <div className="mt-1 text-xl font-semibold text-ink tabular-nums">
                 {summary.ctrough}{' '}
                 <span className="font-sans text-xs font-normal text-muted">mg/L</span>
               </div>
             </div>
             <div className="bg-surface p-4">
-              <div className="text-[11px] font-medium tracking-wide text-muted uppercase">
+              <div className="text-xs font-medium text-muted">
                 Steady state (~4,5 t½)
               </div>
-              <div className="mt-1 font-serif text-xl font-semibold text-ink tabular-nums">
+              <div className="mt-1 text-xl font-semibold text-ink tabular-nums">
                 {summary.steadyStateTimeH} <span className="font-sans text-xs font-normal text-muted">h</span>
               </div>
             </div>
             <div className="bg-surface p-4">
-              <div className="text-[11px] font-medium tracking-wide text-muted uppercase">
+              <div className="text-xs font-medium text-muted">
                 Constante Ke
               </div>
-              <div className="mt-1 font-serif text-xl font-semibold text-ink tabular-nums">
+              <div className="mt-1 text-xl font-semibold text-ink tabular-nums">
                 {summary.ke} <span className="font-sans text-xs font-normal text-muted">h⁻¹</span>
               </div>
             </div>

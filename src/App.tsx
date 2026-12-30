@@ -107,7 +107,7 @@ function AppStatus({
   return (
     <main className="flex min-h-screen items-center justify-center bg-paper px-4 py-10">
       <section className="card w-full max-w-lg p-6 sm:p-8">
-        <h1 className="font-serif text-xl font-semibold text-ink">{title}</h1>
+        <h1 className="text-xl font-semibold text-ink">{title}</h1>
         <p className="mt-2 text-sm leading-relaxed text-muted">{detail}</p>
         {children && <div className="mt-5 flex flex-wrap gap-2.5">{children}</div>}
       </section>
@@ -504,7 +504,7 @@ function Workspace({
     saveStorage('theme', isDark ? 'dark' : 'light');
     document
       .querySelector('meta[name="theme-color"]')
-      ?.setAttribute('content', isDark ? '#020617' : '#f8fafc');
+      ?.setAttribute('content', isDark ? '#0b1212' : '#f3f6f6');
   }, [isDark]);
 
   // Keep theme in sync across open tabs.
@@ -601,8 +601,8 @@ function Workspace({
       {renderModule(
         'flashcards',
         <Flashcards
+          subjects={subjects}
           key={flashcardFocusRequest?.id}
-          {...subjectManagementProps}
           cards={flashcards}
           setCards={setFlashcards}
           initialSubject={flashcardFocusRequest?.subject}
@@ -634,7 +634,7 @@ function Workspace({
       {renderModule(
         'notas',
         <Notes
-          {...subjectManagementProps}
+          subjects={subjects}
           notes={notes}
           setNotes={setNotes}
           folders={noteFolders}
@@ -662,7 +662,7 @@ function Workspace({
       {renderModule(
         'planner',
         <Planner
-          {...subjectManagementProps}
+          subjects={subjects}
           exams={exams}
           setExams={setExams}
           logs={pomodoroLogs}
