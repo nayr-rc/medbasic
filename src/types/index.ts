@@ -12,6 +12,7 @@ export type ModuleId =
   | 'dashboard'
   | 'flashcards'
   | 'qbank'
+  | 'errata'
   | 'anatomia'
   | 'calculadoras'
   | 'notas'
@@ -25,6 +26,33 @@ export type ModuleId =
 
 export type FsrsRating = 1 | 2 | 3 | 4; // 1=Errei, 2=Difícil, 3=Bom, 4=Fácil
 
+/** Imagem ilustrativa na frente ou no verso de um flashcard. */
+export interface FlashcardImage {
+  /** ID da mídia no IndexedDB local (e no Supabase Storage quando há conta). */
+  mediaId: string;
+  alt: string;
+  position: 'front' | 'back';
+  caption?: string;
+}
+
+/** Região retangular normalizada (0–1) sobre a imagem de um card de oclusão. */
+export interface OcclusionRegion {
+  id: string;
+  x: number;
+  y: number;
+  width: number;
+  height: number;
+  /** Resposta exibida ao revelar a região (opcional). */
+  label?: string;
+}
+
+/** Image Occlusion: a imagem fica na frente com as regiões ocultas e é revelada no verso. */
+export interface FlashcardOcclusion {
+  mediaId: string;
+  alt: string;
+  hidden: OcclusionRegion[];
+}
+
 export interface Flashcard {
   id: string;
   subject: SubjectId;
@@ -32,6 +60,14 @@ export interface Flashcard {
   back: string;
   source?: string;
   tags: string[];
+  /** Mídia (IndexedDB/Storage) exibida na frente ou no verso. */
+  image?: FlashcardImage;
+  /** Card de Image Occlusion (não coexiste com `image`). */
+  occlusion?: FlashcardOcclusion;
+  /** Selo de revisão editorial (nome de quem revisou). */
+  reviewedBy?: string;
+  /** Data da revisão (YYYY-MM-DD). */
+  reviewedAt?: string;
   // FSRS-lite state
   stability: number; // in days
   difficulty: number; // 1..10
@@ -39,6 +75,20 @@ export interface Flashcard {
   lapses: number;
   dueDate: string; // ISO date YYYY-MM-DD
   lastReviewed?: string;
+}
+
+export interface QuestionImage {
+  /** Caminho relativo em `public/` (ex.: `radiology/rx-mao.webp`) ou URL `https://`. */
+  src: string;
+  alt: string;
+  caption?: string;
+  credit?: string;
+}
+
+export interface QuestionTable {
+  caption?: string;
+  headers: string[];
+  rows: string[][];
 }
 
 export interface Question {
@@ -52,6 +102,40 @@ export interface Question {
   difficulty: 'Fácil' | 'Média' | 'Difícil';
   /** Tópico dentro da disciplina (ex.: "Farmacocinética"), usado nas métricas. */
   topic?: string;
+  /** Imagem exibida junto ao enunciado (ENAMED-like). */
+  image?: QuestionImage;
+  /** Tabela estruturada exibida junto ao enunciado (ENAMED-like). */
+  table?: QuestionTable;
+  /** Referências bibliográficas da questão (além da fonte). */
+  references?: string[];
+  /** Selo "Revisado por": nome de quem revisou o item. */
+  reviewedBy?: string;
+  /** Data da revisão (YYYY-MM-DD). */
+  reviewedAt?: string;
+}
+
+/** Alvo de um relato de erro. */
+export type ReportTargetType = 'question' | 'flashcard';
+
+export type ReportReason =
+  | 'gabarito'
+  | 'enunciado'
+  | 'alternativas'
+  | 'explicacao'
+  | 'imagem'
+  | 'referencia'
+  | 'outro';
+
+/** Relato de erro salvo pelo aluno (local e sincronizado junto com os dados da conta). */
+export interface ContentReport {
+  id: string;
+  targetType: ReportTargetType;
+  targetId: string;
+  reason: ReportReason;
+  details: string;
+  suggestion?: string;
+  /** ISO datetime. */
+  createdAt: string;
 }
 
 export interface QuestionAttempt {

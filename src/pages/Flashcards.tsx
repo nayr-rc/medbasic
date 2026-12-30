@@ -1,15 +1,38 @@
-import React, { useMemo, useState } from 'react';
-import { Plus, RotateCcw, Trash2, CheckCircle2, Eye, Upload, Layers } from 'lucide-react';
-import type { Flashcard, FsrsRating, Subject, SubjectId } from '../types';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
+import {
+  Plus,
+  RotateCcw,
+  Trash2,
+  CheckCircle2,
+  Eye,
+  Upload,
+  Layers,
+  Flag,
+  X,
+} from 'lucide-react';
+import type {
+  ContentReport,
+  Flashcard,
+  FsrsRating,
+  OcclusionRegion,
+  Subject,
+  SubjectId,
+} from '../types';
 import { isDueToday, previewIntervalLabel, scheduleCard, todayISO } from '../lib/fsrs';
 import { formatDateBR } from '../lib/format';
 import { ModuleHeader } from '../components/ModuleHeader';
 import { SubjectBadge } from '../components/SubjectBadge';
 import { AnkiImportDialog } from '../components/AnkiImportDialog';
+import { ReportContentDialog } from '../components/ReportContentDialog';
+import { FlashcardMediaView } from '../components/FlashcardMediaView';
+import { OcclusionEditor } from '../components/OcclusionEditor';
+import { saveMediaFile, validateImageFile } from '../lib/mediaStore';
 
 interface FlashcardsProps {
+  userId?: string | null;
   cards: Flashcard[];
   setCards: React.Dispatch<React.SetStateAction<Flashcard[]>>;
+  setReports: React.Dispatch<React.SetStateAction<ContentReport[]>>;
   subjects: Subject[];
   initialSubject?: SubjectId | null;
 }
@@ -22,8 +45,10 @@ function createCardId(): string {
 }
 
 export function Flashcards({
+  userId,
   cards,
   setCards,
+  setReports,
   subjects,
   initialSubject,
 }: FlashcardsProps) {
@@ -39,6 +64,30 @@ export function Flashcards({
   const [front, setFront] = useState('');
   const [back, setBack] = useState('');
   const [source, setSource] = useState('');
+  const [reportOpen, setReportOpen] = useState(false);
+  const [createKind, setCreateKind] = useState<'text' | 'image' | 'occlusion'>('text');
+  const [imageFile, setImageFile] = useState<File | null>(null);
+  const [imageAlt, setImageAlt] = useState('');
+  const [imageCaption, setImageCaption] = useState('');
+  const [imagePosition, setImagePosition] = useState<'front' | 'back'>('front');
+  const [occlusionRegions, setOcclusionRegions] = useState<OcclusionRegion[]>([]);
+  const [imagePreviewUrl, setImagePreviewUrl] = useState<string | null>(null);
+  const [createError, setCreateError] = useState('');
+  const [savingCard, setSavingCard] = useState(false);
+  const imagePreviewRef = useRef<string | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (imagePreviewRef.current) URL.revokeObjectURL(imagePreviewRef.current);
+    };
+  }, []);
+
+  const replaceImagePreview = (file: File | null) => {
+    if (imagePreviewRef.current) URL.revokeObjectURL(imagePreviewRef.current);
+    const url = file ? URL.createObjectURL(file) : null;
+    imagePreviewRef.current = url;
+    setImagePreviewUrl(url);
+  };
 
   const activeFilterSubject =
     filterSubject === 'all' || subjects.some((item) => item.id === filterSubject)
@@ -80,27 +129,98 @@ export function Flashcards({
     setShowAnswer(false);
   };
 
-  const handleCreate = (e: React.FormEvent) => {
+  const handleImageChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+    const file = event.target.files?.[0] ?? null;
+    setCreateError('');
+    if (file) {
+      const error = validateImageFile(file);
+      if (error) {
+        setImageFile(null);
+        replaceImagePreview(null);
+        setCreateError(error);
+        event.target.value = '';
+        return;
+      }
+    }
+    setImageFile(file);
+    replaceImagePreview(file);
+    setOcclusionRegions([]);
+    if (file) setImageAlt(file.name.replace(/\.[^.]+$/, ''));
+  };
+
+  const handleCreate = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!front.trim() || !back.trim() || !activeCreateSubject) return;
-    const newCard: Flashcard = {
-      id: createCardId(),
-      subject: activeCreateSubject,
-      front: front.trim(),
-      back: back.trim(),
-      source: source.trim() || undefined,
-      tags: [],
-      stability: 1,
-      difficulty: 5,
-      reps: 0,
-      lapses: 0,
-      dueDate: todayISO(),
-    };
-    setCards((prev) => [newCard, ...prev]);
-    setFront('');
-    setBack('');
-    setSource('');
-    setMode('review');
+    if (createKind !== 'text' && !imageFile) {
+      setCreateError('Selecione uma imagem para este flashcard.');
+      return;
+    }
+    if (createKind !== 'text' && !imageAlt.trim()) {
+      setCreateError('Preencha uma descrição para a imagem.');
+      return;
+    }
+    if (createKind === 'occlusion' && occlusionRegions.length === 0) {
+      setCreateError('Marque pelo menos uma região para ocultar.');
+      return;
+    }
+
+    setSavingCard(true);
+    setCreateError('');
+    try {
+      let image: Flashcard['image'];
+      let occlusion: Flashcard['occlusion'];
+      if (imageFile) {
+        const saved = await saveMediaFile(imageFile, { userId });
+        if (createKind === 'image') {
+          image = {
+            mediaId: saved.mediaId,
+            alt: imageAlt.trim(),
+            position: imagePosition,
+            ...(imageCaption.trim() ? { caption: imageCaption.trim() } : {}),
+          };
+        } else if (createKind === 'occlusion') {
+          occlusion = {
+            mediaId: saved.mediaId,
+            alt: imageAlt.trim(),
+            hidden: occlusionRegions,
+          };
+        }
+      }
+
+      const newCard: Flashcard = {
+        id: createCardId(),
+        subject: activeCreateSubject,
+        front: front.trim(),
+        back: back.trim(),
+        source: source.trim() || undefined,
+        tags: [],
+        ...(image ? { image } : {}),
+        ...(occlusion ? { occlusion } : {}),
+        stability: 1,
+        difficulty: 5,
+        reps: 0,
+        lapses: 0,
+        dueDate: todayISO(),
+      };
+      setCards((prev) => [newCard, ...prev]);
+      setFront('');
+      setBack('');
+      setSource('');
+      setImageFile(null);
+      replaceImagePreview(null);
+      setImageAlt('');
+      setImageCaption('');
+      setImagePosition('front');
+      setOcclusionRegions([]);
+      setCreateKind('text');
+      setMode('review');
+    } catch (error) {
+      setCreateError(
+        error instanceof Error ? error.message : 'Não foi possível salvar o flashcard.'
+      );
+    } finally {
+      setSavingCard(false);
+    }
   };
 
   const handleDelete = (id: string) => {
@@ -229,15 +349,45 @@ export function Flashcards({
             <div className="card p-6 sm:p-8">
               <div className="mb-5 flex items-center justify-between gap-2">
                 <SubjectBadge subject={currentCard.subject} subjects={subjects} />
-                <span className="text-xs tabular-nums text-muted">
-                  Fila restante: {dueQueue.length} · Repetições: {currentCard.reps}
-                </span>
+                <div className="flex items-center gap-2">
+                  <span className="text-xs tabular-nums text-muted">
+                    Fila restante: {dueQueue.length} · Repetições: {currentCard.reps}
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => setReportOpen(true)}
+                    className="icon-btn h-8 w-8"
+                    aria-label="Reportar erro neste flashcard"
+                    title="Reportar erro"
+                  >
+                    <Flag className="h-4 w-4" />
+                  </button>
+                </div>
               </div>
 
               <div className="flex min-h-[130px] items-center justify-center py-2 text-center">
-                <p className="text-xl leading-snug font-medium text-ink sm:text-2xl">
-                  {currentCard.front}
-                </p>
+                <div className="w-full">
+                  {currentCard.occlusion && (
+                    <FlashcardMediaView
+                      mediaId={currentCard.occlusion.mediaId}
+                      alt={currentCard.occlusion.alt}
+                      regions={currentCard.occlusion.hidden}
+                      revealRegions={showAnswer}
+                      userId={userId}
+                    />
+                  )}
+                  {currentCard.image?.position === 'front' && (
+                    <FlashcardMediaView
+                      mediaId={currentCard.image.mediaId}
+                      alt={currentCard.image.alt}
+                      caption={currentCard.image.caption}
+                      userId={userId}
+                    />
+                  )}
+                  <p className="text-xl leading-snug font-medium text-ink sm:text-2xl">
+                    {currentCard.front}
+                  </p>
+                </div>
               </div>
 
               {showAnswer ? (
@@ -245,6 +395,14 @@ export function Flashcards({
                   <div className="my-6 border-t border-line" />
                   <div className="leading-relaxed text-ink">
                     {currentCard.back}
+                    {currentCard.image?.position === 'back' && (
+                      <FlashcardMediaView
+                        mediaId={currentCard.image.mediaId}
+                        alt={currentCard.image.alt}
+                        caption={currentCard.image.caption}
+                        userId={userId}
+                      />
+                    )}
                     {currentCard.source && (
                       <div className="mt-3 text-xs text-muted">Fonte: {currentCard.source}</div>
                     )}
@@ -351,6 +509,17 @@ export function Flashcards({
         </div>
       )}
 
+      {currentCard && (
+        <ReportContentDialog
+          open={reportOpen}
+          targetType="flashcard"
+          targetId={currentCard.id}
+          targetLabel={currentCard.front}
+          onClose={() => setReportOpen(false)}
+          onSave={(report) => setReports((current) => [report, ...current])}
+        />
+      )}
+
       {mode === 'browse' && (
         <>
           {filtered.length === 0 ? (
@@ -388,6 +557,22 @@ export function Flashcards({
                         Próx.: {formatDateBR(card.dueDate, { short: true })}
                       </span>
                     </div>
+                    {card.occlusion && (
+                      <FlashcardMediaView
+                        mediaId={card.occlusion.mediaId}
+                        alt={card.occlusion.alt}
+                        regions={card.occlusion.hidden}
+                        userId={userId}
+                      />
+                    )}
+                    {card.image && (
+                      <FlashcardMediaView
+                        mediaId={card.image.mediaId}
+                        alt={card.image.alt}
+                        caption={card.image.caption}
+                        userId={userId}
+                      />
+                    )}
                     <p className="text-sm leading-relaxed font-medium text-ink">{card.front}</p>
                     <p className="mt-2 line-clamp-3 text-sm text-muted">{card.back}</p>
                   </div>
@@ -419,6 +604,23 @@ export function Flashcards({
             <p className="mt-0.5 text-sm text-muted">
               Um conceito por card: pergunta objetiva na frente, resposta direta no verso.
             </p>
+          </div>
+          <div>
+            <label htmlFor="flashcard-kind" className="label">
+              Tipo de card
+            </label>
+            <select
+              id="flashcard-kind"
+              value={createKind}
+              onChange={(event) =>
+                setCreateKind(event.target.value as 'text' | 'image' | 'occlusion')
+              }
+              className="field"
+            >
+              <option value="text">Texto</option>
+              <option value="image">Imagem na frente ou no verso</option>
+              <option value="occlusion">Image Occlusion</option>
+            </select>
           </div>
           <div>
             <label htmlFor="flashcard-subject" className="label">
@@ -479,12 +681,136 @@ export function Flashcards({
               className="field"
             />
           </div>
+          {createKind !== 'text' && (
+            <div className="space-y-4 rounded-lg border border-line bg-paper p-4">
+              <div>
+                <label htmlFor="flashcard-image" className="label">
+                  Imagem (JPG, PNG, WebP ou GIF; até 5 MB)
+                </label>
+                <input
+                  id="flashcard-image"
+                  type="file"
+                  accept="image/jpeg,image/png,image/webp,image/gif"
+                  onChange={handleImageChange}
+                  className="field"
+                />
+              </div>
+              {imageFile && (
+                <>
+                  <div>
+                    <label htmlFor="flashcard-image-alt" className="label">
+                      Descrição acessível da imagem
+                    </label>
+                    <input
+                      id="flashcard-image-alt"
+                      value={imageAlt}
+                      onChange={(event) => setImageAlt(event.target.value)}
+                      maxLength={300}
+                      required
+                      className="field"
+                      placeholder="Descreva o que a imagem mostra"
+                    />
+                  </div>
+                  {createKind === 'image' && (
+                    <>
+                      <div>
+                        <label htmlFor="flashcard-image-position" className="label">
+                          Exibir imagem em
+                        </label>
+                        <select
+                          id="flashcard-image-position"
+                          value={imagePosition}
+                          onChange={(event) =>
+                            setImagePosition(event.target.value as 'front' | 'back')
+                          }
+                          className="field"
+                        >
+                          <option value="front">Frente</option>
+                          <option value="back">Verso</option>
+                        </select>
+                      </div>
+                      <div>
+                        <label htmlFor="flashcard-image-caption" className="label">
+                          Legenda (opcional)
+                        </label>
+                        <input
+                          id="flashcard-image-caption"
+                          value={imageCaption}
+                          onChange={(event) => setImageCaption(event.target.value)}
+                          maxLength={300}
+                          className="field"
+                        />
+                      </div>
+                    </>
+                  )}
+                  {imagePreviewUrl && createKind === 'image' && (
+                    <img
+                      src={imagePreviewUrl}
+                      alt={imageAlt || 'Prévia da imagem selecionada'}
+                      className="mx-auto max-h-72 max-w-full rounded-lg object-contain"
+                    />
+                  )}
+                  {imagePreviewUrl && createKind === 'occlusion' && (
+                    <>
+                      <OcclusionEditor
+                        src={imagePreviewUrl}
+                        regions={occlusionRegions}
+                        onChange={setOcclusionRegions}
+                      />
+                      {occlusionRegions.length > 0 && (
+                        <div className="space-y-2">
+                          <p className="label">Rótulos das regiões (opcionais)</p>
+                          {occlusionRegions.map((region, index) => (
+                            <div key={region.id} className="flex items-center gap-2">
+                              <input
+                                aria-label={`Rótulo da região ${index + 1}`}
+                                value={region.label ?? ''}
+                                onChange={(event) =>
+                                  setOcclusionRegions((current) =>
+                                    current.map((item) =>
+                                      item.id === region.id
+                                        ? { ...item, label: event.target.value }
+                                        : item
+                                    )
+                                  )
+                                }
+                                maxLength={100}
+                                placeholder={`Região ${index + 1}`}
+                                className="field"
+                              />
+                              <button
+                                type="button"
+                                onClick={() =>
+                                  setOcclusionRegions((current) =>
+                                    current.filter((item) => item.id !== region.id)
+                                  )
+                                }
+                                className="icon-btn h-9 w-9 shrink-0 hover:text-danger"
+                                aria-label={`Remover região ${index + 1}`}
+                              >
+                                <X className="h-4 w-4" />
+                              </button>
+                            </div>
+                          ))}
+                        </div>
+                      )}
+                    </>
+                  )}
+                </>
+              )}
+            </div>
+          )}
           <div className="flex justify-end gap-2 border-t border-line pt-4">
+            {createError && (
+              <p role="alert" className="mr-auto self-center text-sm text-danger">
+                {createError}
+              </p>
+            )}
             <button type="button" onClick={() => setMode('review')} className="btn-secondary">
               Cancelar
             </button>
-            <button type="submit" className="btn-primary">
-              Salvar flashcard
+            <button type="submit" disabled={savingCard} className="btn-primary">
+              {savingCard ? 'Salvando…' : 'Salvar flashcard'}
             </button>
           </div>
         </form>

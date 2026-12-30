@@ -19,6 +19,7 @@ export const IMPORTABLE_KEYS = [
   'pomodoro_logs',
   'agenda_items',
   'mock_exams',
+  'reports',
   'theme',
 ] as const;
 
@@ -37,6 +38,17 @@ const MOCK_EXAM_ORIGINS = new Set(['all', 'enamed', 'aulas', 'geral', 'minhas'])
 const CONFIDENCE_LEVELS = new Set(['baixa', 'media', 'alta']);
 const AGENDA_CATEGORIES = new Set(['atividade', 'prova', 'trabalho', 'outro']);
 const AGENDA_REMINDERS = new Set(['3-days', '2-days', '1-day', '1-hour']);
+const REPORT_TARGET_TYPES = new Set(['question', 'flashcard']);
+const REPORT_REASONS = new Set([
+  'gabarito',
+  'enunciado',
+  'alternativas',
+  'explicacao',
+  'imagem',
+  'referencia',
+  'outro',
+]);
+const IMAGE_POSITIONS = new Set(['front', 'back']);
 
 const isRecord = (v: unknown): v is Record<string, unknown> =>
   typeof v === 'object' && v !== null && !Array.isArray(v);
@@ -79,6 +91,67 @@ const isLocalDateTime = (v: unknown): boolean => {
   );
 };
 
+const isSafeQuestionImageSrc = (v: unknown): boolean => {
+  if (!nonEmptyStr(v)) return false;
+  const src = (v as string).trim();
+  if (src.length > 500) return false;
+  if (/^https:\/\/[^\s]+$/i.test(src)) return true;
+  // Caminho relativo dentro de public/ (ex.: radiology/rx-mao.webp).
+  return /^[A-Za-z0-9][A-Za-z0-9._/-]*$/.test(src) && !src.includes('..');
+};
+const isZeroOne = (v: unknown): v is number => isNum(v) && v >= 0 && v <= 1;
+const isOcclusionRegion = (v: unknown): boolean =>
+  isRecord(v) &&
+  nonEmptyStr(v.id) &&
+  isZeroOne(v.x) &&
+  isZeroOne(v.y) &&
+  isNum(v.width) &&
+  v.width > 0 &&
+  v.width <= 1 &&
+  isNum(v.height) &&
+  v.height > 0 &&
+  v.height <= 1 &&
+  (v.x as number) + (v.width as number) <= 1.0001 &&
+  (v.y as number) + (v.height as number) <= 1.0001 &&
+  optional(v.label, isStr);
+const isValidFlashcardImage = (v: unknown): boolean =>
+  isRecord(v) &&
+  nonEmptyStr(v.mediaId) &&
+  nonEmptyStr(v.alt) &&
+  isStr(v.position) &&
+  IMAGE_POSITIONS.has(v.position) &&
+  optional(v.caption, isStr);
+const isValidFlashcardOcclusion = (v: unknown): boolean =>
+  isRecord(v) &&
+  nonEmptyStr(v.mediaId) &&
+  nonEmptyStr(v.alt) &&
+  Array.isArray(v.hidden) &&
+  v.hidden.length > 0 &&
+  v.hidden.every(isOcclusionRegion);
+const isValidQuestionImage = (v: unknown): boolean =>
+  isRecord(v) &&
+  isSafeQuestionImageSrc(v.src) &&
+  nonEmptyStr(v.alt) &&
+  optional(v.caption, isStr) &&
+  optional(v.credit, isStr);
+const isValidQuestionTable = (v: unknown): boolean =>
+  isRecord(v) &&
+  optional(v.caption, isStr) &&
+  Array.isArray(v.headers) &&
+  v.headers.length >= 2 &&
+  v.headers.length <= 12 &&
+  v.headers.every(nonEmptyStr) &&
+  Array.isArray(v.rows) &&
+  v.rows.length >= 1 &&
+  v.rows.length <= 50 &&
+  v.rows.every(
+    (row) =>
+      Array.isArray(row) &&
+      row.length === (v.headers as unknown[]).length &&
+      row.every(isStr)
+  );
+const isStringList = (v: unknown): boolean => Array.isArray(v) && v.every(nonEmptyStr);
+
 const isValidFlashcard = (v: unknown): boolean =>
   isRecord(v) &&
   nonEmptyStr(v.id) &&
@@ -89,6 +162,11 @@ const isValidFlashcard = (v: unknown): boolean =>
   optional(v.source, isStr) &&
   optional(v.lastReviewed, isStr) &&
   optional(v.tags, isStrArray) &&
+  optional(v.image, isValidFlashcardImage) &&
+  optional(v.occlusion, isValidFlashcardOcclusion) &&
+  !(v.image !== undefined && v.occlusion !== undefined) &&
+  optional(v.reviewedBy, nonEmptyStr) &&
+  optional(v.reviewedAt, isISODate) &&
   isNum(v.stability) &&
   v.stability > 0 &&
   isNum(v.difficulty) &&
@@ -105,6 +183,11 @@ const isValidQuestion = (v: unknown): boolean =>
   QUESTION_DIFFICULTIES.has(v.difficulty) &&
   optional(v.source, isStr) &&
   optional(v.topic, nonEmptyStr) &&
+  optional(v.image, isValidQuestionImage) &&
+  optional(v.table, isValidQuestionTable) &&
+  optional(v.references, isStringList) &&
+  optional(v.reviewedBy, nonEmptyStr) &&
+  optional(v.reviewedAt, isISODate) &&
   Array.isArray(v.options) &&
   v.options.length >= 4 &&
   v.options.length <= 5 &&
@@ -113,6 +196,18 @@ const isValidQuestion = (v: unknown): boolean =>
   Number.isInteger(v.correctIndex) &&
   v.correctIndex >= 0 &&
   v.correctIndex < v.options.length;
+
+const isValidContentReport = (v: unknown): boolean =>
+  isRecord(v) &&
+  nonEmptyStr(v.id) &&
+  isStr(v.targetType) &&
+  REPORT_TARGET_TYPES.has(v.targetType) &&
+  nonEmptyStr(v.targetId) &&
+  isStr(v.reason) &&
+  REPORT_REASONS.has(v.reason) &&
+  nonEmptyStr(v.details) &&
+  optional(v.suggestion, isStr) &&
+  isParseableDate(v.createdAt);
 
 const isValidAttempt = (v: unknown): boolean =>
   isRecord(v) &&
@@ -225,6 +320,7 @@ const ITEM_VALIDATORS: Record<string, (item: unknown) => boolean> = {
   pomodoro_logs: isValidPomodoroLog,
   agenda_items: isValidAgendaItem,
   mock_exams: isValidMockExam,
+  reports: isValidContentReport,
   subjects: isValidSubject,
 };
 

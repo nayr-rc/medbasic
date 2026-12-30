@@ -16,6 +16,19 @@ const question: Question = {
   source: 'Teste',
 };
 
+const flashcard = {
+  id: 'fc-1',
+  subject: 'anatomia',
+  front: 'Frente',
+  back: 'Verso',
+  tags: [],
+  stability: 1,
+  difficulty: 5,
+  reps: 0,
+  lapses: 0,
+  dueDate: '2026-12-30',
+};
+
 const exam = buildMockExam({
   createdAt: Date.parse('2026-12-29T10:00:00.000Z'),
   finishedAt: Date.parse('2026-12-29T10:05:00.000Z'),
@@ -104,4 +117,37 @@ test('questões aceitam topic opcional e tentativas aceitam timeSpentMs opcional
   assert.equal(isValidPersisted('attempts', [{ ...attempt, timeSpentMs: 12_345 }]), true);
   assert.equal(isValidPersisted('attempts', [{ ...attempt, timeSpentMs: -1 }]), false);
   assert.equal(isValidPersisted('attempts', [{ ...attempt, timeSpentMs: '10' }]), false);
+});
+
+test('flashcards aceitam imagem ou oclusão e rejeitam regiões inválidas', () => {
+  const imageCard = {
+    ...flashcard,
+    image: { mediaId: 'media-1', alt: 'Ossos da mão', position: 'front' },
+  };
+  const occlusionCard = {
+    ...flashcard,
+    occlusion: {
+      mediaId: 'media-2',
+      alt: 'Esquema anatômico',
+      hidden: [{ id: 'region-1', x: 0.1, y: 0.2, width: 0.3, height: 0.4 }],
+    },
+  };
+  assert.equal(isValidPersisted('flashcards', [imageCard]), true);
+  assert.equal(isValidPersisted('flashcards', [occlusionCard]), true);
+  assert.equal(
+    isValidPersisted('flashcards', [{ ...imageCard, occlusion: occlusionCard.occlusion }]),
+    false
+  );
+  assert.equal(
+    isValidPersisted('flashcards', [
+      {
+        ...occlusionCard,
+        occlusion: {
+          ...occlusionCard.occlusion,
+          hidden: [{ id: 'region-1', x: 0.9, y: 0.2, width: 0.3, height: 0.4 }],
+        },
+      },
+    ]),
+    false
+  );
 });

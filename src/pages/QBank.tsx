@@ -4,6 +4,7 @@ import {
   BookMarked,
   CheckCircle2,
   Clock,
+  Flag,
   Info,
   Plus,
   RotateCcw,
@@ -13,12 +14,14 @@ import {
   XCircle,
 } from 'lucide-react';
 import type {
+  ContentReport,
   MockExam,
   Question,
   QuestionAttempt,
   Subject,
   SubjectId,
 } from '../types';
+import { ReportContentDialog } from '../components/ReportContentDialog';
 import { ModuleHeader } from '../components/ModuleHeader';
 import { SubjectBadge } from '../components/SubjectBadge';
 import { SubjectManager, type SubjectManagementProps } from '../components/SubjectManager';
@@ -40,6 +43,7 @@ import { formatDuration } from '../lib/mockExam';
 interface QBankProps extends SubjectManagementProps {
   questions: Question[];
   setQuestions: React.Dispatch<React.SetStateAction<Question[]>>;
+  setReports: React.Dispatch<React.SetStateAction<ContentReport[]>>;
   attempts: QuestionAttempt[];
   setAttempts: React.Dispatch<React.SetStateAction<QuestionAttempt[]>>;
   mockExams: MockExam[];
@@ -95,6 +99,7 @@ function formatReviewDate(ms: number): string {
 export function QBank({
   questions,
   setQuestions,
+  setReports,
   attempts,
   setAttempts,
   mockExams,
@@ -126,6 +131,7 @@ export function QBank({
   const [selected, setSelected] = useState<{ questionId: string; selectedIndex: number } | null>(null);
   const [showCreate, setShowCreate] = useState(false);
   const [filtersOpen, setFiltersOpen] = useState(false);
+  const [reportOpen, setReportOpen] = useState(false);
 
   const answerLockRef = useRef(false);
   const focusQuestionRef = useRef(false);
@@ -1355,6 +1361,53 @@ export function QBank({
             {q.stem}
           </p>
 
+          {q.image && (
+            <figure className="mb-6">
+              <img
+                src={q.image.src}
+                alt={q.image.alt}
+                className="max-h-[420px] w-full rounded-lg object-contain"
+              />
+              {(q.image.caption || q.image.credit) && (
+                <figcaption className="mt-2 text-xs text-muted">
+                  {[q.image.caption, q.image.credit].filter(Boolean).join(' · ')}
+                </figcaption>
+              )}
+            </figure>
+          )}
+
+          {q.table && (
+            <div className="mb-6 overflow-x-auto rounded-lg border border-line">
+              {q.table.caption && (
+                <div className="border-b border-line px-3 py-2 text-xs font-medium text-muted">
+                  {q.table.caption}
+                </div>
+              )}
+              <table className="w-full border-collapse text-sm">
+                <thead>
+                  <tr>
+                    {q.table.headers.map((header) => (
+                      <th key={header} className="border-b border-line px-3 py-2 text-left">
+                        {header}
+                      </th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {q.table.rows.map((row, rowIndex) => (
+                    <tr key={rowIndex}>
+                      {row.map((cell, cellIndex) => (
+                        <td key={cellIndex} className="border-b border-line px-3 py-2">
+                          {cell}
+                        </td>
+                      ))}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          )}
+
           <div className="space-y-2.5">
             {q.options.map((opt, idx) => {
               const letter = String.fromCharCode(65 + idx);
@@ -1424,11 +1477,33 @@ export function QBank({
               tabIndex={-1}
               className="mt-7 border-t border-line pt-5 outline-none"
             >
-              <div className="text-lg font-semibold text-ink">
-                Gabarito: letra {String.fromCharCode(65 + q.correctIndex)}
+              <div className="flex items-start justify-between gap-3">
+                <div className="text-lg font-semibold text-ink">
+                  Gabarito: letra {String.fromCharCode(65 + q.correctIndex)}
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setReportOpen(true)}
+                  className="btn-ghost shrink-0 px-2.5 text-xs"
+                >
+                  <Flag className="h-3.5 w-3.5" />
+                  Reportar erro
+                </button>
               </div>
               <p className="mt-2 max-w-3xl text-base leading-relaxed whitespace-pre-line text-ink">{q.explanation}</p>
               {q.source && <p className="mt-3 text-xs text-muted">Fonte: {q.source}</p>}
+              {q.references && q.references.length > 0 && (
+                <div className="mt-3 text-xs text-muted">
+                  <span className="font-medium">Referências:</span>{' '}
+                  {q.references.join(' · ')}
+                </div>
+              )}
+              {q.reviewedBy && (
+                <p className="mt-3 text-xs text-muted">
+                  Revisado por {q.reviewedBy}
+                  {q.reviewedAt ? ` em ${q.reviewedAt}` : ''}
+                </p>
+              )}
               <div className="mt-5 flex justify-between gap-2">
                 {viewMode === 'historico' ? (
                   <>
@@ -1468,6 +1543,16 @@ export function QBank({
                 )}
               </div>
             </div>
+          )}
+          {q && (
+            <ReportContentDialog
+              open={reportOpen}
+              targetType="question"
+              targetId={q.id}
+              targetLabel={q.stem}
+              onClose={() => setReportOpen(false)}
+              onSave={(report) => setReports((current) => [report, ...current])}
+            />
           )}
         </div>
       ) : (
