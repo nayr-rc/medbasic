@@ -50,6 +50,8 @@ export interface Question {
   explanation: string;
   source?: string;
   difficulty: 'Fácil' | 'Média' | 'Difícil';
+  /** Tópico dentro da disciplina (ex.: "Farmacocinética"), usado nas métricas. */
+  topic?: string;
 }
 
 export interface QuestionAttempt {
@@ -57,6 +59,38 @@ export interface QuestionAttempt {
   selectedIndex: number;
   isCorrect: boolean;
   timestamp: string;
+  /** Tempo gasto na questão, em milissegundos (ausente em tentativas antigas). */
+  timeSpentMs?: number;
+}
+
+/** Origem de uma questão no banco (derivada do id). */
+export type QuestionOrigin = 'enamed' | 'aulas' | 'geral' | 'minhas';
+
+export interface MockExamItem {
+  questionId: string;
+  /** null quando a questão ficou sem resposta. */
+  selectedIndex: number | null;
+  isCorrect: boolean;
+  timeSpentMs: number;
+  // Snapshot dos metadados: o relatório continua funcionando se a questão mudar ou for removida.
+  subject: SubjectId;
+  topic?: string;
+  difficulty: Question['difficulty'];
+  origin: QuestionOrigin;
+}
+
+export interface MockExam {
+  id: string;
+  createdAt: string;
+  finishedAt: string;
+  elapsedMs: number;
+  /** Duração planejada em minutos; null quando o simulado foi sem cronômetro. */
+  durationMinutes: number | null;
+  /** true quando o tempo esgotou e o simulado foi entregue automaticamente. */
+  autoSubmitted: boolean;
+  subjectId: SubjectId | null;
+  origin: QuestionOrigin | 'all';
+  items: MockExamItem[];
 }
 
 export interface CornellNote {

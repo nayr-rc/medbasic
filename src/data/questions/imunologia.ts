@@ -5,6 +5,7 @@ export const QUESTIONS_IMUNOLOGIA: Question[] = [
     id: "q-imuno-001",
     subject: "imunologia",
     difficulty: "Fácil",
+    topic: 'Imunidade inata',
     stem: "Qual conjunto de mecanismos pertence à primeira linha de defesa inata do organismo, atuando antes da ativação de linfócitos T e B?",
     options: [
       "Produção de IgM pentamérica e formação de centro germinativo",
@@ -22,6 +23,7 @@ export const QUESTIONS_IMUNOLOGIA: Question[] = [
     id: "q-imuno-002",
     subject: "imunologia",
     difficulty: "Média",
+    topic: 'Imunidade inata',
     stem: "Entre os fagócitos do sistema imune inato, qual tipo celular é o principal responsável por capturar antígeno em tecidos periféricos e migrar aos órgãos linfoides para iniciar a resposta adaptativa em linfócitos T naive?",
     options: [
       "Neutrófilo, por sua elevada capacidade de gerar armadilhas extracelulares (NETs)",
@@ -39,6 +41,7 @@ export const QUESTIONS_IMUNOLOGIA: Question[] = [
     id: "q-imuno-003",
     subject: "imunologia",
     difficulty: "Média",
+    topic: 'Imunidade inata',
     stem: "Ao reconhecer lipopolissacarídeo (LPS) de bactérias Gram-negativas por meio do TLR4, macrófagos ativam cascatas de sinalização que levam à secreção de quais citocinas pró-inflamatórias?",
     options: [
       "IL-4, IL-5 e IL-13",
@@ -56,6 +59,7 @@ export const QUESTIONS_IMUNOLOGIA: Question[] = [
     id: "q-imuno-004",
     subject: "imunologia",
     difficulty: "Média",
+    topic: 'Sistema complemento',
     stem: "Sobre o sistema complemento, qual afirmativa descreve corretamente a ativação das vias e a função dos fragmentos gerados?",
     options: [
       "A via clássica é iniciada por C3b sem participação de anticorpos e gera a C3 convertase C3bBb",
@@ -73,6 +77,7 @@ export const QUESTIONS_IMUNOLOGIA: Question[] = [
     id: "q-imuno-005",
     subject: "imunologia",
     difficulty: "Difícil",
+    topic: 'Inflamação e inflamassoma',
     stem: "Cristais de urato monossódico fagocitados por macrófagos desencadeiam inflamação aguda pela ativação do inflamassoma NLRP3. Qual sequência molecular explica a liberação do mediador responsável por esse quadro?",
     options: [
       "NLRP3 ativa a caspase-1, que cliva pró-IL-1β e pró-IL-18 em formas maduras, podendo levar à piroptose",
@@ -90,6 +95,7 @@ export const QUESTIONS_IMUNOLOGIA: Question[] = [
     id: "q-imuno-006",
     subject: "imunologia",
     difficulty: "Fácil",
+    topic: 'Antígenos e anticorpos',
     stem: "Uma molécula pequena como o níquel ou um determinante químico da penicilina não elicita resposta imune isoladamente, mas passa a ser imunogênica ao ligar-se covalentemente a uma proteína do hospedeiro. Como essas moléculas são classificadas e qual é o papel da proteína carreadora?",
     options: [
       "São adjuvantes; a proteína carreadora apenas retarda a excreção renal",
@@ -107,6 +113,7 @@ export const QUESTIONS_IMUNOLOGIA: Question[] = [
     id: "q-imuno-007",
     subject: "imunologia",
     difficulty: "Média",
+    topic: 'Antígenos e anticorpos',
     stem: "Considerando a estrutura e as funções efetoras dos anticorpos, qual associação entre região, classe e papel principal está correta?",
     options: [
       "IgG: predomina no colostro e é transportada pelas mucosas via receptor polimérico de Ig",
@@ -124,6 +131,7 @@ export const QUESTIONS_IMUNOLOGIA: Question[] = [
     id: "q-imuno-008",
     subject: "imunologia",
     difficulty: "Difícil",
+    topic: 'Linfócitos B e resposta humoral',
     stem: "No centro germinativo de um linfócito que já rearranjou seus genes de imunoglobulina, uma célula B passa a secretar IgG de alta afinidade pelo mesmo antígeno que antes reconhecia como IgM. Quais mecanismos explicam a preservação da especificidade e o ganho de afinidade com a troca de classe?",
     options: [
       "Nova recombinação V(D)J mediada por RAG1/2 altera apenas a região constante, preservando a afinidade",
@@ -141,6 +149,7 @@ export const QUESTIONS_IMUNOLOGIA: Question[] = [
     id: "q-imuno-009",
     subject: "imunologia",
     difficulty: "Fácil",
+    topic: 'MHC e apresentação de antígenos',
     stem: "Qual das alternativas contrasta corretamente as moléculas de MHC classe I e classe II?",
     options: [
       "MHC I apresenta peptídeos exógenos a CD4 e é expresso apenas em células dendríticas",
@@ -158,6 +167,7 @@ export const QUESTIONS_IMUNOLOGIA: Question[] = [
     id: "q-imuno-010",
     subject: "imunologia",
     difficulty: "Média",
+    topic: 'Linfócitos T e timo',
     stem: "Durante o desenvolvimento dos linfócitos T no timo, qual consequência decorre da seleção positiva no córtex e da seleção negativa na medula?",
     options: [
       "Timócitos que não reconhecem MHC próprio morrem por negligência no córtex; os que ligam MHC próprio com alta afinidade a antígenos do próprio organismo são deletados na medula",
@@ -175,6 +185,7 @@ export const QUESTIONS_IMUNOLOGIA: Question[] = [
     id: "q-imuno-011",
     subject: "imunologia",
     difficulty: "Média",
+    topic: 'Tolerância imunológica',
     stem: "Um linfócito T naive recebe o sinal 1 pelo TCR ao reconhecer peptídeo-MHC, mas não recebe o sinal 2 por ausência de moléculas de coestimulação na célula apresentadora. Qual é o desfecho mais provável e qual par de moléculas fornece esse segundo sinal?",
     options: [
       "O linfócito T prolifera normalmente, pois o TCR sozinho é suficiente; o sinal 2 é fornecido por CD14",
@@ -192,6 +203,7 @@ export const QUESTIONS_IMUNOLOGIA: Question[] = [
     id: "q-imuno-012",
     subject: "imunologia",
     difficulty: "Média",
+    topic: 'Linfócitos T e timo',
     stem: "Qual pareamento entre subconjunto de linfócito T CD4, citocina polarizadora e função efetora está correto?",
     options: [
       "Th2 / IL-12 / ativação intensa de macrófagos por IFN-γ",
@@ -209,6 +221,7 @@ export const QUESTIONS_IMUNOLOGIA: Question[] = [
     id: "q-imuno-013",
     subject: "imunologia",
     difficulty: "Fácil",
+    topic: 'Resposta imune celular',
     stem: "Como os linfócitos T citotóxicos CD8 eliminam uma célula infectada por vírus que apresenta peptídeo viral via MHC classe I?",
     options: [
       "Secretam IgE que recobre a célula-alvo e recruta mastócitos",
@@ -226,6 +239,7 @@ export const QUESTIONS_IMUNOLOGIA: Question[] = [
     id: "q-imuno-014",
     subject: "imunologia",
     difficulty: "Difícil",
+    topic: 'Resposta imune celular',
     stem: "Uma célula dendrítica fagocita células tumorais mortas, mas não foi infectada pelo agente que deu origem ao antígeno tumoral. Como ela pode, ainda assim, ativar linfócitos T CD8 contra neoantígenos tumorais?",
     options: [
       "Converte o antígeno em IgM e apresenta o complexo imune a receptores Fc de linfócitos CD8",
@@ -243,6 +257,7 @@ export const QUESTIONS_IMUNOLOGIA: Question[] = [
     id: "q-imuno-015",
     subject: "imunologia",
     difficulty: "Média",
+    topic: 'Tolerância imunológica',
     stem: "A proteína AIRE é expressa em células epiteliais da medula timica e permite a apresentação de antígenos de órgãos periféricos a timócitos em desenvolvimento. Qual é a consequência normal dessa expressão e o que ocorre quando AIRE é deficiente?",
     options: [
       "AIRE promove a deleção de timócitos autorreativos; sua deficiência causa síndrome poliendocrina autoimune tipo 1 (APECED), com autoimunidade em múltiplas glândulas",
@@ -260,6 +275,7 @@ export const QUESTIONS_IMUNOLOGIA: Question[] = [
     id: "q-imuno-016",
     subject: "imunologia",
     difficulty: "Fácil",
+    topic: 'Hipersensibilidades',
     stem: "Na hipersensibilidade tipo I, a primeira exposição ao alérgeno sensibiliza o indivíduo sem provocar sintomas clínicos. Qual evento caracteriza essa fase de sensibilização e qual perfil inflamatório predomina na fase tardia da reação?",
     options: [
       "Depósito de imunocomplexos IgG nos glomérulos; na fase tardia há proliferação de células mesangiais",
@@ -277,6 +293,7 @@ export const QUESTIONS_IMUNOLOGIA: Question[] = [
     id: "q-imuno-017",
     subject: "imunologia",
     difficulty: "Difícil",
+    topic: 'Hipersensibilidades',
     stem: "Um paciente desenvolve glomerulonefrite após infecção estreptocócica, com depósito de imunocomplexos circulantes e consumo de C3. Em outro paciente, anticorpos IgG ligam-se diretamente à membrana basal glomerular e ativam o complemento. Quais são, respectivamente, os tipos de hipersensibilidade envolvidos?",
     options: [
       "Tipo II no primeiro caso e tipo III no segundo",
@@ -294,6 +311,7 @@ export const QUESTIONS_IMUNOLOGIA: Question[] = [
     id: "q-imuno-018",
     subject: "imunologia",
     difficulty: "Média",
+    topic: 'Imunodeficiências',
     stem: "Qual associação entre imunodeficiência primária e o defeito imunológico subjacente está correta?",
     options: [
       "Síndrome de DiGeorge / ausência de linfócitos B por deficiência de BTK",
@@ -311,6 +329,7 @@ export const QUESTIONS_IMUNOLOGIA: Question[] = [
     id: "q-imuno-019",
     subject: "imunologia",
     difficulty: "Fácil",
+    topic: 'Imunodeficiências',
     stem: "Na imunodeficiência secundária causada pelo HIV, a progressão para AIDS correlaciona-se diretamente com a queda de qual população de linfócitos e com o surgimento de quais infecções oportunistas?",
     options: [
       "Linfócitos T CD8; pneumocistiose e tuberculose apenas",
@@ -328,6 +347,7 @@ export const QUESTIONS_IMUNOLOGIA: Question[] = [
     id: "q-imuno-020",
     subject: "imunologia",
     difficulty: "Média",
+    topic: 'Transplantes',
     stem: "Após um transplante renal alogênico, o enxerto apresenta queda de função após algumas semanas, com infiltrado linfocítico e vasculite. Em outro cenário, linfócitos presentes na medula óssea doada atacam os tecidos do receptor. Como são classificados esses dois processos?",
     options: [
       "Rejeição aguda no rim (mediada por linfócitos T e/ou anticorpos contra aloantígenos de MHC) e doença do enxerto contra o hospedeiro (GVHD) na medula",
@@ -345,6 +365,7 @@ export const QUESTIONS_IMUNOLOGIA: Question[] = [
     id: "q-imuno-021",
     subject: "imunologia",
     difficulty: "Média",
+    topic: 'Imunização e vacinas',
     stem: "Considerando as estratégias de imunização ativa, qual afirmativa diferencia corretamente vacinas vivas atenuadas, inativadas e de subunidades?",
     options: [
       "Vacinas inativadas replicam-se no hospedeiro e são contraindicadas na gestação, enquanto as vivas atenuadas são sempre seguras em pacientes com SCID",

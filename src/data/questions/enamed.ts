@@ -10,6 +10,7 @@ export const QUESTIONS_ENAMED: Question[] = [
     id: 'q-enamed-farma-02',
     subject: 'farmacologia',
     difficulty: 'Média',
+    topic: 'Intoxicações e anafilaxia',
     stem: "Adolescente é levada ao pronto-socorro 6 horas após ingerir grande quantidade de paracetamol. Está assintomática, e a N-acetilcisteína é iniciada. Qual mecanismo explica o benefício do antídoto?",
     options: [
       "Acelera a excreção renal do paracetamol inalterado por alcalinização da urina",
@@ -26,6 +27,7 @@ export const QUESTIONS_ENAMED: Question[] = [
     id: 'q-enamed-farma-04',
     subject: 'farmacologia',
     difficulty: 'Média',
+    topic: 'Álcool e outras drogas',
     stem: "Paciente com intoxicação por metadona recupera a consciência após naloxona intravenosa. Uma hora depois, volta a ficar sonolento e bradipneico, sem novo consumo. A explicação mais provável é que a naloxona:",
     options: [
       "induz tolerância aguda ao bloqueio dos receptores mu",
@@ -42,6 +44,7 @@ export const QUESTIONS_ENAMED: Question[] = [
     id: 'q-enamed-farma-05',
     subject: 'farmacologia',
     difficulty: 'Fácil',
+    topic: 'Tuberculose',
     stem: "Homem com desnutrição e uso abusivo de álcool, em tratamento para tuberculose, passa a ter parestesia simétrica nos pés. Qual relação entre fármaco e mecanismo explica o quadro?",
     options: [
       "Etambutol: bloqueia a absorção intestinal de vitamina B12",
@@ -58,6 +61,7 @@ export const QUESTIONS_ENAMED: Question[] = [
     id: 'q-enamed-farma-06',
     subject: 'farmacologia',
     difficulty: 'Média',
+    topic: 'Doenças hipertensivas na gestação',
     stem: "Mulher com hipertensão crônica em uso de enalapril descobre a gravidez. O fármaco deve ser substituído, entre outros motivos, porque a exposição no segundo e no terceiro trimestres pode causar oligoâmnio por:",
     options: [
       "aumento da absorção de líquido pelo âmnio",
@@ -74,6 +78,7 @@ export const QUESTIONS_ENAMED: Question[] = [
     id: 'q-enamed-farma-07',
     subject: 'farmacologia',
     difficulty: 'Difícil',
+    topic: 'Diabetes e emergências hiperglicêmicas',
     stem: "Mulher com diabetes tipo 2 em uso de dapagliflozina fica em jejum prolongado e desenvolve náuseas e dispneia. Exames: glicemia 190 mg/dL, pH 7,18, bicarbonato 10 mEq/L e cetonas elevadas. Por que a glicemia não está muito alta?",
     options: [
       "O fármaco estimula a secreção de insulina pelas células beta",
@@ -90,6 +95,7 @@ export const QUESTIONS_ENAMED: Question[] = [
     id: 'q-enamed-fisio-02',
     subject: 'fisiologia',
     difficulty: 'Difícil',
+    topic: 'Nefrologia e distúrbios ácido-básicos',
     stem: "Paciente com náuseas, respiração profunda e confusão apresenta gasometria arterial com pH 7,27, pCO₂ 27 mmHg e HCO₃⁻ 12 mEq/L. Na⁺ 140 mEq/L e Cl⁻ 104 mEq/L; albumina normal. Qual é a interpretação?",
     options: [
       "Acidose metabólica com ânion gap alto e compensação respiratória adequada",
@@ -106,6 +112,7 @@ export const QUESTIONS_ENAMED: Question[] = [
     id: 'q-enamed-fisio-03',
     subject: 'fisiologia',
     difficulty: 'Média',
+    topic: 'Trauma e choque',
     stem: "Vítima de acidente de moto com fratura de pelve chega com PA 118 × 94 mmHg, FC 118 bpm, pele fria e enchimento capilar lento. Por que a pressão arterial ainda não caiu?",
     options: [
       "A perda de sangue reduz a viscosidade e aumenta o volume sistólico do ventrículo",
@@ -122,6 +129,7 @@ export const QUESTIONS_ENAMED: Question[] = [
     id: 'q-enamed-fisio-04',
     subject: 'fisiologia',
     difficulty: 'Média',
+    topic: 'Trauma e queimaduras',
     stem: "Após trauma torácico fechado, um paciente apresenta dispneia intensa, hipotensão, turgência jugular, desvio da traqueia e ausência de murmúrio à direita. Qual é o mecanismo principal da hipotensão?",
     options: [
       "Perda de volume circulante pelo acúmulo de sangue na cavidade pleural",
@@ -138,6 +146,7 @@ export const QUESTIONS_ENAMED: Question[] = [
     id: 'q-enamed-fisio-05',
     subject: 'fisiologia',
     difficulty: 'Média',
+    topic: 'Emergências climáticas e desidratação',
     stem: "Durante uma onda de calor, idosa é trazida com confusão, mucosas secas e oligúria. Antes de qualquer tratamento, com função tubular preservada, qual perfil urinário é esperado?",
     options: [
       "Osmolaridade alta e sódio baixo",
@@ -154,6 +163,7 @@ export const QUESTIONS_ENAMED: Question[] = [
     id: 'q-enamed-fisio-06',
     subject: 'fisiologia',
     difficulty: 'Média',
+    topic: 'Ginecologia geral (amenorreia)',
     stem: "Mulher de 27 anos tem amenorreia há 8 meses e galactorreia. O teste de gravidez é negativo, e a prolactina está muito elevada. A amenorreia decorre principalmente da:",
     options: [
       "obstrução do trato genital inferior",
@@ -170,6 +180,7 @@ export const QUESTIONS_ENAMED: Question[] = [
     id: 'q-enamed-patol-01',
     subject: 'patologia',
     difficulty: 'Média',
+    topic: 'Dor torácica e síndromes coronarianas',
     stem: "Homem de 60 anos chega 50 minutos após o início de dor torácica típica. A primeira troponina está dentro da normalidade. Do ponto de vista da lesão miocárdica, o resultado:",
     options: [
       "indica infarto antigo, pois a troponina já teria voltado ao valor basal",
@@ -186,6 +197,7 @@ export const QUESTIONS_ENAMED: Question[] = [
     id: 'q-enamed-patol-02',
     subject: 'patologia',
     difficulty: 'Média',
+    topic: 'Vias biliares e pâncreas',
     stem: "Mulher com cálculos biliares apresenta dor epigástrica em faixa e lipase muito elevada. Qual evento inicial explica a lesão do pâncreas?",
     options: [
       "Ativação precoce do tripsinogênio dentro do próprio pâncreas",
@@ -202,6 +214,7 @@ export const QUESTIONS_ENAMED: Question[] = [
     id: 'q-enamed-patol-03',
     subject: 'patologia',
     difficulty: 'Média',
+    topic: 'Rastreamento do câncer do colo do útero',
     stem: "Mulher de 38 anos tem teste positivo para DNA de HPV 16, com citologia normal um ano antes. A persistência desse tipo viral aumenta o risco de câncer porque suas proteínas E6 e E7:",
     options: [
       "ativam p53 e RB, respectivamente",
@@ -218,6 +231,7 @@ export const QUESTIONS_ENAMED: Question[] = [
     id: 'q-enamed-patol-04',
     subject: 'patologia',
     difficulty: 'Média',
+    topic: 'Vias biliares e pâncreas',
     stem: "Paciente com icterícia, prurido, fezes claras e urina escura tem cálculo impactado no colédoco. O escurecimento da urina deve-se à presença de:",
     options: [
       "hemoglobina livre, filtrada após hemólise",
@@ -234,6 +248,7 @@ export const QUESTIONS_ENAMED: Question[] = [
     id: 'q-enamed-patol-05',
     subject: 'patologia',
     difficulty: 'Difícil',
+    topic: 'Doenças hipertensivas na gestação',
     stem: "Primigesta com 33 semanas apresenta PA 160 × 110 mmHg, proteinúria e cefaleia. Qual alteração placentária está na origem da doença?",
     options: [
       "Vilosidades hidrópicas por excesso de genoma paterno",
@@ -250,6 +265,7 @@ export const QUESTIONS_ENAMED: Question[] = [
     id: 'q-enamed-micro-01',
     subject: 'microbiologia',
     difficulty: 'Média',
+    topic: 'Doenças tropicais (Chagas)',
     stem: "Vários membros de uma família têm febre prolongada, edema de face e miocardite duas semanas após consumirem açaí artesanal. Suspeita-se de doença de Chagas aguda. Qual exame é o mais adequado para confirmar essa fase?",
     options: [
       "Pesquisa de amastigotas em amostra de fezes",
@@ -266,6 +282,7 @@ export const QUESTIONS_ENAMED: Question[] = [
     id: 'q-enamed-micro-02',
     subject: 'microbiologia',
     difficulty: 'Média',
+    topic: 'Doenças tropicais (esquistossomose)',
     stem: "Homem de área endêmica para esquistossomose apresenta hematêmese por varizes de esôfago e esplenomegalia. As transaminases e o tempo de protrombina estão normais. O que explica a hipertensão portal com função hepática preservada?",
     options: [
       "Granulomas ao redor dos ovos, com fibrose nos espaços porta",
@@ -282,6 +299,7 @@ export const QUESTIONS_ENAMED: Question[] = [
     id: 'q-enamed-micro-03',
     subject: 'microbiologia',
     difficulty: 'Média',
+    topic: 'Pré-natal: sorologias',
     stem: "Gestante tratada corretamente para sífilis há dois anos tem teste treponêmico reagente e VDRL não reagente no pré-natal. Ela nega nova exposição. Como interpretar os resultados?",
     options: [
       "Indicam sífilis primária, pois o VDRL é sempre o primeiro a positivar",
@@ -298,6 +316,7 @@ export const QUESTIONS_ENAMED: Question[] = [
     id: 'q-enamed-micro-04',
     subject: 'microbiologia',
     difficulty: 'Média',
+    topic: 'Infecções respiratórias na infância',
     stem: "Lactente de 4 meses tem coriza, tosse, taquipneia e sibilos difusos durante o outono. O teste é positivo para vírus sincicial respiratório. O sibilo resulta principalmente de:",
     options: [
       "estreitamento da laringe na região subglótica",
@@ -314,6 +333,7 @@ export const QUESTIONS_ENAMED: Question[] = [
     id: 'q-enamed-micro-05',
     subject: 'microbiologia',
     difficulty: 'Média',
+    topic: 'Tuberculose',
     stem: "O teste rápido molecular de escarro detecta Mycobacterium tuberculosis com resistência à rifampicina. O que o teste identifica para apontar a resistência?",
     options: [
       "Mutações no gene rpoB, da RNA polimerase",
@@ -330,6 +350,7 @@ export const QUESTIONS_ENAMED: Question[] = [
     id: 'q-enamed-imuno-01',
     subject: 'imunologia',
     difficulty: 'Difícil',
+    topic: 'Dengue',
     stem: "Paciente que teve dengue há três anos apresenta nova infecção, agora por outro sorotipo, e evolui com dor abdominal intensa e aumento do hematócrito. Qual mecanismo imune está associado ao maior risco de gravidade?",
     options: [
       "Ausência de linfócitos de memória impede qualquer resposta ao novo sorotipo viral",
@@ -346,6 +367,7 @@ export const QUESTIONS_ENAMED: Question[] = [
     id: 'q-enamed-imuno-02',
     subject: 'imunologia',
     difficulty: 'Média',
+    topic: 'Sangramento na gestação inicial (Rh)',
     stem: "Gestante Rh-negativa, não sensibilizada, tem sangramento no primeiro trimestre, com indicação de imunoglobulina anti-D. Qual é o objetivo dessa conduta?",
     options: [
       "Impedir que a mãe produza IgG contra hemácias Rh-positivas",
@@ -362,6 +384,7 @@ export const QUESTIONS_ENAMED: Question[] = [
     id: 'q-enamed-imuno-03',
     subject: 'imunologia',
     difficulty: 'Média',
+    topic: 'Imunizações',
     stem: "Vacinas de polissacarídeo puro protegem pouco crianças menores de 2 anos, enquanto as vacinas conjugadas são eficazes nessa idade. A conjugação a uma proteína permite:",
     options: [
       "replicação do antígeno vacinal nas células do lactente",
@@ -378,6 +401,7 @@ export const QUESTIONS_ENAMED: Question[] = [
     id: 'q-enamed-imuno-05',
     subject: 'imunologia',
     difficulty: 'Fácil',
+    topic: 'Imunizações',
     stem: "Gestante de 10 semanas não tem comprovação de vacina contra sarampo e rubéola. Por que a tríplice viral deve ser adiada para o puerpério?",
     options: [
       "Contém toxoides, que atravessam a placenta e lesam o feto",
@@ -394,6 +418,7 @@ export const QUESTIONS_ENAMED: Question[] = [
     id: 'q-enamed-imuno-06',
     subject: 'imunologia',
     difficulty: 'Média',
+    topic: 'HIV e outras ISTs',
     stem: "Homem com febre, exantema e linfonodomegalia, três semanas após exposição sexual de risco, tem teste para HIV que detecta somente anticorpos não reagente. Um ensaio de 4ª geração é reagente. O que explica a diferença?",
     options: [
       "O ensaio de 4ª geração detecta o DNA integrado do vírus",
@@ -410,6 +435,7 @@ export const QUESTIONS_ENAMED: Question[] = [
     id: 'q-enamed-bioqu-01',
     subject: 'bioquimica',
     difficulty: 'Média',
+    topic: 'Doenças tropicais (malária)',
     stem: "Homem tratado para malária por Plasmodium vivax apresenta icterícia e urina escura dois dias após iniciar primaquina. Tem deficiência de G6PD. A hemólise ocorre porque suas hemácias:",
     options: [
       "produzem pouco ATP e não mantêm a bomba de sódio e potássio",
@@ -426,6 +452,7 @@ export const QUESTIONS_ENAMED: Question[] = [
     id: 'q-enamed-bioqu-02',
     subject: 'bioquimica',
     difficulty: 'Média',
+    topic: 'Hematologia (doença falciforme)',
     stem: "Jovem com doença falciforme tem crise dolorosa após desidratação e infecção respiratória. Qual alteração molecular inicia a deformação das hemácias?",
     options: [
       "Perda de espectrina, com redução da superfície da membrana",
@@ -442,6 +469,7 @@ export const QUESTIONS_ENAMED: Question[] = [
     id: 'q-enamed-bioqu-03',
     subject: 'bioquimica',
     difficulty: 'Média',
+    topic: 'Anemia ferropriva',
     stem: "Criança de 14 meses, com dieta baseada em leite de vaca, tem hemoglobina de 9,2 g/dL e VCM baixo. Qual perfil laboratorial confirma a deficiência de ferro como causa?",
     options: [
       "Ferritina alta e capacidade de ligação do ferro baixa",
@@ -458,6 +486,7 @@ export const QUESTIONS_ENAMED: Question[] = [
     id: 'q-enamed-bioqu-04',
     subject: 'bioquimica',
     difficulty: 'Difícil',
+    topic: 'Álcool e outras drogas',
     stem: "Homem com uso abusivo de álcool e desnutrição está confuso, com ataxia e oftalmoplegia. A oferta de glicose sem a reposição de tiamina pode agravar o quadro porque a tiamina é cofator da:",
     options: [
       "piruvato carboxilase, que inicia a gliconeogênese hepática",
@@ -474,6 +503,7 @@ export const QUESTIONS_ENAMED: Question[] = [
     id: 'q-enamed-bioqu-05',
     subject: 'bioquimica',
     difficulty: 'Difícil',
+    topic: 'Álcool e outras drogas',
     stem: "Após dois dias bebendo sem se alimentar, um homem é encontrado inconsciente com glicemia de 34 mg/dL. O glucagon intramuscular tem pouco efeito. Que alteração causada pelo etanol explica a hipoglicemia?",
     options: [
       "Redução da relação NADH/NAD⁺, que acelera a glicólise",
@@ -490,6 +520,7 @@ export const QUESTIONS_ENAMED: Question[] = [
     id: 'q-enamed-anato-01',
     subject: 'anatomia',
     difficulty: 'Média',
+    topic: 'Trauma cranioencefálico',
     stem: "Jovem sofre pancada na têmpora, perde a consciência, recupera-se e, horas depois, fica sonolento, com pupila dilatada do mesmo lado. A tomografia mostra coleção biconvexa. Qual vaso foi provavelmente lesado?",
     options: [
       "Artéria cerebral média",
@@ -506,6 +537,7 @@ export const QUESTIONS_ENAMED: Question[] = [
     id: 'q-enamed-anato-02',
     subject: 'anatomia',
     difficulty: 'Média',
+    topic: 'Hérnias',
     stem: "Durante uma cirurgia de hérnia inguinal, o saco herniário é visto lateralmente aos vasos epigástricos inferiores e atravessa o anel inguinal profundo. Trata-se de hérnia:",
     options: [
       "indireta, associada à persistência do processo vaginal",
@@ -522,6 +554,7 @@ export const QUESTIONS_ENAMED: Question[] = [
     id: 'q-enamed-anato-03',
     subject: 'anatomia',
     difficulty: 'Fácil',
+    topic: 'Vias biliares e pâncreas',
     stem: "Na colecistectomia, a dissecção do trígono cisto-hepático (de Calot) serve para identificar com segurança, antes de ligar, qual par de estruturas?",
     options: [
       "Ducto colédoco e veia porta",
@@ -538,6 +571,7 @@ export const QUESTIONS_ENAMED: Question[] = [
     id: 'q-enamed-anato-04',
     subject: 'anatomia',
     difficulty: 'Média',
+    topic: 'Dor lombar e coluna',
     stem: "Homem com lombociatalgia tem fraqueza para estender o hálux direito e perda de sensibilidade no dorso do pé. O reflexo aquileu está normal. Uma hérnia de disco posterolateral no nível L4-L5 comprime tipicamente qual raiz?",
     options: [
       "L3",
@@ -554,6 +588,7 @@ export const QUESTIONS_ENAMED: Question[] = [
     id: 'q-enamed-anato-05',
     subject: 'anatomia',
     difficulty: 'Média',
+    topic: 'Abdome agudo e coloproctologia',
     stem: "Na apendicite aguda, a dor começa ao redor do umbigo e, horas depois, localiza-se na fossa ilíaca direita. A segunda fase da dor ocorre quando a inflamação atinge:",
     options: [
       "a mucosa do apêndice, com inervação visceral",
@@ -570,6 +605,7 @@ export const QUESTIONS_ENAMED: Question[] = [
     id: 'q-enamed-anato-06',
     subject: 'anatomia',
     difficulty: 'Média',
+    topic: 'Complicações cirúrgicas em ginecologia',
     stem: "Após uma histerectomia, a paciente apresenta dor lombar e hidronefrose unilateral. O ureter é vulnerável nessa cirurgia porque, próximo ao colo do útero, ele passa:",
     options: [
       "por baixo da artéria uterina",
@@ -586,6 +622,7 @@ export const QUESTIONS_ENAMED: Question[] = [
     id: 'q-enamed-anato-07',
     subject: 'anatomia',
     difficulty: 'Média',
+    topic: 'Trauma torácico',
     stem: "Na drenagem de tórax, o dreno é introduzido junto à margem superior da costela inferior do espaço intercostal. O objetivo é evitar a lesão:",
     options: [
       "do feixe vasculonervoso intercostal principal",
@@ -602,6 +639,7 @@ export const QUESTIONS_ENAMED: Question[] = [
     id: 'q-enamed-histo-01',
     subject: 'histologia',
     difficulty: 'Média',
+    topic: 'Trauma e queimaduras',
     stem: "Queimadura por água quente apresenta bolhas, base rósea e úmida, dor intensa e enchimento capilar preservado. Espera-se reepitelização sem enxerto porque foram preservados:",
     options: [
       "os adipócitos da hipoderme, que originam os fibroblastos",
@@ -618,6 +656,7 @@ export const QUESTIONS_ENAMED: Question[] = [
     id: 'q-enamed-histo-02',
     subject: 'histologia',
     difficulty: 'Média',
+    topic: 'Rastreamento do câncer do colo do útero',
     stem: "A coleta de material do colo do útero deve incluir a zona de transformação. Do ponto de vista histológico, essa região corresponde à área em que:",
     options: [
       "o miométrio é recoberto por epitélio ciliado simples",
@@ -634,6 +673,7 @@ export const QUESTIONS_ENAMED: Question[] = [
     id: 'q-enamed-histo-03',
     subject: 'histologia',
     difficulty: 'Média',
+    topic: 'Geriatria (osteoporose)',
     stem: "Mulher de 68 anos com osteoporose usa denosumabe, anticorpo que se liga ao RANKL. O efeito esperado no tecido ósseo é a redução da:",
     options: [
       "síntese de colágeno pelos osteoblastos",
@@ -650,6 +690,7 @@ export const QUESTIONS_ENAMED: Question[] = [
     id: 'q-enamed-histo-04',
     subject: 'histologia',
     difficulty: 'Média',
+    topic: 'Neonatologia e prematuridade',
     stem: "Recém-nascido de 29 semanas desenvolve desconforto respiratório logo após o parto. O corticoide dado à gestante antes do parto prematuro reduz esse risco porque estimula:",
     options: [
       "as células caliciformes a formar novos alvéolos",
@@ -666,6 +707,7 @@ export const QUESTIONS_ENAMED: Question[] = [
     id: 'q-enamed-histo-05',
     subject: 'histologia',
     difficulty: 'Média',
+    topic: 'Nefrologia',
     stem: "Menino de 4 anos tem edema, proteinúria intensa e albumina baixa, sem hematúria. A microscopia óptica é normal, e a eletrônica mostra alteração difusa em uma célula do glomérulo. Qual é a célula e a alteração?",
     options: [
       "Célula mesangial, com depósitos de IgA",
@@ -682,6 +724,7 @@ export const QUESTIONS_ENAMED: Question[] = [
     id: 'q-enamed-embri-01',
     subject: 'embriologia',
     difficulty: 'Média',
+    topic: 'Cardiologia pediátrica e neonatologia',
     stem: "Recém-nascido cianótico, com cardiopatia dependente do canal arterial, recebe infusão de prostaglandina E1. O fechamento fisiológico do canal após o nascimento é favorecido por:",
     options: [
       "aumento da resistência vascular pulmonar",
@@ -698,6 +741,7 @@ export const QUESTIONS_ENAMED: Question[] = [
     id: 'q-enamed-embri-02',
     subject: 'embriologia',
     difficulty: 'Fácil',
+    topic: 'Pré-natal e prevenção',
     stem: "Mulher que planeja engravidar pergunta por que o ácido fólico deve ser iniciado antes da concepção. A melhor justificativa é que o tubo neural se fecha:",
     options: [
       "ao longo de todo o segundo trimestre",
@@ -714,6 +758,7 @@ export const QUESTIONS_ENAMED: Question[] = [
     id: 'q-enamed-embri-03',
     subject: 'embriologia',
     difficulty: 'Difícil',
+    topic: 'Cardiologia pediátrica',
     stem: "Lactente de 5 meses tem crises de cianose ao chorar e sopro sistólico ejetivo. O ecocardiograma mostra tetralogia de Fallot. Qual erro do desenvolvimento explica as quatro alterações?",
     options: [
       "Ausência de rotação do septo aorticopulmonar",
@@ -730,6 +775,7 @@ export const QUESTIONS_ENAMED: Question[] = [
     id: 'q-enamed-embri-04',
     subject: 'embriologia',
     difficulty: 'Média',
+    topic: 'Sangramento na gestação inicial (ectópica)',
     stem: "Mulher com 7 semanas de atraso menstrual, dor pélvica e sangramento tem gestação ectópica tubária. Em que local da tuba a fecundação ocorre normalmente, sendo também a sede mais comum da gestação ectópica?",
     options: [
       "Fímbrias",
@@ -746,6 +792,7 @@ export const QUESTIONS_ENAMED: Question[] = [
     id: 'q-enamed-embri-05',
     subject: 'embriologia',
     difficulty: 'Média',
+    topic: 'Neonatologia e genética',
     stem: "Recém-nascido com hipotonia, fendas palpebrais oblíquas e prega palmar única tem cariótipo 47,XY,+21. Qual é o mecanismo mais frequente dessa alteração?",
     options: [
       "Não disjunção na meiose materna",

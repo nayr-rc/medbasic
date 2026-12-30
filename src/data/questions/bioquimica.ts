@@ -5,6 +5,7 @@ export const QUESTIONS_BIOQUIMICA: Question[] = [
     id: "q-bioq-001",
     subject: "bioquimica",
     difficulty: "Fácil",
+    topic: 'Glicólise e gliconeogênese',
     stem: "Qual é o balanço líquido da glicólise por molécula de glicose convertida em dois piruvatos, sem participação de oxigênio?",
     options: [
       "Consumo de 2 ATP e produção de 2 ATP, sem rendimento líquido",
@@ -22,6 +23,7 @@ export const QUESTIONS_BIOQUIMICA: Question[] = [
     id: "q-bioq-002",
     subject: "bioquimica",
     difficulty: "Média",
+    topic: 'Glicólise e gliconeogênese',
     stem: "No fígado durante o jejum, a proteína quinase A ativada pelo glucagon reduz a atividade da PFK-1. Qual mediador explica essa inibição indireta da glicólise?",
     options: [
       "Elevação de frutose-2,6-bisfosfato pela fosforilação da PFK-2",
@@ -39,6 +41,7 @@ export const QUESTIONS_BIOQUIMICA: Question[] = [
     id: "q-bioq-003",
     subject: "bioquimica",
     difficulty: "Média",
+    topic: 'Glicólise e gliconeogênese',
     stem: "Uma criança apresenta anemia hemolítica crônica, icterícia e esplenomegalia, com diagnóstico de deficiência de piruvato quinase. Qual mecanismo bioquímico melhor explica a destruição das hemácias?",
     options: [
       "Acúmulo de glicose-6-fosfato que causa estresse osmótico",
@@ -56,6 +59,7 @@ export const QUESTIONS_BIOQUIMICA: Question[] = [
     id: "q-bioq-004",
     subject: "bioquimica",
     difficulty: "Fácil",
+    topic: 'Via das pentoses-fosfato',
     stem: "Após ingestão de favas ou uso de primaquina, um paciente desenvolve hemólise aguda com hemoglobinúria. Qual deficiência enzimática é clássica nesse quadro e qual produto essencial deixa de ser gerado?",
     options: [
       "Piruvato quinase; falta de ATP",
@@ -73,6 +77,7 @@ export const QUESTIONS_BIOQUIMICA: Question[] = [
     id: "q-bioq-005",
     subject: "bioquimica",
     difficulty: "Média",
+    topic: 'Glicólise e gliconeogênese',
     stem: "No ciclo de Cori, o lactato produzido no músculo esquelético durante exercício intenso é convertido em glicose no fígado. Qual afirmativa descreve corretamente essa conversão?",
     options: [
       "A gliconeogênese hepática ocorre pela simples reversão das três etapas irreversíveis da glicólise, com gasto de 2 ATP",
@@ -90,6 +95,7 @@ export const QUESTIONS_BIOQUIMICA: Question[] = [
     id: "q-bioq-006",
     subject: "bioquimica",
     difficulty: "Fácil",
+    topic: 'Metabolismo do glicogênio',
     stem: "Qual diferença funcional entre o glicogênio hepático e o glicogênio muscular está corretamente descrita?",
     options: [
       "O músculo possui glicose-6-fosfatase e libera glicose livre na corrente sanguínea",
@@ -107,6 +113,7 @@ export const QUESTIONS_BIOQUIMICA: Question[] = [
     id: "q-bioq-007",
     subject: "bioquimica",
     difficulty: "Média",
+    topic: 'Ciclo do ácido cítrico',
     stem: "Sobre o ciclo do ácido cítrico, qual combinação de rendimento e função anaplerótica está correta por molécula de acetil-CoA oxidada?",
     options: [
       "Gera 3 NADH, 1 FADH₂ e 1 GTP; a piruvato carboxilase repõe oxaloacetato quando intermediários são retirados para biossíntese",
@@ -124,6 +131,7 @@ export const QUESTIONS_BIOQUIMICA: Question[] = [
     id: "q-bioq-008",
     subject: "bioquimica",
     difficulty: "Média",
+    topic: 'Cadeia respiratória e fosforilação oxidativa',
     stem: "Um composto aumenta o consumo de oxigênio e a produção de calor, mas reduz a síntese de ATP, sem bloquear diretamente a transferência de elétrons até o O₂. Qual mecanismo é compatível com esse achado?",
     options: [
       "Inibição do complexo I pela rotenona",
@@ -141,6 +149,7 @@ export const QUESTIONS_BIOQUIMICA: Question[] = [
     id: "q-bioq-009",
     subject: "bioquimica",
     difficulty: "Difícil",
+    topic: 'Cadeia respiratória e fosforilação oxidativa',
     stem: "Em condições de acoplamento normal, qual afirmação sobre o rendimento energético da cadeia respiratória é correta?",
     options: [
       "O FADH₂ entra pelo complexo II e bombeia prótons nesse mesmo complexo, rendendo cerca de 2,5 ATP por par de elétrons",
@@ -158,6 +167,7 @@ export const QUESTIONS_BIOQUIMICA: Question[] = [
     id: "q-bioq-010",
     subject: "bioquimica",
     difficulty: "Média",
+    topic: 'Beta-oxidação e cetogênese',
     stem: "Durante a beta-oxidação mitocondrial de ácidos graxos de cadeia longa, qual etapa explica a necessidade de carnitina e sua regulação pelo estado nutricional?",
     options: [
       "A carnitina substitui o ATP na ativação do ácido graxo a acil-CoA no citosol",
@@ -175,6 +185,7 @@ export const QUESTIONS_BIOQUIMICA: Question[] = [
     id: "q-bioq-011",
     subject: "bioquimica",
     difficulty: "Difícil",
+    topic: 'Beta-oxidação e cetogênese',
     stem: "Em um paciente com diabetes tipo 1 sem tratamento, o jejum prolongado leva a cetonemia e acidose metabólica. Qual sequência bioquímica explica a produção hepática de corpos cetônicos e a acidose?",
     options: [
       "O excesso de oxaloacetato conduz o acetil-CoA ao ciclo de Krebs, gerando lactato e acidose respiratória",
@@ -192,6 +203,7 @@ export const QUESTIONS_BIOQUIMICA: Question[] = [
     id: "q-bioq-012",
     subject: "bioquimica",
     difficulty: "Fácil",
+    topic: 'Síntese de ácidos graxos',
     stem: "Qual enzima catalisa a etapa limitante da síntese citosólica de ácidos graxos e qual é seu cofator e regulador alostérico?",
     options: [
       "Acetil-CoA carboxilase; usa biotina, é ativada por citrato e inibida por palmitoil-CoA",
@@ -209,6 +221,7 @@ export const QUESTIONS_BIOQUIMICA: Question[] = [
     id: "q-bioq-013",
     subject: "bioquimica",
     difficulty: "Média",
+    topic: 'Lipoproteínas e transporte de lipídios',
     stem: "Qual associação entre lipoproteína, apolipoproteína e destino metabólico está correta?",
     options: [
       "Quilomicrons contêm ApoB-100 e são secretados pelo fígado para transportar colesterol endógeno",
@@ -226,6 +239,7 @@ export const QUESTIONS_BIOQUIMICA: Question[] = [
     id: "q-bioq-014",
     subject: "bioquimica",
     difficulty: "Fácil",
+    topic: 'Metabolismo de aminoácidos e ureia',
     stem: "Na transaminação de aminoácidos, qual combinação de enzimas, cofator e aceptor do grupo amino está correta?",
     options: [
       "ALT (TGP) e AST (TGO) usam piridoxal fosfato (vitamina B6) e transferem o grupo amino ao α-cetoglutarato",
@@ -243,6 +257,7 @@ export const QUESTIONS_BIOQUIMICA: Question[] = [
     id: "q-bioq-015",
     subject: "bioquimica",
     difficulty: "Média",
+    topic: 'Metabolismo de aminoácidos e ureia',
     stem: "No ciclo da ureia, qual afirmativa sobre compartimentalização, ativação enzimática e deficiência está correta?",
     options: [
       "Todo o ciclo ocorre no citosol e consome apenas 2 ATP por molécula de ureia",
@@ -260,6 +275,7 @@ export const QUESTIONS_BIOQUIMICA: Question[] = [
     id: "q-bioq-016",
     subject: "bioquimica",
     difficulty: "Média",
+    topic: 'Enzimologia',
     stem: "Um inibidor não competitivo é adicionado a uma enzima com cinética de Michaelis-Menten. Qual alteração é esperada e como ela se distingue da inibição competitiva?",
     options: [
       "Km aumenta e Vmax não se altera; o inibidor disputa o sítio ativo com o substrato",
@@ -277,6 +293,7 @@ export const QUESTIONS_BIOQUIMICA: Question[] = [
     id: "q-bioq-017",
     subject: "bioquimica",
     difficulty: "Fácil",
+    topic: 'Vitaminas e coenzimas',
     stem: "Qual associação entre vitamina e sua coenzima ou função bioquímica está correta?",
     options: [
       "Vitamina B1 (tiamina) → pirofosfato de tiamina, essencial à descarboxilação oxidativa do piruvato; vitamina K → carboxilação de resíduos de glutamato em fatores de coagulação",
@@ -294,6 +311,7 @@ export const QUESTIONS_BIOQUIMICA: Question[] = [
     id: "q-bioq-018",
     subject: "bioquimica",
     difficulty: "Média",
+    topic: 'Ácidos nucleicos e expressão gênica',
     stem: "Sobre o metabolismo dos ácidos nucleicos e a expressão gênica, qual afirmativa é correta?",
     options: [
       "A DNA polimerase sintetiza a nova fita no sentido 3′ → 5′, formando fragmentos de Okazaki apenas na fita líder",
@@ -311,6 +329,7 @@ export const QUESTIONS_BIOQUIMICA: Question[] = [
     id: "q-bioq-019",
     subject: "bioquimica",
     difficulty: "Média",
+    topic: 'Sinalização hormonal e glicemia',
     stem: "Como a insulina promove a captação de glicose pelo músculo esquelético e pelo tecido adiposo, e de que modo esse mecanismo difere da sinalização por receptores acoplados à proteína G (GPCR)?",
     options: [
       "A insulina liga-se a um GPCR Gs, ativa a adenilil ciclase e o cAMP fosforila diretamente o GLUT4",
@@ -328,6 +347,7 @@ export const QUESTIONS_BIOQUIMICA: Question[] = [
     id: "q-bioq-020",
     subject: "bioquimica",
     difficulty: "Difícil",
+    topic: 'Metabolismo do ferro e porfirias',
     stem: "Um paciente tem anemia microcítica com ferro acumulado no citosol das hemácias e outro apresenta crises de dor abdominal e neuropatia com ALA e PBG urinários elevados, sem fotossensibilidade. Quais mecanismos explicam melhor esses dois quadros?",
     options: [
       "Inibição da ferroquelatase pelo chumbo (anemia sideroblástica) e deficiência de PBG desaminase na porfiria aguda intermitente",
@@ -345,6 +365,7 @@ export const QUESTIONS_BIOQUIMICA: Question[] = [
     id: "q-bioq-021",
     subject: "bioquimica",
     difficulty: "Fácil",
+    topic: 'Erros inatos do metabolismo',
     stem: "Um recém-nascido com fenilcetonúria não tratada e outro com galactosemia clássica apresentam erros inatos do metabolismo. Qual par enzima-deficiência e consequência está correto?",
     options: [
       "Fenilalanina hidroxilase → acúmulo de fenilalanina e fenilpiruvato com risco de deficiência intelectual; galactose-1-fosfato uridiltransferase → acúmulo de galactose-1-fosfato, catarata e risco de sepse por Escherichia coli",
@@ -362,6 +383,7 @@ export const QUESTIONS_BIOQUIMICA: Question[] = [
     id: "q-bioq-022",
     subject: "bioquimica",
     difficulty: "Difícil",
+    topic: 'Erros inatos do metabolismo',
     stem: "Lactente com hepatomegalia, hipoglicemia de jejum intensa, acidose láctica, hiperlipidemia e hiperuricemia. Qual déficit enzimático unifica o quadro e por que o ácido úrico está aumentado?",
     options: [
       "Deficiência de glicose-6-fosfatase (doença de von Gierke): a glicose-6-fosfato acumulada não gera glicose livre e é desviada para glicólise e via das pentoses fosfato, elevando lactato e PRPP e, consequentemente, a síntese de ácido úrico",

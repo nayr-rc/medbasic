@@ -42,6 +42,14 @@ test('tentativas de questões se somam', () => {
   assert.equal(mergeLists('attempts', [], [attempt('q1')], [attempt('q2')]).length, 2);
 });
 
+test('simulados criados em dois aparelhos se somam por id e exclusão não ressuscita', () => {
+  const exam = (id: string, extra = {}) => ({ id, finishedAt: '2026-12-29T10:00:00.000Z', items: [], ...extra });
+  assert.deepEqual(ids(mergeLists('mock_exams', [], [exam('a')], [exam('b')])), ['a', 'b']);
+  const base = [exam('a'), exam('b')];
+  assert.deepEqual(ids(mergeLists('mock_exams', base, [exam('a')], base)), ['a']);
+  assert.deepEqual(ids(mergeLists('mock_exams', base, [exam('a', { autoSubmitted: true })], base)), ['a']);
+});
+
 test('matérias com o mesmo nome continuam válidas', () => {
   const merged = mergeLists('subjects', [], [{ id: '1', name: 'Cirurgia' }], [{ id: '2', name: 'cirurgia' }]);
   assert.deepEqual(merged.map((item) => (item as { name: string }).name), ['Cirurgia', 'cirurgia (2)']);

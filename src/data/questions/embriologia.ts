@@ -5,6 +5,7 @@ export const QUESTIONS_EMBRIOLOGIA: Question[] = [
     id: 'q-embrio-001',
     subject: 'embriologia',
     difficulty: 'Fácil',
+    topic: 'Gametogênese',
     stem: 'Sobre a gametogênese humana, qual afirmação descreve corretamente o estágio do ovócito no momento da ovulação e o resultado da espermatogênese?',
     options: [
       'O ovócito primário é ovulado em prófase I e cada espermatócito primário origina dois espermatozoides',
@@ -22,6 +23,7 @@ export const QUESTIONS_EMBRIOLOGIA: Question[] = [
     id: 'q-embrio-002',
     subject: 'embriologia',
     difficulty: 'Fácil',
+    topic: 'Fecundação',
     stem: 'Em qual local ocorre normalmente a fecundação humana e qual mecanismo impede a entrada de mais de um espermatozoide no ovócito?',
     options: [
       'No útero, junto ao local da futura implantação; reação acrossômica com liberação de hialuronidase',
@@ -39,6 +41,7 @@ export const QUESTIONS_EMBRIOLOGIA: Question[] = [
     id: 'q-embrio-003',
     subject: 'embriologia',
     difficulty: 'Média',
+    topic: 'Primeira semana do desenvolvimento',
     stem: 'Após a fecundação, o zigoto sofre clivagens sucessivas até formar o blastocisto. Qual descrição corresponde corretamente a esse processo?',
     options: [
       'As divisões são meroblásticas e há crescimento celular intenso entre ciclos, aumentando o volume total do concepto',
@@ -56,6 +59,7 @@ export const QUESTIONS_EMBRIOLOGIA: Question[] = [
     id: 'q-embrio-004',
     subject: 'embriologia',
     difficulty: 'Média',
+    topic: 'Implantação e segunda semana',
     stem: 'A implantação do blastocisto no endométrio inicia-se cerca do 6º dia após a fecundação. Qual conjunto de eventos e origens teciduais é correto nessa fase?',
     options: [
       'O polo abembrionário fixa-se primeiro e a decídua capsular se transforma integralmente na placenta',
@@ -73,6 +77,7 @@ export const QUESTIONS_EMBRIOLOGIA: Question[] = [
     id: 'q-embrio-005',
     subject: 'embriologia',
     difficulty: 'Média',
+    topic: 'Gastrulação e neurulação',
     stem: 'Durante a gastrulação, qual sequência de migração e origem dos folhetos germinativos está correta?',
     options: [
       'O hipoblasto prolifera e origina os três folhetos, enquanto o epiblasto permanece como camada extraembrionária',
@@ -90,6 +95,7 @@ export const QUESTIONS_EMBRIOLOGIA: Question[] = [
     id: 'q-embrio-006',
     subject: 'embriologia',
     difficulty: 'Média',
+    topic: 'Gastrulação e neurulação',
     stem: 'Qual afirmação sobre a notocorda e o início da neurulação está correta?',
     options: [
       'O processo notocórdico origina-se do nó de Hensen, forma a notocorda no eixo axial e induz a placa neural; no adulto seu remanescente é o núcleo pulposo dos discos intervertebrais',
@@ -107,6 +113,7 @@ export const QUESTIONS_EMBRIOLOGIA: Question[] = [
     id: 'q-embrio-007',
     subject: 'embriologia',
     difficulty: 'Difícil',
+    topic: 'Crista neural e somitos',
     stem: 'A crista neural é uma população migratória de amplo potencial de diferenciação. Qual das estruturas listadas NÃO deriva da crista neural?',
     options: [
       'Gânglios sensoriais dos nervos espinais e gânglios autonômicos',
@@ -124,6 +131,7 @@ export const QUESTIONS_EMBRIOLOGIA: Question[] = [
     id: 'q-embrio-008',
     subject: 'embriologia',
     difficulty: 'Fácil',
+    topic: 'Crista neural e somitos',
     stem: 'Os somitos do mesoderma paraxial diferenciam-se em três subpopulações. Qual associação entre subpopulação e derivado está correta?',
     options: [
       'Esclerótomo → derme; miotóomo → vértebras; dermatóomo → músculo esquelético',
@@ -141,6 +149,7 @@ export const QUESTIONS_EMBRIOLOGIA: Question[] = [
     id: 'q-embrio-009',
     subject: 'embriologia',
     difficulty: 'Média',
+    topic: 'Desenvolvimento cardiovascular',
     stem: 'Como se forma e se posiciona o tubo cardíaco primitivo durante a 3ª e a 4ª semanas do desenvolvimento?',
     options: [
       'Deriva do ectoderma do disco trilaminar e permanece simétrico no centro do tórax até o nascimento',
@@ -158,6 +167,7 @@ export const QUESTIONS_EMBRIOLOGIA: Question[] = [
     id: 'q-embrio-010',
     subject: 'embriologia',
     difficulty: 'Difícil',
+    topic: 'Desenvolvimento cardiovascular',
     stem: 'A septação atrial depende da formação de dois septos e de um shunt fisiológico essencial à vida fetal. Qual descrição está correta?',
     options: [
       'O septum primum cresce do teto atrial para baixo, deixa o forame primum que se fecha; um segundo orifício (forame secundum) abre-se no septum primum e é parcialmente coberto pelo septum secundum, formando o forame oval',
@@ -175,6 +185,7 @@ export const QUESTIONS_EMBRIOLOGIA: Question[] = [
     id: 'q-embrio-011',
     subject: 'embriologia',
     difficulty: 'Média',
+    topic: 'Desenvolvimento cardiovascular',
     stem: 'Qual estrutura embrionária participa da formação da porção membranosa do septo interventricular e da divisão do tronco arterioso?',
     options: [
       'O septo primum atrial, que desce até o ápice ventricular e fecha o forame primum',
@@ -192,6 +203,7 @@ export const QUESTIONS_EMBRIOLOGIA: Question[] = [
     id: 'q-embrio-012',
     subject: 'embriologia',
     difficulty: 'Média',
+    topic: 'Desenvolvimento cardiovascular',
     stem: 'Os arcos aórticos sofrem remodelação assimétrica para formar os grandes vasos. Qual associação entre arco e derivado adulto está correta?',
     options: [
       '3º par → ducto arterioso e artérias pulmonares; 6º par → artérias carótidas comuns',
@@ -209,6 +221,7 @@ export const QUESTIONS_EMBRIOLOGIA: Question[] = [
     id: 'q-embrio-013',
     subject: 'embriologia',
     difficulty: 'Fácil',
+    topic: 'Circulação fetal e neonatal',
     stem: 'Quais mudanças ocorrem na circulação fetoplacentária e nos shunts fetais logo após o primeiro suspiro do recém-nascido?',
     options: [
       'A pressão atrial esquerda cai e o forame oval se abre definitivamente, enquanto o ducto arterioso se dilata com a queda da PaO₂',
@@ -226,6 +239,7 @@ export const QUESTIONS_EMBRIOLOGIA: Question[] = [
     id: 'q-embrio-014',
     subject: 'embriologia',
     difficulty: 'Fácil',
+    topic: 'Desenvolvimento respiratório',
     stem: 'Sobre o desenvolvimento embrionário do sistema respiratório, qual afirmação está correta?',
     options: [
       'O epitélio das vias aéreas e o parênquima pulmonar derivam do endoderma do intestino anterior, enquanto músculo, cartilagem e pleura derivam do mesoderma',
@@ -243,6 +257,7 @@ export const QUESTIONS_EMBRIOLOGIA: Question[] = [
     id: 'q-embrio-015',
     subject: 'embriologia',
     difficulty: 'Média',
+    topic: 'Anomalias congênitas',
     stem: 'Um recém-nascido apresenta dispneia grave e a radiografia mostra alças intestinais no hemitórax esquerdo com hipoplasia pulmonar. Qual falha do desenvolvimento explica melhor esse quadro?',
     options: [
       'Falha de fechamento do canal pleuroperitoneal esquerdo, permitindo a passagem de vísceras abdominais ao tórax (hérnia de Bochdalek)',
@@ -260,6 +275,7 @@ export const QUESTIONS_EMBRIOLOGIA: Question[] = [
     id: 'q-embrio-016',
     subject: 'embriologia',
     difficulty: 'Média',
+    topic: 'Desenvolvimento do tubo digestório',
     stem: 'Qual associação entre divisão do tubo digestório primitivo, irrigação arterial e derivados está correta?',
     options: [
       'Intestino anterior → artéria mesentérica superior → esôfago, estômago e fígado',
@@ -277,6 +293,7 @@ export const QUESTIONS_EMBRIOLOGIA: Question[] = [
     id: 'q-embrio-017',
     subject: 'embriologia',
     difficulty: 'Média',
+    topic: 'Desenvolvimento urogenital',
     stem: 'Qual descrição sobre a formação do rim definitivo e das vias urinárias baixas está correta?',
     options: [
       'O pronefro é o rim funcional do feto e o metanefro degenera antes do nascimento',
@@ -294,6 +311,7 @@ export const QUESTIONS_EMBRIOLOGIA: Question[] = [
     id: 'q-embrio-018',
     subject: 'embriologia',
     difficulty: 'Média',
+    topic: 'Diferenciação sexual',
     stem: 'Em um embrião 46,XY com diferenciação testicular normal, quais sinais hormonais determinam a regressão dos ductos de Müller e a manutenção dos ductos de Wolff?',
     options: [
       'A inibina M (AMH), secretada pelas células de Sertoli, regride os ductos de Müller; a testosterona das células de Leydig mantém os ductos de Wolff',
@@ -311,6 +329,7 @@ export const QUESTIONS_EMBRIOLOGIA: Question[] = [
     id: 'q-embrio-019',
     subject: 'embriologia',
     difficulty: 'Fácil',
+    topic: 'Desenvolvimento dos membros',
     stem: 'Sobre o desenvolvimento dos membros e suas anomalias, qual afirmação está correta?',
     options: [
       'Os brotos de membros surgem apenas do ectoderma, sem participação mesodérmica, e a focomelia decorre de fusão precoce dos dedos',
@@ -328,6 +347,7 @@ export const QUESTIONS_EMBRIOLOGIA: Question[] = [
     id: 'q-embrio-020',
     subject: 'embriologia',
     difficulty: 'Difícil',
+    topic: 'Cabeça e pescoço',
     stem: 'No desenvolvimento da cabeça e do pescoço, qual mecanismo explica a formação do palato secundário e a origem da fissura palatina e do lábio leporino?',
     options: [
       'O palato primário deriva do segundo arco faríngeu e o secundário do terceiro, sendo a fissura consequência da persistência da membrana orofaríngea',
@@ -345,6 +365,7 @@ export const QUESTIONS_EMBRIOLOGIA: Question[] = [
     id: 'q-embrio-021',
     subject: 'embriologia',
     difficulty: 'Difícil',
+    topic: 'Teratogênese',
     stem: 'A organogênese é o período de maior suscetibilidade a agentes teratogênicos. Qual associação entre agente ou deficiência e anomalia clássica está correta?',
     options: [
       'Talidomida → focomelia; ácido valproico → defeitos do tubo neural; rubéola → catarata, surdez e cardiopatia; deficiência de folato → espinha bífida',

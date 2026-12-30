@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef } from 'react';
 import type { Subject, SubjectId } from '../types';
-import { DEFAULT_SUBJECTS } from '../data/subjects';
+import { DEFAULT_SUBJECTS } from '../data/subjects.ts';
 
 export const STORAGE_PREFIX = 'medbasic_hub_v1_';
 export const storageKey = (key: string, userId?: string): string =>
@@ -18,6 +18,7 @@ export const IMPORTABLE_KEYS = [
   'exams',
   'pomodoro_logs',
   'agenda_items',
+  'mock_exams',
   'theme',
 ] as const;
 
@@ -31,6 +32,8 @@ const SUBJECT_COLORS = new Set([
   CUSTOM_SUBJECT_COLOR,
 ]);
 const QUESTION_DIFFICULTIES = new Set(['Fácil', 'Média', 'Difícil']);
+const QUESTION_ORIGINS = new Set(['enamed', 'aulas', 'geral', 'minhas']);
+const MOCK_EXAM_ORIGINS = new Set(['all', 'enamed', 'aulas', 'geral', 'minhas']);
 const CONFIDENCE_LEVELS = new Set(['baixa', 'media', 'alta']);
 const AGENDA_CATEGORIES = new Set(['atividade', 'prova', 'trabalho', 'outro']);
 const AGENDA_REMINDERS = new Set(['3-days', '2-days', '1-day', '1-hour']);
@@ -101,6 +104,7 @@ const isValidQuestion = (v: unknown): boolean =>
   isStr(v.difficulty) &&
   QUESTION_DIFFICULTIES.has(v.difficulty) &&
   optional(v.source, isStr) &&
+  optional(v.topic, nonEmptyStr) &&
   Array.isArray(v.options) &&
   v.options.length >= 4 &&
   v.options.length <= 5 &&
@@ -118,7 +122,46 @@ const isValidAttempt = (v: unknown): boolean =>
   v.selectedIndex >= 0 &&
   v.selectedIndex <= 4 &&
   typeof v.isCorrect === 'boolean' &&
-  isParseableDate(v.timestamp);
+  isParseableDate(v.timestamp) &&
+  optional(v.timeSpentMs, (value) => isNum(value) && value >= 0);
+
+const isValidMockExamItem = (v: unknown): boolean =>
+  isRecord(v) &&
+  nonEmptyStr(v.questionId) &&
+  (v.selectedIndex === null ||
+    (isNum(v.selectedIndex) &&
+      Number.isInteger(v.selectedIndex) &&
+      v.selectedIndex >= 0 &&
+      v.selectedIndex <= 4)) &&
+  typeof v.isCorrect === 'boolean' &&
+  isNum(v.timeSpentMs) &&
+  v.timeSpentMs >= 0 &&
+  nonEmptyStr(v.subject) &&
+  optional(v.topic, nonEmptyStr) &&
+  isStr(v.difficulty) &&
+  QUESTION_DIFFICULTIES.has(v.difficulty) &&
+  isStr(v.origin) &&
+  QUESTION_ORIGINS.has(v.origin);
+
+const isValidMockExam = (v: unknown): boolean =>
+  isRecord(v) &&
+  nonEmptyStr(v.id) &&
+  isParseableDate(v.createdAt) &&
+  isParseableDate(v.finishedAt) &&
+  isNum(v.elapsedMs) &&
+  v.elapsedMs >= 0 &&
+  (v.durationMinutes === null ||
+    (isNum(v.durationMinutes) &&
+      Number.isInteger(v.durationMinutes) &&
+      v.durationMinutes >= 1 &&
+      v.durationMinutes <= 600)) &&
+  typeof v.autoSubmitted === 'boolean' &&
+  (v.subjectId === null || nonEmptyStr(v.subjectId)) &&
+  isStr(v.origin) &&
+  MOCK_EXAM_ORIGINS.has(v.origin) &&
+  Array.isArray(v.items) &&
+  v.items.length > 0 &&
+  v.items.every(isValidMockExamItem);
 
 const isValidNote = (v: unknown): boolean =>
   isRecord(v) &&
@@ -181,6 +224,7 @@ const ITEM_VALIDATORS: Record<string, (item: unknown) => boolean> = {
   exams: isValidExam,
   pomodoro_logs: isValidPomodoroLog,
   agenda_items: isValidAgendaItem,
+  mock_exams: isValidMockExam,
   subjects: isValidSubject,
 };
 
@@ -348,6 +392,20 @@ export function importAllData(jsonStr: string, userId?: string): boolean {
       ) {
         return false;
       }
+    }
+
+    const importedMockExams = entries.find(([key]) => key === 'mock_exams')?.[1];
+    if (
+      Array.isArray(importedMockExams) &&
+      importedMockExams.some(
+        (exam) =>
+          isRecord(exam) &&
+          ((exam.subjectId !== null && !subjectIds.has(String(exam.subjectId))) ||
+            (Array.isArray(exam.items) &&
+              exam.items.some((item) => isRecord(item) && !subjectIds.has(String(item.subject)))))
+      )
+    ) {
+      return false;
     }
 
     const importedNotes = entries.find(([key]) => key === 'notes')?.[1];

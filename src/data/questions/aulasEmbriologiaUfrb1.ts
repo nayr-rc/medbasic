@@ -5,6 +5,7 @@ export const QUESTIONS_AULAS_EMBRIOLOGIA_UFRB_1: Question[] = [
     id: "q-aufrb-emb1-001",
     subject: "embriologia",
     difficulty: "Fácil",
+    topic: 'Gametogênese',
     stem: "Segundo o material de gametogênese, qual é a principal função da meiose no processo de formação dos gametas?",
     options: [
       "Aumentar o número de cromossomos para 92 e produzir células geneticamente idênticas",
@@ -22,6 +23,7 @@ export const QUESTIONS_AULAS_EMBRIOLOGIA_UFRB_1: Question[] = [
     id: "q-aufrb-emb1-002",
     subject: "embriologia",
     difficulty: "Média",
+    topic: 'Gametogênese',
     stem: "Sobre a origem e migração das células germinativas primordiais (CGPs), assinale a alternativa correta conforme os slides de gametogênese.",
     options: [
       "Originam-se no hipoblasto e migram diretamente para os túbulos seminíferos no terceiro mês",
@@ -39,6 +41,7 @@ export const QUESTIONS_AULAS_EMBRIOLOGIA_UFRB_1: Question[] = [
     id: "q-aufrb-emb1-003",
     subject: "embriologia",
     difficulty: "Média",
+    topic: 'Gametogênese',
     stem: "Na espermatogênese, qual sequência representa corretamente a progressão das células germinativas até a formação dos espermatozoides?",
     options: [
       "Espermatogônia tipo B, espermatogônia tipo A, espermátide, espermatócito primário, espermatozoide",
@@ -56,6 +59,7 @@ export const QUESTIONS_AULAS_EMBRIOLOGIA_UFRB_1: Question[] = [
     id: "q-aufrb-emb1-004",
     subject: "embriologia",
     difficulty: "Média",
+    topic: 'Gametogênese',
     stem: "Durante a espermiogênese, quais transformações ocorrem para que a espermátide se torne um espermatozoide?",
     options: [
       "Duplicação do número de cromossomos, formação de dois núcleos e aumento do citoplasma",
@@ -73,6 +77,7 @@ export const QUESTIONS_AULAS_EMBRIOLOGIA_UFRB_1: Question[] = [
     id: "q-aufrb-emb1-005",
     subject: "embriologia",
     difficulty: "Fácil",
+    topic: 'Gametogênese',
     stem: "Qual hormônio hipofisário se liga às células de Leydig para estimular a produção de testosterona, promovendo a espermatogênese?",
     options: [
       "Hormônio foliculoestimulante (FSH)",
@@ -90,6 +95,7 @@ export const QUESTIONS_AULAS_EMBRIOLOGIA_UFRB_1: Question[] = [
     id: "q-aufrb-emb1-006",
     subject: "embriologia",
     difficulty: "Difícil",
+    topic: 'Gametogênese',
     stem: "Na ovogênese, em que estágio os ovócitos primários permanecem parados desde o período fetal até a puberdade, e qual substância produzida pelas células foliculares mantém esse bloqueio?",
     options: [
       "Metáfase I, mantida por progesterona secretada pelo corpo lúteo",
@@ -107,6 +113,7 @@ export const QUESTIONS_AULAS_EMBRIOLOGIA_UFRB_1: Question[] = [
     id: "q-aufrb-emb1-007",
     subject: "embriologia",
     difficulty: "Média",
+    topic: 'Gametogênese',
     stem: "Em relação ao folículo ovariano, qual é a composição correta de um folículo primordial?",
     options: [
       "Ovócito secundário envolvido por células granulosas estratificadas e teca interna",
@@ -124,6 +131,7 @@ export const QUESTIONS_AULAS_EMBRIOLOGIA_UFRB_1: Question[] = [
     id: "q-aufrb-emb1-008",
     subject: "embriologia",
     difficulty: "Fácil",
+    topic: 'Fecundação',
     stem: "Onde ocorre a capacitação dos espermatozoides e qual é seu efeito principal?",
     options: [
       "No epidídimo; aumenta o número de cromossomos do espermatozoide",
@@ -141,6 +149,7 @@ export const QUESTIONS_AULAS_EMBRIOLOGIA_UFRB_1: Question[] = [
     id: "q-aufrb-emb1-009",
     subject: "embriologia",
     difficulty: "Média",
+    topic: 'Fecundação',
     stem: "Na fecundação, qual é o papel da proteína ZP3 da zona pelúcida?",
     options: [
       "Promover a compactação dos blastômeros após a clivagem",
@@ -158,6 +167,7 @@ export const QUESTIONS_AULAS_EMBRIOLOGIA_UFRB_1: Question[] = [
     id: "q-aufrb-emb1-010",
     subject: "embriologia",
     difficulty: "Média",
+    topic: 'Fecundação',
     stem: "Qual evento impede a polispermia logo após a entrada do espermatozoide no oócito?",
     options: [
       "Aumento da produção de hCG pelas células da corona radiata",
@@ -175,6 +185,7 @@ export const QUESTIONS_AULAS_EMBRIOLOGIA_UFRB_1: Question[] = [
     id: "q-aufrb-emb1-011",
     subject: "embriologia",
     difficulty: "Difícil",
+    topic: 'Fecundação',
     stem: "Ao final da fecundação, quais são consequências diretas descritas no material da primeira semana?",
     options: [
       "Restauração do número diploide, determinação do sexo cromossômico e início da clivagem",
@@ -192,6 +203,7 @@ export const QUESTIONS_AULAS_EMBRIOLOGIA_UFRB_1: Question[] = [
     id: "q-aufrb-emb1-012",
     subject: "embriologia",
     difficulty: "Fácil",
+    topic: 'Primeira semana do desenvolvimento',
     stem: "O que caracteriza a clivagem do zigoto na primeira semana do desenvolvimento?",
     options: [
       "Divisões mitóticas repetidas que aumentam o número de blastômeros sem aumento proporcional do tamanho total",
@@ -209,6 +221,7 @@ export const QUESTIONS_AULAS_EMBRIOLOGIA_UFRB_1: Question[] = [
     id: "q-aufrb-emb1-013",
     subject: "embriologia",
     difficulty: "Média",
+    topic: 'Primeira semana do desenvolvimento',
     stem: "No processo de formação do blastocisto, qual é a função principal do trofoblasto e do embrioblasto?",
     options: [
       "Trofoblasto forma o sistema nervoso; embrioblasto forma a placenta",
@@ -226,6 +239,7 @@ export const QUESTIONS_AULAS_EMBRIOLOGIA_UFRB_1: Question[] = [
     id: "q-aufrb-emb1-014",
     subject: "embriologia",
     difficulty: "Difícil",
+    topic: 'Implantação e segunda semana',
     stem: "Por volta do sexto dia, o blastocisto inicia a adesão ao endométrio. Qual camada trofoblástica invade o tecido materno e como ela se organiza?",
     options: [
       "Citotrofoblasto forma uma massa multinucleada externa sem limites celulares; sinciciotrofoblasto permanece como camada interna mononucleada",
@@ -243,6 +257,7 @@ export const QUESTIONS_AULAS_EMBRIOLOGIA_UFRB_1: Question[] = [
     id: "q-aufrb-emb1-015",
     subject: "embriologia",
     difficulty: "Média",
+    topic: 'Implantação e segunda semana',
     stem: "No início da segunda semana, o embrioblasto se organiza em disco embrionário bilaminar. Quais são as duas camadas e suas relações?",
     options: [
       "Epiblasto, camada colunar alta relacionada à cavidade amniótica; hipoblasto, camada cuboide relacionada à cavidade exocelômica",
@@ -260,6 +275,7 @@ export const QUESTIONS_AULAS_EMBRIOLOGIA_UFRB_1: Question[] = [
     id: "q-aufrb-emb1-016",
     subject: "embriologia",
     difficulty: "Fácil",
+    topic: 'Implantação e segunda semana',
     stem: "Qual estrutura forma o assoalho da cavidade amniótica e dá origem aos amnioblastos?",
     options: [
       "Hipoblasto",
@@ -277,6 +293,7 @@ export const QUESTIONS_AULAS_EMBRIOLOGIA_UFRB_1: Question[] = [
     id: "q-aufrb-emb1-017",
     subject: "embriologia",
     difficulty: "Média",
+    topic: 'Implantação e segunda semana',
     stem: "Durante a segunda semana, as lacunas formadas no sinciciotrofoblasto têm qual importância para o concepto?",
     options: [
       "Armazenam líquido amniótico para proteger o embrião contra choques",
@@ -294,6 +311,7 @@ export const QUESTIONS_AULAS_EMBRIOLOGIA_UFRB_1: Question[] = [
     id: "q-aufrb-emb1-018",
     subject: "embriologia",
     difficulty: "Média",
+    topic: 'Implantação e segunda semana',
     stem: "Qual é a origem e a importância clínica da gonadotrofina coriônica humana (hCG) no início da gestação, segundo os materiais da segunda semana?",
     options: [
       "É produzida pelo hipoblasto e induz a formação do celoma intraembrionário",
@@ -311,6 +329,7 @@ export const QUESTIONS_AULAS_EMBRIOLOGIA_UFRB_1: Question[] = [
     id: "q-aufrb-emb1-019",
     subject: "embriologia",
     difficulty: "Difícil",
+    topic: 'Implantação e segunda semana',
     stem: "Como se forma o celoma extraembrionário e quais camadas ele separa?",
     options: [
       "Por fusão de lacunas no citotrofoblasto, separando epiblasto e hipoblasto",
@@ -328,6 +347,7 @@ export const QUESTIONS_AULAS_EMBRIOLOGIA_UFRB_1: Question[] = [
     id: "q-aufrb-emb1-020",
     subject: "embriologia",
     difficulty: "Média",
+    topic: 'Implantação e segunda semana',
     stem: "O que é a reação decidual descrita no material da segunda semana?",
     options: [
       "Transformação das células do tecido conjuntivo endometrial, que acumulam glicogênio e lipídios e ficam intumescidas",
@@ -345,6 +365,7 @@ export const QUESTIONS_AULAS_EMBRIOLOGIA_UFRB_1: Question[] = [
     id: "q-aufrb-emb1-021",
     subject: "embriologia",
     difficulty: "Média",
+    topic: 'Placenta e membranas fetais',
     stem: "Ao final da segunda semana, as vilosidades coriônicas primárias são formadas por qual processo?",
     options: [
       "Invaginação do epiblasto para dentro da cavidade amniótica",
@@ -362,6 +383,7 @@ export const QUESTIONS_AULAS_EMBRIOLOGIA_UFRB_1: Question[] = [
     id: "q-aufrb-emb1-022",
     subject: "embriologia",
     difficulty: "Fácil",
+    topic: 'Placenta e membranas fetais',
     stem: "O córion é formado pela associação de quais estruturas, conforme o material da segunda semana?",
     options: [
       "Epiblasto, hipoblasto e saco vitelino secundário",
@@ -379,6 +401,7 @@ export const QUESTIONS_AULAS_EMBRIOLOGIA_UFRB_1: Question[] = [
     id: "q-aufrb-emb1-023",
     subject: "embriologia",
     difficulty: "Média",
+    topic: 'Placenta e membranas fetais',
     stem: "Sobre a placenta e membranas fetais, qual alternativa descreve corretamente a decídua basal?",
     options: [
       "É a parte superficial da decídua que recobre o concepto",
@@ -396,6 +419,7 @@ export const QUESTIONS_AULAS_EMBRIOLOGIA_UFRB_1: Question[] = [
     id: "q-aufrb-emb1-024",
     subject: "embriologia",
     difficulty: "Média",
+    topic: 'Placenta e membranas fetais',
     stem: "Qual alternativa apresenta funções do líquido amniótico citadas no material de placenta e membranas fetais?",
     options: [
       "Produzir hemácias fetais e formar as artérias espiraladas",
@@ -413,6 +437,7 @@ export const QUESTIONS_AULAS_EMBRIOLOGIA_UFRB_1: Question[] = [
     id: "q-aufrb-emb1-025",
     subject: "embriologia",
     difficulty: "Fácil",
+    topic: 'Placenta e membranas fetais',
     stem: "No cordão umbilical, qual vaso transporta sangue rico em oxigênio para o feto?",
     options: [
       "Duas artérias umbilicais",
@@ -430,6 +455,7 @@ export const QUESTIONS_AULAS_EMBRIOLOGIA_UFRB_1: Question[] = [
     id: "q-aufrb-emb1-026",
     subject: "embriologia",
     difficulty: "Difícil",
+    topic: 'Placenta e membranas fetais',
     stem: "Segundo o material de embriologia da placenta, como as vilosidades coriônicas se classificam ao longo do desenvolvimento inicial?",
     options: [
       "Primárias têm eixo mesenquimal; secundárias têm capilares fetais; terciárias são apenas sinciciotrofoblasto",
@@ -447,6 +473,7 @@ export const QUESTIONS_AULAS_EMBRIOLOGIA_UFRB_1: Question[] = [
     id: "q-aufrb-emb1-027",
     subject: "embriologia",
     difficulty: "Média",
+    topic: 'Placenta e membranas fetais',
     stem: "A membrana placentária separa sangue materno e fetal. Qual mudança ocorre após a 20ª semana, segundo o resumo de embriologia da placenta?",
     options: [
       "O sinciciotrofoblasto desaparece e a membrana passa a ter cinco camadas",
@@ -464,6 +491,7 @@ export const QUESTIONS_AULAS_EMBRIOLOGIA_UFRB_1: Question[] = [
     id: "q-aufrb-emb1-028",
     subject: "embriologia",
     difficulty: "Média",
+    topic: 'Gastrulação e neurulação',
     stem: "Qual evento marca o início da gastrulação na terceira semana do desenvolvimento?",
     options: [
       "Formação da cavidade blastocística",
@@ -481,6 +509,7 @@ export const QUESTIONS_AULAS_EMBRIOLOGIA_UFRB_1: Question[] = [
     id: "q-aufrb-emb1-029",
     subject: "embriologia",
     difficulty: "Fácil",
+    topic: 'Gastrulação e neurulação',
     stem: "Durante a gastrulação, as células do epiblasto que invaginam e deslocam o hipoblasto formam qual folheto germinativo?",
     options: [
       "Ectoderma embrionário",
@@ -498,6 +527,7 @@ export const QUESTIONS_AULAS_EMBRIOLOGIA_UFRB_1: Question[] = [
     id: "q-aufrb-emb1-030",
     subject: "embriologia",
     difficulty: "Média",
+    topic: 'Gastrulação e neurulação',
     stem: "Qual estrutura é formada na extremidade cefálica da linha primitiva e contém a fosseta primitiva?",
     options: [
       "Membrana cloacal",
@@ -515,6 +545,7 @@ export const QUESTIONS_AULAS_EMBRIOLOGIA_UFRB_1: Question[] = [
     id: "q-aufrb-emb1-031",
     subject: "embriologia",
     difficulty: "Difícil",
+    topic: 'Gastrulação e neurulação',
     stem: "Sobre o processo notocordal e a formação da notocorda, qual sequência está de acordo com os materiais da terceira semana?",
     options: [
       "Placa neural forma canal notocordal, que se transforma diretamente em somitos",
@@ -532,6 +563,7 @@ export const QUESTIONS_AULAS_EMBRIOLOGIA_UFRB_1: Question[] = [
     id: "q-aufrb-emb1-032",
     subject: "embriologia",
     difficulty: "Média",
+    topic: 'Gastrulação e neurulação',
     stem: "Qual é uma função da notocorda destacada nas aulas da terceira semana?",
     options: [
       "Produzir hCG para manutenção do corpo lúteo",
@@ -549,6 +581,7 @@ export const QUESTIONS_AULAS_EMBRIOLOGIA_UFRB_1: Question[] = [
     id: "q-aufrb-emb1-033",
     subject: "embriologia",
     difficulty: "Média",
+    topic: 'Gastrulação e neurulação',
     stem: "A neurulação transforma a placa neural em tubo neural. Qual evento ocorre durante esse processo?",
     options: [
       "A placa neural se invagina formando sulco neural com pregas neurais que se fundem para originar o tubo neural",
@@ -566,6 +599,7 @@ export const QUESTIONS_AULAS_EMBRIOLOGIA_UFRB_1: Question[] = [
     id: "q-aufrb-emb1-034",
     subject: "embriologia",
     difficulty: "Fácil",
+    topic: 'Crista neural e somitos',
     stem: "As células da crista neural originam-se na região das pregas neurais. Qual derivado está corretamente associado a essas células nos materiais da aula?",
     options: [
       "Gânglios sensoriais dos nervos espinais e cranianos",
@@ -583,6 +617,7 @@ export const QUESTIONS_AULAS_EMBRIOLOGIA_UFRB_1: Question[] = [
     id: "q-aufrb-emb1-035",
     subject: "embriologia",
     difficulty: "Média",
+    topic: 'Crista neural e somitos',
     stem: "Os somitos derivam do mesoderma paraxial. Quais estruturas são citadas como derivados dos somitos?",
     options: [
       "Maior parte do esqueleto axial, musculatura associada e derme adjacente",
@@ -600,6 +635,7 @@ export const QUESTIONS_AULAS_EMBRIOLOGIA_UFRB_1: Question[] = [
     id: "q-aufrb-emb1-036",
     subject: "embriologia",
     difficulty: "Média",
+    topic: 'Crista neural e somitos',
     stem: "De acordo com a diferenciação do mesoderma, qual alternativa associa corretamente região mesodérmica e derivado?",
     options: [
       "Mesoderma intermediário origina componentes do sistema urogenital",
@@ -617,6 +653,7 @@ export const QUESTIONS_AULAS_EMBRIOLOGIA_UFRB_1: Question[] = [
     id: "q-aufrb-emb1-037",
     subject: "embriologia",
     difficulty: "Difícil",
+    topic: 'Dobramento e cavidades corporais',
     stem: "Na terceira semana, o celoma intraembrionário divide o mesoderma lateral em duas camadas. Qual associação está correta?",
     options: [
       "Camada somática/parietal associa-se ao ectoderma formando a somatopleura; camada esplâncnica/visceral associa-se ao endoderma formando a esplancnopleura",
@@ -634,6 +671,7 @@ export const QUESTIONS_AULAS_EMBRIOLOGIA_UFRB_1: Question[] = [
     id: "q-aufrb-emb1-038",
     subject: "embriologia",
     difficulty: "Média",
+    topic: 'Desenvolvimento cardiovascular',
     stem: "No início do desenvolvimento cardiovascular, qual é a diferença entre vasculogênese e angiogênese apresentada na terceira semana?",
     options: [
       "Vasculogênese forma vasos por brotamento de vasos existentes; angiogênese forma vasos a partir de angioblastos isolados",
@@ -651,6 +689,7 @@ export const QUESTIONS_AULAS_EMBRIOLOGIA_UFRB_1: Question[] = [
     id: "q-aufrb-emb1-039",
     subject: "embriologia",
     difficulty: "Fácil",
+    topic: 'Dobramento e cavidades corporais',
     stem: "Qual é o principal resultado do dobramento do embrião na quarta semana?",
     options: [
       "Transformar o disco embrionário trilaminar plano em uma forma cilíndrica com aspecto corporal mais reconhecível",
@@ -668,6 +707,7 @@ export const QUESTIONS_AULAS_EMBRIOLOGIA_UFRB_1: Question[] = [
     id: "q-aufrb-emb1-040",
     subject: "embriologia",
     difficulty: "Média",
+    topic: 'Dobramento e cavidades corporais',
     stem: "Com o dobramento cefálico do embrião na quarta semana, qual estrutura é incorporada para formar o intestino anterior?",
     options: [
       "Parte do endoderma da vesícula umbilical (saco vitelino)",

@@ -5,6 +5,7 @@ export const QUESTIONS_ANATOMIA: Question[] = [
     id: 'q-anat-001',
     subject: 'anatomia',
     difficulty: 'Média',
+    topic: 'Membro superior',
     stem: 'No plexo braquial, quais raízes nervosas contribuem para o tronco posterior e quais nervos principais dele se originam?',
     options: [
       'C5 a C7; o tronco posterior origina os nervos musculocutâneo e mediano',
@@ -22,6 +23,7 @@ export const QUESTIONS_ANATOMIA: Question[] = [
     id: 'q-anat-002',
     subject: 'anatomia',
     difficulty: 'Média',
+    topic: 'Membro superior',
     stem: 'Uma fratura da diáfise do úmero ao nível do canal espiral lesa o nervo radial. Qual déficit motor é mais característico nesse nível?',
     options: [
       'Perda da flexão do cotovelo e da supinação, com hipastesia da face lateral do antebraço',
@@ -39,6 +41,7 @@ export const QUESTIONS_ANATOMIA: Question[] = [
     id: 'q-anat-003',
     subject: 'anatomia',
     difficulty: 'Difícil',
+    topic: 'Membro superior',
     stem: 'Qual artéria é a principal formadora do arco palmar superficial e qual ramo arterial completa esse arco no lado radial?',
     options: [
       'A artéria radial forma a maior parte do arco, completada pelo ramo palmar profundo da artéria ulnar',
@@ -56,6 +59,7 @@ export const QUESTIONS_ANATOMIA: Question[] = [
     id: 'q-anat-004',
     subject: 'anatomia',
     difficulty: 'Fácil',
+    topic: 'Membro inferior',
     stem: 'Uma lesão do nervo fibular comum ao nível do colo da fíbula compromete quais funções?',
     options: [
       'Dorsiflexão do tornozelo e extensão dos dedos, além da sensibilidade do dorso do pé',
@@ -73,6 +77,7 @@ export const QUESTIONS_ANATOMIA: Question[] = [
     id: 'q-anat-005',
     subject: 'anatomia',
     difficulty: 'Fácil',
+    topic: 'Membro inferior',
     stem: 'Qual par associa corretamente um nervo derivado do plexo lombar à sua ação motora principal?',
     options: [
       'Nervo femoral — adução da coxa',
@@ -90,6 +95,7 @@ export const QUESTIONS_ANATOMIA: Question[] = [
     id: 'q-anat-006',
     subject: 'anatomia',
     difficulty: 'Média',
+    topic: 'Membro inferior',
     stem: 'Por qual forame o nervo glúteo superior deixa a pelve e qual é a consequência funcional clássica de sua lesão?',
     options: [
       'Forame infrapiriforme; perda da extensão do joelho e hipastesia da face anterior da coxa',
@@ -107,6 +113,7 @@ export const QUESTIONS_ANATOMIA: Question[] = [
     id: 'q-anat-007',
     subject: 'anatomia',
     difficulty: 'Média',
+    topic: 'Membro inferior',
     stem: 'No triângulo femoral, qual é a ordem de lateral para medial dos elementos do feixe neurovascular e qual é o principal ramo da artéria femoral nesse nível?',
     options: [
       'Veia femoral, artéria femoral, nervo femoral; ramo principal é a artéria femoral superficial',
@@ -124,6 +131,7 @@ export const QUESTIONS_ANATOMIA: Question[] = [
     id: 'q-anat-008',
     subject: 'anatomia',
     difficulty: 'Média',
+    topic: 'Tórax e mediastino',
     stem: 'No mediastino superior, qual relação topográfica entre os nervos frênico e vago está correta?',
     options: [
       'O frênico corre mais lateral e anterior, sobre o escaleno anterior, enquanto o vago desce na bainha carotídea, posterior à carótida comum',
@@ -141,6 +149,7 @@ export const QUESTIONS_ANATOMIA: Question[] = [
     id: 'q-anat-009',
     subject: 'anatomia',
     difficulty: 'Média',
+    topic: 'Coração e grandes vasos',
     stem: 'Em um coração com dominância coronariana direita, qual artéria irriga predominantemente o nó atrioventricular e qual território é suprido pela artéria descendente anterior?',
     options: [
       'A artéria circunflexa irriga o nó AV; a descendente posterior irriga o septo interventricular anterior',
@@ -158,6 +167,7 @@ export const QUESTIONS_ANATOMIA: Question[] = [
     id: 'q-anat-010',
     subject: 'anatomia',
     difficulty: 'Fácil',
+    topic: 'Coração e grandes vasos',
     stem: 'Quais são, da direita para a esquerda, os três ramos que se originam diretamente do arco aórtico?',
     options: [
       'Artéria carótida comum direita, artéria carótida comum esquerda e artéria subclávia esquerda',
@@ -175,6 +185,7 @@ export const QUESTIONS_ANATOMIA: Question[] = [
     id: 'q-anat-011',
     subject: 'anatomia',
     difficulty: 'Média',
+    topic: 'Abdome',
     stem: 'A artéria epigástrica inferior, que forma o limite medial do triângulo inguinal direto, origina-se de qual vaso e com qual artéria se anastomosa dentro da bainha do reto?',
     options: [
       'Da artéria ilíaca interna; anastomosa-se com uma artéria lumbar',
@@ -192,6 +203,7 @@ export const QUESTIONS_ANATOMIA: Question[] = [
     id: 'q-anat-012',
     subject: 'anatomia',
     difficulty: 'Difícil',
+    topic: 'Abdome',
     stem: 'Qual conjunto de estruturas delimita o forame omental (de Winslow), única comunicação entre o saco maior e o saco menor do peritônio?',
     options: [
       'Anteriormente: ligamento falciforme; posteriormente: aorta abdominal; superiormente: diafragma; inferiormente: pâncreas',
@@ -209,6 +221,7 @@ export const QUESTIONS_ANATOMIA: Question[] = [
     id: 'q-anat-013',
     subject: 'anatomia',
     difficulty: 'Média',
+    topic: 'Abdome',
     stem: 'Qual limite anatômico separa classicamente os territórios da artéria mesentérica superior e da artéria mesentérica inferior, e qual região é irrigada pela mesentérica inferior?',
     options: [
       'A ampola duodenal; a mesentérica inferior irriga todo o intestino delgado',
@@ -226,6 +239,7 @@ export const QUESTIONS_ANATOMIA: Question[] = [
     id: 'q-anat-014',
     subject: 'anatomia',
     difficulty: 'Média',
+    topic: 'Pelve e períneo',
     stem: 'Qual trajeto e qual território inervado correspondem ao nervo pudendo?',
     options: [
       'Deixa a pelve pelo forame infrapiriforme, contorna a espinha isquiática e entra pelo forame isquial (canal de Alcock), inervando esfíncteres externos, músculos do períneo e pele perineal',
@@ -243,6 +257,7 @@ export const QUESTIONS_ANATOMIA: Question[] = [
     id: 'q-anat-015',
     subject: 'anatomia',
     difficulty: 'Difícil',
+    topic: 'Pelve e períneo',
     stem: 'Qual afirmação sobre a inervação do diafragma pélvico está correta?',
     options: [
       'O levantador do ânus é inervado pelo nervo pudendo e constitui a principal camada muscular da parede abdominal anterior',
@@ -260,6 +275,7 @@ export const QUESTIONS_ANATOMIA: Question[] = [
     id: 'q-anat-016',
     subject: 'anatomia',
     difficulty: 'Média',
+    topic: 'Cabeça e pescoço',
     stem: 'Qual par de forames da base do crânio transmite, respectivamente, o nervo maxilar (V2) e o nervo mandibular (V3)?',
     options: [
       'Fenda orbital superior (V2) e forame oval (V3)',
@@ -277,6 +293,7 @@ export const QUESTIONS_ANATOMIA: Question[] = [
     id: 'q-anat-017',
     subject: 'anatomia',
     difficulty: 'Fácil',
+    topic: 'Cabeça e pescoço',
     stem: 'Uma paralisia periférica do nervo facial por lesão após o forame estilomastoide difere de uma lesão central (supranuclear) principalmente por qual achado?',
     options: [
       'Preserva a metade superior da face e paralisa apenas a metade inferior',
@@ -294,6 +311,7 @@ export const QUESTIONS_ANATOMIA: Question[] = [
     id: 'q-anat-018',
     subject: 'anatomia',
     difficulty: 'Média',
+    topic: 'Neuroanatomia',
     stem: 'Qual trato ascendente cruza para o lado oposto na comissura branca da medula, poucos segmentos acima da entrada do neurônio sensitivo, explicando a perda contralateral de dor e temperatura em uma lesão hemimedular?',
     options: [
       'Trato espinotalâmico lateral',
@@ -311,6 +329,7 @@ export const QUESTIONS_ANATOMIA: Question[] = [
     id: 'q-anat-019',
     subject: 'anatomia',
     difficulty: 'Difícil',
+    topic: 'Neuroanatomia',
     stem: 'Uma oclusão proximal da artéria cerebral média compromete a face lateral do hemisfério e seus ramos lenticulostriados. Qual combinação de achados é mais compatível com esse território?',
     options: [
       'Hemiparesia contralateral predominante no membro inferior, com preservação da face',
@@ -328,6 +347,7 @@ export const QUESTIONS_ANATOMIA: Question[] = [
     id: 'q-anat-020',
     subject: 'anatomia',
     difficulty: 'Fácil',
+    topic: 'Neuroanatomia',
     stem: 'Qual é a sequência correta do fluxo do líquido céfalo-raquiano desde os ventrículos laterais até o espaço subaracnóideo?',
     options: [
       'Ventrículos laterais → aqueduto cerebral → 3º ventrículo → forames de Monro → 4º ventrículo',
@@ -345,6 +365,7 @@ export const QUESTIONS_ANATOMIA: Question[] = [
     id: 'q-anat-021',
     subject: 'anatomia',
     difficulty: 'Fácil',
+    topic: 'Sistema respiratório',
     stem: 'Qual característica anatômica distingue o brônquio principal direito do esquerdo?',
     options: [
       'O brônquio direito é mais longo e mais horizontal, por isso retém mais secreções',
@@ -362,6 +383,7 @@ export const QUESTIONS_ANATOMIA: Question[] = [
     id: 'q-anat-022',
     subject: 'anatomia',
     difficulty: 'Difícil',
+    topic: 'Pelve e períneo',
     stem: 'Qual relação topográfica entre o ureter e o conduto deferente aproxima-se da bexiga, e quais são as três constrições do ureter?',
     options: [
       'O conduto deferente passa anterior e superiormente ao ureter; as constrições são na junção ureteropélvica, na passagem pelos vasos ilíacos e na junção ureterovesical',
@@ -379,6 +401,7 @@ export const QUESTIONS_ANATOMIA: Question[] = [
     id: 'q-anat-023',
     subject: 'anatomia',
     difficulty: 'Fácil',
+    topic: 'Coluna vertebral',
     stem: 'Qual ligamento une as lâminas de vértebras adjacentes e qual é a direção mais comum de herniação do disco intervertebral na coluna lombar?',
     options: [
       'Ligamento longitudinal posterior, entre os corpos vertebrais; herniação anterior, comprimindo a aorta abdominal',

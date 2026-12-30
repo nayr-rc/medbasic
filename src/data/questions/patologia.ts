@@ -5,6 +5,7 @@ export const QUESTIONS_PATOLOGIA: Question[] = [
     id: "q-pato-001",
     subject: "patologia",
     difficulty: "Fácil",
+    topic: 'Adaptação e lesão celular',
     stem: "Sobre as adaptações celulares, qual associação entre o tipo de alteração e seu mecanismo está correta?",
     options: [
       "Hipertrofia — aumento do número de células por divisão mitótica do miocárdio na hipertensão",
@@ -22,6 +23,7 @@ export const QUESTIONS_PATOLOGIA: Question[] = [
     id: "q-pato-002",
     subject: "patologia",
     difficulty: "Média",
+    topic: 'Adaptação e lesão celular',
     stem: "No esôfago de Barrett, decorrente de refluxo gastroesofágico crônico, qual sequência correlaciona corretamente adaptação epitelial e risco de neoplasia?",
     options: [
       "Displasia imediata sem mudança do tipo celular, seguida de metástase linfonodal precoce",
@@ -39,6 +41,7 @@ export const QUESTIONS_PATOLOGIA: Question[] = [
     id: "q-pato-003",
     subject: "patologia",
     difficulty: "Média",
+    topic: 'Adaptação e lesão celular',
     stem: "Em uma célula submetida a isquemia aguda ainda em fase de lesão reversível, qual conjunto de eventos e alterações morfológicas é esperado?",
     options: [
       "Aumento da atividade da Na⁺/K⁺-ATPase com saída de água, retração celular e condensação cromatínica em corpos apoptóticos",
@@ -56,6 +59,7 @@ export const QUESTIONS_PATOLOGIA: Question[] = [
     id: "q-pato-004",
     subject: "patologia",
     difficulty: "Média",
+    topic: 'Morte celular',
     stem: "Qual associação entre o tipo de necrose e seu mecanismo ou contexto patológico está correta?",
     options: [
       "Necrose fibrinoide — saponificação cálcica após liberação de lipases pancreáticas",
@@ -73,6 +77,7 @@ export const QUESTIONS_PATOLOGIA: Question[] = [
     id: "q-pato-005",
     subject: "patologia",
     difficulty: "Fácil",
+    topic: 'Inflamação aguda',
     stem: "A respeito do edema e do líquido inflamatório, qual afirmação correlaciona corretamente o mecanismo e a composição do líquido?",
     options: [
       "Transudato — extravasamento de proteínas e neutrófilos por aumento da permeabilidade endotelial na pneumonia pneumocócica",
@@ -90,6 +95,7 @@ export const QUESTIONS_PATOLOGIA: Question[] = [
     id: "q-pato-006",
     subject: "patologia",
     difficulty: "Média",
+    topic: 'Inflamação aguda',
     stem: "Durante a inflamação aguda, qual par de mediadores e funções corresponde corretamente à cascata do ácido araquidônico?",
     options: [
       "LTB4 — quimiotaxia e ativação de neutrófilos; PGE2 — vasodilatação, dor e febre",
@@ -107,6 +113,7 @@ export const QUESTIONS_PATOLOGIA: Question[] = [
     id: "q-pato-007",
     subject: "patologia",
     difficulty: "Média",
+    topic: 'Inflamação crônica',
     stem: "Na inflamação crônica granulomatosa da tuberculose, qual sequência de citocinas e eventos celulares explica a formação do granuloma epitelioide?",
     options: [
       "IL-4 e IL-5 ativam eosinófilos, que se fusionam em células gigantes e depositam IgE no centro da lesão",
@@ -124,6 +131,7 @@ export const QUESTIONS_PATOLOGIA: Question[] = [
     id: "q-pato-008",
     subject: "patologia",
     difficulty: "Fácil",
+    topic: 'Reparo e cicatrização',
     stem: "Sobre a cicatrização de feridas, qual comparação entre reparo por primeira e por segunda intenção está correta?",
     options: [
       "Primeira intenção — bordas afastadas, abundante tecido de granulação e grande contração por miofibroblastos",
@@ -141,6 +149,7 @@ export const QUESTIONS_PATOLOGIA: Question[] = [
     id: "q-pato-009",
     subject: "patologia",
     difficulty: "Fácil",
+    topic: 'Hemostasia e trombose',
     stem: "A tríade de Virchow resume os fatores que predispõem à trombose. Qual associação entre o tipo de trombo e seu mecanismo predominante está correta?",
     options: [
       "Trombo arterial — formado preferencialmente por estase venosa, rico em fibrina e hemácias, denominado trombo vermelho",
@@ -158,6 +167,7 @@ export const QUESTIONS_PATOLOGIA: Question[] = [
     id: "q-pato-010",
     subject: "patologia",
     difficulty: "Difícil",
+    topic: 'Infarto e isquemia',
     stem: "Após oclusão aguda de uma artéria coronária ou de um ramo da artéria pulmonar, o aspecto do infarto difere. Qual mecanismo explica a maior probabilidade de infarto hemorrágico (vermelho) no pulmão?",
     options: [
       "O pulmão possui irrigação dupla (artéria pulmonar e artérias brônquicas) e tecido esponjoso frouxo, permitindo que sangue colateral extravase para a zona isquêmica",
@@ -175,6 +185,7 @@ export const QUESTIONS_PATOLOGIA: Question[] = [
     id: "q-pato-011",
     subject: "patologia",
     difficulty: "Fácil",
+    topic: 'Neoplasias',
     stem: "Em relação à nomenclatura dos tumores, qual denominação corresponde corretamente à origem tecidual e ao comportamento biológico?",
     options: [
       "Adenoma — tumor maligno originado de epitélio glandular",
@@ -192,6 +203,7 @@ export const QUESTIONS_PATOLOGIA: Question[] = [
     id: "q-pato-012",
     subject: "patologia",
     difficulty: "Média",
+    topic: 'Neoplasias',
     stem: "Um tumor epitelial é descrito como pouco diferenciado, com intenso pleomorfismo e numerosas mitoses atípicas, e apresenta metástases em linfonodos regionais. Qual distinção entre graduação histológica e estadiamento TNM aplica-se corretamente a esse caso?",
     options: [
       "A graduação define a extensão anatômica (T, N, M), enquanto o estadiamento mede o grau de diferenciação celular",
@@ -209,6 +221,7 @@ export const QUESTIONS_PATOLOGIA: Question[] = [
     id: "q-pato-013",
     subject: "patologia",
     difficulty: "Difícil",
+    topic: 'Carcinogênese',
     stem: "A respeito dos genes envolvidos na carcinogênese, qual mecanismo explica corretamente a relação entre genes supressores tumorais e proto-oncogenes?",
     options: [
       "Proto-oncogenes são alelos mutados de genes supressores que perdem a função e exigem inativação de ambas as cópias",
@@ -226,6 +239,7 @@ export const QUESTIONS_PATOLOGIA: Question[] = [
     id: "q-pato-014",
     subject: "patologia",
     difficulty: "Média",
+    topic: 'Imunopatologia',
     stem: "Na hipersensibilidade tipo III, lesões como a vasculite leucocitoclástica e a glomerulonefrite por imunocomplexos decorrem de qual sequência de eventos?",
     options: [
       "IgE ligada ao FcεRI de mastócitos, com desgranulação imediata e liberação de mediadores vasoativos",
@@ -243,6 +257,7 @@ export const QUESTIONS_PATOLOGIA: Question[] = [
     id: "q-pato-015",
     subject: "patologia",
     difficulty: "Média",
+    topic: 'Imunopatologia',
     stem: "Considerando as bases da autoimunidade e das imunodeficiências, qual afirmação estabelece a correlação mecanística adequada?",
     options: [
       "No lúpus eritematoso sistêmico, autoanticorpos anti-DNA dupla-fit formam imunocomplexos que se depositam em glomérulos e vasos, ativando o complemento",
@@ -260,6 +275,7 @@ export const QUESTIONS_PATOLOGIA: Question[] = [
     id: "q-pato-016",
     subject: "patologia",
     difficulty: "Média",
+    topic: 'Aterosclerose',
     stem: "Qual sequência de eventos descreve corretamente a patogênese da placa aterosclerótica?",
     options: [
       "Depósito primário de cálcio na média arterial, seguido de proliferação de células musculares lisas sem participação de lipídios",
@@ -277,6 +293,7 @@ export const QUESTIONS_PATOLOGIA: Question[] = [
     id: "q-pato-017",
     subject: "patologia",
     difficulty: "Difícil",
+    topic: 'Infarto e isquemia',
     stem: "No infarto agudo do miocárdio, qual correlação entre o tempo decorrido desde a oclusão coronariana e o achado histopatológico ou a complicação é a mais adequada?",
     options: [
       "Nas primeiras 2 horas, há extensa infiltração neutrofílica e colágeno tipo I já maduro",
@@ -294,6 +311,7 @@ export const QUESTIONS_PATOLOGIA: Question[] = [
     id: "q-pato-018",
     subject: "patologia",
     difficulty: "Média",
+    topic: 'Patologia respiratória',
     stem: "Asma e doença pulmonar obstrutiva crônica (DPOC) cursam com obstrução ao fluxo aéreo, mas diferem quanto à natureza da lesão. Qual contraste mecanístico está correto?",
     options: [
       "Asma — inflamação predominantemente neutrofílica com destruição irreversível de septos alveolares; DPOC — eosinofilia reversível com broncoespasmo",
@@ -311,6 +329,7 @@ export const QUESTIONS_PATOLOGIA: Question[] = [
     id: "q-pato-019",
     subject: "patologia",
     difficulty: "Média",
+    topic: 'Patologia respiratória',
     stem: "Entre os carcinomas broncogênicos, qual associação entre subtipo histológico, localização e características está correta?",
     options: [
       "Carcinoma escamoso — tipicamente central, associado ao tabagismo, com queratinização e possível cavitamento",
@@ -328,6 +347,7 @@ export const QUESTIONS_PATOLOGIA: Question[] = [
     id: "q-pato-020",
     subject: "patologia",
     difficulty: "Fácil",
+    topic: 'Patologia digestória',
     stem: "Qual mecanismo correlaciona corretamente a lesão da mucosa digestiva na úlcera péptica e as características da doença inflamatória intestinal?",
     options: [
       "AINEs inibem COX-1, reduzindo prostaglandinas protetoras (muco, bicarbonato e fluxo sanguíneo), enquanto Helicobacter pylori produz urease e favorece gastrite antral com aumento da secreção ácida",
@@ -345,6 +365,7 @@ export const QUESTIONS_PATOLOGIA: Question[] = [
     id: "q-pato-021",
     subject: "patologia",
     difficulty: "Difícil",
+    topic: 'Patologia digestória',
     stem: "Na hepatite crônica que evolui para cirrose, qual mecanismo explica a fibrose hepática e o risco aumentado de carcinoma hepatocelular?",
     options: [
       "A lesão hepatocelular persistente ativa células estreladas hepáticas, que depositam colágeno nos espaços de Disse e formam septos fibrosos ao redor de nódulos regenerativos; a inflamação crônica (notadamente pelo HBV, com integração genômica, e pelo HCV) predispõe ao carcinoma hepatocelular",
@@ -362,6 +383,7 @@ export const QUESTIONS_PATOLOGIA: Question[] = [
     id: "q-pato-022",
     subject: "patologia",
     difficulty: "Difícil",
+    topic: 'Patologia renal',
     stem: "Na patologia renal, qual distinção mecanística entre síndrome nefrítica e síndrome nefrótica, e entre as lesões que as produzem, está correta?",
     options: [
       "Síndrome nefrótica — proteinúria maciça, hipoalbuminemia e edema por lesão da barreira de filtração (podócitos ou membrana basal; ex.: glomerulopatia de mudança mínima e membranosa); síndrome nefrítica — hematúria, hipertensão e infiltrado inflamatório por imunocomplexos ou anticorpos anti-membrana basal (ex.: glomerulonefrite pós-estreptocócica)",
@@ -379,6 +401,7 @@ export const QUESTIONS_PATOLOGIA: Question[] = [
     id: "q-pato-023",
     subject: "patologia",
     difficulty: "Fácil",
+    topic: 'Doenças endócrinas e neurodegenerativas',
     stem: "Qual correlação entre o mecanismo patológico e a doença endócrina ou neurodegenerativa está correta?",
     options: [
       "Diabetes mellitus tipo 1 — destruição autoimune das células beta pancreáticas com deficiência absoluta de insulina; tipo 2 — resistência periférica à insulina com falência progressiva da secreção",

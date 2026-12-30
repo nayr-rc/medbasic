@@ -11,6 +11,7 @@ export const QUESTIONS_ENAMED_PROVAS: Question[] = [
     id: "q-enamed-oficial-2026-005",
     subject: "microbiologia",
     difficulty: "Média",
+    topic: 'Arboviroses',
     stem: "Homem de 27 anos procura Unidade Básica de Saúde referindo febre, mialgia, artralgia, cefaleia e dor retro-orbitária, iniciadas há 7 dias. Relatou vômitos frequentes há 2 dias. Nega ter viajado nas últimas 2 semanas. O exame físico mostra: temperatura axilar 39 °C; desidratado (2+/4+); PA 80 x 50 mmHg; FC 120 bpm; FR 22 irpm; abdome com dor difusa à palpação profunda; exantema maculopapular em tronco e membros superiores.\n\nA confirmação do diagnóstico provável nesse caso será determinada por",
     options: [
       "pesquisa de proteína NS1.",
@@ -27,6 +28,7 @@ export const QUESTIONS_ENAMED_PROVAS: Question[] = [
     id: "q-enamed-oficial-2026-016",
     subject: "microbiologia",
     difficulty: "Média",
+    topic: 'Herpesvírus e exantemas',
     stem: "Criança de 1 ano e 9 meses, previamente hígida, é levada a uma Unidade Básica de Saúde devido a quadro de rash cutâneo iniciado há 12 horas. Nos últimos três dias, vinha apresentando febre, irritabilidade e inapetência, sem outras manifestações. A febre cessou quando o rash cutâneo surgiu, de maneira repentina, inicialmente no tórax, seguido pelos braços. O exame físico revela paciente em estado geral preservado, ativo, brincando durante avaliação e afebril. Constata-se presença de exantema maculopapular de coloração rosada em face, tronco e extremidades. Palpado linfonodo em região cervical anterior direita, indolor, móvel, fibroelástico, de aproximadamente 0,5 cm. Não há outros achados.\n\nQual é o agente etiológico do caso relatado?",
     options: [
       "Vírus Epstein-Barr.",
@@ -43,6 +45,7 @@ export const QUESTIONS_ENAMED_PROVAS: Question[] = [
     id: "q-enamed-oficial-2026-031",
     subject: "farmacologia",
     difficulty: "Média",
+    topic: 'Toxicologia e antídotos',
     stem: "Menino de 12 anos é levado por seus pais a um pronto-socorro porque se machucou, há 5 dias, com galho de árvore. Os pais relatam que demoraram a buscar atendimento para o filho por morarem em região de difícil acesso. Exame físico: ferimento corto-contuso na face lateral da perna direita, com aproximadamente 12 cm, irregular, com presença de contaminação grosseira da ferida. Os pais afirmam que o paciente tem histórico de atopias e que tomou as vacinas da infância até os 5 anos. O médico indica desbridamento cirúrgico, sob anestesia local infiltrativa, com 20 mL de lidocaína a 2% sem vasoconstritor. Durante o procedimento, o paciente começa a relatar formigamento nos lábios, gosto metálico na boca e zumbido. Em seguida, apresenta crise convulsiva tônico-clônica generalizada.\n\nQual é o diagnóstico provável do quadro apresentado no momento da cirurgia?",
     options: [
       "Reação anafilática grave.",
@@ -59,6 +62,7 @@ export const QUESTIONS_ENAMED_PROVAS: Question[] = [
     id: "q-enamed-oficial-2026-041",
     subject: "farmacologia",
     difficulty: "Difícil",
+    topic: 'Anafilaxia e emergências',
     stem: "Homem de 68 anos, com quadro de perda de consciência após picada de abelha, é levado a uma Unidade de Pronto Atendimento ainda confuso e com falta de ar. Vem realizando acompanhamento por hipertensão arterial, insuficiência cardíaca de fração de ejeção reduzida e glaucoma. Faz uso de propranolol, enalapril e espironolactona. O exame físico revela: paciente sonolento e confuso (escala de coma de Glasgow 13); presença de estridor inspiratório; PA 76 x 42 mmHg; FC 54 bpm; FR 28 irpm; temperatura axilar 35,9 °C e glicemia capilar 102 mg/dL. Após administração de 0,5 mg de adrenalina intramuscular, o paciente mantém o quadro descrito.\n\nQual é a próxima conduta medicamentosa para o caso?",
     options: ["Glucagon.", "Atropina.", "Adrenalina.", "Dopamina."],
     correctIndex: 0,
@@ -70,6 +74,7 @@ export const QUESTIONS_ENAMED_PROVAS: Question[] = [
     id: "q-enamed-oficial-2026-044",
     subject: "imunologia",
     difficulty: "Fácil",
+    topic: 'Infecções congênitas (TORCH)',
     stem: "Gestante de 24 anos, com 11 semanas de gestação, comparece à Unidade Básica de Saúde para consulta de pré-natal, trazendo os resultados de exames solicitados em consulta anterior. Está sem queixas no momento. Entre os exames apresentados, observa-se sorologia para toxoplasmose com IgG reagente e IgM não reagente.\n\nO resultado desse exame sorológico de toxoplasmose indica",
     options: [
       "susceptibilidade.",
@@ -86,6 +91,7 @@ export const QUESTIONS_ENAMED_PROVAS: Question[] = [
     id: "q-enamed-oficial-2026-051",
     subject: "farmacologia",
     difficulty: "Média",
+    topic: 'Toxicologia e antídotos',
     stem: "Um homem de 42 anos foi admitido em uma Unidade de Terapia Intensiva (UTI) com história de provável intoxicação exógena. Ele havia sido encontrado desacordado em sua residência, com sialorreia intensa e broncoespasmo. Exame físico: FC 38 bpm; PA 116 x 64 mmHg; SatO2 83% em ar ambiente; escala de coma de Glasgow 3 e glicemia capilar 70 mg/dL. Optou-se por intubação orotraqueal e instalação de ventilação mecânica invasiva. Na UTI, o paciente apresentava: pupilas puntiformes; roncos e sibilos inspiratórios e expiratórios à ausculta pulmonar; secreção clara e abundante à aspiração de vias aéreas; grande quantidade de resíduo gástrico à sondagem gástrica; boa diurese por sonda vesical de demora e ausência de febre. Foi realizada lavagem gástrica, utilizando-se carvão ativado por 24 horas, e iniciou-se suporte com atropina intravenosa, em bomba de infusão contínua.\n\nQual foi o provável agente da intoxicação desse paciente?",
     options: [
       "Organofosforado.",
@@ -102,6 +108,7 @@ export const QUESTIONS_ENAMED_PROVAS: Question[] = [
     id: "q-enamed-oficial-2026-072",
     subject: "microbiologia",
     difficulty: "Média",
+    topic: 'Herpesvírus e exantemas',
     stem: "Adolescente de 15 anos comparece à Unidade de Pronto Atendimento com queixa de mialgia, mal-estar e cansaço, iniciados há 1 semana, quadro que evoluiu, há 3 dias, com febre, dor de garganta e odinofagia. Exame físico: amígdalas hiperemiadas, com exsudato bilateral e linfoadenomegalia dolorosa em região cervical posterior bilateral de até 2 cm de diâmetro. É indicado o uso de sintomáticos, além de repouso e observação. Após 24 horas, não tem mais febre, porém apresenta erupção exantemática macular na face, no abdome e na região torácica.\n\nQual é o diagnóstico provável para esse caso clínico?",
     options: [
       "Amigdalite bacteriana.",
@@ -118,6 +125,7 @@ export const QUESTIONS_ENAMED_PROVAS: Question[] = [
     id: "q-enamed-oficial-2026-073",
     subject: "imunologia",
     difficulty: "Média",
+    topic: 'Imunização e vacinas',
     stem: "Lactente de 1 ano e 4 meses, com calendário vacinal atualizado até os 12 meses, é levada a uma Unidade Básica de Saúde para atualização vacinal. A mãe relata que a criança está em acompanhamento com a nefrologia pediátrica devido à síndrome nefrótica corticossensível. A paciente faz uso de prednisolona em dose imunossupressora há 5 semanas e, no momento, encontra-se assintomática.\n\nConsiderando-se o calendário vacinal recomendado pelo Ministério da Saúde e a condição clínica da criança, a orientação adequada a ser fornecida pelo médico é",
     options: [
       "adiar a vacinação até a suspensão do corticoide.",
@@ -134,6 +142,7 @@ export const QUESTIONS_ENAMED_PROVAS: Question[] = [
     id: "q-enamed-oficial-2026-078",
     subject: "fisiologia",
     difficulty: "Média",
+    topic: 'Equilíbrio hidroeletrolítico e sódio',
     stem: "Homem de 74 anos, com diagnóstico de transtorno depressivo maior e hipertensão arterial, comparece a uma consulta em Unidade Básica de Saúde referindo episódios de tontura ao se levantar, letargia e confusão mental leve, há 3 semanas. O paciente faz uso de enalapril 10 mg/dia, há 1 ano, e iniciou o uso de paroxetina 40 mg/dia, há 1 mês. O exame físico revela: paciente hidratado, eupneico e orientado; PA 130 x 80 mmHg (sentado) e 115 x 75 mmHg (em pé).\n\nConsiderando-se esse caso clínico, o exame laboratorial prioritário para a confirmação diagnóstica é a dosagem de",
     options: ["sódio.", "potássio.", "transaminases.", "creatinina."],
     correctIndex: 0,
@@ -145,6 +154,7 @@ export const QUESTIONS_ENAMED_PROVAS: Question[] = [
     id: "q-enamed-oficial-2026-092",
     subject: "microbiologia",
     difficulty: "Média",
+    topic: 'Bacilos Gram-negativos',
     stem: "Lactente de 3 meses é levado a uma Unidade Básica de Saúde por apresentar crises de tosse intensa há 15 dias, acentuando-se há 10 dias em crises sucessivas, com associação de vômitos. Durante as crises, apresenta cianose, hemorragia conjuntival, petéquias e rubor facial. Foi realizada imunização somente ao nascimento.\n\nQual exame deve ser realizado para confirmação da hipótese diagnóstica nesse caso?",
     options: [
       "Bacterioscopia pelo Gram em amostra de swab de nasofaringe.",
@@ -161,6 +171,7 @@ export const QUESTIONS_ENAMED_PROVAS: Question[] = [
     id: "q-enamed-oficial-2026-094",
     subject: "embriologia",
     difficulty: "Difícil",
+    topic: 'Diferenciação sexual',
     stem: "Adolescente de 16 anos comparece à consulta em ambulatório de ginecologia referindo ainda não ter menstruado, a despeito de ter apresentado telarca aos 10 anos e pubarca logo em seguida. Ela não tem outras queixas. Tem 1,68 m de estatura e pesa 65 kg. A paciente tem pilificação axilar habitual, acne grau II em face, tórax e região dorsal. O exame ginecológico mostra: mamas com configuração normal; distribuição de pelos pubianos adequada para o sexo feminino; órgãos genitais externos sem alterações evidentes; hímen íntegro, com orifício orbicular permeável. No exame, não se procedeu ao toque vaginal.\n\nConsiderando-se o caso descrito, qual é a hipótese diagnóstica a ser investigada?",
     options: [
       "Síndrome de Turner.",
@@ -177,6 +188,7 @@ export const QUESTIONS_ENAMED_PROVAS: Question[] = [
     id: "q-enamed-oficial-2026-096",
     subject: "farmacologia",
     difficulty: "Média",
+    topic: 'Farmacologia endócrina',
     stem: "Mulher de 38 anos é atendida em Unidade Básica de Saúde para investigação de quadro de emagrecimento e palpitações. Relata que o emagrecimento não é intencional e que seu apetite está preservado. Além disso, refere incomodar-se muito com a sensação de palpitações esporádicas, sentidas geralmente durante o esforço, mas também, por vezes, mesmo em repouso. O exame físico revela: PA 160 x 80 mmHg; FC 132 bpm em repouso; exoftalmia; pele quente e úmida e alopecia generalizada. Exames laboratoriais mostram os seguintes resultados:\n\nTSH: 0,01 mUI/L (valor de referência: 0,60 a 4,48 mUI/L)\nT4 livre: 4,2 ng/dL (valor de referência: 0,92 a 1,68 ng/dL)\n\nQual esquema terapêutico deve ser instituído nesse caso?",
     options: [
       "Metimazol e propranolol.",
@@ -195,6 +207,7 @@ export const QUESTIONS_ENAMED_PROVAS: Question[] = [
     id: "q-enamed-oficial-2025-006",
     subject: "bioquimica",
     difficulty: "Média",
+    topic: 'Metabolismo do ferro e porfirias',
     stem: `Menina de 11 anos é levada pela mãe à consulta médica em Unidade Básica de Saúde (UBS), com história de cansaço, palidez cutânea e baixo rendimento escolar nos últimos 3 meses. Ao exame físico, mucosas hipocrômicas (3+/4+); palidez cutânea. Pulso radial: 104 bpm, rítmico e cheio. Aparelho cardiovascular: sopro sistólico 2/6. Restante do exame físico sem alterações. Mãe apresenta hemograma da menina realizado há 2 semanas.
 
 Hemograma — resultados (valores de referência):
@@ -228,6 +241,7 @@ Diante do caso apresentado, assinale a alternativa mais adequada.`,
     id: "q-enamed-oficial-2025-016",
     subject: "farmacologia",
     difficulty: "Fácil",
+    topic: 'Toxicologia e antídotos',
     stem: "Mulher de 42 anos é levada pelo irmão à Unidade de Pronto Atendimento (UPA) com fala alterada, lentificação, tontura e sonolência. Ela admite ter ingerido 30 comprimidos de clonazepam 2 mg há 20 minutos. Paciente evolui com hipotensão, rebaixamento do nível de consciência, sendo caracterizado coma e indicada a ventilação mecânica.\n\nQual medicação é indicada nessa situação?",
     options: ["N-acetilcisteína.", "Flumazenil.", "Naloxona.", "Atropina."],
     correctIndex: 1,
@@ -239,6 +253,7 @@ Diante do caso apresentado, assinale a alternativa mais adequada.`,
     id: "q-enamed-oficial-2025-027",
     subject: "anatomia",
     difficulty: "Fácil",
+    topic: 'Cabeça e pescoço',
     stem: "Paciente de 47 anos, sexo feminino, atendida no ambulatório de cirurgia geral. A paciente havia sido submetida à cirurgia de tireoidectomia total há 60 dias, devido à um carcinoma folicular de tireoide, o qual estava restrito à glândula. No pós-operatório imediato, a paciente apresentou rouquidão, que não melhorou durante o acompanhamento ambulatorial nesses 60 dias.\n\nCom base no quadro clínico apresentado, qual foi o nervo lesionado durante a cirurgia?",
     options: ["Laríngeo recorrente.", "Glossofaríngeo.", "Hipoglosso.", "Vago."],
     correctIndex: 0,
@@ -250,6 +265,7 @@ Diante do caso apresentado, assinale a alternativa mais adequada.`,
     id: "q-enamed-oficial-2025-035",
     subject: "fisiologia",
     difficulty: "Média",
+    topic: 'Distúrbios glicêmicos e cetoacidose',
     stem: "Menina de 11 anos foi trazida à Unidade de Pronto Atendimento (UPA) com quadro de queda do estado geral, náuseas e dor abdominal, desidratação e hálito cetônico. Exames realizados: glicemia de 410 mg/dL; gasometria venosa de pH 7,15 e bicarbonato de 13 mEq/L; exame de urina indica cetonúria.\n\nAlém da fluidoterapia, o próximo passo é",
     options: [
       "reposição de potássio.",
@@ -266,6 +282,7 @@ Diante do caso apresentado, assinale a alternativa mais adequada.`,
     id: "q-enamed-oficial-2025-036",
     subject: "patologia",
     difficulty: "Média",
+    topic: 'Hemostasia e trombose',
     stem: "Mulher de 35 anos procura Unidade Básica de Saúde (UBS) informando ter tido diagnóstico de trombose venosa profunda há cerca de 2 anos. Fez tratamento adequado com anticoagulante oral por tempo limitado, tendo recebido alta com cura do quadro há cerca de 1 ano. Na ocasião, ela não havia realizado qualquer exame específico adicional. Entretanto, nos últimos 6 meses, seu pai e sua irmã também tiveram o diagnóstico de trombose. O médico assistente solicita exames complementares para rastreio de hipercoagulabilidade primária.\n\nConsiderando a história apresentada, qual alteração laboratorial é compatível com a suspeita de doença hereditária?",
     options: [
       "Presença de Fator V de Leiden.",
@@ -282,6 +299,7 @@ Diante do caso apresentado, assinale a alternativa mais adequada.`,
     id: "q-enamed-oficial-2025-043",
     subject: "fisiologia",
     difficulty: "Média",
+    topic: 'Fisiologia tireoidiana',
     stem: "Mulher de 45 anos é internada em hospital de média complexidade com queixas de febre (em torno de 38 ºC), mialgia, mal-estar e dor na região cervical anterior, irradiada para a mandíbula e orelhas. Há 2 semanas, iniciou quadro sugestivo de infecção viral respiratória alta, com evolução clínica lenta desde então, passando a sentir palpitações e tremores nos últimos 3 dias. Procurou atendimento na unidade de saúde. Ao exame físico, a paciente se encontra febril, com taquicardia desproporcional à temperatura corporal e tremores finos nas extremidades. À palpação da tireoide: glândula dolorosa, firme e levemente aumentada de tamanho, assimétrica, não nodular. As dosagens da velocidade de hemossedimentação e proteína C reativa se mostraram elevadas.\n\nConsiderando a principal hipótese diagnóstica para o caso, quais exames complementares a sustentariam e qual o tratamento indicado, respectivamente?",
     options: [
       "Redução da captação tireoidiana de iodo radioativo; betabloqueador e anti-inflamatório.",
@@ -298,6 +316,7 @@ Diante do caso apresentado, assinale a alternativa mais adequada.`,
     id: "q-enamed-oficial-2025-047",
     subject: "farmacologia",
     difficulty: "Média",
+    topic: 'Farmacologia endócrina',
     stem: "Uma adolescente de 15 anos comparece em consulta ginecológica com a finalidade de iniciar contracepção. Na história patológica pregressa, refere episódios de enxaqueca com aura. Nos antecedentes familiares, relata que a avó materna teve diagnóstico de câncer de mama, sua mãe é hipertensa e sua irmã tem diabetes.\n\nO uso do contraceptivo combinado está contraindicado para essa paciente devido ao risco de",
     options: [
       "câncer de mama.",
@@ -314,6 +333,7 @@ Diante do caso apresentado, assinale a alternativa mais adequada.`,
     id: "q-enamed-oficial-2025-049",
     subject: "fisiologia",
     difficulty: "Média",
+    topic: 'Desenvolvimento motor e reflexos',
     stem: "Mãe de menina de 11 meses em consulta de puericultura, relata que não há queixas específicas no momento e refere que a criança está começando a trocar passos de maneira independente. Apresenta marcos do desenvolvimento anteriores a 11 meses dentro da normalidade e bom ganho pondero-estatural. Gestação e parto sem intercorrências.\n\nO reflexo primitivo usualmente presente nessa faixa etária é o",
     options: [
       "reflexo plantar.",
@@ -330,6 +350,7 @@ Diante do caso apresentado, assinale a alternativa mais adequada.`,
     id: "q-enamed-oficial-2025-051",
     subject: "farmacologia",
     difficulty: "Média",
+    topic: 'Farmacologia cardiovascular',
     stem: "Mulher de 58 anos, com diagnóstico de hipertensão arterial sistêmica (HAS) e em tratamento irregular, é encaminhada ao ambulatório de clínica médica de atenção secundária. Queixa-se de fadiga e dispneia aos esforços, com piora progressiva. Ao exame físico, é observado ritmo cardíaco regular em 4 tempos (B3 + B4), sem sopros no precórdio, mas com crépitos em bases pulmonares; pressão arterial: 148 x 90 mmHg. Ecocardiograma transtorácico evidencia hipertrofia ventricular esquerda concêntrica, associada com fração de ejeção de 38% (por Simpson). Exames laboratoriais normais, salvo pela elevação sérica de peptídeo natriurético tipo B (BNP). Para melhorar o controle da HAS e o prognóstico da paciente, o tratamento com inibidor da enzima conversora de angiotensina foi mantido, e o especialista optou por associar determinado fármaco, devido ao impacto positivo no prognóstico de sobrevida dessa paciente.\n\nO fármaco introduzido no tratamento da paciente foi",
     options: ["espironolactona.", "clortalidona.", "hidralazina.", "clonidina."],
     correctIndex: 0,
@@ -341,6 +362,7 @@ Diante do caso apresentado, assinale a alternativa mais adequada.`,
     id: "q-enamed-oficial-2025-065",
     subject: "fisiologia",
     difficulty: "Média",
+    topic: 'Glomerulopatias e síndrome nefrótica',
     stem: `Homem de 50 anos, queixando-se de astenia e constipação com fezes em fita. Há 15 dias apresenta edema de membros inferiores até a raiz da região crural, bilateralmente, com pouca melhora à elevação dos membros. Ele perdeu 10 kg em 6 meses. Nega hipertensão arterial e diabetes mellitus e não faz uso de medicamento. Os exames do paciente apresentaram os seguintes resultados:
 
 Pressão arterial: 130 x 80 mmHg; peso: 70 kg
@@ -368,6 +390,7 @@ Dentre esses achados laboratoriais, quais são necessários para a definição d
     id: "q-enamed-oficial-2025-068",
     subject: "embriologia",
     difficulty: "Média",
+    topic: 'Diferenciação sexual',
     stem: "Paciente de 16 anos comparece ao ambulatório para mostrar os resultados dos exames complementares solicitados na consulta anterior. Está preocupada porque todas as colegas da mesma idade já menstruaram e ela não. O fenótipo é feminino, com pelos pubianos e axilares esparsos. Os exames complementares evidenciam ausência do útero à ultrassonografia pélvica, dosagem sérica do hormônio folículo estimulante (FSH) normal, dosagem de testosterona sérica compatível com níveis do sexo masculino e cariótipo 46 XY.\n\nCom base no quadro clínico e nos dados apresentados, a principal hipótese diagnóstica dessa paciente é",
     options: [
       "disgenesia gonadal.",
@@ -384,6 +407,7 @@ Dentre esses achados laboratoriais, quais são necessários para a definição d
     id: "q-enamed-oficial-2025-072",
     subject: "farmacologia",
     difficulty: "Fácil",
+    topic: 'Farmacologia do SNC',
     stem: "Mulher de 65 anos iniciou quadro de lentidão dos movimentos há 6 meses, com dificuldade para amarrar sapatos, abotoar roupas e digitar. Ao caminhar, apresentava passos mais curtos e sensação de instabilidade, com 1 episódio de queda. Concomitantemente apresentou tremores nas mãos, de repouso, associados à rigidez e alteração do padrão do sono. Nega alterações de memória e cognição. Ao exame físico apresentava fácies em máscara, marcha em pequenos passos, frequência cardíaca de 88 bpm com ausculta sem alterações, pressão arterial de 130 x 80 mmHg, tremores assimétricos na manobra dos braços estendidos, hipertonia em roda dentada. A ressonância nuclear magnética realizada há 2 semanas constatou atrofia cerebral compatível com a idade.\n\nO tratamento medicamentoso inicial recomendado para o caso clínico será",
     options: [
       "levodopa e carbidopa.",
@@ -400,6 +424,7 @@ Dentre esses achados laboratoriais, quais são necessários para a definição d
     id: "q-enamed-oficial-2025-087",
     subject: "microbiologia",
     difficulty: "Média",
+    topic: 'Estreptococos e febre reumática',
     stem: "Menino, 10 anos, morador de área urbana, está em avaliação no pronto-atendimento por apresentar dor em cotovelo direito há 1 dia. Há 1 semana, iniciou quadro de febre de 38,5 °C, 1 a 2 picos ao dia, associada à dificuldade de deambular devido ao joelho direito apresentar-se “doloroso e inchado”. Após 4 dias, percebeu melhora da dor no joelho, porém o tornozelo direito começou a ficar “inchado e um pouco avermelhado”, doloroso, com melhora em 2 dias. Há 3 semanas, havia se queixado de dor de garganta. Sem outras queixas. Nega contato com animais domésticos. No momento do atendimento, está com dificuldade para movimentar o cotovelo direito por causa da dor e do edema, frequência cardíaca de 110 bpm e 2 bulhas rítmicas normofonéticas, com sopro sistólico de 3+/6+. Restante do exame físico sem anormalidades.\n\nConsiderando o quadro clínico apresentado, o agente etiológico e o tratamento de escolha são, respectivamente,",
     options: [
       "Borrelia burgdorferi; doxiciclina.",
@@ -416,6 +441,7 @@ Dentre esses achados laboratoriais, quais são necessários para a definição d
     id: "q-enamed-oficial-2025-100",
     subject: "microbiologia",
     difficulty: "Média",
+    topic: 'Micologia',
     stem: "Homem de 28 anos, estudante universitário, residente em zona urbana, comparece à Unidade Básica de Saúde (UBS) referindo aparecimento de lesão cutânea em região dorsal da mão, cerca de 1 mês após ter sofrido arranhadura de gato de rua. A lesão apresenta úlceras com presença de crostas além de nodulações próximas. Foi submetido à biópsia da lesão cutânea e cultura de material. Observou-se dermatite granulomatosa difusa, presença de corpos asteroides e material eosinofílico ao redor de células características.\n\nQual é a principal hipótese diagnóstica e o respectivo tratamento para esse caso?",
     options: [
       "Furunculose; cefalexina por 7 dias.",

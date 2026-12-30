@@ -5,6 +5,7 @@ export const SEED_QUESTIONS: Question[] = [
     id: 'q-1',
     subject: 'fisiologia',
     difficulty: 'Média',
+    topic: 'Eletrofisiologia cardíaca',
     stem: 'Durante o potencial de ação ventricular cardíaco, qual fase corresponde ao platô (fase 2) e quais correntes iônicas estão em equilíbrio nesse período?',
     options: [
       'Abertura rápida de canais de Na⁺ dependentes de voltagem',
@@ -22,6 +23,7 @@ export const SEED_QUESTIONS: Question[] = [
     id: 'q-2',
     subject: 'anatomia',
     difficulty: 'Fácil',
+    topic: 'Membro superior',
     stem: 'Qual nervo pode ser lesado em uma fratura do colo cirúrgico do úmero, levando à perda da abdução do ombro (entre 15° e 90°) e alteração sensitiva na região lateral do ombro?',
     options: [
       'Nervo radial',
@@ -39,6 +41,7 @@ export const SEED_QUESTIONS: Question[] = [
     id: 'q-3',
     subject: 'farmacologia',
     difficulty: 'Média',
+    topic: 'Farmacocinética',
     stem: 'Um fármaco é administrado por via endovenosa em bolus. Ele possui meia-vida (t½) de 8 horas e cinética de eliminação de primeira ordem. Aproximadamente quanto tempo levará para atingir o estado de equilíbrio (steady state) sob infusão contínua ou doses regulares?',
     options: [
       '8 horas',
@@ -56,6 +59,7 @@ export const SEED_QUESTIONS: Question[] = [
     id: 'q-4',
     subject: 'bioquimica',
     difficulty: 'Média',
+    topic: 'Ciclo do ácido cítrico',
     stem: 'Em relação ao ciclo de Krebs, qual das alternativas descreve corretamente a regulação das enzimas-chave?',
     options: [
       'Altas razões ATP/ADP e NADH/NAD⁺ ativam a isocitrato desidrogenase',
@@ -73,6 +77,7 @@ export const SEED_QUESTIONS: Question[] = [
     id: 'q-5',
     subject: 'patologia',
     difficulty: 'Fácil',
+    topic: 'Inflamação aguda',
     stem: 'Sobre a inflamação aguda, qual mediador é clássico pela sua ação de vasodilatação arteriolar potente e aumento da permeabilidade vascular, liberado rapidamente por mastócitos?',
     options: [
       'Histamina',
@@ -90,6 +95,7 @@ export const SEED_QUESTIONS: Question[] = [
     id: 'q-6',
     subject: 'microbiologia',
     difficulty: 'Média',
+    topic: 'Cocos Gram-positivos',
     stem: 'Qual característica distingue classicamente o Staphylococcus aureus dos demais estafilococos coagulase-negativos (ex.: S. epidermidis)?',
     options: [
       'Coloração de Gram em cocos em cadeia',
@@ -107,6 +113,7 @@ export const SEED_QUESTIONS: Question[] = [
     id: 'q-7',
     subject: 'imunologia',
     difficulty: 'Difícil',
+    topic: 'Sistema complemento',
     stem: 'A opsonização de bactérias encapsuladas para facilitar a fagocitose por macrófagos e neutrófilos é mediada principalmente por quais moléculas?',
     options: [
       'IgE e histamina',
@@ -124,6 +131,7 @@ export const SEED_QUESTIONS: Question[] = [
     id: 'q-8',
     subject: 'histologia',
     difficulty: 'Fácil',
+    topic: 'Tecido epitelial',
     stem: 'Qual tipo de epitélio reveste internamente a traqueia e os brônquios principais?',
     options: [
       'Pavimentoso estratificado não queratinizado',
@@ -141,6 +149,7 @@ export const SEED_QUESTIONS: Question[] = [
     id: 'q-9',
     subject: 'anatomia',
     difficulty: 'Média',
+    topic: 'Membro superior',
     stem: 'Uma lesão do nervo mediano ao nível do punho (síndrome do túnel do carpo) compromete principalmente qual grupo funcional?',
     options: [
       'Extensão do punho e dos dedos',
@@ -158,6 +167,7 @@ export const SEED_QUESTIONS: Question[] = [
     id: 'q-10',
     subject: 'fisiologia',
     difficulty: 'Fácil',
+    topic: 'Ciclo cardíaco e débito cardíaco',
     stem: 'De acordo com o mecanismo de Frank-Starling, o aumento do retorno venoso ao ventrículo esquerdo, mantidas as demais condições, provoca qual resposta imediata?',
     options: [
       'Redução do volume sistólico por aumento da pós-carga',
@@ -175,6 +185,7 @@ export const SEED_QUESTIONS: Question[] = [
     id: 'q-11',
     subject: 'bioquimica',
     difficulty: 'Média',
+    topic: 'Glicólise e gliconeogênese',
     stem: 'Qual enzima catalisa a etapa comprometida (limitante da velocidade) da glicólise e é alostericamente ativada por AMP e frutose-2,6-bisfosfato?',
     options: [
       'Hexoquinase',
@@ -192,6 +203,7 @@ export const SEED_QUESTIONS: Question[] = [
     id: 'q-12',
     subject: 'histologia',
     difficulty: 'Média',
+    topic: 'Sistema urinário',
     stem: 'No néfron, qual segmento é revestido por epitélio cúbico simples com microvilosidades (borda em escova) e é o principal local de reabsorção isotônica de filtrado?',
     options: [
       'Cápsula de Bowman',
@@ -209,6 +221,7 @@ export const SEED_QUESTIONS: Question[] = [
     id: 'q-13',
     subject: 'farmacologia',
     difficulty: 'Fácil',
+    topic: 'Farmacologia autonômica',
     stem: 'A atropina, antagonista competitivo dos receptores muscarínicos, produz qual conjunto de efeitos clássicos?',
     options: [
       'Bradicardia, broncoconstrição e aumento da secreção salivar',
@@ -226,6 +239,7 @@ export const SEED_QUESTIONS: Question[] = [
     id: 'q-14',
     subject: 'microbiologia',
     difficulty: 'Média',
+    topic: 'Estrutura bacteriana',
     stem: 'Qual componente da parede celular das bactérias Gram-negativas é responsável pelo efeito endotóxico (LPS) e pela reação de Shwartzman?',
     options: [
       'Ácido teicoico',
@@ -243,6 +257,7 @@ export const SEED_QUESTIONS: Question[] = [
     id: 'q-15',
     subject: 'patologia',
     difficulty: 'Fácil',
+    topic: 'Morte celular',
     stem: 'Qual característica distingue a apoptose da necrose?',
     options: [
       'A apoptose sempre provoca inflamação intensa no tecido adjacente',
@@ -260,6 +275,7 @@ export const SEED_QUESTIONS: Question[] = [
     id: 'q-16',
     subject: 'imunologia',
     difficulty: 'Média',
+    topic: 'Hipersensibilidades',
     stem: 'Em uma reação de hipersensibilidade tipo I (alergia imediata), qual evento ocorre logo após a ligação do alérgeno às moléculas de IgE fixadas em mastócitos?',
     options: [
       'Ativação direta do complemento pela via clássica com formação de MAC',
@@ -277,6 +293,7 @@ export const SEED_QUESTIONS: Question[] = [
     id: 'q-17',
     subject: 'embriologia',
     difficulty: 'Fácil',
+    topic: 'Gastrulação e neurulação',
     stem: 'O fechamento do tubo neural durante a neurulação ocorre aproximadamente na qual semana do desenvolvimento e depende da interação com qual tecido?',
     options: [
       '1ª semana; depende do trofoblasto',
@@ -294,6 +311,7 @@ export const SEED_QUESTIONS: Question[] = [
     id: 'q-18',
     subject: 'embriologia',
     difficulty: 'Média',
+    topic: 'Gastrulação e neurulação',
     stem: 'Qual folheto germinativo dá origem ao epitélio de revestimento do trato digestório e às glândulas associadas, como fígado e pâncreas?',
     options: [
       'Ectoderma',
@@ -311,6 +329,7 @@ export const SEED_QUESTIONS: Question[] = [
     id: 'q-19',
     subject: 'fisiologia',
     difficulty: 'Média',
+    topic: 'Transporte de gases e hemoglobina',
     stem: 'O aumento da concentração de 2,3-BPG (2,3-DPG) nas hemácias desloca a curva de dissociação de O₂ da hemoglobina em qual direção e por qual mecanismo?',
     options: [
       'Para a esquerda, aumentando a afinidade da hemoglobina pelo O₂',
@@ -328,6 +347,7 @@ export const SEED_QUESTIONS: Question[] = [
     id: 'q-20',
     subject: 'anatomia',
     difficulty: 'Fácil',
+    topic: 'Tórax e mediastino',
     stem: 'Qual nervo fornece a inervação motora principal ao diafragma e tem origem nos segmentos medulares C3–C5?',
     options: [
       'Nervo vago',

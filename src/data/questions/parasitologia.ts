@@ -9,6 +9,7 @@ export const QUESTIONS_PARASITOLOGIA: Question[] = [
     id: 'q-parasitologia-01',
     subject: 'parasitologia',
     difficulty: 'Média',
+    topic: 'Malária',
     stem: "Homem volta do Amazonas e trata malária por Plasmodium vivax apenas com cloroquina. Três meses depois, sem nova viagem, tem febre e parasitemia pela mesma espécie. O que explica o novo episódio?",
     options: [
       "Permanência de gametócitos no sangue",
@@ -25,6 +26,7 @@ export const QUESTIONS_PARASITOLOGIA: Question[] = [
     id: 'q-parasitologia-02',
     subject: 'parasitologia',
     difficulty: 'Difícil',
+    topic: 'Malária',
     stem: "Paciente com malária por Plasmodium falciparum evolui com rebaixamento da consciência e acidose lática. Qual propriedade do parasito explica a obstrução da microcirculação?",
     options: [
       "Invasão exclusiva de hemácias velhas, que são menos flexíveis",
@@ -41,6 +43,7 @@ export const QUESTIONS_PARASITOLOGIA: Question[] = [
     id: 'q-parasitologia-03',
     subject: 'parasitologia',
     difficulty: 'Média',
+    topic: 'Malária',
     stem: "Em partes da África Ocidental, a malária por Plasmodium vivax é rara, embora a de P. falciparum seja comum. Qual característica da população explica a diferença?",
     options: [
       "Presença de hemoglobina S em homozigose",
@@ -57,6 +60,7 @@ export const QUESTIONS_PARASITOLOGIA: Question[] = [
     id: 'q-parasitologia-04',
     subject: 'parasitologia',
     difficulty: 'Média',
+    topic: 'Doença de Chagas',
     stem: "Várias pessoas de uma família do Pará têm febre prolongada, edema de face e miocardite semanas após tomar açaí artesanal. Qual exame é o mais adequado para confirmar a fase aguda da doença suspeita?",
     options: [
       "Pesquisa direta de tripomastigotas no sangue",
@@ -73,6 +77,7 @@ export const QUESTIONS_PARASITOLOGIA: Question[] = [
     id: 'q-parasitologia-05',
     subject: 'parasitologia',
     difficulty: 'Fácil',
+    topic: 'Doença de Chagas',
     stem: "Homem de 58 anos, criado em casa de pau a pique, tem disfagia progressiva e esôfago dilatado na radiografia. A sorologia para Trypanosoma cruzi é positiva. Qual lesão explica o megaesôfago?",
     options: [
       "Fibrose da mucosa por refluxo ácido crônico",
@@ -89,6 +94,7 @@ export const QUESTIONS_PARASITOLOGIA: Question[] = [
     id: 'q-parasitologia-06',
     subject: 'parasitologia',
     difficulty: 'Fácil',
+    topic: 'Doença de Chagas',
     stem: "A biópsia do coração de um paciente com miocardite chagásica aguda mostra ninhos de parasitos dentro das fibras musculares. Qual forma do Trypanosoma cruzi está nesses ninhos?",
     options: [
       "Epimastigota",
@@ -105,6 +111,7 @@ export const QUESTIONS_PARASITOLOGIA: Question[] = [
     id: 'q-parasitologia-07',
     subject: 'parasitologia',
     difficulty: 'Média',
+    topic: 'Leishmanioses',
     stem: "Criança do Maranhão tem febre há dois meses, palidez, emagrecimento e grande hepatoesplenomegalia, com pancitopenia. O aspirado de medula óssea confirma leishmaniose visceral ao mostrar:",
     options: [
       "amastigotas dentro de macrófagos",
@@ -121,6 +128,7 @@ export const QUESTIONS_PARASITOLOGIA: Question[] = [
     id: 'q-parasitologia-08',
     subject: 'parasitologia',
     difficulty: 'Média',
+    topic: 'Leishmanioses',
     stem: "Um município urbano registra casos novos de leishmaniose visceral. A equipe quer agir sobre o vetor e o principal reservatório doméstico. Quais são eles?",
     options: [
       "Aedes aegypti e o macaco",
@@ -137,6 +145,7 @@ export const QUESTIONS_PARASITOLOGIA: Question[] = [
     id: 'q-parasitologia-09',
     subject: 'parasitologia',
     difficulty: 'Média',
+    topic: 'Toxoplasmose',
     stem: "Gestante com sorologia negativa para toxoplasmose no primeiro trimestre apresenta soroconversão na 24ª semana. Por que essa situação preocupa mais do que uma infecção antiga?",
     options: [
       "Na infecção primária, taquizoítos circulam e podem cruzar a placenta",
@@ -153,6 +162,7 @@ export const QUESTIONS_PARASITOLOGIA: Question[] = [
     id: 'q-parasitologia-10',
     subject: 'parasitologia',
     difficulty: 'Difícil',
+    topic: 'Toxoplasmose',
     stem: "Gestante com 10 semanas tem IgM e IgG positivas para Toxoplasma gondii. O teste mostra alta avidez da IgG. Qual é a interpretação mais adequada?",
     options: [
       "Infecção adquirida nas últimas duas semanas",
@@ -169,6 +179,7 @@ export const QUESTIONS_PARASITOLOGIA: Question[] = [
     id: 'q-parasitologia-11',
     subject: 'parasitologia',
     difficulty: 'Média',
+    topic: 'Toxoplasmose',
     stem: "Homem com HIV sem tratamento e CD4 de 45 células/mm³ tem convulsão e hemiparesia. A ressonância mostra várias lesões cerebrais com realce em anel. Na hipótese mais provável, como a doença surgiu?",
     options: [
       "Ingestão recente de cisticercos em carne suína",
@@ -185,6 +196,7 @@ export const QUESTIONS_PARASITOLOGIA: Question[] = [
     id: 'q-parasitologia-12',
     subject: 'parasitologia',
     difficulty: 'Fácil',
+    topic: 'Protozoários intestinais',
     stem: "Criança que frequenta creche tem diarreia há semanas, com fezes volumosas, gordurosas e sem sangue, e perda de peso. O exame mostra cistos de Giardia. Por que não há sangue nas fezes?",
     options: [
       "O trofozoíto invade a mucosa do cólon e coagula os vasos",
@@ -201,6 +213,7 @@ export const QUESTIONS_PARASITOLOGIA: Question[] = [
     id: 'q-parasitologia-13',
     subject: 'parasitologia',
     difficulty: 'Média',
+    topic: 'Protozoários intestinais',
     stem: "Homem com história de disenteria tem febre e dor no hipocôndrio direito. O ultrassom mostra lesão única no lobo direito do fígado, e a sorologia para Entamoeba histolytica é positiva. Qual via levou o parasito ao fígado?",
     options: [
       "Ducto colédoco, após subida pelo duodeno",
@@ -217,6 +230,7 @@ export const QUESTIONS_PARASITOLOGIA: Question[] = [
     id: 'q-parasitologia-14',
     subject: 'parasitologia',
     difficulty: 'Difícil',
+    topic: 'Protozoários intestinais',
     stem: "Exame de fezes de um homem sem sintomas mostra cistos com até quatro núcleos, relatados como Entamoeba histolytica/dispar. O que é necessário para definir a espécie?",
     options: [
       "Pesquisa de antígeno específico ou PCR nas fezes",
@@ -233,6 +247,7 @@ export const QUESTIONS_PARASITOLOGIA: Question[] = [
     id: 'q-parasitologia-15',
     subject: 'parasitologia',
     difficulty: 'Média',
+    topic: 'Helmintos intestinais',
     stem: "Criança de 5 anos tem tosse seca, sibilos, eosinofilia e infiltrados pulmonares que mudam de lugar em poucos dias. Semanas depois, elimina um verme cilíndrico de 20 cm. O que causou o quadro respiratório?",
     options: [
       "Aspiração de ovos presentes na poeira da casa",
@@ -249,6 +264,7 @@ export const QUESTIONS_PARASITOLOGIA: Question[] = [
     id: 'q-parasitologia-16',
     subject: 'parasitologia',
     difficulty: 'Fácil',
+    topic: 'Helmintos intestinais',
     stem: "Trabalhador rural que anda descalço tem cansaço, palidez e anemia microcítica e hipocrômica. As fezes têm ovos de ancilostomídeos. Qual é o mecanismo da anemia?",
     options: [
       "Consumo da vitamina B12 da dieta pelos vermes adultos",
@@ -265,6 +281,7 @@ export const QUESTIONS_PARASITOLOGIA: Question[] = [
     id: 'q-parasitologia-17',
     subject: 'parasitologia',
     difficulty: 'Difícil',
+    topic: 'Helmintos intestinais',
     stem: "Homem com asma recebe corticoide em dose alta e, dias depois, tem dor abdominal, infiltrado pulmonar e sepse por bactéria entérica. O escarro mostra larvas. Qual característica do parasito permitiu esse quadro?",
     options: [
       "Eliminação de ovos resistentes no escarro do paciente",
@@ -281,6 +298,7 @@ export const QUESTIONS_PARASITOLOGIA: Question[] = [
     id: 'q-parasitologia-18',
     subject: 'parasitologia',
     difficulty: 'Fácil',
+    topic: 'Helmintos intestinais',
     stem: "Criança tem coceira anal intensa à noite e dorme mal. Os exames de fezes são negativos. Qual exame tem maior chance de confirmar a principal hipótese?",
     options: [
       "Fita adesiva na região perianal, pela manhã",
@@ -297,6 +315,7 @@ export const QUESTIONS_PARASITOLOGIA: Question[] = [
     id: 'q-parasitologia-19',
     subject: 'parasitologia',
     difficulty: 'Média',
+    topic: 'Helmintos intestinais',
     stem: "Criança desnutrida com diarreia crônica e sangue nas fezes apresenta prolapso retal. Na mucosa exposta, há vermes finos presos pela extremidade anterior. Qual é o parasito?",
     options: [
       "Enterobius vermicularis",
@@ -313,6 +332,7 @@ export const QUESTIONS_PARASITOLOGIA: Question[] = [
     id: 'q-parasitologia-20',
     subject: 'parasitologia',
     difficulty: 'Difícil',
+    topic: 'Esquistossomose',
     stem: "Homem de área endêmica de Minas Gerais tem esplenomegalia e hemorragia por varizes de esôfago, com função hepática preservada. As fezes têm ovos de Schistosoma mansoni. O que causa a hipertensão portal?",
     options: [
       "Necrose dos hepatócitos pela invasão de cercárias",
@@ -329,6 +349,7 @@ export const QUESTIONS_PARASITOLOGIA: Question[] = [
     id: 'q-parasitologia-21',
     subject: 'parasitologia',
     difficulty: 'Fácil',
+    topic: 'Esquistossomose',
     stem: "Turistas nadam em uma lagoa com caramujos do gênero Biomphalaria e, horas depois, têm coceira na pele. Semanas depois, têm febre e eosinofilia. Como ocorreu a infecção?",
     options: [
       "Penetração ativa de cercárias pela pele",
@@ -345,6 +366,7 @@ export const QUESTIONS_PARASITOLOGIA: Question[] = [
     id: 'q-parasitologia-22',
     subject: 'parasitologia',
     difficulty: 'Média',
+    topic: 'Teníase e cisticercose',
     stem: "Mulher vegetariana estrita tem convulsões, e a tomografia mostra cistos cerebrais, um deles com escólex visível. Como ela pode ter adquirido neurocisticercose?",
     options: [
       "Ingestão de cisticercos em verduras mal lavadas",
@@ -361,6 +383,7 @@ export const QUESTIONS_PARASITOLOGIA: Question[] = [
     id: 'q-parasitologia-23',
     subject: 'parasitologia',
     difficulty: 'Média',
+    topic: 'Hidatidose',
     stem: "Criador de ovelhas do Rio Grande do Sul tem cisto hepático com membranas internas e vesículas-filhas. Por que a ruptura do cisto durante um procedimento é perigosa?",
     options: [
       "Pode liberar ovos que infectam a equipe cirúrgica",
@@ -377,6 +400,7 @@ export const QUESTIONS_PARASITOLOGIA: Question[] = [
     id: 'q-parasitologia-24',
     subject: 'parasitologia',
     difficulty: 'Média',
+    topic: 'Filariose',
     stem: "Homem que morou em área endêmica do Recife tem linfedema crônico em uma perna. Para pesquisar microfilárias de Wuchereria bancrofti, em que momento a coleta de sangue é mais sensível?",
     options: [
       "Entre 6 horas e 10 horas",
@@ -393,6 +417,7 @@ export const QUESTIONS_PARASITOLOGIA: Question[] = [
     id: 'q-parasitologia-25',
     subject: 'parasitologia',
     difficulty: 'Fácil',
+    topic: 'Tricomoníase',
     stem: "Mulher tem corrimento amarelo-esverdeado e bolhoso, com odor forte e colo com pontos hemorrágicos. O exame a fresco mostra protozoários móveis e flagelados. Qual orientação decorre do ciclo do parasito?",
     options: [
       "Ferver a água da casa, para eliminar os cistos do parasito",

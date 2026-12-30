@@ -9,6 +9,7 @@ export const QUESTIONS_GENETICA: Question[] = [
     id: 'q-genetica-01',
     subject: 'genetica',
     difficulty: 'Média',
+    topic: 'Herança autossômica recessiva',
     stem: "Um casal saudável descobre, no teste do pezinho do primeiro filho, que o bebê tem anemia falciforme (HbSS). Ambos os pais têm traço falciforme. Qual é o risco de o próximo filho ter a doença?",
     options: [
       "25%, pois cada genitor transmite o alelo S em metade dos gametas",
@@ -25,6 +26,7 @@ export const QUESTIONS_GENETICA: Question[] = [
     id: 'q-genetica-02',
     subject: 'genetica',
     difficulty: 'Média',
+    topic: 'Herança recessiva ligada ao X',
     stem: "Uma mulher é portadora comprovada de variante patogênica no gene da distrofina e tem um parceiro saudável. Ela pergunta sobre o risco de distrofia muscular de Duchenne nos filhos homens. A resposta correta é:",
     options: [
       "Todos os filhos homens devem herdar a variante",
@@ -41,6 +43,7 @@ export const QUESTIONS_GENETICA: Question[] = [
     id: 'q-genetica-03',
     subject: 'genetica',
     difficulty: 'Difícil',
+    topic: 'Probabilidade condicional',
     stem: "Um homem saudável tem um irmão com fibrose cística. Os pais dos dois não têm a doença. Antes de qualquer teste, qual é a probabilidade de esse homem ser portador de uma variante patogênica?",
     options: [
       "1/2",
@@ -57,6 +60,7 @@ export const QUESTIONS_GENETICA: Question[] = [
     id: 'q-genetica-04',
     subject: 'genetica',
     difficulty: 'Média',
+    topic: 'Citogenética',
     stem: "Recém-nascido com fenótipo de síndrome de Down é filho de mãe de 23 anos. O cariótipo mostra 46 cromossomos, com translocação robertsoniana entre os cromossomos 14 e 21. Qual é a conduta genética mais importante para a família?",
     options: [
       "Informar que o risco de recorrência depende só da idade materna",
@@ -73,6 +77,7 @@ export const QUESTIONS_GENETICA: Question[] = [
     id: 'q-genetica-05',
     subject: 'genetica',
     difficulty: 'Fácil',
+    topic: 'Citogenética',
     stem: "Gestante de 42 anos tem feto com trissomia livre do 21. Qual evento explica a maior parte desses casos?",
     options: [
       "Não disjunção na meiose paterna, mais frequente na meiose II",
@@ -89,6 +94,7 @@ export const QUESTIONS_GENETICA: Question[] = [
     id: 'q-genetica-06',
     subject: 'genetica',
     difficulty: 'Fácil',
+    topic: 'Aneuploidias sexuais',
     stem: "Menina de 14 anos tem baixa estatura, pescoço alado, ausência de desenvolvimento mamário e história de linfedema nas mãos e nos pés ao nascer. Qual cariótipo é o mais provável?",
     options: [
       "45,X",
@@ -105,6 +111,7 @@ export const QUESTIONS_GENETICA: Question[] = [
     id: 'q-genetica-07',
     subject: 'genetica',
     difficulty: 'Média',
+    topic: 'Aneuploidias sexuais',
     stem: "Homem de 31 anos investiga infertilidade. É alto, tem testículos pequenos e firmes, ginecomastia e azoospermia. Qual perfil hormonal acompanha o cariótipo esperado nesse caso?",
     options: [
       "Testosterona baixa, com FSH e LH também reduzidos",
@@ -121,6 +128,7 @@ export const QUESTIONS_GENETICA: Question[] = [
     id: 'q-genetica-08',
     subject: 'genetica',
     difficulty: 'Difícil',
+    topic: 'Imprinting genômico',
     stem: "Lactente com hipotonia grave e dificuldade para mamar evolui, na infância, com fome insaciável, obesidade e hipogonadismo. O teste mostra deleção em 15q11-q13. Em qual cromossomo está a deleção?",
     options: [
       "No 15 de origem materna, pois os genes paternos da região estão silenciados",
@@ -137,6 +145,7 @@ export const QUESTIONS_GENETICA: Question[] = [
     id: 'q-genetica-09',
     subject: 'genetica',
     difficulty: 'Média',
+    topic: 'Expansão de trinucleotídeos',
     stem: "Homem de 28 anos tem doença de Huntington com início mais precoce que o do pai, que adoeceu aos 45. O fenômeno que explica essa diferença é:",
     options: [
       "penetrância incompleta, por ação de genes modificadores maternos",
@@ -153,6 +162,7 @@ export const QUESTIONS_GENETICA: Question[] = [
     id: 'q-genetica-10',
     subject: 'genetica',
     difficulty: 'Média',
+    topic: 'Expansão de trinucleotídeos',
     stem: "Menino com deficiência intelectual, face alongada, orelhas grandes e macro-orquidia após a puberdade tem mais de 200 repetições CGG no gene FMR1. Como essa expansão causa a doença?",
     options: [
       "Cria uma proteína alongada que é tóxica para o neurônio",
@@ -169,6 +179,7 @@ export const QUESTIONS_GENETICA: Question[] = [
     id: 'q-genetica-11',
     subject: 'genetica',
     difficulty: 'Fácil',
+    topic: 'Herança mitocondrial',
     stem: "Um homem tem neuropatia óptica hereditária de Leber, causada por variante no DNA mitocondrial. A parceira é saudável e não tem a variante. Qual é o risco de ele transmitir a doença aos filhos?",
     options: [
       "Praticamente nulo para filhos de ambos os sexos",
@@ -185,6 +196,7 @@ export const QUESTIONS_GENETICA: Question[] = [
     id: 'q-genetica-12',
     subject: 'genetica',
     difficulty: 'Difícil',
+    topic: 'Herança mitocondrial',
     stem: "Três irmãos herdaram da mãe a mesma variante do DNA mitocondrial. Um tem epilepsia e miopatia graves, outro tem só surdez, e o terceiro não tem sintomas. O que melhor explica a diferença?",
     options: [
       "Inativação aleatória do cromossomo X nos tecidos afetados",
@@ -201,6 +213,7 @@ export const QUESTIONS_GENETICA: Question[] = [
     id: 'q-genetica-13',
     subject: 'genetica',
     difficulty: 'Fácil',
+    topic: 'Conceitos de herança',
     stem: "Jovem alto, com aracnodactilia, luxação do cristalino e dilatação da raiz da aorta tem uma única variante no gene FBN1. Uma mutação que afeta vários sistemas é exemplo de:",
     options: [
       "heterogeneidade alélica",
@@ -217,6 +230,7 @@ export const QUESTIONS_GENETICA: Question[] = [
     id: 'q-genetica-14',
     subject: 'genetica',
     difficulty: 'Média',
+    topic: 'Conceitos de herança',
     stem: "Em uma família com neurofibromatose tipo 1, a avó tem apenas manchas café com leite, a mãe tem dezenas de neurofibromas, e o filho tem glioma de via óptica. Todos têm a mesma variante no NF1. O conceito ilustrado é:",
     options: [
       "penetrância incompleta",
@@ -233,6 +247,7 @@ export const QUESTIONS_GENETICA: Question[] = [
     id: 'q-genetica-15',
     subject: 'genetica',
     difficulty: 'Média',
+    topic: 'Genética do câncer',
     stem: "Criança de 1 ano tem retinoblastoma nos dois olhos, e o avô materno teve o mesmo tumor. Segundo a hipótese de Knudson, por que os tumores são precoces e bilaterais?",
     options: [
       "A mutação ativa um oncogene, e um único alelo alterado basta para o tumor",
@@ -249,6 +264,7 @@ export const QUESTIONS_GENETICA: Question[] = [
     id: 'q-genetica-16',
     subject: 'genetica',
     difficulty: 'Difícil',
+    topic: 'Genética do câncer',
     stem: "Mulher de 36 anos com câncer de mama tem variante patogênica germinativa no BRCA1. O tumor responde a um inibidor de PARP. Qual processo já estava comprometido nas células tumorais?",
     options: [
       "Reparo de quebras de fita dupla por recombinação homóloga",
@@ -265,6 +281,7 @@ export const QUESTIONS_GENETICA: Question[] = [
     id: 'q-genetica-17',
     subject: 'genetica',
     difficulty: 'Média',
+    topic: 'Genética do câncer',
     stem: "Homem de 41 anos tem câncer de cólon direito com instabilidade de microssatélites. O pai e uma tia tiveram câncer colorretal antes dos 50, e outra tia teve câncer de endométrio. Qual grupo de genes deve estar alterado?",
     options: [
       "Supressor da via Wnt, como o gene APC",
@@ -281,6 +298,7 @@ export const QUESTIONS_GENETICA: Question[] = [
     id: 'q-genetica-18',
     subject: 'genetica',
     difficulty: 'Fácil',
+    topic: 'Erros inatos do metabolismo',
     stem: "O teste do pezinho detecta fenilcetonúria clássica em um recém-nascido sem sintomas. Por que iniciar logo a dieta restrita em fenilalanina?",
     options: [
       "A fenilalanina se deposita no fígado e causa cirrose neonatal",
@@ -297,6 +315,7 @@ export const QUESTIONS_GENETICA: Question[] = [
     id: 'q-genetica-19',
     subject: 'genetica',
     difficulty: 'Difícil',
+    topic: 'Genética de populações',
     stem: "Uma doença autossômica recessiva atinge 1 em cada 10.000 pessoas em uma população em equilíbrio de Hardy-Weinberg. Qual é a frequência aproximada de portadores?",
     options: [
       "1 em 100",
@@ -313,6 +332,7 @@ export const QUESTIONS_GENETICA: Question[] = [
     id: 'q-genetica-20',
     subject: 'genetica',
     difficulty: 'Fácil',
+    topic: 'Alelos múltiplos e codominância',
     stem: "Mãe com sangue tipo A e pai com sangue tipo B têm um filho tipo O. Qual conclusão é correta?",
     options: [
       "Os dois são heterozigotos e transmitiram o alelo i",
@@ -329,6 +349,7 @@ export const QUESTIONS_GENETICA: Question[] = [
     id: 'q-genetica-21',
     subject: 'genetica',
     difficulty: 'Difícil',
+    topic: 'Mosaicismo',
     stem: "Casal saudável, sem parentesco, teve dois filhos com osteogênese imperfeita letal, doença autossômica dominante. O exame de sangue dos pais não encontra a variante presente nas crianças. Qual é a melhor explicação?",
     options: [
       "Penetrância incompleta nos dois genitores",
@@ -345,6 +366,7 @@ export const QUESTIONS_GENETICA: Question[] = [
     id: 'q-genetica-22',
     subject: 'genetica',
     difficulty: 'Média',
+    topic: 'Citogenética molecular',
     stem: "Lactente com cardiopatia conotruncal, hipocalcemia e infecções por ausência de timo tem cariótipo convencional normal. Qual exame é o mais indicado para confirmar a suspeita?",
     options: [
       "Pesquisa de microdeleção por microarray ou FISH",
@@ -361,6 +383,7 @@ export const QUESTIONS_GENETICA: Question[] = [
     id: 'q-genetica-23',
     subject: 'genetica',
     difficulty: 'Difícil',
+    topic: 'Inativação do X',
     stem: "Mulher heterozigota para a deficiência de G6PD tem hemólise importante após usar um fármaco oxidante. Os pais são saudáveis. O que explica a manifestação em uma heterozigota?",
     options: [
       "Perda do cromossomo X normal na meiose da mãe",
@@ -377,6 +400,7 @@ export const QUESTIONS_GENETICA: Question[] = [
     id: 'q-genetica-24',
     subject: 'genetica',
     difficulty: 'Difícil',
+    topic: 'Tipos de mutação',
     stem: "Dois meninos têm deleções no gene da distrofina. A deleção maior causa Becker, mais leve, e a menor causa Duchenne. Qual é a explicação mais provável?",
     options: [
       "A deleção maior atinge só íntrons, e a menor atinge o promotor",
@@ -393,6 +417,7 @@ export const QUESTIONS_GENETICA: Question[] = [
     id: 'q-genetica-25',
     subject: 'genetica',
     difficulty: 'Média',
+    topic: 'Genética do câncer',
     stem: "Homem de 52 anos com leucocitose e esplenomegalia tem o cromossomo Filadélfia na medula óssea. Qual é a consequência molecular dessa translocação t(9;22)?",
     options: [
       "Perda dos dois alelos de um gene supressor de tumor",

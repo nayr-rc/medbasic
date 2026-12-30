@@ -5,6 +5,7 @@ export const QUESTIONS_AULAS_FARMACOLOGIA_UFRB: Question[] = [
     id: "q-aufrb-farma-001",
     subject: "farmacologia",
     difficulty: "Fácil",
+    topic: 'Farmacocinética',
     stem: "Na divisão da Farmacologia Básica apresentada nas aulas da UFRB, o que a farmacocinética estuda?",
     options: [
       "As ações do corpo sobre o fármaco, ou seja, os processos de absorção, distribuição, metabolização e excreção",
@@ -22,6 +23,7 @@ export const QUESTIONS_AULAS_FARMACOLOGIA_UFRB: Question[] = [
     id: "q-aufrb-farma-002",
     subject: "farmacologia",
     difficulty: "Fácil",
+    topic: 'Farmacocinética',
     stem: "Considerando o esquema geral da aula, qual sequência descreve corretamente o caminho do fármaco até a resposta clínica?",
     options: [
       "Efeito farmacológico → dose administrada → absorção → concentração na circulação sistêmica → resposta clínica",
@@ -39,6 +41,7 @@ export const QUESTIONS_AULAS_FARMACOLOGIA_UFRB: Question[] = [
     id: "q-aufrb-farma-003",
     subject: "farmacologia",
     difficulty: "Média",
+    topic: 'Farmacocinética',
     stem: "Segundo os slides, quais são os dois processos fundamentais que determinam a concentração de um fármaco a qualquer momento e em qualquer região do corpo?",
     options: [
       "Absorção e excreção",
@@ -56,6 +59,7 @@ export const QUESTIONS_AULAS_FARMACOLOGIA_UFRB: Question[] = [
     id: "q-aufrb-farma-004",
     subject: "farmacologia",
     difficulty: "Média",
+    topic: 'Farmacocinética',
     stem: "No texto da aula, membranas celulares são descritas como barreiras entre os compartimentos aquosos do organismo. Qual conjunto reúne apenas barreiras citadas nos slides?",
     options: [
       "Mucosa gastrintestinal, túbulo renal, endotélio vascular, endotélio hepático, barreira placentária e barreira hematoencefálica",
@@ -73,6 +77,7 @@ export const QUESTIONS_AULAS_FARMACOLOGIA_UFRB: Question[] = [
     id: "q-aufrb-farma-005",
     subject: "farmacologia",
     difficulty: "Média",
+    topic: 'Farmacocinética',
     stem: "Ao discutir a passagem dos fármacos através das membranas celulares, a aula relaciona a permeabilidade da membrana plasmática a quais propriedades do fármaco?",
     options: [
       "Taxa de perfusão sanguínea, capacidade de armazenamento tecidual e concentração de proteínas plasmáticas",
@@ -90,6 +95,7 @@ export const QUESTIONS_AULAS_FARMACOLOGIA_UFRB: Question[] = [
     id: "q-aufrb-farma-006",
     subject: "farmacologia",
     difficulty: "Fácil",
+    topic: 'Vias de administração',
     stem: "Qual via de administração é descrita nas aulas como adequada a fármacos instáveis no pH gástrico, de rápida absorção para fármacos lipossolúveis e não sujeita ao metabolismo de primeira passagem?",
     options: [
       "Via oral",
@@ -107,6 +113,7 @@ export const QUESTIONS_AULAS_FARMACOLOGIA_UFRB: Question[] = [
     id: "q-aufrb-farma-007",
     subject: "farmacologia",
     difficulty: "Média",
+    topic: 'Vias de administração',
     stem: "Na via oral, a velocidade e a eficiência da absorção são influenciadas por quais fatores listados na aula?",
     options: [
       "Motilidade gastrointestinal, fluxo sanguíneo esplâncnico, tamanho da partícula da formulação e fatores físico-químicos",
@@ -124,6 +131,7 @@ export const QUESTIONS_AULAS_FARMACOLOGIA_UFRB: Question[] = [
     id: "q-aufrb-farma-008",
     subject: "farmacologia",
     difficulty: "Média",
+    topic: 'Vias de administração',
     stem: "Sobre as vias parenterais de administração por injeção, qual afirmativa está correta conforme a aula?",
     options: [
       "Na via subcutânea, a absorção é rápida porque o tecido é altamente irrigado, sendo indicada para grandes volumes",
@@ -141,6 +149,7 @@ export const QUESTIONS_AULAS_FARMACOLOGIA_UFRB: Question[] = [
     id: "q-aufrb-farma-009",
     subject: "farmacologia",
     difficulty: "Fácil",
+    topic: 'Farmacocinética',
     stem: "De acordo com a aula, como se calcula a biodisponibilidade de um fármaco?",
     options: [
       "Quantidade de fármaco na circulação sistêmica dividida pela quantidade de fármaco administrada",
@@ -158,6 +167,7 @@ export const QUESTIONS_AULAS_FARMACOLOGIA_UFRB: Question[] = [
     id: "q-aufrb-farma-010",
     subject: "farmacologia",
     difficulty: "Média",
+    topic: 'Farmacocinética',
     stem: "Após absorvido, o fármaco precisa alcançar seu local de ação em concentrações terapêuticas. Quais fatores a aula cita como influentes na distribuição?",
     options: [
       "Capacidade de armazenamento dos tecidos, taxa de perfusão sanguínea e ligação às proteínas plasmáticas",
@@ -175,6 +185,7 @@ export const QUESTIONS_AULAS_FARMACOLOGIA_UFRB: Question[] = [
     id: "q-aufrb-farma-011",
     subject: "farmacologia",
     difficulty: "Média",
+    topic: 'Farmacocinética',
     stem: "A ligação de fármacos a proteínas plasmáticas é um dos fatores que influenciam a distribuição. Quais proteínas são citadas na aula e de quais três fatores depende a quantidade ligada?",
     options: [
       "Albumina, α1-glicoproteínas, globulinas, transferrina, ceruloplasmina e β-lipoproteínas; depende da concentração de fármaco livre, da afinidade pelos locais de ligação e da concentração de proteínas",
@@ -192,6 +203,7 @@ export const QUESTIONS_AULAS_FARMACOLOGIA_UFRB: Question[] = [
     id: "q-aufrb-farma-012",
     subject: "farmacologia",
     difficulty: "Média",
+    topic: 'Farmacocinética',
     stem: "Comparando fármacos hidrofílicos e lipofílicos quanto à remoção do organismo, qual afirmativa é coerente com o esquema da aula?",
     options: [
       "Fármacos lipofílicos são eliminados renalmente sem necessidade de biotransformação, enquanto os hidrofílicos exigem conjugação hepática",
@@ -209,6 +221,7 @@ export const QUESTIONS_AULAS_FARMACOLOGIA_UFRB: Question[] = [
     id: "q-aufrb-farma-013",
     subject: "farmacologia",
     difficulty: "Fácil",
+    topic: 'Metabolismo de fármacos',
     stem: "Quais reações pertencem à fase I e à fase II da biotransformação segundo os slides?",
     options: [
       "Fase I: conjugação; fase II: oxidação, redução e hidrólise",
@@ -226,6 +239,7 @@ export const QUESTIONS_AULAS_FARMACOLOGIA_UFRB: Question[] = [
     id: "q-aufrb-farma-014",
     subject: "farmacologia",
     difficulty: "Média",
+    topic: 'Farmacocinética',
     stem: "Sobre a excreção de fármacos, qual combinação entre via e característica está correta de acordo com a aula?",
     options: [
       "Renal — mecanismo mais comum, baseado na natureza hidrofílica do fármaco ou metabólito; envolve filtração glomerular, secreção tubular ativa e reabsorção tubular passiva",
@@ -243,6 +257,7 @@ export const QUESTIONS_AULAS_FARMACOLOGIA_UFRB: Question[] = [
     id: "q-aufrb-farma-015",
     subject: "farmacologia",
     difficulty: "Difícil",
+    topic: 'Metabolismo de fármacos',
     stem: "O slide sobre metabolismo de primeira passagem (ou pré-sistêmico) cita a circulação êntero-hepática e uma lista de fármacos com eliminação significativa por essa via. Qual alternativa reúne apenas fármacos dessa lista?",
     options: [
       "Aspirina, trinitrato de glicerina, morfina e propranolol",
@@ -260,6 +275,7 @@ export const QUESTIONS_AULAS_FARMACOLOGIA_UFRB: Question[] = [
     id: "q-aufrb-farma-016",
     subject: "farmacologia",
     difficulty: "Fácil",
+    topic: 'Farmacodinâmica e receptores',
     stem: "Como a farmacodinâmica é definida nas aulas de Ciências da Biointeração I?",
     options: [
       "Estudo dos efeitos (terapêuticos, colaterais e/ou tóxicos) das drogas e de seu mecanismo de ação, ou seja, as ações do fármaco sobre o corpo",
@@ -277,6 +293,7 @@ export const QUESTIONS_AULAS_FARMACOLOGIA_UFRB: Question[] = [
     id: "q-aufrb-farma-017",
     subject: "farmacologia",
     difficulty: "Média",
+    topic: 'Introdução à farmacologia',
     stem: "O slide 'Fármaco ideal' relaciona um conjunto de propriedades desejáveis. Qual conjunto corresponde exatamente ao apresentado na aula?",
     options: [
       "Efetividade, segurança, seletividade, reversibilidade, fácil administração, mínimas interações e isenção de efeitos adversos",
@@ -294,6 +311,7 @@ export const QUESTIONS_AULAS_FARMACOLOGIA_UFRB: Question[] = [
     id: "q-aufrb-farma-018",
     subject: "farmacologia",
     difficulty: "Fácil",
+    topic: 'Farmacodinâmica e receptores',
     stem: "Segundo o slide de importância da farmacodinâmica, para que os efeitos bioquímicos e fisiológicos dos fármacos são descritos quantitativamente?",
     options: [
       "Para classificar os fármacos segundo sua origem botânica, sintética ou biotecnológica",
@@ -311,6 +329,7 @@ export const QUESTIONS_AULAS_FARMACOLOGIA_UFRB: Question[] = [
     id: "q-aufrb-farma-019",
     subject: "farmacologia",
     difficulty: "Média",
+    topic: 'Farmacodinâmica e receptores',
     stem: "Entre os alvos para a ação de fármacos, a aula cita enzimas, transportadores, canais iônicos regulados por voltagem e ácidos nucleicos. Qual associação está correta?",
     options: [
       "Captopril — inibidor competitivo de enzima; ácido acetilsalicílico (AAS) — ligação irreversível à enzima; antidepressivos tricíclicos — inibição de transportadores",
@@ -328,6 +347,7 @@ export const QUESTIONS_AULAS_FARMACOLOGIA_UFRB: Question[] = [
     id: "q-aufrb-farma-020",
     subject: "farmacologia",
     difficulty: "Difícil",
+    topic: 'Farmacodinâmica e receptores',
     stem: "A aula apresenta classes de receptores com tempos de ação distintos — milissegundos, segundos, horas e horas/dias — e exemplos clínicos. Qual correspondência está correta?",
     options: [
       "Canais iônicos regulados por ligante: ação em horas/dias; receptores nucleares: ação em milissegundos",
@@ -345,6 +365,7 @@ export const QUESTIONS_AULAS_FARMACOLOGIA_UFRB: Question[] = [
     id: "q-aufrb-farma-021",
     subject: "farmacologia",
     difficulty: "Média",
+    topic: 'Farmacodinâmica e receptores',
     stem: "Na ligação fármaco-receptor, o sítio de ligação é mantido por combinações de interações químicas. Quais interações e conceitos a aula associa a essa ligação?",
     options: [
       "Van der Waals, ponte de hidrogênio, iônica e covalente; afinidade é a favorabilidade da interação e especificidade é a soma total dessas interações, determinada pela estrutura química do fármaco",
@@ -362,6 +383,7 @@ export const QUESTIONS_AULAS_FARMACOLOGIA_UFRB: Question[] = [
     id: "q-aufrb-farma-022",
     subject: "farmacologia",
     difficulty: "Difícil",
+    topic: 'Farmacodinâmica e receptores',
     stem: "Comparando agonistas e antagonistas conforme os slides, qual afirmativa é correta?",
     options: [
       "Agonistas interagem com receptores fisiológicos e simulam os efeitos de compostos sinalizadores endógenos, enquanto antagonistas bloqueiam ou reduzem a ação do agonista sem mimetizá-lo",
@@ -379,6 +401,7 @@ export const QUESTIONS_AULAS_FARMACOLOGIA_UFRB: Question[] = [
     id: "q-aufrb-farma-023",
     subject: "farmacologia",
     difficulty: "Difícil",
+    topic: 'Farmacodinâmica e receptores',
     stem: "O slide sobre eficácia distingue duas propriedades do fármaco ligado ao receptor. Como a aula diferencia afinidade e eficácia?",
     options: [
       "Afinidade é a capacidade de ativar o receptor após a ligação; eficácia é a tendência de se ligar a ele",
@@ -396,6 +419,7 @@ export const QUESTIONS_AULAS_FARMACOLOGIA_UFRB: Question[] = [
     id: "q-aufrb-farma-024",
     subject: "farmacologia",
     difficulty: "Fácil",
+    topic: 'Introdução à farmacologia',
     stem: "Na aula de Introdução à Farmacologia, qual é a definição de Farmacologia e o significado de sua origem grega?",
     options: [
       "Do grego pharmakon (droga) + logos (estudo): ciência que estuda as interações entre compostos químicos e o organismo vivo ou sistema vivo, com efeito benéfico (terapêutico) ou maléfico (adverso/tóxico)",
@@ -413,6 +437,7 @@ export const QUESTIONS_AULAS_FARMACOLOGIA_UFRB: Question[] = [
     id: "q-aufrb-farma-025",
     subject: "farmacologia",
     difficulty: "Fácil",
+    topic: 'Introdução à farmacologia',
     stem: "No slide de Conceitos Básicos, como a aula distingue droga, fármaco, medicamento e remédio?",
     options: [
       "Droga é qualquer substância que interaja com o organismo produzindo algum efeito; fármaco é uma droga bem conhecida, com estrutura química definida; medicamento é preparação farmacêutica com um ou mais fármacos de efeito benéfico, produzida comercialmente para uso terapêutico; remédio é termo amplo para todos os recursos terapêuticos",
@@ -430,6 +455,7 @@ export const QUESTIONS_AULAS_FARMACOLOGIA_UFRB: Question[] = [
     id: "q-aufrb-farma-026",
     subject: "farmacologia",
     difficulty: "Média",
+    topic: 'Introdução à farmacologia',
     stem: "Sobre etnofarmacologia e as plantas como fontes de substâncias farmacológicas, qual associação está correta na aula?",
     options: [
       "Etnofarmacologia estuda o conhecimento popular sobre fármacos de determinado grupo étnico ou social; Papaver somniferum é fonte de morfina e papaverina, e Salix alba, de salicina",
@@ -447,6 +473,7 @@ export const QUESTIONS_AULAS_FARMACOLOGIA_UFRB: Question[] = [
     id: "q-aufrb-farma-027",
     subject: "farmacologia",
     difficulty: "Média",
+    topic: 'Desenvolvimento de fármacos',
     stem: "Conforme o quadro de desenvolvimento de novo fármaco da aula, quais são o tempo médio e o custo médio aproximados, e o que caracteriza os ensaios pré-clínicos de longa duração?",
     options: [
       "Tempo médio de 14 anos e custo médio de U$ 360 milhões; ensaios pré-clínicos de longa duração incluem estudos de 3/6/9-12 meses, reprodução e carcinogenicidade",
@@ -464,6 +491,7 @@ export const QUESTIONS_AULAS_FARMACOLOGIA_UFRB: Question[] = [
     id: "q-aufrb-farma-028",
     subject: "farmacologia",
     difficulty: "Difícil",
+    topic: 'Desenvolvimento de fármacos',
     stem: "Sobre as fases dos ensaios clínicos apresentadas na aula, qual descrição está correta?",
     options: [
       "Fase I: 100 a 1.000 pacientes randomizados em grupo controle e investigacional, comparando com o tratamento padrão",
@@ -481,6 +509,7 @@ export const QUESTIONS_AULAS_FARMACOLOGIA_UFRB: Question[] = [
     id: "q-aufrb-farma-029",
     subject: "farmacologia",
     difficulty: "Média",
+    topic: 'Farmacocinética',
     stem: "Nos ensaios de farmacotécnica, a aula lista parâmetros farmacocinéticos calculados a partir da análise de concentração sanguínea. Qual parâmetro corresponde à maior concentração plasmática verificada?",
     options: [
       "Cmáx",
@@ -498,6 +527,7 @@ export const QUESTIONS_AULAS_FARMACOLOGIA_UFRB: Question[] = [
     id: "q-aufrb-farma-030",
     subject: "farmacologia",
     difficulty: "Difícil",
+    topic: 'Desenvolvimento de fármacos',
     stem: "Sobre ensaios de toxicologia, a OCDE e a divulgação científica, qual afirmativa é fiel à aula?",
     options: [
       "A OCDE, fundada em 1961, elabora diretrizes internacionais para testes de segurança e Boas Práticas de Laboratório; a aula também alerta que 58,9% dos revisores de The Lancet, The BMJ, NEJM e JAMA receberam pagamentos da indústria entre 2020 e 2022",

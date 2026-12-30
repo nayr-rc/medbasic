@@ -5,6 +5,7 @@ export const QUESTIONS_AULAS_EMBRIOLOGIA_UFRB_2: Question[] = [
     id: 'q-aufrb-emb2-001',
     subject: 'embriologia',
     difficulty: 'Média',
+    topic: 'Primeira semana do desenvolvimento',
     stem: 'Durante o trajeto pela tuba uterina, o embrião encontra-se envolto pela zona pelúcida, estrutura acelular que impede a adesão precoce. Para que ocorra implantação ectópica na mucosa tubária, qual evento o blastocisto precisa sofrer ainda em trânsito?',
     options: [
       'A divisão simétrica precoce do blastômero em duas massas celulares independentes, duplicando o embrião dentro da tuba',
@@ -22,6 +23,7 @@ export const QUESTIONS_AULAS_EMBRIOLOGIA_UFRB_2: Question[] = [
     id: 'q-aufrb-emb2-002',
     subject: 'embriologia',
     difficulty: 'Média',
+    topic: 'Implantação e segunda semana',
     stem: 'No momento da nidação, o blastocisto apresenta polaridade entre polo embrionário, onde se situa a massa celular interna, e polo abembrionário. Qual é o comportamento do embrião no contato inicial com o tecido hospedeiro, tanto na cavidade uterina quanto em implantações ectópicas?',
     options: [
       'O embrião entra em contato com o tecido hospedeiro obrigatoriamente pelo polo embrionário, orientando o crescimento embrionário e placentário em direção à superfície de contato',
@@ -39,6 +41,7 @@ export const QUESTIONS_AULAS_EMBRIOLOGIA_UFRB_2: Question[] = [
     id: 'q-aufrb-emb2-003',
     subject: 'embriologia',
     difficulty: 'Fácil',
+    topic: 'Implantação e segunda semana',
     stem: 'Após a fixação do blastocisto no local de implantação, as células da camada externa iniciam intensa atividade erosiva para afundar no tecido hospedeiro. Qual estrutura embrionária realiza diretamente essa penetração tecidual?',
     options: [
       'O endoderma primitivo (hipoblasto), que perfura a lâmina basal com enzimas digestivas',
@@ -56,6 +59,7 @@ export const QUESTIONS_AULAS_EMBRIOLOGIA_UFRB_2: Question[] = [
     id: 'q-aufrb-emb2-004',
     subject: 'embriologia',
     difficulty: 'Média',
+    topic: 'Implantação e segunda semana',
     stem: 'Na gestação ectópica tubária, a implantação ocorre em local desprovido de endométrio e submucosa robustos. Qual alteração morfológica que explica a gravidade clínica da evolução tubária?',
     options: [
       'A formação imediata de septos deciduais espessos que bloqueiam o crescimento embrionário e provocam calcificação precoce',
@@ -73,6 +77,7 @@ export const QUESTIONS_AULAS_EMBRIOLOGIA_UFRB_2: Question[] = [
     id: 'q-aufrb-emb2-005',
     subject: 'embriologia',
     difficulty: 'Média',
+    topic: 'Implantação e segunda semana',
     stem: 'Na gestação implantada sobre a cicatriz de uma cesárea anterior, a placenta desenvolve-se diretamente sobre tecido fibroso. Qual é a principal consequência morfológica e patológica dessa implantação à medida que a gestação avança?',
     options: [
       'A cicatrização bloqueia permanentemente o trofoblasto, levando à reabsorção espontânea sem riscos no primeiro trimestre',
@@ -90,6 +95,7 @@ export const QUESTIONS_AULAS_EMBRIOLOGIA_UFRB_2: Question[] = [
     id: 'q-aufrb-emb2-006',
     subject: 'embriologia',
     difficulty: 'Difícil',
+    topic: 'Implantação e segunda semana',
     stem: 'Em implantações ectópicas abdominais, as vilosidades coriônicas entram em contato direto com peritônio, alças intestinais ou mesentério. Como se caracteriza a estrutura vascular e de trocas dessas placentas extrauterinas?',
     options: [
       'Apresentam rede cotiledonária perfeita, idêntica à uterina, alimentada por ramos hipertrofiados da aorta abdominal',
@@ -107,6 +113,7 @@ export const QUESTIONS_AULAS_EMBRIOLOGIA_UFRB_2: Question[] = [
     id: 'q-aufrb-emb2-007',
     subject: 'embriologia',
     difficulty: 'Média',
+    topic: 'Placenta e membranas fetais',
     stem: 'A placenta prévia implanta-se total ou parcialmente no segmento inferior do útero, sobrepondo-se ou aproximando-se do orifício interno do colo. Qual é a principal característica clínico-morfológica associada a essa anomalia no terceiro trimestre?',
     options: [
       'Fechamento prematuro das artérias umbilicais fetais por fibrose hialina decorrente da compressão cervical',
@@ -124,6 +131,7 @@ export const QUESTIONS_AULAS_EMBRIOLOGIA_UFRB_2: Question[] = [
     id: 'q-aufrb-emb2-008',
     subject: 'embriologia',
     difficulty: 'Fácil',
+    topic: 'Teratogênese',
     stem: 'Agentes teratogênicos ambientais, como substâncias químicas, infecções congênitas e radiações, exercem efeitos deletérios sobre o concepto. Qual princípio embriológico determina a gravidade e o tipo de malformação induzida?',
     options: [
       'A via de administração materna é o único determinante, com drogas intravenosas causando sempre defeitos cardíacos',
@@ -141,6 +149,7 @@ export const QUESTIONS_AULAS_EMBRIOLOGIA_UFRB_2: Question[] = [
     id: 'q-aufrb-emb2-009',
     subject: 'embriologia',
     difficulty: 'Média',
+    topic: 'Teratogênese',
     stem: 'Infecções congênitas transmitidas verticalmente, frequentemente agrupadas pelo acrônimo TORCH, são causas importantes de defeitos congênitos. Qual descrição corresponde corretamente ao padrão patogenético desses agentes no concepto?',
     options: [
       'Atuam exclusivamente no endométrio materno, sem cruzar a placenta, causando anomalias apenas por restrição de fluxo sanguíneo',
@@ -158,6 +167,7 @@ export const QUESTIONS_AULAS_EMBRIOLOGIA_UFRB_2: Question[] = [
     id: 'q-aufrb-emb2-010',
     subject: 'embriologia',
     difficulty: 'Fácil',
+    topic: 'Teratogênese',
     stem: 'A deficiência de folato no período periconcepcional é um exemplo clássico de fator nutricional associado a malformações congênitas. Qual anomalia estrutural é principal e em qual evento embriológico ela interfere diretamente?',
     options: [
       'Agenesia renal bilateral, por interferência na formação do pronefro na 4ª semana',
@@ -175,6 +185,7 @@ export const QUESTIONS_AULAS_EMBRIOLOGIA_UFRB_2: Question[] = [
     id: 'q-aufrb-emb2-011',
     subject: 'embriologia',
     difficulty: 'Difícil',
+    topic: 'Teratogênese',
     stem: 'Com base no texto de revisão sobre anomalias congênitas utilizado para o mapa conceitual da turma, assinale a alternativa correta quanto aos fatores etiológicos e suas estimativas ou características.',
     options: [
       'A grande maioria das anomalias, de 40 a 60%, tem causa genética exclusivamente ligada a mutações cromossômicas numéricas',
@@ -192,6 +203,7 @@ export const QUESTIONS_AULAS_EMBRIOLOGIA_UFRB_2: Question[] = [
     id: 'q-aufrb-emb2-012',
     subject: 'embriologia',
     difficulty: 'Média',
+    topic: 'Teratogênese',
     stem: 'Diversos patógenos maternos atravessam a barreira placentária e interferem na morfogênese fetal. Qual associação entre agente infeccioso transmitido verticalmente e anomalia congênita característica está correta?',
     options: [
       'Treponema pallidum causa habitualmente anencefalia e fenda palatina isolada por falha no fechamento do tubo neural',
@@ -209,6 +221,7 @@ export const QUESTIONS_AULAS_EMBRIOLOGIA_UFRB_2: Question[] = [
     id: 'q-aufrb-emb2-013',
     subject: 'embriologia',
     difficulty: 'Média',
+    topic: 'Teratogênese',
     stem: 'Em teratologia, o conceito de fator ambiental engloba agentes não genéticos que podem interferir no desenvolvimento normal do concepto. Qual exemplo corresponde corretamente a um fator ambiental teratogênico e ao seu mecanismo geral de ação?',
     options: [
       'Uma translocação robertsoniana equilibrada herdada dos genitores, que altera a sequência de nucleotídeos do DNA fetal',
@@ -226,6 +239,7 @@ export const QUESTIONS_AULAS_EMBRIOLOGIA_UFRB_2: Question[] = [
     id: 'q-aufrb-emb2-014',
     subject: 'embriologia',
     difficulty: 'Média',
+    topic: 'Diagnóstico pré-natal',
     stem: 'O rastreamento e o diagnóstico pré-natal utilizam métodos não invasivos e invasivos para avaliar anomalias congênitas ou cromossômicas. Qual descrição corresponde corretamente a um método diagnóstico de confirmação e seu período ou característica ideal?',
     options: [
       'A ultrassonografia morfológica de primeiro trimestre, entre 11 e 14 semanas, é um teste invasivo definitivo que substitui a amniocentese na detecção de trissomias',
@@ -243,6 +257,7 @@ export const QUESTIONS_AULAS_EMBRIOLOGIA_UFRB_2: Question[] = [
     id: 'q-aufrb-emb2-015',
     subject: 'embriologia',
     difficulty: 'Fácil',
+    topic: 'Diagnóstico pré-natal',
     stem: 'No ultrassom morfológico de primeiro trimestre, realizado entre 11 semanas e 6 dias e 13 semanas e 6 dias, qual é o principal marcador avaliado que, quando aumentado, se associa fortemente a trissomias, cardiopatias congênitas e outras síndromes genéticas?',
     options: [
       'O diâmetro transverso do cerebelo',
@@ -260,6 +275,7 @@ export const QUESTIONS_AULAS_EMBRIOLOGIA_UFRB_2: Question[] = [
     id: 'q-aufrb-emb2-016',
     subject: 'embriologia',
     difficulty: 'Média',
+    topic: 'Placenta e membranas fetais',
     stem: 'O oligohidrâmnio define-se por volume de líquido amniótico abaixo do esperado para a idade gestacional, geralmente índice de líquido amniótico menor que 5 cm ou maior bolsão vertical menor que 2 cm. Qual é a principal causa fetal primária no segundo e terceiro trimestres e qual consequência estrutural ela pode acarretar?',
     options: [
       'Agenesia renal bilateral ou malformações obstrutivas graves do trato urinário fetal, que reduzem a produção de urina e podem resultar em hipoplasia pulmonar severa e deformidades posturais por compressão',
@@ -277,6 +293,7 @@ export const QUESTIONS_AULAS_EMBRIOLOGIA_UFRB_2: Question[] = [
     id: 'q-aufrb-emb2-017',
     subject: 'embriologia',
     difficulty: 'Fácil',
+    topic: 'Desenvolvimento da pele e anexos',
     stem: 'A pele humana possui dupla origem tecidual, constituindo-se por epiderme e derme. Quais folhetos ou tecidos germinativos originam, respectivamente, cada uma dessas duas camadas principais?',
     options: [
       'Epiderme do mesoderma somático; derme do ectoderma de superfície',
@@ -294,6 +311,7 @@ export const QUESTIONS_AULAS_EMBRIOLOGIA_UFRB_2: Question[] = [
     id: 'q-aufrb-emb2-018',
     subject: 'embriologia',
     difficulty: 'Fácil',
+    topic: 'Desenvolvimento da pele e anexos',
     stem: 'Entre a 9ª e a 12ª semana, as células ectodérmicas da futura epiderme proliferam e formam temporariamente uma camada superficial especializada que protege o embrião imaturo no líquido amniótico antes de se desprender. Qual é o nome dessa camada transitória?',
     options: [
       'Periderme',
@@ -311,6 +329,7 @@ export const QUESTIONS_AULAS_EMBRIOLOGIA_UFRB_2: Question[] = [
     id: 'q-aufrb-emb2-019',
     subject: 'embriologia',
     difficulty: 'Média',
+    topic: 'Desenvolvimento da pele e anexos',
     stem: 'Os anexos cutâneos formam-se por interações epitélio-mesenquimais durante a morfogênese da pele. Qual estrutura embriológica inicial é responsável pela formação dos folículos pilosos?',
     options: [
       'Proliferações focais da derme que invadem passivamente o tecido adiposo subcutâneo',
@@ -328,6 +347,7 @@ export const QUESTIONS_AULAS_EMBRIOLOGIA_UFRB_2: Question[] = [
     id: 'q-aufrb-emb2-020',
     subject: 'embriologia',
     difficulty: 'Fácil',
+    topic: 'Desenvolvimento da pele e anexos',
     stem: 'As glândulas mamárias são glândulas sudoríparas modificadas. Na 6ª semana de gestação, de qual estrutura anatômica transitória se originam os esboços das glândulas mamárias no embrião humano?',
     options: [
       'Do sulco branquial médio',
@@ -345,6 +365,7 @@ export const QUESTIONS_AULAS_EMBRIOLOGIA_UFRB_2: Question[] = [
     id: 'q-aufrb-emb2-021',
     subject: 'embriologia',
     difficulty: 'Fácil',
+    topic: 'Organogênese (4ª a 8ª semana)',
     stem: 'Ao final da 4ª semana do desenvolvimento, quais eventos já estão presentes no embrião?',
     options: [
       'Neuroporos rostral e caudal amplamente abertos e apenas um par de arcos faríngeos',
@@ -362,6 +383,7 @@ export const QUESTIONS_AULAS_EMBRIOLOGIA_UFRB_2: Question[] = [
     id: 'q-aufrb-emb2-022',
     subject: 'embriologia',
     difficulty: 'Média',
+    topic: 'Organogênese (4ª a 8ª semana)',
     stem: 'Durante a organogênese precoce, a formação do cristalino depende de interação indutiva entre tecidos. Qual descrição representa corretamente esse mecanismo?',
     options: [
       'O ectoderma de superfície da cabeça induz a vesícula óptica a se formar a partir do mesoderma paraxial',
@@ -379,6 +401,7 @@ export const QUESTIONS_AULAS_EMBRIOLOGIA_UFRB_2: Question[] = [
     id: 'q-aufrb-emb2-023',
     subject: 'embriologia',
     difficulty: 'Média',
+    topic: 'Organogênese (4ª a 8ª semana)',
     stem: 'Na 5ª semana, o crescimento da cabeça excede o das demais regiões e surge uma depressão lateral de cada lado da região cervical. Qual mecanismo explica a formação desse seio cervical?',
     options: [
       'O rápido crescimento do segundo arco faríngeo, que se sobrepõe aos terceiro e quarto arcos',
@@ -396,6 +419,7 @@ export const QUESTIONS_AULAS_EMBRIOLOGIA_UFRB_2: Question[] = [
     id: 'q-aufrb-emb2-024',
     subject: 'embriologia',
     difficulty: 'Fácil',
+    topic: 'Parede abdominal e defeitos',
     stem: 'Na 6ª semana, parte do intestino penetra na porção proximal do cordão umbilical. Qual é a explicação embriológica para essa herniação umbilical fisiológica?',
     options: [
       'O fechamento precoce do ducto onfaloentérico arrasta as alças intestinais para fora do abdome',
@@ -413,6 +437,7 @@ export const QUESTIONS_AULAS_EMBRIOLOGIA_UFRB_2: Question[] = [
     id: 'q-aufrb-emb2-025',
     subject: 'embriologia',
     difficulty: 'Difícil',
+    topic: 'Parede abdominal e defeitos',
     stem: 'Onfalocele e gastrosquise são defeitos da parede anterior do abdome com implicações clínicas distintas. Qual comparação descreve corretamente essas duas anomalias?',
     options: [
       'Ambas são recobertas por membrana de âmnio e peritônio parietal e têm o cordão umbilical inserido no ápice do defeito',
@@ -430,6 +455,7 @@ export const QUESTIONS_AULAS_EMBRIOLOGIA_UFRB_2: Question[] = [
     id: 'q-aufrb-emb2-026',
     subject: 'embriologia',
     difficulty: 'Fácil',
+    topic: 'Organogênese (4ª a 8ª semana)',
     stem: 'Qual conjunto de achados caracteriza a 7ª semana do desenvolvimento embrionário?',
     options: [
       'Chanfraduras entre os raios digitais das mãos e início da ossificação dos ossos dos membros superiores',
@@ -447,6 +473,7 @@ export const QUESTIONS_AULAS_EMBRIOLOGIA_UFRB_2: Question[] = [
     id: 'q-aufrb-emb2-027',
     subject: 'embriologia',
     difficulty: 'Média',
+    topic: 'Idade gestacional e desenvolvimento',
     stem: 'Ao estimar a idade de um embrião ou feto, é fundamental distinguir idade gestacional de idade embrionária. Qual afirmação descreve corretamente esses dois referenciais?',
     options: [
       'A idade gestacional é contada a partir da fecundação e a idade embrionária do primeiro dia do último período menstrual normal',
@@ -464,6 +491,7 @@ export const QUESTIONS_AULAS_EMBRIOLOGIA_UFRB_2: Question[] = [
     id: 'q-aufrb-emb2-028',
     subject: 'embriologia',
     difficulty: 'Média',
+    topic: 'Dobramento e cavidades corporais',
     stem: 'O mesoderma lateral divide-se em somatopleura e esplancnopleura, associadas respectivamente ao ectoderma e ao endoderma. Qual associação entre essas camadas e seus derivados está correta?',
     options: [
       'Somatopleura mais ectoderma formam a parede do tubo digestório; esplancnopleura mais endoderma formam a parede ventrolateral e os membros',
@@ -481,6 +509,7 @@ export const QUESTIONS_AULAS_EMBRIOLOGIA_UFRB_2: Question[] = [
     id: 'q-aufrb-emb2-029',
     subject: 'embriologia',
     difficulty: 'Média',
+    topic: 'Histogênese: cartilagem e osso',
     stem: 'Sobre a histogênese da cartilagem e do tecido ósseo, qual afirmação descreve corretamente os processos de ossificação?',
     options: [
       'A ossificação intramembranosa ocorre obrigatoriamente sobre molde cartilaginoso e forma ossos longos',
@@ -498,6 +527,7 @@ export const QUESTIONS_AULAS_EMBRIOLOGIA_UFRB_2: Question[] = [
     id: 'q-aufrb-emb2-030',
     subject: 'embriologia',
     difficulty: 'Difícil',
+    topic: 'Cabeça e pescoço',
     stem: 'A formação do crânio combina origens da crista neural e do mesoderma somítico. Qual associação entre componente craniano e origem embriológica está correta?',
     options: [
       'O condrocrânio pré-cordal deriva do esclerótomo occipital, e o condrocrânio cordal deriva exclusivamente da crista neural',

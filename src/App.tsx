@@ -35,6 +35,7 @@ import type {
   CornellNote,
   ExamPlan,
   Flashcard,
+  MockExam,
   ModuleId,
   NoteFolder,
   PomodoroLog,
@@ -60,6 +61,7 @@ const USER_DATA_DEFAULTS: Record<UserDataKey, unknown> = {
   exams: [],
   pomodoro_logs: [],
   agenda_items: [],
+  mock_exams: [],
 };
 
 type SubjectModuleId = 'flashcards' | 'qbank';
@@ -289,6 +291,8 @@ function Workspace({
   const [isDark, setIsDark] = useState<boolean>(getInitialTheme);
   const [flashcardFocusRequest, setFlashcardFocusRequest] = useState<SubjectFocusRequest | null>(null);
   const [qbankFocusRequest, setQbankFocusRequest] = useState<SubjectFocusRequest | null>(null);
+  const [qbankErrorRequest, setQbankErrorRequest] = useState(0);
+  const [qbankExamRunning, setQbankExamRunning] = useState(false);
   const subjectFocusRequestId = useRef(0);
   const [syncStates, setSyncStates] = useState<
     Partial<Record<UserDataKey, { state: SyncState; error?: string }>>
@@ -373,6 +377,12 @@ function Workspace({
     userId,
     handleSyncState
   );
+  const [mockExams, setMockExams] = useSyncedUserStorageState<MockExam[]>(
+    'mock_exams',
+    [],
+    userId,
+    handleSyncState
+  );
   const notifiedAgendaReminders = useRef(new Set<string>());
 
   const handleDeleteSubjectContents = (
@@ -420,6 +430,15 @@ function Workspace({
           log.subject === subjectId ? { ...log, subject: destinationSubjectId } : log
         )
       );
+      setMockExams((current) =>
+        current.map((exam) => ({
+          ...exam,
+          subjectId: exam.subjectId === subjectId ? destinationSubjectId : exam.subjectId,
+          items: exam.items.map((item) =>
+            item.subject === subjectId ? { ...item, subject: destinationSubjectId } : item
+          ),
+        }))
+      );
       return;
     }
 
@@ -432,6 +451,7 @@ function Workspace({
     setNoteFolders((current) => current.filter((folder) => folder.subject !== subjectId));
     setExams((current) => current.filter((exam) => exam.subject !== subjectId));
     setPomodoroLogs((current) => current.filter((log) => log.subject !== subjectId));
+    setMockExams((current) => current.filter((exam) => exam.subjectId !== subjectId));
   };
 
   const subjectContentCounts = subjects.reduce<Record<SubjectId, number>>((counts, subject) => {
@@ -441,7 +461,8 @@ function Workspace({
       notes.filter((note) => note.subject === subject.id).length +
       noteFolders.filter((folder) => folder.subject === subject.id).length +
       exams.filter((exam) => exam.subject === subject.id).length +
-      pomodoroLogs.filter((log) => log.subject === subject.id).length;
+      pomodoroLogs.filter((log) => log.subject === subject.id).length +
+      mockExams.filter((exam) => exam.subjectId === subject.id).length;
     return counts;
   }, {});
   const subjectManagementProps: SubjectManagementProps = {
@@ -524,11 +545,21 @@ function Workspace({
   };
 
   const focusSubjectModule = (module: SubjectModuleId, subject: SubjectId | null) => {
+    // Um simulado em andamento vive no QBank montado: não remonte a tela (perderia a prova).
+    if (module === 'qbank' && qbankExamRunning) {
+      handleSelect('qbank');
+      return;
+    }
     subjectFocusRequestId.current += 1;
     const request = { id: subjectFocusRequestId.current, subject };
     if (module === 'flashcards') setFlashcardFocusRequest(request);
     else setQbankFocusRequest(request);
     handleSelect(module);
+  };
+
+  const openQbankErrors = () => {
+    setQbankErrorRequest((value) => value + 1);
+    handleSelect('qbank');
   };
 
   const loadExamples = () => {
@@ -583,6 +614,7 @@ function Workspace({
           onPracticeSubject={(subject) => focusSubjectModule('qbank', subject)}
           onReviewSubject={(subject) => focusSubjectModule('flashcards', subject)}
           onReviewAll={() => focusSubjectModule('flashcards', null)}
+          onReviewErrors={openQbankErrors}
           flashcards={flashcards}
           questions={questions}
           attempts={attempts}
@@ -618,7 +650,11 @@ function Workspace({
           setQuestions={setQuestions}
           attempts={attempts}
           setAttempts={setAttempts}
+          mockExams={mockExams}
+          setMockExams={setMockExams}
           initialSubject={qbankFocusRequest?.subject}
+          errorReviewRequest={qbankErrorRequest}
+          onExamRunningChange={setQbankExamRunning}
         />
       )}
 

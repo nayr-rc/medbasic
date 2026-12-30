@@ -5,6 +5,7 @@ export const QUESTIONS_AULAS_1SEMESTRE_UFRB: Question[] = [
     id: 'q-aufrb-1s-001',
     subject: 'histologia',
     difficulty: 'Média',
+    topic: 'Ciclo celular, mitose e meiose',
     stem: 'O sistema de controle do ciclo celular pode interromper a progressão em pontos de transição (G1, G2 e M) quando detecta condições anormais. Quais estratégias representam mecanismos válidos de pausa do ciclo celular?',
     options: [
       'Apenas a inativação de fosfatases ativadoras, como a Cdc25, mantendo fosfatos inibidores na M-Cdk para bloquear o início da mitose.',
@@ -22,6 +23,7 @@ export const QUESTIONS_AULAS_1SEMESTRE_UFRB: Question[] = [
     id: 'q-aufrb-1s-002',
     subject: 'histologia',
     difficulty: 'Fácil',
+    topic: 'Apoptose e necrose',
     stem: 'A morte celular pode ocorrer por necrose ou por apoptose. Qual alternativa caracteriza corretamente uma diferença fundamental entre esses dois processos?',
     options: [
       'A necrose requer clivagem em cascata de pró-caspases em caspases ativas, enquanto a apoptose independe de enzimas proteolíticas.',
@@ -39,6 +41,7 @@ export const QUESTIONS_AULAS_1SEMESTRE_UFRB: Question[] = [
     id: 'q-aufrb-1s-003',
     subject: 'histologia',
     difficulty: 'Média',
+    topic: 'Ciclo celular, mitose e meiose',
     stem: 'Durante a transição da metáfase para a anáfase, ocorre a ativação de um complexo responsável por permitir a separação das cromátides-irmãs. Qual alternativa descreve corretamente a atuação do APC/C?',
     options: [
       'Promove a fosforilação da proteína Rb, estimulando a entrada na fase S.',
@@ -56,6 +59,7 @@ export const QUESTIONS_AULAS_1SEMESTRE_UFRB: Question[] = [
     id: 'q-aufrb-1s-004',
     subject: 'histologia',
     difficulty: 'Difícil',
+    topic: 'Ciclo celular, mitose e meiose',
     stem: 'Durante a fase G1, ocorre a montagem do complexo pré-replicativo nas origens de replicação do DNA. Posteriormente, a atividade da S-Cdk contribui para impedir que uma mesma região do DNA seja replicada novamente. Isso acontece porque:',
     options: [
       'A S-Cdk estimula a produção de novas proteínas ORC durante a anáfase.',
@@ -73,6 +77,7 @@ export const QUESTIONS_AULAS_1SEMESTRE_UFRB: Question[] = [
     id: 'q-aufrb-1s-005',
     subject: 'histologia',
     difficulty: 'Média',
+    topic: 'Ciclo celular, mitose e meiose',
     stem: 'A separação das cromátides-irmãs depende de uma sequência de eventos moleculares. Qual alternativa apresenta corretamente essa sequência?',
     options: [
       'A separase é inibida pela securina, impedindo a degradação da coesina.',
@@ -90,6 +95,7 @@ export const QUESTIONS_AULAS_1SEMESTRE_UFRB: Question[] = [
     id: 'q-aufrb-1s-006',
     subject: 'histologia',
     difficulty: 'Média',
+    topic: 'Apoptose e necrose',
     stem: 'O receptor Fas está localizado na membrana plasmática e participa da ativação de uma das vias de apoptose. Quando ocorre sua ligação ao FasL, qual mecanismo é desencadeado?',
     options: [
       'Ativação da via intrínseca por liberação de citocromo c.',
@@ -107,6 +113,7 @@ export const QUESTIONS_AULAS_1SEMESTRE_UFRB: Question[] = [
     id: 'q-aufrb-1s-007',
     subject: 'histologia',
     difficulty: 'Fácil',
+    topic: 'Apoptose e necrose',
     stem: 'Os fatores de sobrevivência celular atuam impedindo a ativação desnecessária da morte celular programada. Um dos mecanismos utilizados é:',
     options: [
       'Estimular a produção de proteínas antiapoptóticas, como Bcl-2.',
@@ -124,6 +131,7 @@ export const QUESTIONS_AULAS_1SEMESTRE_UFRB: Question[] = [
     id: 'q-aufrb-1s-008',
     subject: 'histologia',
     difficulty: 'Fácil',
+    topic: 'Ciclo celular, mitose e meiose',
     stem: 'Sobre a meiose, analise as afirmações: (I) Na meiose I, ocorre a separação dos cromossomos homólogos. (II) Na meiose II, ocorre a separação das cromátides-irmãs. (III) O crossing-over acontece durante a metáfase I. (IV) A meiose contribui para a variabilidade genética dos descendentes. Qual alternativa está correta?',
     options: [
       'Apenas I, II e IV são verdadeiras.',
@@ -141,6 +149,7 @@ export const QUESTIONS_AULAS_1SEMESTRE_UFRB: Question[] = [
     id: 'q-aufrb-1s-009',
     subject: 'histologia',
     difficulty: 'Média',
+    topic: 'Apoptose e necrose',
     stem: 'Sobre a regulação da apoptose, analise as afirmações: (I) Bax e Bak são proteínas que favorecem a permeabilização da membrana mitocondrial externa. (II) Bcl-2 atua estimulando diretamente a liberação de citocromo c. (III) O citocromo c participa da formação do apoptossomo. (IV) A caspase-9 está relacionada à via intrínseca da apoptose. Qual alternativa está correta?',
     options: [
       'Apenas I e II são verdadeiras.',
@@ -158,6 +167,7 @@ export const QUESTIONS_AULAS_1SEMESTRE_UFRB: Question[] = [
     id: 'q-aufrb-1s-010',
     subject: 'histologia',
     difficulty: 'Média',
+    topic: 'Gametogênese',
     stem: 'Sobre ovogênese e espermatogênese, analise as afirmações: (I) A ovogênese resulta, geralmente, em um único gameta funcional e três corpúsculos polares, enquanto a espermatogênese origina quatro gametas funcionais. (II) Na espermatogênese, as divisões meióticas apresentam distribuição desigual do citoplasma, formando apenas uma célula funcional. (III) A ovogênese e a espermatogênese envolvem divisões meióticas e resultam na formação de células haploides. (IV) Ao final da espermatogênese, são produzidos quatro espermatozoides, enquanto na ovogênese ocorre a formação de quatro óvulos funcionais. Qual alternativa está correta?',
     options: [
       'Apenas II e IV são verdadeiras.',
@@ -175,6 +185,7 @@ export const QUESTIONS_AULAS_1SEMESTRE_UFRB: Question[] = [
     id: 'q-aufrb-1s-011',
     subject: 'histologia',
     difficulty: 'Média',
+    topic: 'Ciclo celular, mitose e meiose',
     stem: 'Durante a entrada em mitose, o complexo M-Cdk desempenha funções centrais. De acordo com o material de aula, qual é uma ação importante desse complexo?',
     options: [
       'Desfosforilar as laminas nucleares para manter o envelope nuclear íntegro durante a prófase.',
@@ -192,6 +203,7 @@ export const QUESTIONS_AULAS_1SEMESTRE_UFRB: Question[] = [
     id: 'q-aufrb-1s-012',
     subject: 'histologia',
     difficulty: 'Fácil',
+    topic: 'Ciclo celular, mitose e meiose',
     stem: 'A prófase I da meiose é longa e subdividida em etapas. Em qual etapa ocorre o crossing-over, favorecido pela proteína SPO11?',
     options: [
       'Leptóteno, quando se inicia a condensação da cromatina.',
@@ -209,6 +221,7 @@ export const QUESTIONS_AULAS_1SEMESTRE_UFRB: Question[] = [
     id: 'q-aufrb-1s-013',
     subject: 'histologia',
     difficulty: 'Difícil',
+    topic: 'Ciclo celular, mitose e meiose',
     stem: 'Na meiose I, os cromossomos homólogos se separam, mas as cromátides-irmãs devem permanecer unidas. Qual proteína protege a coesina pericentromérica da clivagem pela separase na anáfase I?',
     options: [
       'Ciclina B, que bloqueia a ação do fuso mitótico no centrômero.',
@@ -226,6 +239,7 @@ export const QUESTIONS_AULAS_1SEMESTRE_UFRB: Question[] = [
     id: 'q-aufrb-1s-014',
     subject: 'bioquimica',
     difficulty: 'Média',
+    topic: 'Cadeia respiratória e fosforilação oxidativa',
     stem: 'O 2,4-dinitrofenol (DNP) é um desacoplador mitocondrial citado em estudos de bioenergética. Qual efeito descreve corretamente sua ação no metabolismo energético celular?',
     options: [
       'Bloqueia a glicólise e impede a formação de piruvato, reduzindo o consumo de oxigênio.',
@@ -243,6 +257,7 @@ export const QUESTIONS_AULAS_1SEMESTRE_UFRB: Question[] = [
     id: 'q-aufrb-1s-015',
     subject: 'bioquimica',
     difficulty: 'Fácil',
+    topic: 'Monossacarídeos e isomeria',
     stem: 'Na glicose em forma cíclica, o carbono da carbonila torna-se o carbono anomérico. Qual característica distingue a glicose alfa da glicose beta?',
     options: [
       'Na forma alfa, a hidroxila do carbono anomérico fica em posição oposta à da forma beta em relação ao anel.',
@@ -260,6 +275,7 @@ export const QUESTIONS_AULAS_1SEMESTRE_UFRB: Question[] = [
     id: 'q-aufrb-1s-016',
     subject: 'bioquimica',
     difficulty: 'Fácil',
+    topic: 'Dissacarídeos e polissacarídeos',
     stem: 'A união de dois monossacarídeos forma um dissacarídeo por ligação glicosídica. Do ponto de vista químico, como essa ligação é formada e como pode ser rompida?',
     options: [
       'É formada por reação de condensação com liberação de água e rompida por hidrólise.',
@@ -277,6 +293,7 @@ export const QUESTIONS_AULAS_1SEMESTRE_UFRB: Question[] = [
     id: 'q-aufrb-1s-017',
     subject: 'bioquimica',
     difficulty: 'Média',
+    topic: 'Dissacarídeos e polissacarídeos',
     stem: 'Amido/glicogênio e celulose são polímeros de glicose, mas têm funções biológicas diferentes. Qual explicação melhor justifica essa diferença?',
     options: [
       'A função depende apenas da quantidade de glicose, não do tipo de ligação entre os monômeros.',
@@ -294,6 +311,7 @@ export const QUESTIONS_AULAS_1SEMESTRE_UFRB: Question[] = [
     id: 'q-aufrb-1s-018',
     subject: 'bioquimica',
     difficulty: 'Média',
+    topic: 'Metabolismo do glicogênio',
     stem: 'O glicogênio é uma reserva de glicose em animais. Qual característica estrutural está relacionada à mobilização rápida desse substrato?',
     options: [
       'É uma molécula linear sem ramificações, o que reduz pontos de acesso enzimático.',
@@ -311,6 +329,7 @@ export const QUESTIONS_AULAS_1SEMESTRE_UFRB: Question[] = [
     id: 'q-aufrb-1s-019',
     subject: 'bioquimica',
     difficulty: 'Fácil',
+    topic: 'Bioenergética e enzimas',
     stem: 'As leis da termodinâmica ajudam a compreender o metabolismo celular. O que afirma a primeira lei da termodinâmica aplicada aos sistemas biológicos?',
     options: [
       'A energia pode ser criada durante o metabolismo quando a célula precisa de ATP.',
@@ -328,6 +347,7 @@ export const QUESTIONS_AULAS_1SEMESTRE_UFRB: Question[] = [
     id: 'q-aufrb-1s-020',
     subject: 'bioquimica',
     difficulty: 'Média',
+    topic: 'Bioenergética e enzimas',
     stem: 'A segunda lei da termodinâmica está relacionada ao conceito de entropia. Em termos biológicos, qual interpretação está coerente com esse princípio?',
     options: [
       'Os sistemas tendem a maior desordem, e a célula precisa gastar energia para manter sua organização interna.',
@@ -345,6 +365,7 @@ export const QUESTIONS_AULAS_1SEMESTRE_UFRB: Question[] = [
     id: 'q-aufrb-1s-021',
     subject: 'bioquimica',
     difficulty: 'Média',
+    topic: 'Bioenergética e enzimas',
     stem: 'No metabolismo, reações podem ser classificadas pelo sinal de delta G. Qual alternativa descreve corretamente essa relação?',
     options: [
       'Delta G negativo indica reação endergônica, com absorção líquida de energia.',
@@ -362,6 +383,7 @@ export const QUESTIONS_AULAS_1SEMESTRE_UFRB: Question[] = [
     id: 'q-aufrb-1s-022',
     subject: 'bioquimica',
     difficulty: 'Fácil',
+    topic: 'Bioenergética e enzimas',
     stem: 'As enzimas são fundamentais para o metabolismo celular. Qual alternativa descreve corretamente sua ação?',
     options: [
       'Aumentam a energia de ativação para tornar a reação mais controlada.',
@@ -379,6 +401,7 @@ export const QUESTIONS_AULAS_1SEMESTRE_UFRB: Question[] = [
     id: 'q-aufrb-1s-023',
     subject: 'bioquimica',
     difficulty: 'Média',
+    topic: 'Bioenergética e enzimas',
     stem: 'Muitas reações celulares endergônicas ocorrem porque estão acopladas à hidrólise do ATP. Qual alternativa descreve corretamente esse acoplamento?',
     options: [
       'A hidrólise do ATP absorve energia do ambiente e bloqueia reações endergônicas.',
@@ -396,6 +419,7 @@ export const QUESTIONS_AULAS_1SEMESTRE_UFRB: Question[] = [
     id: 'q-aufrb-1s-024',
     subject: 'bioquimica',
     difficulty: 'Difícil',
+    topic: 'Ciclo do ácido cítrico',
     stem: 'No metabolismo aeróbio da glicose, o piruvato é convertido em acetil-CoA e entra no ciclo de Krebs. Qual conjunto de produtos corresponde a uma volta do ciclo de Krebs conforme o material de estudo?',
     options: [
       '2 NADH, 2 FADH2, 2 ATP e 1 CO2.',
@@ -413,6 +437,7 @@ export const QUESTIONS_AULAS_1SEMESTRE_UFRB: Question[] = [
     id: 'q-aufrb-1s-025',
     subject: 'bioquimica',
     difficulty: 'Média',
+    topic: 'Erros inatos do metabolismo',
     stem: 'A adrenoleucodistrofia ligada ao X (ALD) foi estudada no filme O Óleo de Lorenzo. Qual é o mecanismo bioquímico central dessa doença?',
     options: [
       'Deficiência de insulina pancreática com acúmulo de glicose no sangue.',
@@ -430,6 +455,7 @@ export const QUESTIONS_AULAS_1SEMESTRE_UFRB: Question[] = [
     id: 'q-aufrb-1s-026',
     subject: 'bioquimica',
     difficulty: 'Difícil',
+    topic: 'Erros inatos do metabolismo',
     stem: 'O óleo de Lorenzo foi desenvolvido para reduzir o acúmulo de ácidos graxos de cadeia muito longa. Qual é a lógica bioquímica proposta para sua ação?',
     options: [
       'Fornecer ácidos graxos saturados C24 e C26 para estimular sua degradação lisossomal.',
@@ -447,6 +473,7 @@ export const QUESTIONS_AULAS_1SEMESTRE_UFRB: Question[] = [
     id: 'q-aufrb-1s-027',
     subject: 'bioquimica',
     difficulty: 'Difícil',
+    topic: 'Metabolismo de lipídios e esteatose',
     stem: 'Na doença hepática esteatótica metabólica (MASLD), a disfunção do tecido adiposo contribui para a resistência à insulina. Qual mecanismo citado no material participa desse processo?',
     options: [
       'A expansão do tecido adiposo aumenta adiponectina e reduz TNF-alfa, melhorando a sinalização da insulina.',
@@ -464,6 +491,7 @@ export const QUESTIONS_AULAS_1SEMESTRE_UFRB: Question[] = [
     id: 'q-aufrb-1s-028',
     subject: 'fisiologia',
     difficulty: 'Fácil',
+    topic: 'Anamnese e semiologia',
     stem: 'Na anamnese, a identificação do paciente reúne dados que contextualizam o atendimento. Qual conjunto corresponde a elementos típicos dessa etapa?',
     options: [
       'Hipótese diagnóstica, prescrição e solicitação de exames complementares.',
@@ -481,6 +509,7 @@ export const QUESTIONS_AULAS_1SEMESTRE_UFRB: Question[] = [
     id: 'q-aufrb-1s-029',
     subject: 'fisiologia',
     difficulty: 'Fácil',
+    topic: 'Anamnese e semiologia',
     stem: 'A queixa principal é um componente central da anamnese. Como ela deve ser registrada preferencialmente?',
     options: [
       'Em termos técnicos complexos definidos pelo entrevistador.',
@@ -498,6 +527,7 @@ export const QUESTIONS_AULAS_1SEMESTRE_UFRB: Question[] = [
     id: 'q-aufrb-1s-030',
     subject: 'fisiologia',
     difficulty: 'Média',
+    topic: 'Anamnese e semiologia',
     stem: 'Na História da Doença Atual (HDA), o profissional organiza a evolução do problema que motivou a consulta. Qual informação é mais adequada para compor essa seção?',
     options: [
       'Início, evolução, características dos sintomas, fatores de melhora/piora e repercussão funcional.',
@@ -515,6 +545,7 @@ export const QUESTIONS_AULAS_1SEMESTRE_UFRB: Question[] = [
     id: 'q-aufrb-1s-031',
     subject: 'fisiologia',
     difficulty: 'Média',
+    topic: 'Anamnese e semiologia',
     stem: 'No modelo SIFE (Sentimentos, Ideias, Função e Expectativas), o objetivo é compreender a experiência da doença. Qual pergunta se relaciona melhor ao componente Função?',
     options: [
       'O que você acha que está causando esses sintomas?',
@@ -532,6 +563,7 @@ export const QUESTIONS_AULAS_1SEMESTRE_UFRB: Question[] = [
     id: 'q-aufrb-1s-032',
     subject: 'fisiologia',
     difficulty: 'Média',
+    topic: 'Anamnese e semiologia',
     stem: 'O interrogatório sintomatológico (IS) complementa a anamnese ao revisar diferentes sistemas corporais. Qual é a finalidade principal dessa etapa?',
     options: [
       'Substituir o exame físico por perguntas fechadas sobre todos os órgãos.',
@@ -549,6 +581,7 @@ export const QUESTIONS_AULAS_1SEMESTRE_UFRB: Question[] = [
     id: 'q-aufrb-1s-033',
     subject: 'fisiologia',
     difficulty: 'Difícil',
+    topic: 'Anamnese e semiologia',
     stem: 'Durante a anamnese, distinguir sintoma de sinal é importante para a comunicação clínica. Qual alternativa apresenta essa distinção corretamente?',
     options: [
       'Sintoma é um achado observado no exame físico; sinal é uma queixa relatada pelo paciente.',
@@ -566,6 +599,7 @@ export const QUESTIONS_AULAS_1SEMESTRE_UFRB: Question[] = [
     id: 'q-aufrb-1s-034',
     subject: 'fisiologia',
     difficulty: 'Média',
+    topic: 'Anamnese e semiologia',
     stem: 'No interrogatório sintomatológico, além de investigar queixas, é possível incluir perguntas de promoção à saúde. Qual pergunta é adequada para avaliar promoção à saúde relacionada ao aparelho geniturinário?',
     options: [
       'Você percebeu mudança na cor da urina ou dor ao urinar recentemente?',
@@ -583,6 +617,7 @@ export const QUESTIONS_AULAS_1SEMESTRE_UFRB: Question[] = [
     id: 'q-aufrb-1s-035',
     subject: 'fisiologia',
     difficulty: 'Fácil',
+    topic: 'Anamnese e semiologia',
     stem: 'Os antecedentes e hábitos de vida fazem parte da anamnese e ajudam a compreender o contexto do paciente. Qual alternativa inclui informações pertinentes a essa abordagem?',
     options: [
       'Apenas a descrição da dor atual e sua irradiação.',

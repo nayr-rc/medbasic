@@ -93,6 +93,7 @@ export function mergeBuiltInQuestions(stored: Question[]): Question[] {
       saved.correctIndex === current.correctIndex &&
       saved.explanation === current.explanation &&
       (saved.source ?? '') === (current.source ?? '') &&
+      (saved.topic ?? '') === (current.topic ?? '') &&
       saved.options.length === current.options.length &&
       saved.options.every((option, index) => option === current.options[index]);
     if (upToDate) {

@@ -5,6 +5,7 @@ export const QUESTIONS_HISTOLOGIA: Question[] = [
     id: "q-histo-001",
     subject: "histologia",
     difficulty: "Fácil",
+    topic: 'Tecido epitelial',
     stem: "Em um epitélio pseudoestratificado, por que ele não é classificado como estratificado, apesar de seus núcleos aparecerem em alturas diferentes?",
     options: [
       "Porque todas as células repousam sobre a lâmina basal, embora nem todas alcancem a superfície livre",
@@ -22,6 +23,7 @@ export const QUESTIONS_HISTOLOGIA: Question[] = [
     id: "q-histo-002",
     subject: "histologia",
     difficulty: "Difícil",
+    topic: 'Tecido epitelial',
     stem: "Sobre as especializações de superfície e as junções intercelulares dos epitélios, qual associação está correta?",
     options: [
       "Microvilos — núcleo de actina ancorado à rede terminal; aumentam a área de absorção",
@@ -39,6 +41,7 @@ export const QUESTIONS_HISTOLOGIA: Question[] = [
     id: "q-histo-003",
     subject: "histologia",
     difficulty: "Fácil",
+    topic: 'Tecido conjuntivo',
     stem: "Qual característica histológica é típica do tecido conjuntivo frouxo (areolar), em contraste com o tecido conjuntivo denso?",
     options: [
       "Predomínio de fibras colágenas espessas em feixes paralelos e poucas células",
@@ -56,6 +59,7 @@ export const QUESTIONS_HISTOLOGIA: Question[] = [
     id: "q-histo-004",
     subject: "histologia",
     difficulty: "Média",
+    topic: 'Tecido conjuntivo',
     stem: "Qual tipo de fibra do tecido conjuntivo possui coloração argirofílica (fica escura com sais de prata) e forma a malha de sustentação de órgãos como baço, linfonodos e fígado?",
     options: [
       "Fibra colágena tipo I",
@@ -73,6 +77,7 @@ export const QUESTIONS_HISTOLOGIA: Question[] = [
     id: "q-histo-005",
     subject: "histologia",
     difficulty: "Média",
+    topic: 'Tecido conjuntivo',
     stem: "Um corte de tecido conjuntivo corado com azul de toluidina mostra células com grânulos metacromáticos, ricos em heparina e histamina, próximas a capilares. Que célula foi observada?",
     options: [
       "Plasmócito",
@@ -90,6 +95,7 @@ export const QUESTIONS_HISTOLOGIA: Question[] = [
     id: "q-histo-006",
     subject: "histologia",
     difficulty: "Fácil",
+    topic: 'Cartilagem',
     stem: "Por que a cartilagem hialina apresenta cicatrização lenta após uma lesão?",
     options: [
       "Porque seus condrócitos são incapazes de sintetizar matriz após a vida fetal",
@@ -107,6 +113,7 @@ export const QUESTIONS_HISTOLOGIA: Question[] = [
     id: "q-histo-007",
     subject: "histologia",
     difficulty: "Média",
+    topic: 'Tecido ósseo',
     stem: "No tecido ósseo em remodelação, qual célula reabsorve matriz mineralizada, apresenta borda escovada (ruffled border) e deriva da linhagem monocítica?",
     options: [
       "Osteoblasto",
@@ -124,6 +131,7 @@ export const QUESTIONS_HISTOLOGIA: Question[] = [
     id: "q-histo-008",
     subject: "histologia",
     difficulty: "Difícil",
+    topic: 'Tecido ósseo',
     stem: "Sobre a ossificação e a remodelação óssea, qual afirmativa está correta?",
     options: [
       "A ossificação intramembranosa ocorre diretamente sobre um molde de cartilagem hialina, sem formação de osteoide",
@@ -141,6 +149,7 @@ export const QUESTIONS_HISTOLOGIA: Question[] = [
     id: "q-histo-009",
     subject: "histologia",
     difficulty: "Fácil",
+    topic: 'Tecido muscular',
     stem: "No músculo esquelético estriado, qual estrutura delimita um sarcômero?",
     options: [
       "Duas linhas Z consecutivas",
@@ -158,6 +167,7 @@ export const QUESTIONS_HISTOLOGIA: Question[] = [
     id: "q-histo-010",
     subject: "histologia",
     difficulty: "Média",
+    topic: 'Tecido muscular',
     stem: "Qual conjunto de achados distingue o músculo cardíaco do músculo liso em lâminas histológicas?",
     options: [
       "Cardíaco: células fusiformes sem estriação e corpos densos; liso: células ramificadas com discos intercalares",
@@ -175,6 +185,7 @@ export const QUESTIONS_HISTOLOGIA: Question[] = [
     id: "q-histo-011",
     subject: "histologia",
     difficulty: "Fácil",
+    topic: 'Sangue e hematopoiese',
     stem: "Sobre os elementos figurados do sangue, qual associação está correta?",
     options: [
       "Neutrófilo — núcleo segmentado e grânulos azurófilos, atuando na fagocitose de bactérias",
@@ -192,6 +203,7 @@ export const QUESTIONS_HISTOLOGIA: Question[] = [
     id: "q-histo-012",
     subject: "histologia",
     difficulty: "Média",
+    topic: 'Sistema digestório',
     stem: "Comparando o esôfago e o estômago, qual afirmativa descreve corretamente seus epitélios e células glandulares?",
     options: [
       "O esôfago é revestido por epitélio cúbico simples com glândulas parietais, e o estômago por epitélio pseudoestratificado ciliado",
@@ -209,6 +221,7 @@ export const QUESTIONS_HISTOLOGIA: Question[] = [
     id: "q-histo-013",
     subject: "histologia",
     difficulty: "Média",
+    topic: 'Sistema digestório',
     stem: "Qual característica histológica diferencia o intestino delgado do cólon?",
     options: [
       "O cólon apresenta vilos digitiformes mais altos que os do intestino delgado",
@@ -226,6 +239,7 @@ export const QUESTIONS_HISTOLOGIA: Question[] = [
     id: "q-histo-014",
     subject: "histologia",
     difficulty: "Difícil",
+    topic: 'Fígado e pâncreas',
     stem: "Sobre a organização microscópica do fígado e do pâncreas, qual associação está correta?",
     options: [
       "Tríade portal: veia centrolobular, artéria hepática e ducto biliar; ilhotas pancreáticas: predomínio de células acinares digestivas",
@@ -243,6 +257,7 @@ export const QUESTIONS_HISTOLOGIA: Question[] = [
     id: "q-histo-015",
     subject: "histologia",
     difficulty: "Fácil",
+    topic: 'Sistema respiratório',
     stem: "Nos alvéolos pulmonares, qual tipo de pneumócito produz surfactante e atua como célula progenitora do epitélio alveolar?",
     options: [
       "Pneumócito tipo I, achatado e responsável pela maior parte da troca gasosa",
@@ -260,6 +275,7 @@ export const QUESTIONS_HISTOLOGIA: Question[] = [
     id: "q-histo-016",
     subject: "histologia",
     difficulty: "Média",
+    topic: 'Sistema urinário',
     stem: "No glomérulo renal, quais células com prolongamentos (pedicelos) participam da barreira de filtração glomerular?",
     options: [
       "Células mesangiais",
@@ -277,6 +293,7 @@ export const QUESTIONS_HISTOLOGIA: Question[] = [
     id: "q-histo-017",
     subject: "histologia",
     difficulty: "Média",
+    topic: 'Sistema reprodutor',
     stem: "Sobre a histologia do sistema reprodutor, qual associação entre estrutura e função está correta?",
     options: [
       "Células de Leydig — junções ocludentes da barreira hematotesticular e secreção de ABP",
@@ -294,6 +311,7 @@ export const QUESTIONS_HISTOLOGIA: Question[] = [
     id: "q-histo-018",
     subject: "histologia",
     difficulty: "Difícil",
+    topic: 'Glândulas endócrinas',
     stem: "Qual das associações abaixo descreve corretamente a histologia das glândulas endócrinas?",
     options: [
       "Tireoide: células parafoliculares secretam T3 e T4, enquanto as foliculares produzem calcitonina",
@@ -311,6 +329,7 @@ export const QUESTIONS_HISTOLOGIA: Question[] = [
     id: "q-histo-019",
     subject: "histologia",
     difficulty: "Média",
+    topic: 'Tecido linfoide',
     stem: "Em um corte de linfonodo, onde são encontrados os folículos linfoides com centros germinativos e o seio subcapsular?",
     options: [
       "Na medula, junto aos cordões de Billroth e aos seios venosos",
@@ -328,6 +347,7 @@ export const QUESTIONS_HISTOLOGIA: Question[] = [
     id: "q-histo-020",
     subject: "histologia",
     difficulty: "Média",
+    topic: 'Tecido nervoso',
     stem: "Qual célula da glia é responsável pela formação da bainha de mielina no sistema nervoso central?",
     options: [
       "Célula de Schwann",
@@ -345,6 +365,7 @@ export const QUESTIONS_HISTOLOGIA: Question[] = [
     id: "q-histo-021",
     subject: "histologia",
     difficulty: "Fácil",
+    topic: 'Pele e anexos',
     stem: "Na epiderme, qual célula é responsável pela produção de melanina e situa-se principalmente na camada basal?",
     options: [
       "Queratinócito da camada córnea",
@@ -362,6 +383,7 @@ export const QUESTIONS_HISTOLOGIA: Question[] = [
     id: "q-histo-022",
     subject: "histologia",
     difficulty: "Média",
+    topic: 'Técnicas histológicas',
     stem: "Na coloração de rotina hematoxilina-eosina (HE), qual estrutura é corada em rosa (acidofílica)?",
     options: [
       "Núcleos celulares ricos em DNA, pela afinidade com a hematoxilina",

@@ -5,6 +5,7 @@ export const QUESTIONS_FARMACOLOGIA: Question[] = [
     id: 'q-farma-001',
     subject: 'farmacologia',
     difficulty: 'Fácil',
+    topic: 'Farmacocinética',
     stem: 'Um fármaco administrado por via oral sofre extenso metabolismo na parede intestinal e no fígado antes de alcançar a circulação sistêmica. Como essa primeira passagem afeta a biodisponibilidade e a relação entre as áreas sob a curva (AUC) oral e endovenosa?',
     options: [
       'A biodisponibilidade oral aumenta e a AUC oral supera a AUC endovenosa',
@@ -22,6 +23,7 @@ export const QUESTIONS_FARMACOLOGIA: Question[] = [
     id: 'q-farma-002',
     subject: 'farmacologia',
     difficulty: 'Média',
+    topic: 'Farmacocinética',
     stem: 'Por que um fármaco com grande volume de distribuição (Vd), devido à forte ligação a tecidos, exige uma dose de ataque proporcionalmente maior para atingir rapidamente a concentração plasmática desejada?',
     options: [
       'Porque o Vd elevado reduz o clearance renal e impede totalmente a eliminação do fármaco',
@@ -39,6 +41,7 @@ export const QUESTIONS_FARMACOLOGIA: Question[] = [
     id: 'q-farma-003',
     subject: 'farmacologia',
     difficulty: 'Média',
+    topic: 'Farmacocinética',
     stem: 'Um fármaco eliminado por filtração glomerular passa a ter sua depuração (clearance) reduzida à metade, sem alteração do volume de distribuição. Sob infusão contínua de taxa constante, o que acontece com a meia-vida e com a concentração no estado de equilíbrio?',
     options: [
       'A meia-vida cai pela metade e a concentração de equilíbrio reduz-se à metade',
@@ -56,6 +59,7 @@ export const QUESTIONS_FARMACOLOGIA: Question[] = [
     id: 'q-farma-004',
     subject: 'farmacologia',
     difficulty: 'Difícil',
+    topic: 'Farmacocinética',
     stem: 'A alcalinização da urina acelera a excreção de ácidos fracos como o ácido acetilsalicílico. Qual princípio físico-químico explica esse fenômeno no túbulo renal?',
     options: [
       'O pH alcalino aumenta a filtração glomerular de moléculas ligadas à albumina',
@@ -73,6 +77,7 @@ export const QUESTIONS_FARMACOLOGIA: Question[] = [
     id: 'q-farma-005',
     subject: 'farmacologia',
     difficulty: 'Fácil',
+    topic: 'Farmacodinâmica e receptores',
     stem: 'Como se comporta um agonista parcial atuando no mesmo receptor que um agonista total, quando ambos são administrados ao mesmo tempo?',
     options: [
       'Produz efeito máximo superior ao do agonista total por somar ativação constitutiva',
@@ -90,6 +95,7 @@ export const QUESTIONS_FARMACOLOGIA: Question[] = [
     id: 'q-farma-006',
     subject: 'farmacologia',
     difficulty: 'Média',
+    topic: 'Farmacodinâmica e receptores',
     stem: 'Ao adicionar um antagonista competitivo reversível a um sistema com curva dose-resposta para um agonista, qual alteração é esperada nessa curva?',
     options: [
       'Deslocamento para a direita, com redução da potência (EC50 maior) e preservação da eficácia máxima (Emax)',
@@ -107,6 +113,7 @@ export const QUESTIONS_FARMACOLOGIA: Question[] = [
     id: 'q-farma-007',
     subject: 'farmacologia',
     difficulty: 'Fácil',
+    topic: 'Farmacologia autonômica',
     stem: 'A inibição da acetilcolinesterase por um anticolinesterásico reversível, como a fisostigmina, provoca qual conjunto de efeitos autonômicos?',
     options: [
       'Bloqueio dos receptores muscarínicos, com midríase, taquicardia e redução de secreções',
@@ -124,6 +131,7 @@ export const QUESTIONS_FARMACOLOGIA: Question[] = [
     id: 'q-farma-008',
     subject: 'farmacologia',
     difficulty: 'Média',
+    topic: 'Farmacologia autonômica',
     stem: 'Qual associação entre subtipo de receptor adrenérgico, localização predominante e efeito mediado está correta?',
     options: [
       'α1 — pós-sináptico em arteríolas e músculo radial da íris — vasoconstrição e midríase',
@@ -141,6 +149,7 @@ export const QUESTIONS_FARMACOLOGIA: Question[] = [
     id: 'q-farma-009',
     subject: 'farmacologia',
     difficulty: 'Fácil',
+    topic: 'Farmacologia cardiovascular',
     stem: 'A furosemida, diurético de alça, produz natriurese intensa ao inibir qual transportador em qual segmento do néfron?',
     options: [
       'NCC (cotransportador Na⁺-Cl⁻) no túbulo contorcido distal',
@@ -158,6 +167,7 @@ export const QUESTIONS_FARMACOLOGIA: Question[] = [
     id: 'q-farma-010',
     subject: 'farmacologia',
     difficulty: 'Média',
+    topic: 'Farmacologia cardiovascular',
     stem: 'Qual diferença mecanística fundamental separa um bloqueador do receptor de angiotensina II (BRA) de um inibidor da enzima conversora de angiotensina (IECA)?',
     options: [
       'O BRA inibe a ECA, enquanto o IECA bloqueia diretamente o receptor AT1',
@@ -175,6 +185,7 @@ export const QUESTIONS_FARMACOLOGIA: Question[] = [
     id: 'q-farma-011',
     subject: 'farmacologia',
     difficulty: 'Média',
+    topic: 'Farmacologia cardiovascular',
     stem: 'Qual associação entre classe de fármaco cardiovascular e seu alvo molecular está correta?',
     options: [
       'Betabloqueador — bloqueio dos canais de Ca²⁺ tipo L no músculo liso vascular',
@@ -192,6 +203,7 @@ export const QUESTIONS_FARMACOLOGIA: Question[] = [
     id: 'q-farma-012',
     subject: 'farmacologia',
     difficulty: 'Média',
+    topic: 'Farmacologia cardiovascular',
     stem: 'Na classificação de Vaughan-Williams dos antiarrítmicos, qual classe reúne os fármacos que bloqueiam canais de potássio e prolongam a repolarização e a duração do potencial de ação?',
     options: [
       'Classe I — bloqueadores de canais de sódio rápidos responsáveis pela fase 0',
@@ -209,6 +221,7 @@ export const QUESTIONS_FARMACOLOGIA: Question[] = [
     id: 'q-farma-013',
     subject: 'farmacologia',
     difficulty: 'Média',
+    topic: 'Farmacologia cardiovascular',
     stem: 'Qual sequência explica corretamente a redução do colesterol LDL pelas estatinas?',
     options: [
       'Inibem a HMG-CoA redutase → reduzem a síntese hepática de colesterol → aumentam a expressão de receptores LDL e a captação hepática de LDL',
@@ -226,6 +239,7 @@ export const QUESTIONS_FARMACOLOGIA: Question[] = [
     id: 'q-farma-014',
     subject: 'farmacologia',
     difficulty: 'Fácil',
+    topic: 'Antimicrobianos',
     stem: 'Como os antibióticos beta-lactâmicos (penicilinas e cefalosporinas) promovem a lise bacteriana e qual é o mecanismo mais comum de resistência a eles?',
     options: [
       'Inibem a síntese de ácidos nucleicos; resistência por mutação na DNA girase',
@@ -243,6 +257,7 @@ export const QUESTIONS_FARMACOLOGIA: Question[] = [
     id: 'q-farma-015',
     subject: 'farmacologia',
     difficulty: 'Média',
+    topic: 'Antimicrobianos',
     stem: 'Qual associação entre antimicrobiano e seu alvo molecular está correta?',
     options: [
       'Aminoglicosídeos — subunidade ribossômica 50S, com ação bacteriostática',
@@ -260,6 +275,7 @@ export const QUESTIONS_FARMACOLOGIA: Question[] = [
     id: 'q-farma-016',
     subject: 'farmacologia',
     difficulty: 'Difícil',
+    topic: 'Antimicrobianos',
     stem: 'Sobre os mecanismos de ação de antifúngicos, antiparasitários e antivirais, qual afirmativa está correta?',
     options: [
       'Azóis ligam-se diretamente ao ergosterol da membrana, formando poros que causam extravasamento de íons',
@@ -277,6 +293,7 @@ export const QUESTIONS_FARMACOLOGIA: Question[] = [
     id: 'q-farma-017',
     subject: 'farmacologia',
     difficulty: 'Fácil',
+    topic: 'Farmacologia do SNC',
     stem: 'Qual diferença de mecanismo no receptor GABA_A entre benzodiazepínicos e barbitúricos explica a maior margem de segurança dos primeiros?',
     options: [
       'Benzodiazepínicos aumentam a frequência de abertura do canal de Cl⁻ apenas na presença de GABA, enquanto barbitúricos prolongam a duração da abertura e podem ativar o receptor sem GABA',
@@ -294,6 +311,7 @@ export const QUESTIONS_FARMACOLOGIA: Question[] = [
     id: 'q-farma-018',
     subject: 'farmacologia',
     difficulty: 'Média',
+    topic: 'Farmacologia do SNC',
     stem: 'Qual mecanismo distingue os inibidores seletivos da recaptação de serotonina (ISRS) dos tricíclicos (TCAs) e dos inibidores da monoaminoxidase (IMAO)?',
     options: [
       'ISRS bloqueiam seletivamente o transportador SERT, aumentando a 5-HT na fenda; IMAOs inibem a enzima degradadora e TCAs bloqueiam a recaptação de 5-HT e noradrenalina',
@@ -311,6 +329,7 @@ export const QUESTIONS_FARMACOLOGIA: Question[] = [
     id: 'q-farma-019',
     subject: 'farmacologia',
     difficulty: 'Difícil',
+    topic: 'Farmacologia do SNC',
     stem: 'O bloqueio de quais receptores explica os efeitos extrapiramidais dos antipsicóticos típicos, e por que os antipsicóticos atípicos apresentam menor incidência desses efeitos?',
     options: [
       'Bloqueio de receptores 5-HT2A na via nigroestriatal; os típicos bloqueiam apenas D2 na via mesolímbica',
@@ -328,6 +347,7 @@ export const QUESTIONS_FARMACOLOGIA: Question[] = [
     id: 'q-farma-020',
     subject: 'farmacologia',
     difficulty: 'Fácil',
+    topic: 'Farmacologia endócrina',
     stem: 'Qual mecanismo explica a redução da glicemia pela metformina, em contraste com o das sulfonilureias?',
     options: [
       'Metformina fecha canais de K⁺ sensíveis ao ATP na célula beta pancreática e sulfonilureias reduzem a gluconeogênese hepática',
@@ -345,6 +365,7 @@ export const QUESTIONS_FARMACOLOGIA: Question[] = [
     id: 'q-farma-021',
     subject: 'farmacologia',
     difficulty: 'Média',
+    topic: 'Farmacologia respiratória e digestória',
     stem: 'Qual associação entre fármaco do sistema respiratório ou digestório e seu alvo molecular está correta?',
     options: [
       'Salbutamol — antagonista dos receptores muscarínicos M3, com broncodilatação',
@@ -362,6 +383,7 @@ export const QUESTIONS_FARMACOLOGIA: Question[] = [
     id: 'q-farma-022',
     subject: 'farmacologia',
     difficulty: 'Difícil',
+    topic: 'Toxicologia e antídotos',
     stem: 'Qual par de intoxicação e antídoto está corretamente associado ao mecanismo de ação do antídoto?',
     options: [
       'Intoxicação por opioides — flumazenil, antagonista dos receptores GABA_A',
@@ -379,6 +401,7 @@ export const QUESTIONS_FARMACOLOGIA: Question[] = [
     id: 'q-farma-023',
     subject: 'farmacologia',
     difficulty: 'Média',
+    topic: 'Interações medicamentosas',
     stem: 'A rifampicina reduz muito a concentração plasmática de um fármaco substrato do CYP3A4 administrado por via oral. Qual mecanismo explica essa interação e qual é sua consequência mais direta?',
     options: [
       'A rifampicina inibe o CYP3A4 por competição reversível, elevando a AUC do substrato e o risco de toxicidade',

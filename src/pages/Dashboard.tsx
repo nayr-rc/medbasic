@@ -36,6 +36,7 @@ interface DashboardProps {
   onPracticeSubject: (subject: SubjectId) => void;
   onReviewSubject: (subject: SubjectId) => void;
   onReviewAll: () => void;
+  onReviewErrors: () => void;
   flashcards: Flashcard[];
   questions: Question[];
   attempts: QuestionAttempt[];
@@ -55,6 +56,7 @@ export function Dashboard({
   onPracticeSubject,
   onReviewSubject,
   onReviewAll,
+  onReviewErrors,
   flashcards,
   questions,
   attempts,
@@ -105,7 +107,14 @@ export function Dashboard({
           action: 'Revisar agora',
           onClick: onReviewAll,
         }
-      : next.kind === 'subject'
+      : next.kind === 'errors'
+        ? {
+            title: `${next.due} ${next.due === 1 ? 'erro' : 'erros'} para revisar hoje`,
+            text: 'São questões que você errou e já voltaram na revisão espaçada (D+1, D+7 ou D+30).',
+            action: 'Revisar erros',
+            onClick: onReviewErrors,
+          }
+        : next.kind === 'subject'
         ? {
             title: `Continue em ${getSubject(next.subject, subjects).name}`,
             text: `Você já respondeu ${next.answered} de ${next.total} questões desta matéria.`,

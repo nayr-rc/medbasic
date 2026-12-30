@@ -28,3 +28,21 @@ test('matéria terminada: volta para o banco inteiro', () => {
   const attempts = [attempt('a1', '2026-01-01'), attempt('f1', '2026-01-02')];
   assert.deepEqual(getNextStep(questions, attempts, []), { kind: 'questions', answered: 2, total: 3 });
 });
+
+test('erros vencidos vêm antes de continuar a matéria e depois dos cards', () => {
+  const wrong = { questionId: 'f1', timestamp: '2026-01-01T12:00:00.000Z', isCorrect: false, selectedIndex: 1 } as QuestionAttempt;
+  const day2 = Date.parse('2026-01-02T12:00:00.000Z');
+  assert.deepEqual(getNextStep(questions, [wrong], [], day2), { kind: 'errors', due: 1 });
+  // Na véspera da revisão (D+1) ainda não está vencido: segue o fluxo normal.
+  assert.deepEqual(getNextStep(questions, [wrong], [], Date.parse('2026-01-02T11:59:59.000Z')), {
+    kind: 'questions', answered: 1, total: 3,
+  });
+  // Erro já revisado corretamente sai da frente; cards vencidos continuam tendo prioridade.
+  const reviewed = [
+    wrong,
+    { questionId: 'f1', timestamp: '2026-01-02T12:00:00.000Z', isCorrect: true, selectedIndex: 0 } as QuestionAttempt,
+  ];
+  assert.deepEqual(getNextStep(questions, reviewed, [], day2), { kind: 'questions', answered: 1, total: 3 });
+  const card = { dueDate: '2000-01-01' } as Flashcard;
+  assert.deepEqual(getNextStep(questions, [wrong], [card], day2), { kind: 'cards', due: 1 });
+});

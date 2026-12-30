@@ -5,6 +5,7 @@ export const QUESTIONS_AULAS_BIOQ_LIPIDIOS_PROTEINAS_UFRB: Question[] = [
     id: "q-aufrb-bioq-lip-001",
     subject: "bioquimica",
     difficulty: "Fácil",
+    topic: 'Lipídios: estrutura e classificação',
     stem: "Os lipídios formam um grupo heterogêneo de compostos orgânicos. De acordo com o material, qual característica é comum a todos eles e qual conjunto de funções biológicas lhes é atribuído?",
     options: [
       "Baixa ou nula solubilidade em água, com solubilidade em solventes orgânicos, como éter e clorofórmio; funções como reserva energética, constituição de membranas, isolamento e sinalização",
@@ -22,6 +23,7 @@ export const QUESTIONS_AULAS_BIOQ_LIPIDIOS_PROTEINAS_UFRB: Question[] = [
     id: "q-aufrb-bioq-lip-002",
     subject: "bioquimica",
     difficulty: "Fácil",
+    topic: 'Lipídios: estrutura e classificação',
     stem: "Sobre a estrutura dos ácidos graxos, qual afirmação está de acordo com o material?",
     options: [
       "São álcoois de cadeia ramificada que raramente apresentam número par de carbonos e cujas duplas ligações naturais são trans",
@@ -39,6 +41,7 @@ export const QUESTIONS_AULAS_BIOQ_LIPIDIOS_PROTEINAS_UFRB: Question[] = [
     id: "q-aufrb-bioq-lip-003",
     subject: "bioquimica",
     difficulty: "Média",
+    topic: 'Lipídios: estrutura e classificação',
     stem: "Os pontos de fusão dos ácidos graxos variam com o tamanho da cadeia e o número de insaturações. Por que os óleos vegetais, ricos em ácidos graxos insaturados, são líquidos à temperatura ambiente, enquanto as gorduras animais, ricas em saturados, tendem a ser sólidas?",
     options: [
       "As cadeias insaturadas são mais curtas, por isso apresentam maior ponto de fusão e permanecem líquidas",
@@ -56,6 +59,7 @@ export const QUESTIONS_AULAS_BIOQ_LIPIDIOS_PROTEINAS_UFRB: Question[] = [
     id: "q-aufrb-bioq-lip-004",
     subject: "bioquimica",
     difficulty: "Média",
+    topic: 'Lipídios: estrutura e classificação',
     stem: "Qual par de ácidos graxos é considerado essencial na dieta humana, e qual quadro pode decorrer da deficiência desses ácidos graxos?",
     options: [
       "Ácido oleico (ômega-9) e ácido esteárico (saturado); a deficiência causa escorbuto e sangramentos gengivais",
@@ -73,6 +77,7 @@ export const QUESTIONS_AULAS_BIOQ_LIPIDIOS_PROTEINAS_UFRB: Question[] = [
     id: "q-aufrb-bioq-lip-005",
     subject: "bioquimica",
     difficulty: "Fácil",
+    topic: 'Lipídios: estrutura e classificação',
     stem: "Os triacilgliceróis são a forma mais abundante de armazenamento de energia em animais e plantas. Qual afirmativa descreve corretamente sua estrutura e função?",
     options: [
       "São formados por dois ácidos graxos e um grupo fosfato ligados ao glicerol, o que lhes confere caráter anfipático",
@@ -90,6 +95,7 @@ export const QUESTIONS_AULAS_BIOQ_LIPIDIOS_PROTEINAS_UFRB: Question[] = [
     id: "q-aufrb-bioq-lip-006",
     subject: "bioquimica",
     difficulty: "Média",
+    topic: 'Lipídios: estrutura e classificação',
     stem: "Sobre as ceras biológicas (cerídeos), qual afirmativa está correta?",
     options: [
       "São fosfolipídios que formam bicamadas na membrana plasmática e contêm colina ou etanolamina",
@@ -107,6 +113,7 @@ export const QUESTIONS_AULAS_BIOQ_LIPIDIOS_PROTEINAS_UFRB: Question[] = [
     id: "q-aufrb-bioq-lip-007",
     subject: "bioquimica",
     difficulty: "Média",
+    topic: 'Lipídios: estrutura e classificação',
     stem: "Os glicerofosfolipídeos são os lipídios de membrana mais abundantes. Qual alternativa descreve corretamente sua estrutura?",
     options: [
       "Dois ácidos graxos ligados por ligação éster ao carbono 1 e ao carbono 2 do glicerol e um grupo polar ligado por ligação fosfodiéster ao carbono 3, sendo derivados do ácido fosfatídico",
@@ -124,6 +131,7 @@ export const QUESTIONS_AULAS_BIOQ_LIPIDIOS_PROTEINAS_UFRB: Question[] = [
     id: "q-aufrb-bioq-lip-008",
     subject: "bioquimica",
     difficulty: "Média",
+    topic: 'Lipídios: estrutura e classificação',
     stem: "Qual é o papel da ceramida na organização dos esfingolipídios?",
     options: [
       "É um derivado do glicerol que, por fosforilação, origina o ácido fosfatídico",
@@ -141,6 +149,7 @@ export const QUESTIONS_AULAS_BIOQ_LIPIDIOS_PROTEINAS_UFRB: Question[] = [
     id: "q-aufrb-bioq-lip-009",
     subject: "bioquimica",
     difficulty: "Fácil",
+    topic: 'Lipídios: estrutura e classificação',
     stem: "As esfingomielinas são componentes importantes da bainha de mielina. Qual característica química justifica que muitos autores as classifiquem como fosfolipídios?",
     options: [
       "São ésteres de três ácidos graxos com glicerol e não possuem fósforo",
@@ -158,6 +167,7 @@ export const QUESTIONS_AULAS_BIOQ_LIPIDIOS_PROTEINAS_UFRB: Question[] = [
     id: "q-aufrb-bioq-lip-010",
     subject: "bioquimica",
     difficulty: "Média",
+    topic: 'Lipídios: estrutura e classificação',
     stem: "Os glicoesfingolipídios localizam-se na face externa das membranas plasmáticas. Qual afirmativa diferencia corretamente gangliosídeos de cerebrosídeos e globosídeos?",
     options: [
       "Gangliosídeos contêm apenas um resíduo de açúcar e são neutros em pH 7; cerebrosídeos contêm ácido siálico e são ácidos",
@@ -175,6 +185,7 @@ export const QUESTIONS_AULAS_BIOQ_LIPIDIOS_PROTEINAS_UFRB: Question[] = [
     id: "q-aufrb-bioq-lip-011",
     subject: "bioquimica",
     difficulty: "Difícil",
+    topic: 'Erros inatos do metabolismo',
     stem: "Várias doenças hereditárias resultam do acúmulo de esfingolipídios nos lisossomos. Qual associação entre doença e material acumulado está correta?",
     options: [
       "Doença de Gaucher: glicocerebrosídios, por deficiência de glicosilceramidase; doença de Tay-Sachs: gangliosídio GM2, por deficiência de β-N-acetil-D-hexosaminidase",
@@ -192,6 +203,7 @@ export const QUESTIONS_AULAS_BIOQ_LIPIDIOS_PROTEINAS_UFRB: Question[] = [
     id: "q-aufrb-bioq-lip-012",
     subject: "bioquimica",
     difficulty: "Fácil",
+    topic: 'Lipídios: estrutura e classificação',
     stem: "Sobre o colesterol e os esteroides, qual afirmativa está correta?",
     options: [
       "O colesterol é um triacilglicerol que contém três ácidos graxos esterificados ao glicerol e não apresenta anéis em sua estrutura",
@@ -209,6 +221,7 @@ export const QUESTIONS_AULAS_BIOQ_LIPIDIOS_PROTEINAS_UFRB: Question[] = [
     id: "q-aufrb-bioq-lip-013",
     subject: "bioquimica",
     difficulty: "Fácil",
+    topic: 'Lipoproteínas e transporte de lipídios',
     stem: "Como estão organizadas as lipoproteínas plasmáticas?",
     options: [
       "São micelas formadas apenas por sais biliares e água, sem proteínas nem colesterol",
@@ -226,6 +239,7 @@ export const QUESTIONS_AULAS_BIOQ_LIPIDIOS_PROTEINAS_UFRB: Question[] = [
     id: "q-aufrb-bioq-lip-014",
     subject: "bioquimica",
     difficulty: "Difícil",
+    topic: 'Lipoproteínas e transporte de lipídios',
     stem: "Considere a composição percentual aproximada das lipoproteínas plasmáticas descrita no material. Qual associação entre classe e composição está correta?",
     options: [
       "Quilomícrons têm a maior fração proteica (cerca de 55%); LDL são os mais ricos em triacilgliceróis (cerca de 85%); HDL têm pouca proteína (cerca de 1 a 2%)",
@@ -243,6 +257,7 @@ export const QUESTIONS_AULAS_BIOQ_LIPIDIOS_PROTEINAS_UFRB: Question[] = [
     id: "q-aufrb-bioq-lip-015",
     subject: "bioquimica",
     difficulty: "Fácil",
+    topic: 'Lipoproteínas e transporte de lipídios',
     stem: "Qual descrição do metabolismo dos quilomícrons está correta?",
     options: [
       "São sintetizados no fígado, ricos em colesterol endógeno, e entregam colesterol diretamente aos tecidos periféricos sem sofrer hidrólise",
@@ -260,6 +275,7 @@ export const QUESTIONS_AULAS_BIOQ_LIPIDIOS_PROTEINAS_UFRB: Question[] = [
     id: "q-aufrb-bioq-lip-016",
     subject: "bioquimica",
     difficulty: "Difícil",
+    topic: 'Lipoproteínas e transporte de lipídios',
     stem: "No transporte reverso do colesterol, qual sequência de eventos está de acordo com o material?",
     options: [
       "O colesterol livre captado pelas HDL é esterificado pela LCAT, formando partículas HDL maduras; a CETP transfere ésteres de colesterol da HDL para lipoproteínas apoB em troca de triacilgliceróis",
@@ -277,6 +293,7 @@ export const QUESTIONS_AULAS_BIOQ_LIPIDIOS_PROTEINAS_UFRB: Question[] = [
     id: "q-aufrb-bioq-lip-017",
     subject: "bioquimica",
     difficulty: "Difícil",
+    topic: 'Lipoproteínas e transporte de lipídios',
     stem: "Um paciente apresenta hipertrigliceridemia grave, com níveis de triglicerídeos acima de 1.000 mg/dL por acúmulo de quilomícrons, e outro tem hipercolesterolemia familiar com aumento isolado de LDL. Qual associação com o mecanismo e a apresentação clínica está correta?",
     options: [
       "Tipo I: redução do número de receptores de LDL, com aterosclerose coronariana prematura; Tipo IIa: deficiência de lipoproteína lipase, com pancreatite",
@@ -294,6 +311,7 @@ export const QUESTIONS_AULAS_BIOQ_LIPIDIOS_PROTEINAS_UFRB: Question[] = [
     id: "q-aufrb-bioq-lip-018",
     subject: "bioquimica",
     difficulty: "Média",
+    topic: 'Digestão e absorção de lipídios',
     stem: "Sobre a digestão e a absorção de lipídios, qual afirmativa está correta?",
     options: [
       "A digestão dos lipídios ocorre exclusivamente na boca, pela ação da amilase salivar, e os produtos são absorvidos diretamente no estômago",
@@ -311,6 +329,7 @@ export const QUESTIONS_AULAS_BIOQ_LIPIDIOS_PROTEINAS_UFRB: Question[] = [
     id: "q-aufrb-bioq-lip-019",
     subject: "bioquimica",
     difficulty: "Média",
+    topic: 'Digestão e absorção de lipídios',
     stem: "Após a absorção pelos enterócitos, qual é o destino dos lipídios da dieta?",
     options: [
       "Os ácidos graxos são transportados diretamente ao fígado pela veia porta, sem formação de quilomícrons",
@@ -328,6 +347,7 @@ export const QUESTIONS_AULAS_BIOQ_LIPIDIOS_PROTEINAS_UFRB: Question[] = [
     id: "q-aufrb-bioq-lip-020",
     subject: "bioquimica",
     difficulty: "Média",
+    topic: 'Beta-oxidação e cetogênese',
     stem: "Sobre a β-oxidação mitocondrial de um ácido graxo saturado, qual sequência de reações e produtos está correta?",
     options: [
       "Acil-CoA sintetase, citrato sintase, aconitase e isocitrato desidrogenase, liberando CO2 e NADPH em cada ciclo",
@@ -345,6 +365,7 @@ export const QUESTIONS_AULAS_BIOQ_LIPIDIOS_PROTEINAS_UFRB: Question[] = [
     id: "q-aufrb-bioq-lip-021",
     subject: "bioquimica",
     difficulty: "Média",
+    topic: 'Síntese de ácidos graxos',
     stem: "A síntese de ácidos graxos ocorre no citosol, mas seu precursor, o acetil-CoA, é mitocondrial. Como o acetil-CoA chega ao citosol e como se obtém o NADPH necessário à formação do palmitato?",
     options: [
       "O acetil-CoA sai da mitocôndria como citrato, clivado pela citrato liase em acetil-CoA e oxaloacetato; o oxaloacetato pode originar malato e, pela enzima málica, piruvato e NADPH, e a ácido graxo sintase usa 7 malonil-CoA e 14 NADPH para formar palmitato",
@@ -362,6 +383,7 @@ export const QUESTIONS_AULAS_BIOQ_LIPIDIOS_PROTEINAS_UFRB: Question[] = [
     id: "q-aufrb-bioq-lip-022",
     subject: "bioquimica",
     difficulty: "Difícil",
+    topic: 'Metabolismo do colesterol',
     stem: "Sobre a biossíntese do colesterol e sua regulação, qual afirmativa está correta?",
     options: [
       "O colesterol é sintetizado na mitocôndria a partir de unidades de glicerol e ácidos graxos, e sua etapa limitante é a enzima acil-CoA sintetase",
@@ -379,6 +401,7 @@ export const QUESTIONS_AULAS_BIOQ_LIPIDIOS_PROTEINAS_UFRB: Question[] = [
     id: "q-aufrb-bioq-lip-023",
     subject: "bioquimica",
     difficulty: "Fácil",
+    topic: 'Aminoácidos e peptídeos',
     stem: "Sobre a estrutura geral dos aminoácidos, qual afirmativa está correta?",
     options: [
       "Todos apresentam grupo imino e cadeia lateral aromática, e a glicina possui dois carbonos α quirais",
@@ -396,6 +419,7 @@ export const QUESTIONS_AULAS_BIOQ_LIPIDIOS_PROTEINAS_UFRB: Question[] = [
     id: "q-aufrb-bioq-lip-024",
     subject: "bioquimica",
     difficulty: "Média",
+    topic: 'Aminoácidos e peptídeos',
     stem: "Quanto às cadeias laterais e à carga em pH fisiológico, qual classificação dos aminoácidos está correta?",
     options: [
       "Aspartato e glutamato têm cadeias laterais básicas e positivas; lisina e arginina têm cadeias laterais ácidas e negativas",
@@ -413,6 +437,7 @@ export const QUESTIONS_AULAS_BIOQ_LIPIDIOS_PROTEINAS_UFRB: Question[] = [
     id: "q-aufrb-bioq-lip-025",
     subject: "bioquimica",
     difficulty: "Média",
+    topic: 'Aminoácidos e peptídeos',
     stem: "Dos 20 aminoácidos encontrados nas proteínas, quais são considerados essenciais para o ser humano?",
     options: [
       "Alanina, arginina, asparagina, aspartato, cisteína e glutamato",
@@ -430,6 +455,7 @@ export const QUESTIONS_AULAS_BIOQ_LIPIDIOS_PROTEINAS_UFRB: Question[] = [
     id: "q-aufrb-bioq-lip-026",
     subject: "bioquimica",
     difficulty: "Difícil",
+    topic: 'Aminoácidos e peptídeos',
     stem: "Considere o comportamento ácido-base da glicina em solução aquosa. Qual afirmativa está correta?",
     options: [
       "Em pH próximo da neutralidade predomina o íon dipolar (zwitterion); em pH muito ácido ambos os grupos estão protonados, e em pH muito alcalino ambos estão desprotonados, o que permite à glicina atuar como tampão em torno do pK1 e do pK2",
@@ -447,6 +473,7 @@ export const QUESTIONS_AULAS_BIOQ_LIPIDIOS_PROTEINAS_UFRB: Question[] = [
     id: "q-aufrb-bioq-lip-027",
     subject: "bioquimica",
     difficulty: "Média",
+    topic: 'Aminoácidos e peptídeos',
     stem: "Sobre a ligação peptídica, qual afirmativa está correta?",
     options: [
       "É uma ligação éster formada entre dois grupos carboxila, com liberação de CO2, e permite rotação livre em torno de seu eixo",
@@ -464,6 +491,7 @@ export const QUESTIONS_AULAS_BIOQ_LIPIDIOS_PROTEINAS_UFRB: Question[] = [
     id: "q-aufrb-bioq-lip-028",
     subject: "bioquimica",
     difficulty: "Fácil",
+    topic: 'Proteínas: estrutura e função',
     stem: "Sobre a estrutura primária das proteínas, qual afirmativa está correta?",
     options: [
       "É o arranjo tridimensional total da proteína, estabilizado principalmente por interações hidrofóbicas entre os grupos R",
@@ -481,6 +509,7 @@ export const QUESTIONS_AULAS_BIOQ_LIPIDIOS_PROTEINAS_UFRB: Question[] = [
     id: "q-aufrb-bioq-lip-029",
     subject: "bioquimica",
     difficulty: "Média",
+    topic: 'Proteínas: estrutura e função',
     stem: "Em relação à α-hélice, qual afirmativa está correta?",
     options: [
       "É mantida por pontes dissulfeto entre resíduos de cisteína e possui cerca de três resíduos por volta, com grupos R voltados para o interior",
@@ -498,6 +527,7 @@ export const QUESTIONS_AULAS_BIOQ_LIPIDIOS_PROTEINAS_UFRB: Question[] = [
     id: "q-aufrb-bioq-lip-030",
     subject: "bioquimica",
     difficulty: "Média",
+    topic: 'Proteínas: estrutura e função',
     stem: "Sobre a folha β pregueada, qual afirmativa está correta?",
     options: [
       "As cadeias formam uma espiral com 3,6 resíduos por volta, e as ligações de hidrogênio ocorrem entre resíduos separados por quatro posições",
@@ -515,6 +545,7 @@ export const QUESTIONS_AULAS_BIOQ_LIPIDIOS_PROTEINAS_UFRB: Question[] = [
     id: "q-aufrb-bioq-lip-031",
     subject: "bioquimica",
     difficulty: "Média",
+    topic: 'Proteínas: estrutura e função',
     stem: "Sobre a estrutura terciária das proteínas e as interações que a estabilizam, qual afirmativa está correta?",
     options: [
       "É o arranjo tridimensional biologicamente ativo de todos os átomos da proteína, mantido por interações não covalentes entre grupos R distantes, como forças hidrofóbicas, ligações de hidrogênio e iônicas; pontes dissulfeto entre cisteínas podem contribuir de forma covalente",
@@ -532,6 +563,7 @@ export const QUESTIONS_AULAS_BIOQ_LIPIDIOS_PROTEINAS_UFRB: Question[] = [
     id: "q-aufrb-bioq-lip-032",
     subject: "bioquimica",
     difficulty: "Fácil",
+    topic: 'Proteínas: estrutura e função',
     stem: "Sobre a estrutura quaternária das proteínas, qual afirmativa está correta?",
     options: [
       "É a sequência linear de aminoácidos de uma única cadeia polipeptídica, determinada pela sequência de bases do DNA",
@@ -549,6 +581,7 @@ export const QUESTIONS_AULAS_BIOQ_LIPIDIOS_PROTEINAS_UFRB: Question[] = [
     id: "q-aufrb-bioq-lip-033",
     subject: "bioquimica",
     difficulty: "Difícil",
+    topic: 'Proteínas: estrutura e função',
     stem: "Sobre as proteínas fibrosas, qual associação entre proteína e característica estrutural está correta?",
     options: [
       "Colágeno: α-hélices isoladas com 3,6 resíduos por volta, sem prolina; α-queratina: folhas β antiparalelas; fibroína: tripla hélice voltada para a direita",
@@ -566,6 +599,7 @@ export const QUESTIONS_AULAS_BIOQ_LIPIDIOS_PROTEINAS_UFRB: Question[] = [
     id: "q-aufrb-bioq-lip-034",
     subject: "bioquimica",
     difficulty: "Média",
+    topic: 'Proteínas: estrutura e função',
     stem: "Sobre a hemoglobina e a mioglobina, qual afirmativa está correta?",
     options: [
       "A hemoglobina é monomérica, com um único grupo heme e 153 aminoácidos, enquanto a mioglobina é um heterotetrâmero com quatro grupos heme",
@@ -583,6 +617,7 @@ export const QUESTIONS_AULAS_BIOQ_LIPIDIOS_PROTEINAS_UFRB: Question[] = [
     id: "q-aufrb-bioq-lip-035",
     subject: "bioquimica",
     difficulty: "Fácil",
+    topic: 'Proteínas: estrutura e função',
     stem: "Sobre a desnaturação de proteínas, qual afirmativa está correta?",
     options: [
       "Consiste na quebra das ligações peptídicas da cadeia polipeptídica, transformando a proteína em aminoácidos livres",

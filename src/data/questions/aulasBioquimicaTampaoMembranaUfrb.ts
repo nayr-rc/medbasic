@@ -5,6 +5,7 @@ export const QUESTIONS_AULAS_BIOQ_TAMPAO_MEMBRANA_UFRB: Question[] = [
     id: "q-aufrb-bioq-tamp-001",
     subject: "bioquimica",
     difficulty: "Fácil",
+    topic: 'Tampões e pH',
     stem: "Segundo o Super Material Sistema Tampão, em torno de qual valor deve ser mantido o pH plasmático humano e o que garante essa constância?",
     options: [
       "Em torno de 7,4, mantido por sistemas-tampão formados por ácidos fracos e suas bases conjugadas",
@@ -22,6 +23,7 @@ export const QUESTIONS_AULAS_BIOQ_TAMPAO_MEMBRANA_UFRB: Question[] = [
     id: "q-aufrb-bioq-tamp-002",
     subject: "bioquimica",
     difficulty: "Fácil",
+    topic: 'Tampões e pH',
     stem: "De acordo com a definição de Brönsted e Lowry apresentada no material, o que caracteriza um ácido e uma base?",
     options: [
       "Ácido é a substância que pode doar prótons (H⁺) e base é a substância que pode aceitar prótons",
@@ -39,6 +41,7 @@ export const QUESTIONS_AULAS_BIOQ_TAMPAO_MEMBRANA_UFRB: Question[] = [
     id: "q-aufrb-bioq-tamp-003",
     subject: "bioquimica",
     difficulty: "Fácil",
+    topic: 'Tampões e pH',
     stem: "Em uma solução de um ácido fraco, verificou-se que exatamente 50% do ácido está dissociado quando o pH é igual a 5,0. Qual é o pKa desse ácido e por quê?",
     options: [
       "pKa = 5,0, pois nesse ponto [HA] = [A⁻] e a razão [A⁻]/[HA] é igual a 1",
@@ -56,6 +59,7 @@ export const QUESTIONS_AULAS_BIOQ_TAMPAO_MEMBRANA_UFRB: Question[] = [
     id: "q-aufrb-bioq-tamp-004",
     subject: "bioquimica",
     difficulty: "Média",
+    topic: 'Tampões e pH',
     stem: "Suponha dois ácidos fracos, HA e HB, sendo o Ka de HA maior do que o Ka de HB. Qual alternativa interpreta corretamente essa relação?",
     options: [
       "HA é mais forte que HB, tem menor pKa e sua base conjugada A⁻ tem menor afinidade pelo próton do que B⁻",
@@ -73,6 +77,7 @@ export const QUESTIONS_AULAS_BIOQ_TAMPAO_MEMBRANA_UFRB: Question[] = [
     id: "q-aufrb-bioq-tamp-005",
     subject: "bioquimica",
     difficulty: "Difícil",
+    topic: 'Tampões e pH',
     stem: "Em um sistema tampão formado pelo ácido fraco HA e sua base conjugada A⁻, o que ocorre quando se adicionam pequenas quantidades de um ácido forte (H⁺) ou de um álcali (OH⁻)?",
     options: [
       "Com H⁺, A⁻ associa-se à maior parte dos prótons formando HA; com OH⁻, HA dissocia-se repondo a maior parte dos prótons; em ambos os casos o pH varia menos do que variaria na água",
@@ -90,6 +95,7 @@ export const QUESTIONS_AULAS_BIOQ_TAMPAO_MEMBRANA_UFRB: Question[] = [
     id: "q-aufrb-bioq-tamp-006",
     subject: "bioquimica",
     difficulty: "Média",
+    topic: 'Tampões e pH',
     stem: "Sobre a eficiência de um tampão, qual afirmação está de acordo com o material?",
     options: [
       "É proporcional à concentração do tampão no meio e atinge o máximo em pH igual ao pKa, quando [HA] = [A⁻]",
@@ -107,6 +113,7 @@ export const QUESTIONS_AULAS_BIOQ_TAMPAO_MEMBRANA_UFRB: Question[] = [
     id: "q-aufrb-bioq-tamp-007",
     subject: "bioquimica",
     difficulty: "Média",
+    topic: 'Tampões e pH',
     stem: "O tampão acetato (ácido acético/acetato) tem pKa = 4,7. Em uma solução com pH = 5,7, qual é a razão aproximada entre as concentrações de acetato e de ácido acético?",
     options: [
       "Dez vezes mais acetato do que ácido acético (10:1)",
@@ -124,6 +131,7 @@ export const QUESTIONS_AULAS_BIOQ_TAMPAO_MEMBRANA_UFRB: Question[] = [
     id: "q-aufrb-bioq-tamp-008",
     subject: "bioquimica",
     difficulty: "Média",
+    topic: 'Tampões e pH',
     stem: "Sobre o efeito tamponante das proteínas e da hemoglobina, qual alternativa está de acordo com o material?",
     options: [
       "As proteínas tamponam pelos grupos ionizáveis de resíduos de aminoácidos, com destaque para histidina; a hemoglobina tampona principalmente o sangue intracelular, enquanto o bicarbonato é o principal tampão extracelular",
@@ -141,6 +149,7 @@ export const QUESTIONS_AULAS_BIOQ_TAMPAO_MEMBRANA_UFRB: Question[] = [
     id: "q-aufrb-bioq-tamp-009",
     subject: "bioquimica",
     difficulty: "Média",
+    topic: 'Tampões e pH',
     stem: "Em relação ao tampão fosfato (H₂PO₄⁻/HPO₄²⁻), qual afirmação está correta segundo o material?",
     options: [
       "Tem pKa igual a 6,8, é adequado para pH entre 5,8 e 7,8, tem eficiência reduzida no plasma pela baixa concentração e atua de forma considerável no citosol",
@@ -158,6 +167,7 @@ export const QUESTIONS_AULAS_BIOQ_TAMPAO_MEMBRANA_UFRB: Question[] = [
     id: "q-aufrb-bioq-tamp-010",
     subject: "bioquimica",
     difficulty: "Difícil",
+    topic: 'Sistema tampão bicarbonato',
     stem: "O ácido carbônico (H₂CO₃) tem pKa de 3,8, incompatível com o tamponamento fisiológico. Como o sistema bicarbonato atua de forma tão eficiente no organismo?",
     options: [
       "O CO₂ está em equilíbrio com o H₂CO₃ e, nas hemácias, a anidrase carbônica acelera muito a hidratação do CO₂; usando o CO₂ dissolvido (0,03 × pCO₂) como ácido conjugado, o pKa efetivo do sistema passa a 6,1",
@@ -175,6 +185,7 @@ export const QUESTIONS_AULAS_BIOQ_TAMPAO_MEMBRANA_UFRB: Question[] = [
     id: "q-aufrb-bioq-tamp-011",
     subject: "bioquimica",
     difficulty: "Difícil",
+    topic: 'Sistema tampão bicarbonato',
     stem: "Por que o tampão bicarbonato é considerado um sistema aberto e por que isso o torna mais eficiente que um sistema fechado no controle do pH plasmático?",
     options: [
       "O CO₂ dissolvido no plasma está em contato com o CO₂ atmosférico através do espaço alveolar, permitindo rápido ajuste; ao adicionar ácido, o HCO₃⁻ diminui, mas o CO₂ não se acumula como no sistema fechado, e o pH cai muito menos",
@@ -192,6 +203,7 @@ export const QUESTIONS_AULAS_BIOQ_TAMPAO_MEMBRANA_UFRB: Question[] = [
     id: "q-aufrb-bioq-tamp-012",
     subject: "bioquimica",
     difficulty: "Fácil",
+    topic: 'Sistema tampão bicarbonato',
     stem: "No pH fisiológico de 7,4, qual é a proporção entre HCO₃⁻ e CO₂ dissolvido no tampão bicarbonato e qual consequência o material destaca?",
     options: [
       "Cerca de 20:1, o que torna o sistema mais efetivo para resistir à acidificação do que à alcalinização",
@@ -209,6 +221,7 @@ export const QUESTIONS_AULAS_BIOQ_TAMPAO_MEMBRANA_UFRB: Question[] = [
     id: "q-aufrb-bioq-tamp-013",
     subject: "fisiologia",
     difficulty: "Fácil",
+    topic: 'Membrana celular e transporte',
     stem: "De acordo com a aula de transporte através da membrana celular, qual conjunto de substâncias exemplifica a difusão simples através da bicamada lipídica?",
     options: [
       "Oxigênio, dióxido de carbono, ácidos graxos, esteroides e etanol",
@@ -226,6 +239,7 @@ export const QUESTIONS_AULAS_BIOQ_TAMPAO_MEMBRANA_UFRB: Question[] = [
     id: "q-aufrb-bioq-tamp-014",
     subject: "fisiologia",
     difficulty: "Fácil",
+    topic: 'Membrana celular e transporte',
     stem: "Muitos canais proteicos podem ser abertos ou fechados por comportas. Como são chamados os canais regulados por sinais elétricos e por sinais químicos, respectivamente?",
     options: [
       "Canais dependentes de voltagem e canais dependentes de ligantes",
@@ -243,6 +257,7 @@ export const QUESTIONS_AULAS_BIOQ_TAMPAO_MEMBRANA_UFRB: Question[] = [
     id: "q-aufrb-bioq-tamp-015",
     subject: "fisiologia",
     difficulty: "Média",
+    topic: 'Membrana celular e transporte',
     stem: "Sobre a difusão facilitada e as proteínas de transporte da membrana, qual afirmação está de acordo com a aula?",
     options: [
       "Envolve canais proteicos e proteínas transportadoras, é seletiva pelo diâmetro e pela carga elétrica e inclui as aquaporinas e os canais de K⁺ e Cl⁻, com poucos canais para Na⁺ e Ca²⁺",
@@ -260,6 +275,7 @@ export const QUESTIONS_AULAS_BIOQ_TAMPAO_MEMBRANA_UFRB: Question[] = [
     id: "q-aufrb-bioq-tamp-016",
     subject: "fisiologia",
     difficulty: "Difícil",
+    topic: 'Membrana celular e transporte',
     stem: "Qual é a força líquida que dirige o transporte passivo de um soluto carregado através da membrana e como o potencial de membrana contribui para ela?",
     options: [
       "É o gradiente eletroquímico, que soma o gradiente de concentração e o potencial de membrana; como o citosol costuma ser negativo em relação ao meio extracelular, o potencial puxa cátions para dentro e ânions para fora",
@@ -277,6 +293,7 @@ export const QUESTIONS_AULAS_BIOQ_TAMPAO_MEMBRANA_UFRB: Question[] = [
     id: "q-aufrb-bioq-tamp-017",
     subject: "fisiologia",
     difficulty: "Média",
+    topic: 'Membrana celular e transporte',
     stem: "Sobre a osmose e a pressão osmótica, qual afirmação está de acordo com a aula?",
     options: [
       "A osmose é um processo passivo de movimento global de água através de membrana seletivamente permeável; quanto maior a concentração do soluto, maior a pressão osmótica, e citosol e líquido intersticial têm pressão osmótica igual",
@@ -294,6 +311,7 @@ export const QUESTIONS_AULAS_BIOQ_TAMPAO_MEMBRANA_UFRB: Question[] = [
     id: "q-aufrb-bioq-tamp-018",
     subject: "fisiologia",
     difficulty: "Média",
+    topic: 'Membrana celular e transporte',
     stem: "Segundo a aula, o que caracteriza o transporte ativo primário e qual sua importância energética para a célula?",
     options: [
       "É realizado por proteínas transportadoras (bombas) que se modificam a partir da quebra de ATP para transportar substâncias contra o gradiente de concentração; cerca de 40% da energia celular é gasta em transporte ativo",
@@ -311,6 +329,7 @@ export const QUESTIONS_AULAS_BIOQ_TAMPAO_MEMBRANA_UFRB: Question[] = [
     id: "q-aufrb-bioq-tamp-019",
     subject: "fisiologia",
     difficulty: "Média",
+    topic: 'Membrana celular e transporte',
     stem: "A aula diferencia dois tipos de endocitose: fagocitose e pinocitose. Qual alternativa associa corretamente cada processo?",
     options: [
       "A fagocitose é um processo de defesa realizado por fagócitos, como alguns glóbulos brancos e macrófagos; a pinocitose ocorre na maioria das células e capta solutos dissolvidos no líquido extracelular",
@@ -328,6 +347,7 @@ export const QUESTIONS_AULAS_BIOQ_TAMPAO_MEMBRANA_UFRB: Question[] = [
     id: "q-aufrb-bioq-tamp-020",
     subject: "fisiologia",
     difficulty: "Média",
+    topic: 'Membrana celular e transporte',
     stem: "Sobre a exocitose e a transcitose, qual afirmação está de acordo com a aula?",
     options: [
       "Na exocitose, materiais saem da célula pela fusão de uma vesícula com a membrana plasmática, incluindo corpos residuais e vesículas de secreção; na transcitose, células dos capilares e do intestino integram endocitose e exocitose para mover material através da célula",

@@ -5,6 +5,7 @@ export const QUESTIONS_AULAS_BIOQ_CARBOIDRATOS_UFRB: Question[] = [
     id: "q-aufrb-bioq-carb-001",
     subject: "bioquimica",
     difficulty: "Fácil",
+    topic: 'Monossacarídeos e isomeria',
     stem: "Durante a digestão, a sacarose é hidrolisada em glicose e frutose. Apesar de ambos possuírem a mesma fórmula molecular, apresentam comportamentos metabólicos distintos. Isso ocorre porque glicose e frutose são:",
     options: [
       "Isômeros de função",
@@ -22,6 +23,7 @@ export const QUESTIONS_AULAS_BIOQ_CARBOIDRATOS_UFRB: Question[] = [
     id: "q-aufrb-bioq-carb-002",
     subject: "bioquimica",
     difficulty: "Média",
+    topic: 'Monossacarídeos e isomeria',
     stem: "Escolha a alternativa correta: (I) D-Gulose e D-Idose são isômeros de função pois diferenciam-se pela configuração da hidroxila do carbono assimétrico número 2. (II) Os açúcares D-Gliceraldeído e D-Diidroxiacetona são enantiômeros e cada um possui fórmula C4H8O8. (III) Em uma reação de condensação com eliminação de CO2, duas moléculas de α-D-galactopiranose por meio de ligação covalente amídica forma amido.",
     options: [
       "(I) e (II) estão corretas.",
@@ -39,6 +41,7 @@ export const QUESTIONS_AULAS_BIOQ_CARBOIDRATOS_UFRB: Question[] = [
     id: "q-aufrb-bioq-carb-003",
     subject: "bioquimica",
     difficulty: "Média",
+    topic: 'Lipídios: estrutura e classificação',
     stem: "Sobre lipídeos simples e complexos (ceras, estéridas, triacilgliceróis e ceramidas), escolha a sentença verdadeira:",
     options: [
       "A miristil ceramida é um lipídeo complexo, cujo álcool é o lanosterol.",
@@ -56,6 +59,7 @@ export const QUESTIONS_AULAS_BIOQ_CARBOIDRATOS_UFRB: Question[] = [
     id: "q-aufrb-bioq-carb-004",
     subject: "bioquimica",
     difficulty: "Fácil",
+    topic: 'Lipídios: estrutura e classificação',
     stem: "O senhor José da Silva fez exames laboratoriais e foi constatado níveis elevados de LDL-c e baixos níveis de HDL-c. Assinale a alternativa verdadeira:",
     options: [
       "O indivíduo possui baixo risco de lesão cardiovascular",
@@ -73,6 +77,7 @@ export const QUESTIONS_AULAS_BIOQ_CARBOIDRATOS_UFRB: Question[] = [
     id: "q-aufrb-bioq-carb-005",
     subject: "bioquimica",
     difficulty: "Média",
+    topic: 'Lipídios: estrutura e classificação',
     stem: "Sobre lipoproteínas, selecione a alternativa falsa: (I) Quilomícrons são formados nos hepatócitos, contêm majoritariamente colesterol e promovem o transporte reverso do colesterol e seus ésteres. (II) A lipoproteína de baixa densidade promove o transporte reverso do colesterol. (III) A lipoproteína de alta densidade possui propriedade antiaterogênica.",
     options: [
       "Somente a alternativa (III) é falsa.",
@@ -90,6 +95,7 @@ export const QUESTIONS_AULAS_BIOQ_CARBOIDRATOS_UFRB: Question[] = [
     id: "q-aufrb-bioq-carb-006",
     subject: "bioquimica",
     difficulty: "Média",
+    topic: 'Proteínas: estrutura e função',
     stem: "Dentre as afirmações abaixo, escolha a alternativa correta: (I) Em proteínas hidrossolúveis são encontradas cadeias laterais de aminoácidos apolares na superfície interna de sua estrutura terciária. (III) A estrutura primária corresponde à sequência de aminoácidos unidos por ligações amídicas. (II) Tripsina e pepsina possuem estrutura secundária com função estrutural.",
     options: [
       "Somente a afirmação II está correta.",
@@ -107,6 +113,7 @@ export const QUESTIONS_AULAS_BIOQ_CARBOIDRATOS_UFRB: Question[] = [
     id: "q-aufrb-bioq-carb-007",
     subject: "bioquimica",
     difficulty: "Fácil",
+    topic: 'Proteínas: estrutura e função',
     stem: "Em uma proteína globular, solúvel em solvente polar, que tipo de cadeia lateral está, em geral, presente no interior da molécula?",
     options: [
       "Cadeias laterais de aminoácidos hidrofóbicos",
@@ -124,6 +131,7 @@ export const QUESTIONS_AULAS_BIOQ_CARBOIDRATOS_UFRB: Question[] = [
     id: "q-aufrb-bioq-carb-008",
     subject: "bioquimica",
     difficulty: "Difícil",
+    topic: 'Glicoconjugados',
     stem: "Analise as afirmações abaixo, respondendo verdadeiro (V) ou falso (F) e escolha a opção correta: ( ) Os glicosaminoglicanos são componentes importantes da matriz extracelular. ( ) A ligação glicosídica alfa (1 → 4) da celulose é hidrolisada pela enzima celulase presente em abundância nas células do ser humano e dos animais ruminantes. ( ) Ácidos graxos de configuração trans, gerados industrialmente, estão associados a baixo risco de doença arterial coronariana por possuírem ponto de fusão muito baixo. ( ) Em reações de carboxilação de moléculas orgânicas é necessária a presença da coenzima NAD reduzido e de uma enzima transferase. ( ) Alanina aminotransferase (ALT/TGP) e lactato desidrogenase (LDH) realizam reações de oxirredução, utilizadas na patologia clínica para avaliação da função renal e pancreática.",
     options: [
       "FFVVV",
@@ -141,6 +149,7 @@ export const QUESTIONS_AULAS_BIOQ_CARBOIDRATOS_UFRB: Question[] = [
     id: "q-aufrb-bioq-carb-009",
     subject: "bioquimica",
     difficulty: "Média",
+    topic: 'Monossacarídeos e isomeria',
     stem: "Em relação às aldoses e cetoses, assinale a alternativa verdadeira:",
     options: [
       "Os açúcares mais simples são D-diidroxiacetona e D-gliceraldeído.",
@@ -158,6 +167,7 @@ export const QUESTIONS_AULAS_BIOQ_CARBOIDRATOS_UFRB: Question[] = [
     id: "q-aufrb-bioq-carb-010",
     subject: "bioquimica",
     difficulty: "Média",
+    topic: 'Monossacarídeos e isomeria',
     stem: "Escolha a alternativa correta: (I) Quando dois açúcares diferenciam-se pela configuração da hidroxila de um único átomo de carbono são denominados anômeros. (II) β-D-frutofuranose forma um hemiacetal entre os carbonos 1 e 5, onde a hidroxila anomérica está configurada abaixo do plano do anel. (III) Em uma reação de condensação com eliminação de água, duas moléculas de α-D-glicopiranose por meio de ligação amídica covalente forma amido.",
     options: [
       "(I) e (II) estão corretas.",
@@ -175,6 +185,7 @@ export const QUESTIONS_AULAS_BIOQ_CARBOIDRATOS_UFRB: Question[] = [
     id: "q-aufrb-bioq-carb-011",
     subject: "bioquimica",
     difficulty: "Média",
+    topic: 'Dissacarídeos e polissacarídeos',
     stem: "Fibras são compostos derivados da parede celular de vegetais, não digeríveis pelo organismo humano. São identificadas como carboidratos formados por polissacarídeos interligados e também podem conter outras substâncias, a exemplo de proteínas, compostos fenólicos e oxalatos. Seu consumo está associado à prevenção de várias doenças crônicas. Quais alternativas estão corretas? (I) São classificadas, segundo sua solubilidade em água, como solúveis (gomas, mucilagens e a maioria das pectinas) e insolúveis (celulose, hemicelulose e lignina). (II) O consumo insuficiente de fibras insolúveis possui relação com a diminuição da absorção de alguns micronutrientes, a exemplo de zinco, ferro e cálcio; então, recomenda-se o consumo de suplementos nutricionais industrializados para suprir essa deficiência. (III) Exercem ações importantes na manutenção da integridade do trato digestório, no controle da velocidade da absorção de nutrientes e no volume do bolo fecal.",
     options: [
       "Apenas (I)",
@@ -192,6 +203,7 @@ export const QUESTIONS_AULAS_BIOQ_CARBOIDRATOS_UFRB: Question[] = [
     id: "q-aufrb-bioq-carb-012",
     subject: "bioquimica",
     difficulty: "Média",
+    topic: 'Lipídios: estrutura e classificação',
     stem: "Sobre a classificação dos lipídeos complexos (estéridas, ceras, fosfátidas e glicolipídios), escolha a sentença verdadeira:",
     options: [
       "Estéridas são formadas por três ácidos graxos e esfingol, sendo solúveis em meio aquoso e não necessitando de transportadores proteicos para circularem no sangue.",
@@ -209,6 +221,7 @@ export const QUESTIONS_AULAS_BIOQ_CARBOIDRATOS_UFRB: Question[] = [
     id: "q-aufrb-bioq-carb-013",
     subject: "bioquimica",
     difficulty: "Média",
+    topic: 'Lipídios: estrutura e classificação',
     stem: "Sobre os ácidos graxos, assinale a opção falsa:",
     options: [
       "O ácido oleico (Z-9-octadecenóico), encontrado no azeite de dendê, possui 18 átomos de carbono, ponto de fusão em torno de 4 °C, é poli-insaturado e, nutricionalmente, seu consumo em excesso não é recomendável.",
@@ -226,6 +239,7 @@ export const QUESTIONS_AULAS_BIOQ_CARBOIDRATOS_UFRB: Question[] = [
     id: "q-aufrb-bioq-carb-014",
     subject: "bioquimica",
     difficulty: "Média",
+    topic: 'Aminoácidos e peptídeos',
     stem: "Marque a opção incorreta:",
     options: [
       "O estado de ionização de um aminoácido varia de acordo com o pH, a temperatura e a concentração de substrato.",
@@ -243,6 +257,7 @@ export const QUESTIONS_AULAS_BIOQ_CARBOIDRATOS_UFRB: Question[] = [
     id: "q-aufrb-bioq-carb-015",
     subject: "bioquimica",
     difficulty: "Fácil",
+    topic: 'Monossacarídeos e isomeria',
     stem: "Segundo o material da aula, qual definição caracteriza corretamente os carboidratos?",
     options: [
       "Compostos formados exclusivamente por carbono, hidrogênio e oxigênio na proporção (CH2O)n, sem exceções.",
@@ -260,6 +275,7 @@ export const QUESTIONS_AULAS_BIOQ_CARBOIDRATOS_UFRB: Question[] = [
     id: "q-aufrb-bioq-carb-016",
     subject: "bioquimica",
     difficulty: "Fácil",
+    topic: 'Monossacarídeos e isomeria',
     stem: "O que define um monossacarídeo como pertencente à série D?",
     options: [
       "A hidroxila do carbono anomérico voltada para a direita na projeção de Haworth.",
@@ -277,6 +293,7 @@ export const QUESTIONS_AULAS_BIOQ_CARBOIDRATOS_UFRB: Question[] = [
     id: "q-aufrb-bioq-carb-017",
     subject: "bioquimica",
     difficulty: "Fácil",
+    topic: 'Monossacarídeos e isomeria',
     stem: "A D-glicose e a D-galactose são aldo-hexoses que diferem apenas na configuração da hidroxila do carbono 4. Como são classificadas entre si?",
     options: [
       "Epímeros",
@@ -294,6 +311,7 @@ export const QUESTIONS_AULAS_BIOQ_CARBOIDRATOS_UFRB: Question[] = [
     id: "q-aufrb-bioq-carb-018",
     subject: "bioquimica",
     difficulty: "Difícil",
+    topic: 'Monossacarídeos e isomeria',
     stem: "Em solução aquosa, monossacarídeos com cinco ou mais carbonos tendem a se ciclizar. Sobre a formação de hemiacetais e hemiketais nos anéis de furanose e piranose, assinale a alternativa correta.",
     options: [
       "A D-glicose forma um hemiacetal de seis membros (glicopiranose) entre o C1 e o C5, enquanto a D-frutose forma um hemiketal de cinco membros (frutofuranose) entre o C2 e o C5.",
@@ -311,6 +329,7 @@ export const QUESTIONS_AULAS_BIOQ_CARBOIDRATOS_UFRB: Question[] = [
     id: "q-aufrb-bioq-carb-019",
     subject: "bioquimica",
     difficulty: "Média",
+    topic: 'Monossacarídeos e isomeria',
     stem: "Quando a α-D-glicopiranose é dissolvida em água, sua rotação óptica muda gradualmente até um valor de equilíbrio, no qual coexistem formas α e β, com forte predomínio das estruturas cíclicas em piranose. Esse fenômeno é denominado:",
     options: [
       "Mutarrotação",
@@ -328,6 +347,7 @@ export const QUESTIONS_AULAS_BIOQ_CARBOIDRATOS_UFRB: Question[] = [
     id: "q-aufrb-bioq-carb-020",
     subject: "bioquimica",
     difficulty: "Média",
+    topic: 'Monossacarídeos e isomeria',
     stem: "Os derivados oxidados das hexoses são importantes em processos como a conjugação de fármacos no fígado e a formação de heteropolissacarídeos da matriz extracelular. Quando a D-glicose é oxidada no carbono 6, o produto formado é classificado como:",
     options: [
       "Ácido aldônico, como o ácido glicônico",
@@ -345,6 +365,7 @@ export const QUESTIONS_AULAS_BIOQ_CARBOIDRATOS_UFRB: Question[] = [
     id: "q-aufrb-bioq-carb-021",
     subject: "bioquimica",
     difficulty: "Média",
+    topic: 'Dissacarídeos e polissacarídeos',
     stem: "A sacarose, presente em grande quantidade na cana-de-açúcar e na beterraba, é formada por α-D-glicose e β-D-frutose e apresenta caráter não redutor. Qual explicação justifica esse comportamento?",
     options: [
       "Os carbonos anoméricos da glicose e da frutose participam da ligação glicosídica, não restando carbonila livre capaz de ser oxidada.",
@@ -362,6 +383,7 @@ export const QUESTIONS_AULAS_BIOQ_CARBOIDRATOS_UFRB: Question[] = [
     id: "q-aufrb-bioq-carb-022",
     subject: "bioquimica",
     difficulty: "Fácil",
+    topic: 'Dissacarídeos e polissacarídeos',
     stem: "A lactose, predominante no leite, é um dissacarídeo formado pela união de quais monossacarídeos e qual tipo de ligação?",
     options: [
       "Glicose e frutose, unidas por ligação α(1→2)",
@@ -379,6 +401,7 @@ export const QUESTIONS_AULAS_BIOQ_CARBOIDRATOS_UFRB: Question[] = [
     id: "q-aufrb-bioq-carb-023",
     subject: "bioquimica",
     difficulty: "Fácil",
+    topic: 'Dissacarídeos e polissacarídeos',
     stem: "O amido, principal reserva energética das plantas, contém duas formas de polímero de glicose. Qual alternativa descreve corretamente a amilose e a amilopectina?",
     options: [
       "A amilose é ramificada e rica em ligações α(1→6); a amilopectina é linear com ligações β(1→4).",
@@ -396,6 +419,7 @@ export const QUESTIONS_AULAS_BIOQ_CARBOIDRATOS_UFRB: Question[] = [
     id: "q-aufrb-bioq-carb-024",
     subject: "bioquimica",
     difficulty: "Fácil",
+    topic: 'Dissacarídeos e polissacarídeos',
     stem: "A quitina é o principal componente do exoesqueleto dos artrópodes e um dos polissacarídeos mais abundantes da natureza. Qual alternativa descreve corretamente sua estrutura?",
     options: [
       "Homopolissacarídeo de glicose unido por ligações β(1→4), idêntico à celulose.",
@@ -413,6 +437,7 @@ export const QUESTIONS_AULAS_BIOQ_CARBOIDRATOS_UFRB: Question[] = [
     id: "q-aufrb-bioq-carb-025",
     subject: "bioquimica",
     difficulty: "Difícil",
+    topic: 'Glicoconjugados',
     stem: "Sobre os glicosaminoglicanos (GAGs), heteropolissacarídeos abundantes na matriz extracelular, analise as afirmações: (I) São formados por unidades repetitivas de um dissacarídeo que costuma conter um amino açúcar (N-acetilglicosamina ou N-acetilgalactosamina) ligado a um ácido urônico, como glicuronato ou iduronato. (II) Muitas vezes são sulfatados, e os grupamentos ácidos do glicuronato somados aos sulfatos conferem alta densidade de cargas negativas. (III) O ácido hialurônico forma soluções viscosas, atua como lubrificante em juntas esqueléticas e é o principal componente do humor vítreo. (IV) Todos os GAGs são cadeias curtas ligadas covalentemente a proteínas, incluindo o ácido hialurônico, que nunca aparece livre.",
     options: [
       "Apenas I e II estão corretas.",
@@ -430,6 +455,7 @@ export const QUESTIONS_AULAS_BIOQ_CARBOIDRATOS_UFRB: Question[] = [
     id: "q-aufrb-bioq-carb-026",
     subject: "bioquimica",
     difficulty: "Média",
+    topic: 'Glicoconjugados',
     stem: "Proteoglicanos, glicoproteínas e glicoesfingolipídios são glicoconjugados com funções de reconhecimento e comunicação celular. Qual alternativa diferencia corretamente proteoglicanos de glicoproteínas?",
     options: [
       "Proteoglicanos são proteínas ligadas covalentemente a várias cadeias de glicosaminoglicanos, com predomínio da porção glicídica; glicoproteínas possuem uma ou mais cadeias de oligossacarídeos de composição variável ligadas à proteína.",
@@ -447,6 +473,7 @@ export const QUESTIONS_AULAS_BIOQ_CARBOIDRATOS_UFRB: Question[] = [
     id: "q-aufrb-bioq-carb-027",
     subject: "bioquimica",
     difficulty: "Difícil",
+    topic: 'Digestão e absorção de carboidratos',
     stem: "A digestão dos carboidratos da dieta começa na boca e continua no intestino delgado. Sobre a hidrólise do amido pela α-amilase salivar e pancreática, assinale a alternativa correta.",
     options: [
       "A α-amilase hidrolisa todas as ligações glicosídicas, incluindo α(1→6) e β(1→4), liberando apenas glicose livre.",
@@ -464,6 +491,7 @@ export const QUESTIONS_AULAS_BIOQ_CARBOIDRATOS_UFRB: Question[] = [
     id: "q-aufrb-bioq-carb-028",
     subject: "bioquimica",
     difficulty: "Média",
+    topic: 'Digestão e absorção de carboidratos',
     stem: "Após a digestão, os monossacarídeos são absorvidos pelos enterócitos do intestino delgado. Qual alternativa descreve corretamente os transportadores envolvidos?",
     options: [
       "Glicose e galactose entram pela membrana apical por cotransporte com Na+ via SGLT1; a frutose entra por GLUT5 por difusão facilitada; os três monossacarídeos saem pela membrana basolateral via GLUT2.",
@@ -481,6 +509,7 @@ export const QUESTIONS_AULAS_BIOQ_CARBOIDRATOS_UFRB: Question[] = [
     id: "q-aufrb-bioq-carb-029",
     subject: "bioquimica",
     difficulty: "Média",
+    topic: 'Glicólise e gliconeogênese',
     stem: "Na fase preparatória da glicólise, a frutose-1,6-bisfosfato é clivada pela aldolase. Qual alternativa descreve corretamente o que ocorre em seguida?",
     options: [
       "A aldolase forma duas moléculas de piruvato diretamente, e a triose-fosfato isomerase as converte em acetil-CoA.",
@@ -498,6 +527,7 @@ export const QUESTIONS_AULAS_BIOQ_CARBOIDRATOS_UFRB: Question[] = [
     id: "q-aufrb-bioq-carb-030",
     subject: "bioquimica",
     difficulty: "Difícil",
+    topic: 'Glicólise e gliconeogênese',
     stem: "Na fase de pagamento da glicólise, a oxidação e a fosforilação do gliceraldeído-3-fosfato formam 1,3-bisfosfoglicerato. Qual alternativa descreve corretamente as características dessa etapa?",
     options: [
       "A gliceraldeído-3-fosfato desidrogenase incorpora fosfato inorgânico (Pi), reduz NAD+ a NADH + H+ e não consome ATP; o fosfato de alta energia do 1,3-bisfosfoglicerato será usado depois pela fosfoglicerato quinase para formar ATP.",
@@ -515,6 +545,7 @@ export const QUESTIONS_AULAS_BIOQ_CARBOIDRATOS_UFRB: Question[] = [
     id: "q-aufrb-bioq-carb-031",
     subject: "bioquimica",
     difficulty: "Fácil",
+    topic: 'Glicólise e gliconeogênese',
     stem: "A gliconeogênese produz glicose a partir de precursores não glicídicos, principalmente no fígado durante o jejum. Segundo o material da aula, qual conjunto de precursores pode originar glicose por essa via?",
     options: [
       "Lactato, glicerol e todos os aminoácidos, sem exceção.",
@@ -532,6 +563,7 @@ export const QUESTIONS_AULAS_BIOQ_CARBOIDRATOS_UFRB: Question[] = [
     id: "q-aufrb-bioq-carb-032",
     subject: "bioquimica",
     difficulty: "Média",
+    topic: 'Glicólise e gliconeogênese',
     stem: "Sobre a regulação hormonal e as condições fisiológicas em que ocorre a gliconeogênese, assinale a alternativa correta.",
     options: [
       "A insulina estimula a gliconeogênese no período pós-prandial, enquanto o glucagon a inibe durante o jejum.",
@@ -549,6 +581,7 @@ export const QUESTIONS_AULAS_BIOQ_CARBOIDRATOS_UFRB: Question[] = [
     id: "q-aufrb-bioq-carb-033",
     subject: "bioquimica",
     difficulty: "Difícil",
+    topic: 'Metabolismo do glicogênio',
     stem: "Na síntese do glicogênio, a glicose-6-fosfato é convertida em glicose-1-fosfato e depois ativada para ser transferida à cadeia em crescimento. Qual alternativa descreve corretamente essa etapa?",
     options: [
       "A glicose-1-fosfato reage com UTP e forma UDP-glicose, com liberação de pirofosfato inorgânico (PPi); a hidrólise do PPi favorece a reação, e a glicogênio sintase transfere a glicose da UDP-glicose para uma extremidade não redutora do glicogênio.",
@@ -566,6 +599,7 @@ export const QUESTIONS_AULAS_BIOQ_CARBOIDRATOS_UFRB: Question[] = [
     id: "q-aufrb-bioq-carb-034",
     subject: "bioquimica",
     difficulty: "Difícil",
+    topic: 'Via das pentoses-fosfato',
     stem: "A via das pentoses-fosfato é uma alternativa à glicólise que, além de oxidar glicose, fornece produtos essenciais para a biossíntese. Qual alternativa descreve corretamente seus produtos e funções?",
     options: [
       "A via gera NADH e piruvato como produtos principais, sendo a principal fonte de ATP para a contração muscular.",
@@ -583,6 +617,7 @@ export const QUESTIONS_AULAS_BIOQ_CARBOIDRATOS_UFRB: Question[] = [
     id: "q-aufrb-bioq-carb-035",
     subject: "bioquimica",
     difficulty: "Média",
+    topic: 'Destinos do piruvato e fermentação',
     stem: "Em condições anaeróbias, o piruvato pode ser convertido em lactato ou em etanol e CO2, conforme o organismo. Qual alternativa descreve corretamente a fermentação alcoólica realizada por leveduras?",
     options: [
       "O piruvato é descarboxilado pela piruvato-descarboxilase a acetaldeído e CO2; em seguida, a álcool-desidrogenase reduz o acetaldeído a etanol, reoxidando o NADH.",

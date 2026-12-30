@@ -2,10 +2,15 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import {
   computeQBankStats,
+  DAY_MS,
+  getDueErrorReviews,
+  getErrorReviewQueue,
   getPendingWrongQuestions,
   getQuestionHistory,
+  getQuestionOrigin,
   getRecentlyAnsweredQuestionIds,
   getWrongQuestionIds,
+  NO_TOPIC_LABEL,
 } from '../src/lib/qbankStats.ts';
 import type { Question, QuestionAttempt, Subject } from '../src/types/index.ts';
 
@@ -282,4 +287,182 @@ test('disciplina fora de subjects usa o próprio id como nome', () => {
 
   assert.equal(stats.bySubject.length, 1);
   assert.equal(stats.bySubject[0].subjectName, 'desconhecida');
+});
+
+test('origem da questão é derivada do prefixo do id', () => {
+  assert.equal(getQuestionOrigin({ id: 'q-user-1' }), 'minhas');
+  assert.equal(getQuestionOrigin({ id: 'q-aufrb-bioq-carb-001' }), 'aulas');
+  assert.equal(getQuestionOrigin({ id: 'q-enamed-oficial-2026-005' }), 'enamed');
+  assert.equal(getQuestionOrigin({ id: 'q-1' }), 'geral');
+  assert.equal(getQuestionOrigin({ id: 'q-anat-001' }), 'geral');
+});
+
+test('métricas por tópico e tempo por questão usam só tentativas válidas com tempo', () => {
+  const withTopic = (id: string, subjectId: string, topic?: string): Question => ({
+    ...question(id, subjectId),
+    ...(topic === undefined ? {} : { topic }),
+  });
+  const timed = (questionId: string, isCorrect: boolean, timestamp: string, timeSpentMs?: number): QuestionAttempt => ({
+    ...attempt(questionId, isCorrect, timestamp),
+    ...(timeSpentMs === undefined ? {} : { timeSpentMs }),
+  });
+  const questions = [
+    withTopic('q1', 'anatomia', 'Membro superior'),
+    withTopic('q2', 'anatomia', 'Membro superior'),
+    withTopic('q3', 'anatomia', 'Tórax'),
+    withTopic('q4', 'fisiologia'),
+    withTopic('q5', 'fisiologia', '   '),
+  ];
+  const attempts = [
+    timed('q1', true, '2026-12-28T09:00:00.000Z', 10_000),
+    timed('q2', false, '2026-12-28T09:05:00.000Z', 30_000),
+    timed('q3', false, '2026-12-28T09:10:00.000Z', 20_000),
+    timed('q4', true, '2026-12-28T09:15:00.000Z'),
+    timed('q5', true, '2026-12-28T09:20:00.000Z', 5_000),
+    timed('q-removida', true, '2026-12-28T09:25:00.000Z', 999_000),
+  ];
+  const now = Date.parse('2026-12-28T12:00:00.000Z');
+  const stats = computeQBankStats(questions, attempts, SUBJECTS, now);
+
+  assert.equal(stats.timedAttempts, 4);
+  assert.equal(stats.totalTimeMs, 65_000);
+  assert.equal(stats.averageTimeMs, 16_250);
+
+  const anatomia = stats.bySubject.find((row) => row.subjectId === 'anatomia');
+  assert.equal(anatomia?.timedAttempts, 3);
+  assert.equal(anatomia?.averageTimeMs, 20_000);
+  const fisiologia = stats.bySubject.find((row) => row.subjectId === 'fisiologia');
+  assert.equal(fisiologia?.timedAttempts, 1);
+  assert.equal(fisiologia?.averageTimeMs, 5_000);
+
+  assert.deepEqual(
+    stats.byTopic.map((row) => [row.subjectId, row.topic, row.totalAttempts, row.correctAttempts, row.accuracyRate, row.averageTimeMs]),
+    [
+      ['anatomia', 'Tórax', 1, 0, 0, 20_000],
+      ['anatomia', 'Membro superior', 2, 1, 50, 20_000],
+      ['fisiologia', NO_TOPIC_LABEL, 2, 2, 100, 5_000],
+    ]
+  );
+  // Tópicos com nome repetido em disciplinas diferentes não se misturam.
+  const mixed = computeQBankStats(
+    [withTopic('a', 'anatomia', 'Gametogênese'), withTopic('b', 'histologia', 'Gametogênese')],
+    [timed('a', false, '2026-12-28T09:00:00.000Z', 1_000), timed('b', true, '2026-12-28T09:05:00.000Z', 2_000)],
+    SUBJECTS,
+    now
+  );
+  assert.equal(mixed.byTopic.length, 2);
+  assert.deepEqual(mixed.byTopic.map((row) => row.subjectId), ['anatomia', 'histologia']);
+});
+
+test('fila de erros: D+1, D+7, D+30 e graduação ao acertar a terceira revisão', () => {
+  const q = question('q1', 'anatomia');
+  const start = Date.parse('2026-01-01T12:00:00.000Z');
+  const at = (offsetMs: number) => new Date(start + offsetMs).toISOString();
+  const answer = (isCorrect: boolean, offsetMs: number): QuestionAttempt => attempt('q1', isCorrect, at(offsetMs));
+
+  const wrong = [answer(false, 0)];
+  let queue = getErrorReviewQueue([q], wrong, start);
+  assert.equal(queue.length, 1);
+  assert.equal(queue[0].stage, 1);
+  assert.equal(queue[0].intervalDays, 1);
+  assert.equal(queue[0].dueAt, start + DAY_MS);
+  assert.equal(queue[0].isDue, false);
+  assert.equal(getDueErrorReviews([q], wrong, start + DAY_MS - 1).length, 0);
+  assert.equal(getDueErrorReviews([q], wrong, start + DAY_MS).length, 1);
+
+  // Acertou na revisão de D+1 → próxima em 7 dias (D+8).
+  const reviewedOnce = [...wrong, answer(true, DAY_MS)];
+  queue = getErrorReviewQueue([q], reviewedOnce, start + DAY_MS);
+  assert.equal(queue[0].stage, 2);
+  assert.equal(queue[0].intervalDays, 7);
+  assert.equal(queue[0].dueAt, start + 8 * DAY_MS);
+  assert.equal(getDueErrorReviews([q], reviewedOnce, start + 8 * DAY_MS - 1).length, 0);
+  assert.equal(getDueErrorReviews([q], reviewedOnce, start + 8 * DAY_MS).length, 1);
+
+  // Acertou na revisão de D+7 → próxima em 30 dias.
+  const reviewedTwice = [...reviewedOnce, answer(true, 8 * DAY_MS)];
+  queue = getErrorReviewQueue([q], reviewedTwice, start + 8 * DAY_MS);
+  assert.equal(queue[0].stage, 3);
+  assert.equal(queue[0].intervalDays, 30);
+  assert.equal(queue[0].dueAt, start + 38 * DAY_MS);
+
+  // Acertou na revisão de D+30 → graduada, sai da fila.
+  const graduated = [...reviewedTwice, answer(true, 38 * DAY_MS)];
+  assert.deepEqual(getErrorReviewQueue([q], graduated, start + 38 * DAY_MS), []);
+  assert.deepEqual(getDueErrorReviews([q], graduated, start + 40 * DAY_MS), []);
+  assert.equal(getWrongQuestionIds([q], graduated).size, 0);
+});
+
+test('fila de erros: errar de novo reinicia em D+1 e dias sem revisão continuam vencidos', () => {
+  const q = question('q1', 'fisiologia');
+  const start = Date.parse('2026-02-01T09:00:00.000Z');
+  const at = (days: number) => new Date(start + days * DAY_MS).toISOString();
+  const attempts = [
+    attempt('q1', false, at(0)),
+    attempt('q1', true, at(1)),
+    attempt('q1', true, at(8)), // stage 3
+    attempt('q1', false, at(20)), // volta para D+1
+  ];
+  const queue = getErrorReviewQueue([q], attempts, start + 25 * DAY_MS);
+  assert.equal(queue.length, 1);
+  assert.equal(queue[0].stage, 1);
+  assert.equal(queue[0].dueAt, start + 21 * DAY_MS);
+  assert.equal(queue[0].isDue, true);
+  // Muito depois do vencimento continua na fila (não "expira").
+  const later = getDueErrorReviews([q], attempts, start + 200 * DAY_MS);
+  assert.deepEqual(later.map((item) => item.question.id), ['q1']);
+});
+
+test('fila de erros ignora questões removidas, aceita acerto fora de ordem e ordena por vencimento', () => {
+  const questions = [question('q1', 'anatomia'), question('q2', 'fisiologia'), question('q3', 'bioquimica')];
+  const start = Date.parse('2026-03-01T12:00:00.000Z');
+  const at = (hours: number) => new Date(start + hours * 3_600_000).toISOString();
+  const attempts = [
+    attempt('q2', false, at(2)),
+    attempt('q1', false, at(-13)),
+    attempt('q-removida', false, at(0)),
+    attempt('q3', true, at(0)), // nunca errou: não entra na fila
+  ];
+  const now = start + 48 * 3_600_000;
+  const due = getDueErrorReviews(questions, attempts, now);
+  assert.deepEqual(due.map((item) => item.question.id), ['q1', 'q2']);
+  assert.deepEqual(due.map((item) => item.dueAt), [start - 13 * 3_600_000 + DAY_MS, start + 2 * 3_600_000 + DAY_MS]);
+
+  const stats = computeQBankStats(questions, attempts, SUBJECTS, start + 12 * 3_600_000);
+  assert.equal(stats.pendingWrongCount, 2);
+  assert.equal(stats.errorReviewCount, 2);
+  assert.equal(stats.dueErrorReviewCount, 1); // só q1 venceu em 24h
+  assert.equal(stats.scheduledErrorReviewCount, 1);
+});
+
+test('acerto antes do vencimento não antecipa a revisão', () => {
+  const q = question('q1', 'bioquimica');
+  const start = Date.parse('2026-04-01T12:00:00.000Z');
+  const at = (hours: number) => new Date(start + hours * 3_600_000).toISOString();
+  const attempts = [
+    attempt('q1', false, at(0)),
+    attempt('q1', true, at(1)), // adiantado: continua em D+1
+  ];
+  const queue = getErrorReviewQueue([q], attempts, start + 2 * 3_600_000);
+  assert.equal(queue.length, 1);
+  assert.equal(queue[0].stage, 1);
+  assert.equal(queue[0].dueAt, start + DAY_MS);
+  assert.equal(queue[0].lastAttempt.timestamp, at(0));
+  assert.equal(getDueErrorReviews([q], attempts, start + DAY_MS).length, 1);
+  assert.equal(getWrongQuestionIds([q], attempts).has('q1'), false);
+
+  // Já na etapa 2, acertar antes dos 7 dias também mantém o vencimento original.
+  const stage2 = [...attempts, attempt('q1', true, at(24))];
+  const stage2Queue = getErrorReviewQueue([q], stage2, start + 30 * 3_600_000);
+  assert.equal(stage2Queue[0].stage, 2);
+  assert.equal(stage2Queue[0].dueAt, start + 8 * DAY_MS);
+  const early = [...stage2, attempt('q1', true, at(48))];
+  const afterEarly = getErrorReviewQueue([q], early, start + 72 * 3_600_000);
+  assert.equal(afterEarly[0].stage, 2);
+  assert.equal(afterEarly[0].dueAt, start + 8 * DAY_MS);
+  // Acertar de novo depois de vencer avança para D+30.
+  const late = [...early, attempt('q1', true, at(8 * 24))];
+  const afterLate = getErrorReviewQueue([q], late, start + 9 * DAY_MS);
+  assert.equal(afterLate[0].stage, 3);
+  assert.equal(afterLate[0].dueAt, start + 8 * DAY_MS + 30 * DAY_MS);
 });

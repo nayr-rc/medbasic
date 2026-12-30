@@ -1,6 +1,6 @@
 # MedBasic Hub
 
-Hub de estudos para o **ciclo básico de medicina (BR)**. Reúne revisão espaçada com importação de flashcards do Anki, questões comentadas com métricas de desempenho, anatomia 3D didática, radioanatomia, fórmulas, simulação PK/PD, notas Cornell com pastas e transcrição local, planner com Pomodoro, agenda acadêmica, casos clínicos e um slot reservado para futura integração de IA. Funciona **local-first** (tudo salvo neste navegador, com custo zero); com Supabase configurado, oferece conta e sincronização privada entre dispositivos. O primeiro uso abre **100% limpo** — sem flashcards, notas ou provas de exemplo — e você pode gerenciar suas próprias disciplinas.
+Hub de estudos para o **ciclo básico de medicina (BR)**. Reúne revisão espaçada com importação de flashcards do Anki, questões comentadas com métricas por tópico, revisão espaçada de erros e simulado cronometrado, anatomia 3D didática, radioanatomia, fórmulas, simulação PK/PD, notas Cornell com pastas e transcrição local, planner com Pomodoro, agenda acadêmica, casos clínicos e um slot reservado para futura integração de IA. Funciona **local-first** (tudo salvo neste navegador, com custo zero); com Supabase configurado, oferece conta e sincronização privada entre dispositivos. O primeiro uso abre **100% limpo** — sem flashcards, notas ou provas de exemplo — e você pode gerenciar suas próprias disciplinas.
 
 > **Uso educacional.** Não substitui orientação profissional nem deve ser usado para diagnóstico ou conduta clínica. Imagens e fórmulas são didáticas; revise sempre fontes e diretrizes oficiais.
 
@@ -18,14 +18,14 @@ npm run dev       # servidor de desenvolvimento (http://localhost:5173/)
 npm run build     # checagem TypeScript + build de produção (base /medbasic/)
 npm run preview   # prévia do build (http://localhost:4173/medbasic/)
 npm run lint      # oxlint
-npm test          # testes de mesclagem entre aparelhos, métricas do QBank, importação do Anki, questões do Enamed e painel administrativo (node --test)
+npm test          # testes de mesclagem entre aparelhos, métricas e revisão de erros do QBank, simulados, importação do Anki, questões do Enamed e painel administrativo (node --test)
 ```
 
 ## Módulos
 
 1. **Visão Geral** — painel com cards pendentes, aproveitamento, progresso por disciplina, próximas provas, onboarding e opção de carregar/remover dados de exemplo.
 2. **Flashcards (FSRS)** — revisão espaçada inspirada no FSRS4Anki, por disciplina; "Errei" recoloca o card no fim da fila, é possível reagendar o filtro ativo para praticar livremente e importar baralhos do Anki (`.apkg` ou `.txt`, processados no navegador).
-3. **Banco de Questões (QBank)** — modo Tutor com trava contra duplo clique, gabarito comentado, caderno de erros, filtros por origem/disciplina, formulário "Nova questão" e aba **Métricas** (taxa de acerto, desempenho por disciplina e revisão das questões erradas).
+3. **Banco de Questões (QBank)** — modos **Responder** (tutor com trava contra duplo clique, gabarito comentado, tempo por questão e filtros por origem/disciplina), **Erros** (revisão espaçada D+1/D+7/D+30), **Desempenho** (taxa de acerto, tempo por questão, desempenho por disciplina e por tópico) e **Simulado** (prova cronometrada com relatório), além do formulário "Nova questão" (com tópico opcional).
 4. **Notas Cornell** — Cues + anotações em Markdown + resumo, modo active recall, pastas por disciplina e transcrição local de voz (processada no dispositivo, anexada à nota só após confirmação).
 5. **Planner & Pomodoro** — provas e tópicos por confiança (com contagem regressiva validada) e timer de foco por disciplina baseado em horário-alvo (não perde precisão com a aba em segundo plano), com aviso/notificação ao concluir.
 6. **Agenda Acadêmica** — compromissos com data/hora, categoria, detalhes e lembretes locais.
@@ -85,25 +85,36 @@ As questões de **Minhas aulas** foram montadas a partir dos seus próprios arqu
 
 Distribuição atual por disciplina: Bioquímica 126 · Embriologia 100 · Farmacologia 68 · Fisiologia 52 · Histologia 42 · Microbiologia 35 · Anatomia 34 · Patologia 31 · Imunologia 30 · Genética 25 · Parasitologia 25.
 
-**Para ampliar no futuro:** cada questão é um objeto `Question` (`id`, `subject`, `difficulty`, `stem`, `options[5]`, `correctIndex`, `explanation`, `source`). Basta adicionar um arquivo em `src/data/questions/` e importá-lo em `src/data/questions/index.ts` — o app mescla automaticamente apenas os IDs novos no `localStorage` de quem já usa, sem sobrescrever questões próprias. Para o filtro “Minhas aulas”, use IDs com prefixo `q-aufrb-`; para o filtro “Enamed”, `q-enamed-` (as oficiais usam `q-enamed-oficial-AAAA-NNN`). IDs embutidos retirados do banco entram em `RETIRED_BUILT_IN_IDS` e são removidos das cópias salvas no carregamento/sincronização; as tentativas órfãs já são ignoradas nas métricas. Quebras de linha no `stem` (tabelas de exames, por exemplo) são exibidas no QBank e na página inicial.
+**Para ampliar no futuro:** cada questão é um objeto `Question` (`id`, `subject`, `topic` opcional, `difficulty`, `stem`, `options[5]`, `correctIndex`, `explanation`, `source`). Basta adicionar um arquivo em `src/data/questions/` e importá-lo em `src/data/questions/index.ts` — o app mescla automaticamente apenas os IDs novos no `localStorage` de quem já usa, sem sobrescrever questões próprias (inclusive mudanças de `topic` em questões embutidas). Para o filtro “Minhas aulas”, use IDs com prefixo `q-aufrb-`; para o filtro “Enamed”, `q-enamed-` (as oficiais usam `q-enamed-oficial-AAAA-NNN`). IDs embutidos retirados do banco entram em `RETIRED_BUILT_IN_IDS` e são removidos das cópias salvas no carregamento/sincronização; as tentativas órfãs já são ignoradas nas métricas. Quebras de linha no `stem` (tabelas de exames, por exemplo) são exibidas no QBank e na página inicial.
 
-### Métricas e revisão de erros
+### Métricas, tempo por questão e revisão espaçada de erros
 
-- A aba **Métricas** resume todas as tentativas válidas do banco: taxa de acerto (com contagem de acertos e erros), total de respostas, questões respondidas, erros pendentes, barra acertos × erros e desempenho por disciplina (somente disciplinas com tentativas). Sem tentativas, a taxa aparece como “—”.
-- **Erros pendentes** são as questões cuja última tentativa válida foi incorreta. A lista do painel mostra a data da última tentativa, e o botão **Ver e refazer questões erradas (N)** limpa os filtros e abre o modo **Erros** para refazer só essas questões; ao acertar, a questão sai da lista de erros pendentes. O modo Erros também mantém os filtros de origem/disciplina disponíveis e tem um atalho **Ver métricas**.
-- Tentativas de questões que não existem mais no banco são ignoradas nos cálculos. A lógica fica em `src/lib/qbankStats.ts`, com testes em `tests/qbankStats.test.ts`.
+- A aba **Desempenho** resume todas as tentativas válidas do banco: taxa de acerto (com acertos e erros), total de respostas, questões respondidas, erros pendentes, **tempo médio por questão** e **tempo total em questões** (só tentativas com tempo registrado), barra acertos × erros, desempenho por disciplina (com tempo médio) e **desempenho por tópico** — do mais fraco para o mais forte, mostrando os 10 primeiros e um botão para expandir todos. Sem tentativas, as taxas e tempos aparecem como “—”.
+- **Tempo por questão:** no modo Responder e no modo Erros, o tempo de leitura é medido do momento em que a questão aparece (ou da última resposta) até a alternativa ser marcada; o relógio pausa com a aba em segundo plano e cada tentativa é limitada a 30 minutos (`MAX_QUESTION_TIME_MS` em `src/lib/qbankStats.ts`). O tempo fica salvo em `QuestionAttempt.timeSpentMs` e é sincronizado junto com as tentativas.
+- **Tópicos:** as 568 questões embutidas têm `topic` (campo opcional no tipo `Question`); questões criadas pelo aluno podem receber um tópico no formulário "Nova questão". Questões sem tópico entram como “Sem tópico” nas métricas.
+- **Revisão espaçada de erros (D+1, D+7, D+30):** derivada do histórico de tentativas, sem guardar estado extra. Errar uma questão a coloca para revisão em **D+1**; acertar a partir do vencimento avança D+1 → D+7 → D+30; acertar em D+30 **gradua** a questão (sai da fila de revisão). Acertar **antes** do vencimento não antecipa a revisão (mantém a data agendada) e errar de novo reinicia em D+1.
+- O modo **Erros** mostra primeiro as revisões vencidas e depois os erros ainda no prazo, cada questão com um selo `D+n · para revisar hoje` ou `volta em N dias`. O contador da aba e os botões consideram as revisões vencidas + questões com última tentativa incorreta. A Visão Geral prioriza, no cartão "Próximo passo": flashcards vencidos → **erros vencidos para revisar hoje** → continuar a matéria da última resposta → responder questões.
+- A seção **Revisão espaçada de erros** no painel de Desempenho mostra quantas revisões estão para hoje, quantas estão agendadas e a data da próxima. O botão **Navegar questões erradas** continua abrindo o histórico somente leitura.
+- Tentativas de questões que não existem mais no banco são ignoradas nos cálculos. A lógica fica em `src/lib/qbankStats.ts` e `src/lib/nextStep.ts`, com testes em `tests/qbankStats.test.ts` e `tests/nextStep.test.ts`.
+
+### Simulado cronometrado
+
+- Na aba **Simulado** do QBank você escolhe disciplina, origem das questões (todas, Enamed, aulas da UFRB, banco geral ou adicionadas por você), quantidade (10, 20, 30 ou 50 — limitada ao pool disponível) e tempo de prova (15, 30, 45, 60, 90 minutos ou sem cronômetro). As questões são sorteadas sem repetição.
+- Durante a prova não há gabarito: você marca a alternativa, pode limpar a seleção, navegar entre questões pela folha de respostas e finalizar quando quiser. Com cronômetro, o tempo restante fica fixo em um painel no topo (sem deriva); ao zerar, o simulado é **entregue automaticamente** com o que estiver marcado. Fechar ou recarregar a página com uma prova em andamento pede confirmação (a prova em si não é retomada depois de recarregar).
+- O **relatório** mostra nota (acertos ÷ total de questões; questões sem resposta contam como erro), tempo total, respondidas/sem resposta, tempo médio por questão, comparação com o simulado anterior e tabelas por disciplina, tópico, dificuldade e origem, além da revisão comentada de todas as questões (ou só dos erros). É possível **refazer os erros** em um novo simulado e excluir simulados do histórico.
+- As questões respondidas do simulado viram tentativas no histórico do QBank (com `timeSpentMs`) na finalização, alimentando as métricas e a revisão de erros. O simulado finalizado fica salvo em `mock_exams` (snapshot das questões, respostas, tempos e nota), entra no backup e sincroniza entre aparelhos. Lógica em `src/lib/mockExam.ts` e `src/components/MockExam.tsx`, com testes em `tests/mockExam.test.ts` e validação de importação em `tests/storageValidation.test.ts`.
 
 ## Como conseguir / adicionar questões
 
 - Use o filtro **Origem** no topo do QBank (`Todas`, `Enamed`, `Minhas aulas · UFRB`, `Banco geral`, `Adicionadas por mim`) e o filtro por disciplina.
-- Para o dia a dia, adicione questões das suas listas, professor e grupos de estudo pelo botão **Nova questão** (disciplina, dificuldade, enunciado, 4–5 alternativas, gabarito, comentário e fonte). Questões adicionadas por você podem ser excluídas no próprio card.
+- Para o dia a dia, adicione questões das suas listas, professor e grupos de estudo pelo botão **Nova questão** (disciplina, tópico opcional, dificuldade, enunciado, 4–5 alternativas, gabarito, comentário e fonte). Questões adicionadas por você podem ser excluídas no próprio card.
 - Você também pode restaurar seu JSON via **Backup / Restaurar** no menu lateral (somente chaves conhecidas e formatos válidos são aceitos; backup inválido é recusado sem apagar seus dados).
 - Este projeto **não distribui nem incentiva copiar bancos comerciais protegidos** (UWorld/AMBOSS/etc.). Use fontes que você tem direito de estudar e sempre confira o gabarito com o material oficial.
 - Questões montadas a partir de material de aula são **didáticas e devem ser conferidas** com os slides/livros oficiais antes de usar como gabarito de prova.
 
 ## Primeiro uso e dados de exemplo
 
-- O app abre **limpo**: `flashcards`, `notes`, `exams`, `pomodoro_logs`, `attempts`, `note_folders` e `agenda_items` começam vazios. O QBank já vem com as 518 questões embutidas.
+- O app abre **limpo**: `flashcards`, `notes`, `exams`, `pomodoro_logs`, `attempts`, `note_folders`, `agenda_items` e `mock_exams` começam vazios. O QBank já vem com as 568 questões embutidas.
 - Na Visão Geral, o botão **Carregar dados de exemplo** adiciona um conjunto pequeno de flashcards, notas, provas e sessões de exemplo (sem sobrescrever itens seus). Enquanto houver exemplos, aparece um banner com **Remover dados de exemplo**, que pede confirmação e exclui somente os itens de exemplo.
 - Os dados ficam no `localStorage` com o prefixo `medbasic_hub_v1_` (separados por usuário quando há conta). O tema claro/escuro é persistido e aplicado antes da primeira pintura, sem "flash" de tema.
 - A IA continua apenas como placeholder "Em breve" em `src/lib/ai.ts`, sem chamadas externas nem chaves.
@@ -154,7 +165,7 @@ As funções administrativas retornam apenas os campos necessários acima. O pai
 
 ### Configurar o Supabase
 
-1. Crie um projeto Supabase e execute, nesta ordem, no SQL Editor: [supabase/migrations/20261227000000_create_user_data.sql](./supabase/migrations/20261227000000_create_user_data.sql) (tabela `user_data`, políticas RLS e função transacional usada para restaurar backups) e [supabase/migrations/20261229000000_create_admin_panel.sql](./supabase/migrations/20261229000000_create_admin_panel.sql) (painel administrativo).
+1. Crie um projeto Supabase e execute, nesta ordem, no SQL Editor: [supabase/migrations/20261227000000_create_user_data.sql](./supabase/migrations/20261227000000_create_user_data.sql) (tabela `user_data`, políticas RLS e função transacional usada para restaurar backups), [supabase/migrations/20261229000000_create_admin_panel.sql](./supabase/migrations/20261229000000_create_admin_panel.sql) (painel administrativo) e [supabase/migrations/20261230000000_add_mock_exams_user_data.sql](./supabase/migrations/20261230000000_add_mock_exams_user_data.sql) (inclui a chave `mock_exams` dos simulados no check de `user_data` e em `replace_my_user_data`; obrigatória para sincronizar simulados). Quem já aplicou a migração de `user_data` antes só precisa rodar a de `mock_exams`.
 2. Em **Authentication → URL Configuration**, adicione `https://nayr-rc.github.io/medbasic/` como URL permitida para confirmação e recuperação de senha. Configure essa URL como Site URL.
 3. Em **Project Settings → API**, copie a URL do projeto e a chave publicável/anon. A chave publicável é usada no navegador e não concede acesso aos dados sem autenticação e RLS. **Nunca** coloque a `service_role` no frontend.
 4. Para desenvolvimento, copie `.env.example` para `.env.local` e preencha `VITE_SUPABASE_URL` e `VITE_SUPABASE_ANON_KEY`. `.env.local` é ignorado pelo Git.

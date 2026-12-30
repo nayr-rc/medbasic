@@ -5,6 +5,7 @@ export const QUESTIONS_MICROBIOLOGIA: Question[] = [
     id: "q-micro-001",
     subject: "microbiologia",
     difficulty: "Fácil",
+    topic: 'Estrutura bacteriana',
     stem: "Em relação à parede celular bacteriana, qual afirmativa descreve corretamente a diferença entre bactérias Gram-positivas e Gram-negativas?",
     options: [
       "As Gram-positivas possuem camada espessa de peptidoglicano e ácidos teicoicos, enquanto as Gram-negativas têm peptidoglicano fino e membrana externa",
@@ -22,6 +23,7 @@ export const QUESTIONS_MICROBIOLOGIA: Question[] = [
     id: "q-micro-002",
     subject: "microbiologia",
     difficulty: "Fácil",
+    topic: 'Estrutura bacteriana',
     stem: "Qual estrutura de superfície bacteriana dificulta a fagocitose, participa da adesão a tecidos e serve de base para a sorotipagem de S. pneumoniae e Klebsiella pneumoniae?",
     options: [
       "Cápsula polissacarídica",
@@ -39,6 +41,7 @@ export const QUESTIONS_MICROBIOLOGIA: Question[] = [
     id: "q-micro-003",
     subject: "microbiologia",
     difficulty: "Média",
+    topic: 'Estrutura bacteriana',
     stem: "Sobre os endósporos formados por Bacillus e Clostridium, qual característica é correta?",
     options: [
       "São estruturas de reprodução assexuada que aumentam o número de células viáveis após a esporulação",
@@ -56,6 +59,7 @@ export const QUESTIONS_MICROBIOLOGIA: Question[] = [
     id: "q-micro-004",
     subject: "microbiologia",
     difficulty: "Fácil",
+    topic: 'Diagnóstico microbiológico',
     stem: "Em um laboratório de microbiologia clínica, qual meio é seletivo para bactérias Gram-negativas e diferencial para a fermentação de lactose?",
     options: [
       "Ágar MacConkey",
@@ -73,6 +77,7 @@ export const QUESTIONS_MICROBIOLOGIA: Question[] = [
     id: "q-micro-005",
     subject: "microbiologia",
     difficulty: "Média",
+    topic: 'Esterilização e biossegurança',
     stem: "Qual procedimento é considerado esterilização, isto é, elimina inclusive os endósporos bacterianos?",
     options: [
       "Fricção das mãos com álcool etílico a 70% por 30 segundos",
@@ -90,6 +95,7 @@ export const QUESTIONS_MICROBIOLOGIA: Question[] = [
     id: "q-micro-006",
     subject: "microbiologia",
     difficulty: "Média",
+    topic: 'Patogênese e toxinas',
     stem: "Nas exotoxinas do tipo A-B, como a toxina diftérica e a toxina colérica, qual é o papel dos domínios A e B?",
     options: [
       "O domínio A liga-se ao receptor celular e o domínio B exerce atividade enzimática no citosol",
@@ -107,6 +113,7 @@ export const QUESTIONS_MICROBIOLOGIA: Question[] = [
     id: "q-micro-007",
     subject: "microbiologia",
     difficulty: "Difícil",
+    topic: 'Resistência bacteriana',
     stem: "Um isolado de Klebsiella pneumoniae apresenta resistência a ceftriaxona revertida in vitro por clavulanato, mas permanece sensível a carbapenêmicos. Qual mecanismo explica melhor esse fenótipo?",
     options: [
       "Perda de porinas OmpK35/OmpK36 associada a bomba de efflux, sem produção de beta-lactamase",
@@ -124,6 +131,7 @@ export const QUESTIONS_MICROBIOLOGIA: Question[] = [
     id: "q-micro-008",
     subject: "microbiologia",
     difficulty: "Fácil",
+    topic: 'Genética bacteriana',
     stem: "Qual mecanismo de transferência horizontal de genes bacterianos ocorre por contato direto entre duas células, mediado por um plasmídeo e um pilus?",
     options: [
       "Transformação",
@@ -141,6 +149,7 @@ export const QUESTIONS_MICROBIOLOGIA: Question[] = [
     id: "q-micro-009",
     subject: "microbiologia",
     difficulty: "Média",
+    topic: 'Cocos Gram-positivos',
     stem: "Um paciente com cateter venoso central apresenta bacteremia por coco Gram-positivo em cachos, catalase-positivo e coagulase-negativo, com forte aderência ao material plástico. Qual espécie e mecanismo explicam melhor o quadro?",
     options: [
       "Staphylococcus saprophyticus; produção de urease e formação de cálculos de estruvita",
@@ -158,6 +167,7 @@ export const QUESTIONS_MICROBIOLOGIA: Question[] = [
     id: "q-micro-010",
     subject: "microbiologia",
     difficulty: "Fácil",
+    topic: 'Cocos Gram-positivos',
     stem: "Qual teste laboratorial diferencia classicamente Streptococcus pyogenes (grupo A) de Streptococcus agalactiae (grupo B)?",
     options: [
       "S. pyogenes é sensível à bacitracina e PYR-positivo, enquanto S. agalactiae é resistente à bacitracina e CAMP-positivo",
@@ -175,6 +185,7 @@ export const QUESTIONS_MICROBIOLOGIA: Question[] = [
     id: "q-micro-011",
     subject: "microbiologia",
     difficulty: "Média",
+    topic: 'Cocos Gram-positivos',
     stem: "Qual associação entre um coco Gram-positivo e sua característica diagnóstica ou clínica está correta?",
     options: [
       "Enterococcus faecalis: sensibilidade intrínseca a cefalosporinas de terceira geração, dispensando ajuste de dose",
@@ -192,6 +203,7 @@ export const QUESTIONS_MICROBIOLOGIA: Question[] = [
     id: "q-micro-012",
     subject: "microbiologia",
     difficulty: "Média",
+    topic: 'Bacilos Gram-negativos',
     stem: "Um paciente com pneumonia lobar grave produz expectoração espessa e hemoptóica. O isolado é um bacilo Gram-negativo lacto-fermentador, imóvel, com cápsula proeminente e indol negativo. Qual é o agente mais provável?",
     options: [
       "Escherichia coli",
@@ -209,6 +221,7 @@ export const QUESTIONS_MICROBIOLOGIA: Question[] = [
     id: "q-micro-013",
     subject: "microbiologia",
     difficulty: "Média",
+    topic: 'Bacilos Gram-negativos',
     stem: "Após consumo de alimentos contaminados, um paciente apresenta febre e diarreia com sangue e muco. O agente isolado é um bacilo Gram-negativo não lacto-fermentador, imóvel, H2S-negativo e portador de toxina de Shiga. Qual é o agente?",
     options: [
       "Salmonella enterica sorovar Typhi",
@@ -226,6 +239,7 @@ export const QUESTIONS_MICROBIOLOGIA: Question[] = [
     id: "q-micro-014",
     subject: "microbiologia",
     difficulty: "Média",
+    topic: 'Anaeróbios',
     stem: "Paciente internado recebe clindamicina para pneumonia e, após uma semana, desenvolve diarreia aquosa abundante, febre e leucocitose. A colonoscopia evidencia placas amareladas aderidas à mucosa do cólon. Qual mecanismo explica o quadro?",
     options: [
       "Ação da enterotoxina termolábil (LT) de E. coli enterotoxigênica, com aumento de AMPc",
@@ -243,6 +257,7 @@ export const QUESTIONS_MICROBIOLOGIA: Question[] = [
     id: "q-micro-015",
     subject: "microbiologia",
     difficulty: "Difícil",
+    topic: 'Anaeróbios',
     stem: "Comparando tétano e botulismo, qual afirmativa correlaciona corretamente agente, alvo da toxina e padrão neurológico?",
     options: [
       "Clostridium botulinum: a toxina bloqueia a liberação de GABA e glicina no corno anterior, causando rigidez espástica",
@@ -260,6 +275,7 @@ export const QUESTIONS_MICROBIOLOGIA: Question[] = [
     id: "q-micro-016",
     subject: "microbiologia",
     difficulty: "Fácil",
+    topic: 'Micobactérias',
     stem: "Qual característica das micobactérias explica a positividade na coloração de Ziehl-Neelsen e a resistência à descoloração por álcool ácido?",
     options: [
       "Presença de cápsula de ácido hialurônico que retém o corante básico",
@@ -277,6 +293,7 @@ export const QUESTIONS_MICROBIOLOGIA: Question[] = [
     id: "q-micro-017",
     subject: "microbiologia",
     difficulty: "Média",
+    topic: 'Espiroquetas',
     stem: "Um paciente apresenta úlcera genital indolor de bordas endurecidas (cancro duro) há três semanas. Qual conjunto de achados e conduta é correto para a sífilis primária?",
     options: [
       "Treponema pallidum; visualização por microscopia de campo escuro do exsudato, teste não treponêmico (VDRL/RPR) e tratamento com penicilina G benzatina",
@@ -294,6 +311,7 @@ export const QUESTIONS_MICROBIOLOGIA: Question[] = [
     id: "q-micro-018",
     subject: "microbiologia",
     difficulty: "Média",
+    topic: 'Virologia e hepatites',
     stem: "Qual vírus das hepatites virais possui genoma DNA parcialmente duplo, replicação dependente de transcriptase reversa, vacina disponível e capacidade de estabelecer infecção crônica em imunocompetentes?",
     options: [
       "Vírus da hepatite A (HAV)",
@@ -311,6 +329,7 @@ export const QUESTIONS_MICROBIOLOGIA: Question[] = [
     id: "q-micro-019",
     subject: "microbiologia",
     difficulty: "Difícil",
+    topic: 'Virologia e hepatites',
     stem: "Qual associação entre vírus, mecanismo de replicação ou transmissão e manifestação clínica está correta?",
     options: [
       "HIV: retrovírus com transcriptase reversa e integrase; depleta linfócitos CD4+ e é tratado com terapia antirretroviral combinada",
@@ -328,6 +347,7 @@ export const QUESTIONS_MICROBIOLOGIA: Question[] = [
     id: "q-micro-020",
     subject: "microbiologia",
     difficulty: "Média",
+    topic: 'Micologia',
     stem: "Qual associação entre fungo e sua característica microscópica ou clínica está correta?",
     options: [
       "Aspergillus fumigatus: levedura encapsulada visualizada com tinta da China no líquido cefalorraquidiano",
@@ -345,6 +365,7 @@ export const QUESTIONS_MICROBIOLOGIA: Question[] = [
     id: "q-micro-021",
     subject: "microbiologia",
     difficulty: "Difícil",
+    topic: 'Protozooses',
     stem: "Um viajante retorna de área endêmica com febre cíclica e anemia. O exame de sangue periférico mostra parasitas intraeritrocitários e o teste rápido é positivo para Plasmodium falciparum. Qual afirmativa sobre o ciclo e as manifestações é correta?",
     options: [
       "É transmitido pela picada de fêmea de Anopheles, infecta hepatócitos e hemácias, e P. falciparum pode causar malária grave com sequestro de hemácias na microcirculação",
@@ -362,6 +383,7 @@ export const QUESTIONS_MICROBIOLOGIA: Question[] = [
     id: "q-micro-022",
     subject: "microbiologia",
     difficulty: "Fácil",
+    topic: 'Esterilização e biossegurança',
     stem: "De acordo com as normas básicas de biossegurança em laboratórios de microbiologia, qual conduta é correta?",
     options: [
       "Culturas de micobactérias podem ser manipuladas em bancada aberta desde que o técnico use luvas de látex",

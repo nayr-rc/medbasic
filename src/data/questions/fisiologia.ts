@@ -5,6 +5,7 @@ export const QUESTIONS_FISIOLOGIA: Question[] = [
     id: "q-fisio-001",
     subject: "fisiologia",
     difficulty: "Fácil",
+    topic: 'Neurofisiologia e sinapses',
     stem: "Em um neurônio em repouso, qual combinação de mecanismos iônicos explica a manutenção do potencial de membrana negativo e a geração da fase ascendente do potencial de ação?",
     options: [
       "Predomínio da condutância ao K⁺ no repouso, mantido pela bomba Na⁺/K⁺-ATPase, e abertura rápida de canais de Na⁺ dependentes de voltagem na despolarização",
@@ -22,6 +23,7 @@ export const QUESTIONS_FISIOLOGIA: Question[] = [
     id: "q-fisio-002",
     subject: "fisiologia",
     difficulty: "Fácil",
+    topic: 'Neurofisiologia e sinapses',
     stem: "Na transmissão sináptica química, qual evento da terminal pré-sináptica desencadeia diretamente a exocitose das vesículas de neurotransmissor?",
     options: [
       "Abertura de canais de Ca²⁺ dependentes de voltagem e entrada de Ca²⁺ na terminal",
@@ -39,6 +41,7 @@ export const QUESTIONS_FISIOLOGIA: Question[] = [
     id: "q-fisio-003",
     subject: "fisiologia",
     difficulty: "Fácil",
+    topic: 'Músculo e junção neuromuscular',
     stem: "Na junção neuromuscular, de que forma a despolarização da fibra muscular se acopla à liberação de Ca²⁺ e ao início da contração?",
     options: [
       "A acetilcolina abre canais catiônicos nicotínicos na placa motora; a despolarização ativa o sensor de voltagem DHPR nos túbulos T, que abre o canal de liberação de Ca²⁺ (RyR1) do retículo sarcoplasmático",
@@ -56,6 +59,7 @@ export const QUESTIONS_FISIOLOGIA: Question[] = [
     id: "q-fisio-004",
     subject: "fisiologia",
     difficulty: "Média",
+    topic: 'Eletrofisiologia cardíaca',
     stem: "Qual mecanismo iônico é responsável pela despolarização diastólica espontânea (fase 4) das células do nó sinusal?",
     options: [
       "Corrente funny (I_f) de entrada de Na⁺ ativada pela hiperpolarização, seguida pela abertura de canais de Ca²⁺ tipo T e depois tipo L",
@@ -73,6 +77,7 @@ export const QUESTIONS_FISIOLOGIA: Question[] = [
     id: "q-fisio-005",
     subject: "fisiologia",
     difficulty: "Média",
+    topic: 'Ciclo cardíaco e débito cardíaco',
     stem: "Em um ciclo cardíaco normal, qual sequência correlaciona corretamente os eventos elétricos do ECG com os eventos mecânicos e as bulhas cardíacas?",
     options: [
       "Onda P (despolarização atrial) → contração atrial → QRS (despolarização ventricular) → fechamento mitral/tricúspide (S1) → ejeção → fechamento aórtico/pulmonar (S2)",
@@ -90,6 +95,7 @@ export const QUESTIONS_FISIOLOGIA: Question[] = [
     id: "q-fisio-006",
     subject: "fisiologia",
     difficulty: "Difícil",
+    topic: 'Ciclo cardíaco e débito cardíaco',
     stem: "Sobre a relação entre débito cardíaco, pré-carga, pós-carga e resistência vascular sistêmica (RVS), qual afirmativa é correta?",
     options: [
       "Pela lei de Poiseuille a resistência varia inversamente com a quarta potência do raio arteriolar; um aumento agudo da pós-carga reduz inicialmente o volume sistólico, elevando o volume diastólico final que recruta a reserva de Frank-Starling",
@@ -107,6 +113,7 @@ export const QUESTIONS_FISIOLOGIA: Question[] = [
     id: "q-fisio-007",
     subject: "fisiologia",
     difficulty: "Média",
+    topic: 'Pressão arterial e barorreflexo',
     stem: "Como os barorreceptores arteriais ajustam a pressão arterial em resposta a uma elevação aguda da pressão?",
     options: [
       "O maior estiramento da parede do seio carotídeo e do arco aórtico aumenta a frequência de disparo pelos nervos IX e X, elevando o tônus vagal e reduzindo o simpático, o que diminui FC e RVS",
@@ -124,6 +131,7 @@ export const QUESTIONS_FISIOLOGIA: Question[] = [
     id: "q-fisio-008",
     subject: "fisiologia",
     difficulty: "Fácil",
+    topic: 'Mecânica ventilatória',
     stem: "Qual afirmativa descreve corretamente a complacência pulmonar e o papel do surfactante na mecânica ventilatória?",
     options: [
       "Complacência é a variação de volume por variação de pressão (ΔV/ΔP); o surfactante reduz a tensão superficial alveolar, aumenta a complacência e estabiliza alvéolos de pequeno raio conforme a lei de Laplace",
@@ -141,6 +149,7 @@ export const QUESTIONS_FISIOLOGIA: Question[] = [
     id: "q-fisio-009",
     subject: "fisiologia",
     difficulty: "Média",
+    topic: 'Trocas gasosas e ventilação-perfusão',
     stem: "Em um alvéolo com ventilação reduzida e perfusão mantida, o que ocorre com a razão ventilação/perfusão (V̇/Q̇) e com o sangue que o deixa?",
     options: [
       "A razão V̇/Q̇ tende a zero (efeito shunt) e o sangue egresso tem composição semelhante à do sangue venoso misto, com baixa PaO₂",
@@ -158,6 +167,7 @@ export const QUESTIONS_FISIOLOGIA: Question[] = [
     id: "q-fisio-010",
     subject: "fisiologia",
     difficulty: "Média",
+    topic: 'Microcirculação e líquidos',
     stem: "No capilar sistêmico de um tecido metabolicamente ativo, qual combinação de eventos favorece simultaneamente a entrega de O₂ e a remoção de CO₂?",
     options: [
       "O aumento local de CO₂, H⁺ e temperatura desloca a curva de dissociação para a direita (efeito Bohr), facilitando a liberação de O₂, enquanto o CO₂ é convertido em HCO₃⁻ na hemácia pela anidrase carbônica",
@@ -175,6 +185,7 @@ export const QUESTIONS_FISIOLOGIA: Question[] = [
     id: "q-fisio-011",
     subject: "fisiologia",
     difficulty: "Média",
+    topic: 'Controle da respiração',
     stem: "Qual mecanismo explica o papel predominante do CO₂ no controle da ventilação e a atuação dos quimiorreceptores periféricos?",
     options: [
       "O CO₂ atravessa a barreira hematoencefálica, gera H⁺ no líquido cefalorraquidiano e estimula os quimiorreceptores centrais; os periféricos (carotídeos e aórticos) respondem sobretudo à queda da PaO₂ abaixo de cerca de 60 mmHg, além de H⁺ e PCO₂",
@@ -192,6 +203,7 @@ export const QUESTIONS_FISIOLOGIA: Question[] = [
     id: "q-fisio-012",
     subject: "fisiologia",
     difficulty: "Média",
+    topic: 'Filtração glomerular e TFG',
     stem: "Quais forças de Starling determinam a taxa de filtração glomerular (TFG) e como ela é mantida estável frente a variações moderadas da pressão arterial?",
     options: [
       "A pressão hidrostática glomerular favorece a filtração, enquanto a pressão oncótica plasmática e a pressão hidrostática capsular se opõem; a autorregulação miogênica e o feedback tubuloglomerular da mácula densa estabilizam a TFG",
@@ -209,6 +221,7 @@ export const QUESTIONS_FISIOLOGIA: Question[] = [
     id: "q-fisio-013",
     subject: "fisiologia",
     difficulty: "Difícil",
+    topic: 'Clearance renal',
     stem: "Comparando-se as depurações (clearances) de inulina e de ácido para-aminohipúrico (PAH), qual relação é correta e qual princípio a fundamenta?",
     options: [
       "A depuração de inulina aproxima-se da TFG porque é livremente filtrada e não é reabsorvida nem secretada; a de PAH aproxima-se do fluxo plasmático renal porque, além de filtrada, é secretada e quase totalmente removida em uma passagem",
@@ -226,6 +239,7 @@ export const QUESTIONS_FISIOLOGIA: Question[] = [
     id: "q-fisio-014",
     subject: "fisiologia",
     difficulty: "Média",
+    topic: 'Túbulos renais e concentração da urina',
     stem: "Como o rim forma urina concentrada sem perder sal excessivo, considerando os segmentos do néfron e a ação do hormônio antidiurético (ADH)?",
     options: [
       "O ramo ascendente espesso da alça de Henle reabsorve Na⁺, K⁺ e Cl⁻ pelo cotransportador NKCC2 e é impermeável à água, criando um gradiente osmótico medular; o ADH insere aquaporina-2 no túbulo coletor, permitindo a reabsorção passiva de água",
@@ -243,6 +257,7 @@ export const QUESTIONS_FISIOLOGIA: Question[] = [
     id: "q-fisio-015",
     subject: "fisiologia",
     difficulty: "Média",
+    topic: 'Equilíbrio acidobásico',
     stem: "Diante de uma acidose metabólica primária, quais mecanismos compensatórios ocorrem e em que escala temporal?",
     options: [
       "Hiperventilação em minutos, reduzindo a PCO₂ e elevando o pH pelo sistema tampão bicarbonato/CO₂, e aumento renal da excreção de H⁺ (como NH₄⁺) e da reabsorção/geração de HCO₃⁻ em horas a dias",
@@ -260,6 +275,7 @@ export const QUESTIONS_FISIOLOGIA: Question[] = [
     id: "q-fisio-016",
     subject: "fisiologia",
     difficulty: "Média",
+    topic: 'Sistema renina-angiotensina-aldosterona',
     stem: "Qual sequência descreve a ativação do sistema renina-angiotensina-aldosterona e seus efeitos na pressão arterial e no volume circulante?",
     options: [
       "Queda da pressão de perfusão renal, menor carga de NaCl na mácula densa ou estímulo β₁ liberam renina → angiotensina I → ECA converte em angiotensina II → vasoconstrição (com predomínio da arteríola eferente), aumento de aldosterona e de ADH/sede, recuperando volume e pressão",
@@ -277,6 +293,7 @@ export const QUESTIONS_FISIOLOGIA: Question[] = [
     id: "q-fisio-017",
     subject: "fisiologia",
     difficulty: "Fácil",
+    topic: 'Secreção gástrica',
     stem: "Qual é a via final comum de secreção de H⁺ pelas células parietais gástricas e como ela é estimulada e protegida contra a própria acidez?",
     options: [
       "A bomba H⁺/K⁺-ATPase apical troca H⁺ por K⁺ com gasto de ATP; é estimulada pela acetilcolina e pela gastrina (via histamina das células ECL) e protegida pela barreira de muco e bicarbonato",
@@ -294,6 +311,7 @@ export const QUESTIONS_FISIOLOGIA: Question[] = [
     id: "q-fisio-018",
     subject: "fisiologia",
     difficulty: "Média",
+    topic: 'Digestão e absorção',
     stem: "Quanto à digestão e à absorção no intestino delgado, qual afirmativa descreve corretamente os mecanismos envolvidos?",
     options: [
       "Os sais biliares emulsificam lipídios e formam micelas que apresentam os produtos da lipase pancreática aos enterócitos; glicose e galactose entram por cotransporte com Na⁺ (SGLT1), e a peristalse é coordenada pelo plexo mientérico",
@@ -311,6 +329,7 @@ export const QUESTIONS_FISIOLOGIA: Question[] = [
     id: "q-fisio-019",
     subject: "fisiologia",
     difficulty: "Fácil",
+    topic: 'Regulação da glicemia',
     stem: "De que forma insulina e glucagon regulam de modo antagônico a glicemia no jejum e após uma refeição?",
     options: [
       "A insulina (células β) ativa receptor tirosina quinase, recruta GLUT4 em músculo e adiposo e estimula glicogênese e lipogênese; o glucagon (células α) ativa Gs/AMPc/PKA no fígado, estimulando glicogenólise e gluconeogênese",
@@ -328,6 +347,7 @@ export const QUESTIONS_FISIOLOGIA: Question[] = [
     id: "q-fisio-020",
     subject: "fisiologia",
     difficulty: "Média",
+    topic: 'Eixo hipotálamo-hipófise',
     stem: "Como o hipotálamo e a hipófise controlam a tireoide e a adrenal, e qual é o papel do feedback negativo nesses eixos?",
     options: [
       "O hipotálamo libera TRH e CRH, que estimulam a hipófise anterior a secretar TSH e ACTH; T₃/T₄ e cortisol inibem retroativamente TRH/TSH e CRH/ACTH, respectivamente",
@@ -345,6 +365,7 @@ export const QUESTIONS_FISIOLOGIA: Question[] = [
     id: "q-fisio-021",
     subject: "fisiologia",
     difficulty: "Difícil",
+    topic: 'Homeostase do cálcio',
     stem: "Qual combinação de ações medeia o efeito do paratormônio (PTH) e da calcitonina sobre a homeostase do cálcio?",
     options: [
       "O PTH eleva o Ca²⁺ plasmático ao estimular a reabsorção renal de Ca²⁺, a resorção óssea e a síntese renal de calcitriol (aumentando a absorção intestinal), além de aumentar a excreção de fosfato; a calcitonina inibe osteoclastos e tende a reduzir o Ca²⁺ plasmático",
@@ -362,6 +383,7 @@ export const QUESTIONS_FISIOLOGIA: Question[] = [
     id: "q-fisio-022",
     subject: "fisiologia",
     difficulty: "Difícil",
+    topic: 'Hemostasia',
     stem: "Sobre a hemostasia e a cascata de coagulação, qual afirmativa é correta?",
     options: [
       "A adesão e a agregação plaquetária formam o tampão primário, e as vias intrínseca e extrínseca convergem no fator X para gerar trombina, que converte fibrinogênio solúvel em fibrina insolúvel estabilizada pelo fator XIII",
@@ -379,6 +401,7 @@ export const QUESTIONS_FISIOLOGIA: Question[] = [
     id: "q-fisio-023",
     subject: "fisiologia",
     difficulty: "Fácil",
+    topic: 'Termorregulação',
     stem: "Como o organismo responde ao aumento da temperatura corporal para restabelecer o equilíbrio térmico?",
     options: [
       "O hipotálamo anterior/precóptico detecta a elevação térmica e promove vasodilatação cutânea e sudorese, aumentando a perda de calor por radiação, condução e evaporação",

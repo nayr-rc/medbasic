@@ -1,41 +1,62 @@
-import React, { useEffect, useMemo, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   BarChart3,
   BookMarked,
   CheckCircle2,
+  Clock,
   Info,
   Plus,
   RotateCcw,
   SlidersHorizontal,
+  Timer,
   Trash2,
   XCircle,
 } from 'lucide-react';
-import type { Question, QuestionAttempt, Subject, SubjectId } from '../types';
+import type {
+  MockExam,
+  Question,
+  QuestionAttempt,
+  Subject,
+  SubjectId,
+} from '../types';
 import { ModuleHeader } from '../components/ModuleHeader';
 import { SubjectBadge } from '../components/SubjectBadge';
 import { SubjectManager, type SubjectManagementProps } from '../components/SubjectManager';
+import { MockExam as MockExamView } from '../components/MockExam';
 import {
   computeQBankStats,
+  DAY_MS,
+  getErrorReviewQueue,
   getPendingWrongQuestions,
   getQuestionHistory,
   getRecentlyAnsweredQuestionIds,
   getLatestValidAttempts,
   getWrongQuestionIds,
+  MAX_QUESTION_TIME_MS,
+  type ErrorReviewItem,
 } from '../lib/qbankStats';
+import { formatDuration } from '../lib/mockExam';
 
 interface QBankProps extends SubjectManagementProps {
   questions: Question[];
   setQuestions: React.Dispatch<React.SetStateAction<Question[]>>;
   attempts: QuestionAttempt[];
   setAttempts: React.Dispatch<React.SetStateAction<QuestionAttempt[]>>;
+  mockExams: MockExam[];
+  setMockExams: React.Dispatch<React.SetStateAction<MockExam[]>>;
   subjects: Subject[];
   initialSubject?: SubjectId | null;
+  /** Incrementa a cada pedido externo para abrir o modo Erros (ex.: atalho da Visão Geral). */
+  errorReviewRequest?: number;
+  /** Avisa o pai quando um simulado entra/sai do modo prova em andamento. */
+  onExamRunningChange?: (running: boolean) => void;
 }
 
 const INPUT_CLS = 'field';
+const TOPIC_PREVIEW_COUNT = 10;
 
 type OriginFilter = 'all' | 'enamed' | 'aulas' | 'geral' | 'minhas';
-type ViewMode = 'tutor' | 'erros' | 'metricas' | 'historico';
+type ViewMode = 'tutor' | 'erros' | 'simulado' | 'metricas' | 'historico';
 type HistoryResult = 'correct' | 'wrong';
 
 function formatRate(value: number | null): string {
@@ -57,13 +78,31 @@ const ORIGIN_LABELS: Record<OriginFilter, string> = {
   minhas: 'Adicionadas por mim',
 };
 
+function describeReviewTiming(item: ErrorReviewItem, now: number): string {
+  if (item.isDue) return 'para revisar hoje';
+  const days = Math.max(1, Math.ceil((item.dueAt - now) / DAY_MS));
+  return days === 1 ? 'volta em 1 dia' : `volta em ${days} dias`;
+}
+
+function formatReviewDate(ms: number): string {
+  return new Date(ms).toLocaleDateString('pt-BR', {
+    day: '2-digit',
+    month: '2-digit',
+    year: 'numeric',
+  });
+}
+
 export function QBank({
   questions,
   setQuestions,
   attempts,
   setAttempts,
+  mockExams,
+  setMockExams,
   subjects,
   initialSubject,
+  errorReviewRequest,
+  onExamRunningChange,
   ...subjectManagementProps
 }: QBankProps) {
   const [filterSubject, setFilterSubject] = useState<'all' | SubjectId>(
@@ -71,6 +110,16 @@ export function QBank({
   );
   const [filterOrigin, setFilterOrigin] = useState<OriginFilter>('all');
   const [viewMode, setViewMode] = useState<ViewMode>('tutor');
+  const [simuladoVisited, setSimuladoVisited] = useState(false);
+  const [examRunning, setExamRunning] = useState(false);
+  const handleExamRunningChange = useCallback(
+    (running: boolean) => {
+      setExamRunning(running);
+      onExamRunningChange?.(running);
+    },
+    [onExamRunningChange]
+  );
+  const [showAllTopics, setShowAllTopics] = useState(false);
   const [currentIdx, setCurrentIdx] = useState(0);
   const [cooldownNow, setCooldownNow] = useState(() => Date.now());
   const [historyResult, setHistoryResult] = useState<HistoryResult>('correct');
@@ -85,9 +134,16 @@ export function QBank({
   const feedbackRef = useRef<HTMLDivElement>(null);
   const questionRef = useRef<HTMLParagraphElement>(null);
   const metricsHeadingRef = useRef<HTMLHeadingElement>(null);
+  // Tempo de leitura da questão atual, contando só enquanto a aba está visível.
+  const questionClockRef = useRef<{ accumulatedMs: number; visibleSince: number | null }>({
+    accumulatedMs: 0,
+    visibleSince: null,
+  });
+  const [handledErrorRequest, setHandledErrorRequest] = useState(0);
 
   // "Nova questão" form
   const [newSubject, setNewSubject] = useState<SubjectId>(subjects[0]?.id ?? 'fisiologia');
+  const [newTopic, setNewTopic] = useState('');
   const [newDifficulty, setNewDifficulty] = useState<Question['difficulty']>('Média');
   const [newStem, setNewStem] = useState('');
   const [newOptions, setNewOptions] = useState(['', '', '', '', '']);
@@ -102,6 +158,20 @@ export function QBank({
   const activeCreateSubject = subjects.some((item) => item.id === newSubject)
     ? newSubject
     : subjects[0]?.id ?? '';
+
+  // Pedido externo (Visão Geral) para abrir a revisão de erros sem remontar o QBank.
+  // Com um simulado em andamento o pedido é ignorado para não esconder a prova.
+  if (errorReviewRequest && errorReviewRequest !== handledErrorRequest) {
+    setHandledErrorRequest(errorReviewRequest);
+    if (!examRunning) {
+      setShowCreate(false);
+      setFilterOrigin('all');
+      setFilterSubject('all');
+      setCurrentIdx(0);
+      setSelected(null);
+      setViewMode('erros');
+    }
+  }
 
   const wrongIds = useMemo(() => getWrongQuestionIds(questions, attempts), [questions, attempts]);
   const recentlyAnsweredIds = useMemo(
@@ -121,8 +191,34 @@ export function QBank({
     [questions, attempts]
   );
   const stats = useMemo(
-    () => computeQBankStats(questions, attempts, subjects),
-    [questions, attempts, subjects]
+    () => computeQBankStats(questions, attempts, subjects, cooldownNow),
+    [questions, attempts, subjects, cooldownNow]
+  );
+  const errorQueue = useMemo(
+    () => getErrorReviewQueue(questions, attempts, cooldownNow),
+    [questions, attempts, cooldownNow]
+  );
+  const errorQueueById = useMemo(
+    () => new Map(errorQueue.map((item) => [item.question.id, item])),
+    [errorQueue]
+  );
+  const errorQueueOrder = useMemo(
+    () => new Map(errorQueue.map((item, index) => [item.question.id, index])),
+    [errorQueue]
+  );
+  // Erros acionáveis: revisões vencidas + questões cuja última tentativa foi incorreta.
+  const errorActionableIds = useMemo(
+    () =>
+      new Set(
+        errorQueue
+          .filter((item) => item.isDue || wrongIds.has(item.question.id))
+          .map((item) => item.question.id)
+      ),
+    [errorQueue, wrongIds]
+  );
+  const nextScheduledReview = useMemo(
+    () => errorQueue.find((item) => !item.isDue) ?? null,
+    [errorQueue]
   );
 
   useEffect(() => {
@@ -137,7 +233,11 @@ export function QBank({
     if (activeFilterSubject !== 'all') {
       list = list.filter((q) => q.subject === activeFilterSubject);
     }
-    if (viewMode === 'erros') list = list.filter((q) => wrongIds.has(q.id));
+    if (viewMode === 'erros') {
+      list = list
+        .filter((q) => errorActionableIds.has(q.id))
+        .sort((a, b) => (errorQueueOrder.get(a.id) ?? 0) - (errorQueueOrder.get(b.id) ?? 0));
+    }
     if (viewMode === 'tutor') list = list.filter((q) => !recentlyAnsweredIds.has(q.id));
     if (viewMode === 'historico') {
       const history = historyResult === 'correct' ? correctQuestions : pendingWrongQuestions;
@@ -157,7 +257,8 @@ export function QBank({
     filterOrigin,
     activeFilterSubject,
     viewMode,
-    wrongIds,
+    errorActionableIds,
+    errorQueueOrder,
     recentlyAnsweredIds,
     historyResult,
     correctQuestions,
@@ -176,6 +277,7 @@ export function QBank({
       : selected && q && selected.questionId === q.id
         ? selected.selectedIndex
         : null;
+  const reviewInfo = q && viewMode === 'erros' ? errorQueueById.get(q.id) : undefined;
 
   // In "Erros" mode, answering correctly removes the question from `pool` right away.
   // Resolve the next item from the current queue so advancing skips nothing, and
@@ -220,17 +322,54 @@ export function QBank({
     setSelected(null);
   };
 
+  // Pausa o relógio da questão quando a aba fica em segundo plano.
+  useEffect(() => {
+    const onVisibilityChange = () => {
+      const clock = questionClockRef.current;
+      if (document.visibilityState === 'hidden') {
+        if (clock.visibleSince !== null) {
+          clock.accumulatedMs += performance.now() - clock.visibleSince;
+          clock.visibleSince = null;
+        }
+      } else if (clock.visibleSince === null) {
+        clock.visibleSince = performance.now();
+      }
+    };
+    document.addEventListener('visibilitychange', onVisibilityChange);
+    return () => document.removeEventListener('visibilitychange', onVisibilityChange);
+  }, []);
+
+  // Cada questão (ou tentativa) começa com o relógio zerado.
+  useEffect(() => {
+    questionClockRef.current = {
+      accumulatedMs: 0,
+      visibleSince:
+        typeof document !== 'undefined' && document.visibilityState !== 'hidden'
+          ? performance.now()
+          : null,
+    };
+  }, [q?.id, currentIdx, viewMode, selected?.questionId]);
+
   const handleAnswer = (idx: number) => {
     if (viewMode === 'historico' || !q || answeredIndex !== null || answerLockRef.current) return;
     answerLockRef.current = true;
     setSelected({ questionId: q.id, selectedIndex: idx });
     const answeredAt = Date.now();
     setCooldownNow(answeredAt);
+    const clock = questionClockRef.current;
+    const elapsedMs =
+      clock.accumulatedMs +
+      (clock.visibleSince !== null ? performance.now() - clock.visibleSince : 0);
+    const timeSpentMs = Math.min(
+      MAX_QUESTION_TIME_MS,
+      Math.max(0, Math.round(Number.isFinite(elapsedMs) ? elapsedMs : 0))
+    );
     const attempt: QuestionAttempt = {
       questionId: q.id,
       selectedIndex: idx,
       isCorrect: idx === q.correctIndex,
       timestamp: new Date(answeredAt).toISOString(),
+      timeSpentMs,
     };
     setAttempts((prev) => [...prev, attempt]);
   };
@@ -296,6 +435,7 @@ export function QBank({
     const created: Question = {
       id: makeQuestionId(),
       subject: activeCreateSubject,
+      ...(newTopic.trim() ? { topic: newTopic.trim() } : {}),
       difficulty: newDifficulty,
       stem: newStem.trim(),
       options: filledOptionIndices.map((i) => newOptions[i].trim()),
@@ -305,6 +445,7 @@ export function QBank({
     };
     setQuestions((prev) => [created, ...prev]);
     setNewStem('');
+    setNewTopic('');
     setNewOptions(['', '', '', '', '']);
     setNewCorrectIndex(0);
     setNewExplanation('');
@@ -340,6 +481,8 @@ export function QBank({
   };
 
   const handleSelectMode = (mode: ViewMode) => {
+    if (mode === 'simulado') setSimuladoVisited(true);
+    setShowCreate(false);
     setViewMode(mode);
     resetPosition();
   };
@@ -349,8 +492,10 @@ export function QBank({
     handleSelectMode('tutor');
   };
 
+  const actionableErrorCount = errorActionableIds.size;
+
   const handleReviewWrongQuestions = () => {
-    if (stats.pendingWrongCount === 0) return;
+    if (actionableErrorCount === 0) return;
     setShowCreate(false);
     setFilterOrigin('all');
     setFilterSubject('all');
@@ -394,6 +539,10 @@ export function QBank({
   const hasActiveFilters =
     activeFilterSubject !== 'all' || filterOrigin !== 'all' || viewMode !== 'tutor';
 
+  const visibleTopics = showAllTopics
+    ? stats.byTopic
+    : stats.byTopic.slice(0, TOPIC_PREVIEW_COUNT);
+
   const summaryCards: { label: string; value: string; hint: string; valueClass: string }[] = [
     {
       label: 'Taxa de acerto',
@@ -418,8 +567,28 @@ export function QBank({
     {
       label: 'Erros pendentes',
       value: String(stats.pendingWrongCount),
-      hint: stats.pendingWrongCount === 0 ? 'nenhum para revisar' : 'para revisar e refazer',
+      hint:
+        stats.dueErrorReviewCount > 0
+          ? `${stats.dueErrorReviewCount} ${stats.dueErrorReviewCount === 1 ? 'vencido' : 'vencidos'} hoje`
+          : stats.pendingWrongCount === 0
+            ? 'nenhum para revisar'
+            : 'para revisar e refazer',
       valueClass: stats.pendingWrongCount > 0 ? 'text-danger' : 'text-ink',
+    },
+    {
+      label: 'Tempo por questão',
+      value: stats.averageTimeMs === null ? '—' : formatDuration(stats.averageTimeMs),
+      hint:
+        stats.timedAttempts > 0
+          ? `${stats.timedAttempts} ${stats.timedAttempts === 1 ? 'tentativa cronometrada' : 'tentativas cronometradas'}`
+          : 'sem tempo registrado',
+      valueClass: stats.averageTimeMs === null ? 'text-muted' : 'text-ink',
+    },
+    {
+      label: 'Tempo total em questões',
+      value: stats.timedAttempts > 0 ? formatDuration(stats.totalTimeMs) : '—',
+      hint: 'somando as tentativas com tempo',
+      valueClass: stats.timedAttempts > 0 ? 'text-ink' : 'text-muted',
     },
   ];
 
@@ -438,6 +607,7 @@ export function QBank({
                 type="button"
                 onClick={() => handleSelectMode('tutor')}
                 aria-pressed={viewMode === 'tutor'}
+                disabled={examRunning}
                 className={`segment ${viewMode === 'tutor' ? 'segment-active' : ''}`}
               >
                 Responder
@@ -446,15 +616,17 @@ export function QBank({
                 type="button"
                 onClick={() => handleSelectMode('erros')}
                 aria-pressed={viewMode === 'erros'}
+                disabled={examRunning}
                 className={`segment ${viewMode === 'erros' ? 'segment-active' : ''}`}
               >
                 <BookMarked className="h-3.5 w-3.5" aria-hidden="true" />
-                Erros ({wrongIds.size})
+                Erros ({actionableErrorCount})
               </button>
               <button
                 type="button"
                 onClick={() => handleSelectMode('metricas')}
                 aria-pressed={viewMode === 'metricas' || viewMode === 'historico'}
+                disabled={examRunning}
                 className={`segment ${
                   viewMode === 'metricas' || viewMode === 'historico' ? 'segment-active' : ''
                 }`}
@@ -462,8 +634,17 @@ export function QBank({
                 <BarChart3 className="h-3.5 w-3.5" aria-hidden="true" />
                 Desempenho
               </button>
+              <button
+                type="button"
+                onClick={() => handleSelectMode('simulado')}
+                aria-pressed={viewMode === 'simulado'}
+                className={`segment ${viewMode === 'simulado' ? 'segment-active' : ''}`}
+              >
+                <Timer className="h-3.5 w-3.5" aria-hidden="true" />
+                Simulado
+              </button>
             </div>
-            {viewMode !== 'metricas' && (
+            {viewMode !== 'metricas' && viewMode !== 'simulado' && (
               <button
                 type="button"
                 onClick={() => setFiltersOpen((open) => !open)}
@@ -475,20 +656,22 @@ export function QBank({
                 {filterSummary}
               </button>
             )}
-            <button
-              type="button"
-              onClick={() => setShowCreate((v) => !v)}
-              aria-expanded={showCreate}
-              className="btn-ghost"
-            >
-              <Plus className="h-4 w-4" />
-              Nova questão
-            </button>
+            {viewMode !== 'simulado' && (
+              <button
+                type="button"
+                onClick={() => setShowCreate((v) => !v)}
+                aria-expanded={showCreate}
+                className="btn-ghost"
+              >
+                <Plus className="h-4 w-4" />
+                Nova questão
+              </button>
+            )}
           </>
         }
       />
 
-      {showCreate && (
+      {viewMode !== 'simulado' && showCreate && (
         <form onSubmit={handleCreate} className="card mb-6 space-y-5 p-5 sm:p-6">
           <div className="flex items-start justify-between gap-2">
             <div>
@@ -506,7 +689,7 @@ export function QBank({
             </button>
           </div>
 
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
             <label className="block">
               <span className="label">Disciplina</span>
               <select
@@ -520,6 +703,16 @@ export function QBank({
                   </option>
                 ))}
               </select>
+            </label>
+            <label className="block">
+              <span className="label">Tópico (opcional)</span>
+              <input
+                type="text"
+                value={newTopic}
+                onChange={(e) => setNewTopic(e.target.value)}
+                placeholder="Ex.: Farmacocinética"
+                className={INPUT_CLS}
+              />
             </label>
             <label className="block">
               <span className="label">Dificuldade</span>
@@ -639,7 +832,7 @@ export function QBank({
         </form>
       )}
 
-      {viewMode !== 'metricas' && filtersOpen && (
+      {viewMode !== 'metricas' && viewMode !== 'simulado' && filtersOpen && (
         <div id="qbank-filters" className="mb-6 space-y-4 rounded-lg bg-subtle p-4">
           <div className="flex flex-wrap items-center gap-1.5" role="group" aria-label="Filtrar por origem">
             <span className="w-full text-xs font-medium text-muted sm:mr-1 sm:w-16">Origem</span>
@@ -698,8 +891,13 @@ export function QBank({
         <div className="alert alert-info mb-5 flex flex-wrap items-center justify-between gap-3">
           <p className="flex items-start gap-2 text-sm">
             <BookMarked className="mt-0.5 h-4 w-4 shrink-0 text-muted" aria-hidden="true" />
-            Revisão de erros: responda somente as questões que você errou. Ao acertar, a questão sai
-            da lista de erros pendentes.
+            <span>
+              Revisão espaçada de erros (D+1, D+7 e D+30): as questões para revisar hoje aparecem
+              primeiro, seguidas das que você errou e ainda estão no prazo.
+              {nextScheduledReview
+                ? ` Próxima revisão agendada: ${formatReviewDate(nextScheduledReview.dueAt)}.`
+                : ''}
+            </span>
           </p>
           <button
             type="button"
@@ -712,7 +910,24 @@ export function QBank({
         </div>
       )}
 
-      {viewMode === 'metricas' ? (
+      {(viewMode === 'simulado' || simuladoVisited) && (
+        <div
+          hidden={viewMode !== 'simulado'}
+          className={viewMode === 'simulado' ? undefined : 'hidden'}
+        >
+          <MockExamView
+            questions={questions}
+            subjects={subjects}
+            mockExams={mockExams}
+            setMockExams={setMockExams}
+            setAttempts={setAttempts}
+            initialSubject={activeFilterSubject === 'all' ? null : activeFilterSubject}
+            onRunningChange={handleExamRunningChange}
+          />
+        </div>
+      )}
+
+      {viewMode === 'simulado' ? null : viewMode === 'metricas' ? (
         <section aria-labelledby="qbank-metrics-heading" className="space-y-6">
           <div>
             <h2
@@ -746,7 +961,7 @@ export function QBank({
             </div>
           )}
 
-          <div className="card grid grid-cols-2 gap-px overflow-hidden bg-line sm:grid-cols-4">
+          <div className="card grid grid-cols-2 gap-px overflow-hidden bg-line sm:grid-cols-3">
             {summaryCards.map((card) => (
               <div key={card.label} className="bg-surface p-4 sm:p-5">
                 <div className="text-xs font-medium text-muted">{card.label}</div>
@@ -841,7 +1056,7 @@ export function QBank({
                           />
                         )}
                       </div>
-                      <dl className="mt-3 grid grid-cols-3 gap-x-4 text-xs">
+                      <dl className="mt-3 grid grid-cols-2 gap-x-4 gap-y-2 text-xs sm:grid-cols-4">
                         <div>
                           <dt className="text-muted">Acertos</dt>
                           <dd className="mt-0.5 font-semibold tabular-nums text-ok">
@@ -860,13 +1075,141 @@ export function QBank({
                             {formatRate(row.accuracyRate)}
                           </dd>
                         </div>
+                        <div>
+                          <dt className="text-muted">Tempo médio</dt>
+                          <dd className="mt-0.5 font-semibold tabular-nums text-ink">
+                            {row.averageTimeMs === null ? '—' : formatDuration(row.averageTimeMs)}
+                          </dd>
+                        </div>
                       </dl>
                     </li>
                   ))}
                 </ul>
               </section>
+
+              <section aria-labelledby="qbank-topics-heading" className="card p-5 sm:p-6">
+                <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
+                  <h3 id="qbank-topics-heading" className="subsection-title">
+                    Desempenho por tópico
+                  </h3>
+                  <p className="text-xs text-muted">
+                    Do mais fraco para o mais forte · {stats.byTopic.length}{' '}
+                    {stats.byTopic.length === 1 ? 'tópico' : 'tópicos'} com tentativas
+                  </p>
+                </div>
+                <p className="mt-1 text-xs text-muted">
+                  Tópicos com uma única tentativa variam muito: use como pista para o que revisar,
+                  não como nota.
+                </p>
+                <ul className="mt-4 divide-y divide-line border-t border-line">
+                  {visibleTopics.map((row) => (
+                    <li
+                      key={`${row.subjectId}\u0000${row.topic}`}
+                      className="py-3.5"
+                    >
+                      <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
+                        <div className="min-w-0">
+                          <span className="text-sm font-medium text-ink">{row.topic}</span>
+                          <span className="ml-2 text-xs text-muted">{row.subjectName}</span>
+                        </div>
+                        <span className="text-xs tabular-nums text-muted">
+                          {row.correctAttempts}/{row.totalAttempts}{' '}
+                          {row.totalAttempts === 1 ? 'acerto' : 'acertos'}
+                          {row.averageTimeMs !== null
+                            ? ` · ${formatDuration(row.averageTimeMs)} em média`
+                            : ''}
+                        </span>
+                      </div>
+                      <div className="mt-2 flex items-center gap-3">
+                        <div
+                          className="flex h-1.5 flex-1 overflow-hidden rounded-full bg-subtle"
+                          aria-hidden="true"
+                        >
+                          {row.correctAttempts > 0 && (
+                            <div
+                              className="h-full bg-ok"
+                              style={{
+                                width: `${(row.correctAttempts / row.totalAttempts) * 100}%`,
+                              }}
+                            />
+                          )}
+                          {row.wrongAttempts > 0 && (
+                            <div
+                              className="h-full bg-danger"
+                              style={{ width: `${(row.wrongAttempts / row.totalAttempts) * 100}%` }}
+                            />
+                          )}
+                        </div>
+                        <span className="w-10 shrink-0 text-right text-xs font-semibold tabular-nums text-ink">
+                          {formatRate(row.accuracyRate)}
+                        </span>
+                      </div>
+                    </li>
+                  ))}
+                </ul>
+                {stats.byTopic.length > TOPIC_PREVIEW_COUNT && (
+                  <button
+                    type="button"
+                    onClick={() => setShowAllTopics((value) => !value)}
+                    className="btn-secondary mt-4 min-h-8 px-2.5 py-1 text-xs"
+                  >
+                    {showAllTopics
+                      ? 'Mostrar menos tópicos'
+                      : `Mostrar todos os ${stats.byTopic.length} tópicos`}
+                  </button>
+                )}
+              </section>
             </>
           )}
+
+          <section aria-labelledby="qbank-review-heading" className="card p-5 sm:p-6">
+            <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
+              <div>
+                <h3 id="qbank-review-heading" className="subsection-title">
+                  Revisão espaçada de erros
+                </h3>
+                <p className="mt-1 max-w-xl text-sm text-muted">
+                  Errou uma questão? Ela volta em D+1. Acertando na revisão, passa para D+7 e
+                  depois D+30; se errar de novo, a contagem reinicia. Acertar antes do prazo não
+                  antecipa a revisão.
+                </p>
+              </div>
+              {stats.dueErrorReviewCount > 0 && (
+                <button
+                  type="button"
+                  onClick={handleReviewWrongQuestions}
+                  className="btn-primary w-full shrink-0 sm:w-auto"
+                >
+                  <RotateCcw className="h-4 w-4" aria-hidden="true" />
+                  Revisar hoje ({stats.dueErrorReviewCount})
+                </button>
+              )}
+            </div>
+            <dl className="mt-4 grid grid-cols-1 gap-3 border-t border-line pt-4 text-sm sm:grid-cols-3">
+              <div>
+                <dt className="text-xs text-muted">Para revisar hoje</dt>
+                <dd
+                  className={`mt-0.5 font-semibold tabular-nums ${
+                    stats.dueErrorReviewCount > 0 ? 'text-danger' : 'text-ink'
+                  }`}
+                >
+                  {stats.dueErrorReviewCount}
+                </dd>
+              </div>
+              <div>
+                <dt className="text-xs text-muted">Agendadas</dt>
+                <dd className="mt-0.5 font-semibold tabular-nums text-ink">
+                  {stats.scheduledErrorReviewCount}
+                </dd>
+              </div>
+              <div>
+                <dt className="text-xs text-muted">Próxima revisão agendada</dt>
+                <dd className="mt-0.5 font-semibold text-ink">
+                  {nextScheduledReview ? formatReviewDate(nextScheduledReview.dueAt) : '—'}
+                </dd>
+              </div>
+            </dl>
+          </section>
 
           <section aria-labelledby="qbank-wrong-heading" className="card p-5 sm:p-6">
             <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
@@ -892,26 +1235,28 @@ export function QBank({
                 <button
                   type="button"
                   onClick={handleReviewWrongQuestions}
-                  disabled={stats.pendingWrongCount === 0}
+                  disabled={actionableErrorCount === 0}
                   aria-describedby={
-                    stats.pendingWrongCount === 0 ? 'qbank-wrong-empty-note' : undefined
+                    actionableErrorCount === 0 ? 'qbank-wrong-empty-note' : undefined
                   }
                   className="btn-primary w-full sm:w-80"
                 >
                   <RotateCcw className="h-4 w-4" aria-hidden="true" />
-                  Ver e refazer questões erradas ({stats.pendingWrongCount})
+                  Revisar erros ({actionableErrorCount})
                 </button>
               </div>
             </div>
 
-            {stats.pendingWrongCount === 0 && (
+            {actionableErrorCount === 0 && (
               <p
                 id="qbank-wrong-empty-note"
                 className={`alert mt-5 ${stats.totalAttempts === 0 ? 'alert-info' : 'alert-ok'}`}
               >
                 {stats.totalAttempts === 0
                   ? 'Responda questões; se errar alguma, ela aparecerá aqui para você refazer.'
-                  : 'Você não tem questões erradas pendentes. Continue praticando.'}
+                  : stats.scheduledErrorReviewCount > 0
+                    ? 'Nenhum erro para revisar hoje. As revisões agendadas aparecem aqui na data certa.'
+                    : 'Você não tem questões erradas pendentes. Continue praticando.'}
               </p>
             )}
           </section>
@@ -963,7 +1308,20 @@ export function QBank({
           <div className="mb-5 flex flex-wrap items-center justify-between gap-2">
             <div className="flex flex-wrap items-center gap-2.5">
               <SubjectBadge subject={q.subject} subjects={subjects} />
-              <span className="text-xs text-muted">· {q.difficulty}</span>
+              <span className="text-xs text-muted">
+                · {q.difficulty}
+                {q.topic?.trim() ? ` · ${q.topic.trim()}` : ''}
+              </span>
+              {reviewInfo && (
+                <span
+                  className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-xs font-medium ${
+                    reviewInfo.isDue ? 'bg-warn-soft text-warn' : 'bg-subtle text-muted'
+                  }`}
+                >
+                  <Clock className="h-3 w-3 shrink-0" aria-hidden="true" />
+                  D+{reviewInfo.intervalDays} · {describeReviewTiming(reviewInfo, cooldownNow)}
+                </span>
+              )}
               {q.id.startsWith('q-user-') && (
                 <button
                   type="button"
@@ -1138,6 +1496,7 @@ export function QBank({
         </div>
       )}
 
+      {viewMode !== 'simulado' && (
       <details className="mt-10 border-t border-line text-muted">
         <summary className="flex cursor-pointer items-center gap-2 py-4 text-sm font-medium">
           <Info className="h-4 w-4 shrink-0 text-muted" aria-hidden="true" />
@@ -1158,6 +1517,7 @@ export function QBank({
           oficial.
         </p>
       </details>
+      )}
     </div>
   );
 }
