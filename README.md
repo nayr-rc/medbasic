@@ -23,7 +23,7 @@ npm test          # testes de mesclagem entre aparelhos, métricas e revisão de
 
 ## Módulos
 
-1. **Visão Geral** — painel com cards pendentes, aproveitamento, progresso por disciplina, próximas provas, onboarding e opção de carregar/remover dados de exemplo.
+1. **Visão Geral** — painel com cards pendentes, aproveitamento, progresso por disciplina, próximas provas e onboarding.
 2. **Flashcards (FSRS)** — revisão espaçada inspirada no FSRS4Anki, por disciplina; "Errei" recoloca o card no fim da fila, é possível reagendar o filtro ativo para praticar livremente e importar baralhos do Anki (`.apkg` ou `.txt`, processados no navegador). Também é possível criar cards com **imagem** na frente/verso e cards de **Image Occlusion** (regiões ocultas desenhadas sobre a imagem); as mídias ficam no IndexedDB do navegador (e, com conta, no bucket privado `flashcard-media` do Supabase Storage).
 3. **Banco de Questões (QBank)** — modos **Responder** (tutor com trava contra duplo clique, gabarito comentado, tempo por questão e filtros por origem/disciplina), **Erros** (revisão espaçada D+1/D+7/D+30, com **Caderno de erros em PDF**), **Desempenho** (taxa de acerto, tempo por questão, desempenho por disciplina e por tópico) e **Simulado** (prova cronometrada com relatório), além do formulário "Nova questão" (com tópico opcional). Questões podem exibir **imagem, tabela, referências bibliográficas e selo "Revisado por"**.
 4. **Notas Cornell** — Cues + anotações em Markdown + resumo, modo active recall, pastas por disciplina e transcrição local de voz (processada no dispositivo, anexada à nota só após confirmação).
@@ -115,10 +115,9 @@ Distribuição atual por disciplina: Bioquímica 126 · Embriologia 101 · Farma
 - Este projeto **não distribui nem incentiva copiar bancos comerciais protegidos** (UWorld/AMBOSS/etc.). Use fontes que você tem direito de estudar e sempre confira o gabarito com o material oficial.
 - Questões montadas a partir de material de aula são **didáticas e devem ser conferidas** com os slides/livros oficiais antes de usar como gabarito de prova.
 
-## Primeiro uso e dados de exemplo
+## Primeiro uso
 
 - O app abre **limpo**: `flashcards`, `notes`, `exams`, `pomodoro_logs`, `attempts`, `note_folders`, `agenda_items` e `mock_exams` começam vazios. O QBank já vem com as 577 questões embutidas.
-- Na Visão Geral, o botão **Carregar dados de exemplo** adiciona um conjunto pequeno de flashcards, notas, provas e sessões de exemplo (sem sobrescrever itens seus). Enquanto houver exemplos, aparece um banner com **Remover dados de exemplo**, que pede confirmação e exclui somente os itens de exemplo.
 - Os dados ficam no `localStorage` com o prefixo `medbasic_hub_v1_` (separados por usuário quando há conta). O tema claro/escuro é persistido e aplicado antes da primeira pintura, sem "flash" de tema.
 - A IA continua apenas como placeholder "Em breve" em `src/lib/ai.ts`, sem chamadas externas nem chaves.
 

@@ -46,7 +46,6 @@ import type {
   SubjectId,
 } from './types';
 
-import { appendMissingExamples, EXAMPLE_DATA, EXAMPLE_IDS, hasExampleData } from './data/examples';
 import { BUILT_IN_QUESTIONS, mergeBuiltInQuestions } from './data/questions';
 import { DEFAULT_SUBJECTS, mergeDefaultSubjects } from './data/subjects';
 import type { SubjectManagementProps } from './components/SubjectManager';
@@ -562,27 +561,6 @@ function Workspace({
     handleSelect('qbank');
   };
 
-  const loadExamples = () => {
-    setFlashcards((current) => appendMissingExamples(current, EXAMPLE_DATA.flashcards));
-    setNotes((current) => appendMissingExamples(current, EXAMPLE_DATA.notes));
-    setExams((current) => appendMissingExamples(current, EXAMPLE_DATA.exams));
-    setPomodoroLogs((current) => appendMissingExamples(current, EXAMPLE_DATA.pomodoroLogs));
-  };
-
-  const clearExamples = () => {
-    if (
-      !confirm(
-        'Remover os dados de exemplo? Apenas os itens de exemplo serão excluídos; seus flashcards, notas, provas e sessões próprios serão mantidos.'
-      )
-    ) {
-      return;
-    }
-    setFlashcards((current) => current.filter((item) => !EXAMPLE_IDS.flashcards.has(item.id)));
-    setNotes((current) => current.filter((item) => !EXAMPLE_IDS.notes.has(item.id)));
-    setExams((current) => current.filter((item) => !EXAMPLE_IDS.exams.has(item.id)));
-    setPomodoroLogs((current) => current.filter((item) => !EXAMPLE_IDS.pomodoroLogs.has(item.id)));
-  };
-
   // Keep visited modules mounted (hidden when inactive) so in-progress work is preserved,
   // while lazy modules are only fetched on first visit.
   const renderModule = (id: ModuleId, content: ReactNode) =>
@@ -624,9 +602,6 @@ function Workspace({
           exams={exams}
           pomodoroLogs={pomodoroLogs}
           cloudSyncEnabled={Boolean(userId)}
-          examplesActive={hasExampleData({ flashcards, notes, exams, pomodoroLogs })}
-          onLoadExamples={loadExamples}
-          onClearExamples={clearExamples}
         />
       )}
 

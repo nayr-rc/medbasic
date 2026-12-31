@@ -46,9 +46,6 @@ interface DashboardProps {
   exams: ExamPlan[];
   pomodoroLogs: PomodoroLog[];
   cloudSyncEnabled: boolean;
-  examplesActive: boolean;
-  onLoadExamples: () => void;
-  onClearExamples: () => void;
 }
 
 export function Dashboard({
@@ -66,9 +63,6 @@ export function Dashboard({
   exams,
   pomodoroLogs,
   cloudSyncEnabled,
-  examplesActive,
-  onLoadExamples,
-  onClearExamples,
 }: DashboardProps) {
   const [onboardingDismissed, setOnboardingDismissed] = useState(false);
 
@@ -166,7 +160,7 @@ export function Dashboard({
     },
   ];
   const pendingSteps = onboardingSteps.filter((step) => !step.done);
-  const showOnboarding = !examplesActive && !onboardingDismissed && pendingSteps.length > 0;
+  const showOnboarding = !onboardingDismissed && pendingSteps.length > 0;
 
   return (
     <div className="space-y-10">
@@ -195,22 +189,6 @@ export function Dashboard({
           </button>
         </div>
       </section>
-
-      {examplesActive && (
-        <div className="alert alert-warn flex flex-wrap items-center justify-between gap-3 text-xs">
-          <span>
-            <strong className="font-semibold">Dados de exemplo carregados.</strong> Eles contam nas
-            métricas até você removê-los.
-          </span>
-          <button
-            type="button"
-            onClick={onClearExamples}
-            className="cursor-pointer font-semibold underline underline-offset-2"
-          >
-            Remover dados de exemplo
-          </button>
-        </div>
-      )}
 
       {showOnboarding && (
         <section aria-labelledby="first-steps">
@@ -245,16 +223,6 @@ export function Dashboard({
               </li>
             ))}
           </ul>
-          <p className="mt-3 text-sm text-muted">
-            Quer ver o site preenchido antes?{' '}
-            <button
-              type="button"
-              onClick={onLoadExamples}
-              className="cursor-pointer font-medium text-accent hover:underline"
-            >
-              Carregar dados de exemplo
-            </button>
-          </p>
         </section>
       )}
 
