@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   CheckCircle2,
   ChevronLeft,
@@ -30,8 +30,16 @@ import {
   type MockExamOrigin,
 } from '../lib/mockExam';
 import { MAX_QUESTION_TIME_MS } from '../lib/qbankStats';
+import {
+  clearRunningMockExam,
+  loadRunningMockExam,
+  saveRunningMockExam,
+  type RestoredRunningMockExam,
+  type RunningMockExamSession as RunningSession,
+} from '../lib/mockExamSession';
 
 interface MockExamProps {
+  userId?: string | null;
   questions: Question[];
   subjects: Subject[];
   mockExams: MockExam[];
@@ -39,21 +47,6 @@ interface MockExamProps {
   setAttempts: React.Dispatch<React.SetStateAction<QuestionAttempt[]>>;
   initialSubject?: SubjectId | null;
   onRunningChange?: (running: boolean) => void;
-}
-
-interface RunningItem {
-  question: Question;
-  selectedIndex: number | null;
-  timeSpentMs: number;
-}
-
-interface RunningSession {
-  createdAt: number;
-  deadline: number | null;
-  durationMinutes: number | null;
-  subjectId: SubjectId | null;
-  origin: MockExamOrigin;
-  items: RunningItem[];
 }
 
 const ORIGIN_OPTIONS: MockExamOrigin[] = ['all', 'enamed', 'aulas', 'geral', 'minhas'];
@@ -494,6 +487,7 @@ function MockExamReportView({
 }
 
 export function MockExam({
+  userId,
   questions,
   subjects,
   mockExams,
@@ -502,7 +496,13 @@ export function MockExam({
   initialSubject = null,
   onRunningChange,
 }: MockExamProps) {
-  const [phase, setPhase] = useState<'setup' | 'running' | 'report'>('setup');
+  // Sessão em andamento salva localmente (por usuário) é retomada ao montar a tela.
+  const [restoredSession] = useState<RestoredRunningMockExam | null>(() =>
+    loadRunningMockExam(userId)
+  );
+  const [phase, setPhase] = useState<'setup' | 'running' | 'report'>(() =>
+    restoredSession ? 'running' : 'setup'
+  );
   const [reportExamId, setReportExamId] = useState<string | null>(null);
 
   const [configSubject, setConfigSubject] = useState<SubjectId | 'all'>(initialSubject ?? 'all');
@@ -510,12 +510,14 @@ export function MockExam({
   const [configCount, setConfigCount] = useState<number>(MOCK_EXAM_COUNT_OPTIONS[0]);
   const [configDuration, setConfigDuration] = useState<number | 'none'>(30);
 
-  const [session, setSession] = useState<RunningSession | null>(null);
-  const [currentIndex, setCurrentIndex] = useState(0);
+  const [session, setSession] = useState<RunningSession | null>(
+    restoredSession?.session ?? null
+  );
+  const [currentIndex, setCurrentIndex] = useState(restoredSession?.currentIndex ?? 0);
   const [nowMs, setNowMs] = useState(() => Date.now());
 
-  const sessionRef = useRef<RunningSession | null>(null);
-  const currentIndexRef = useRef(0);
+  const sessionRef = useRef<RunningSession | null>(restoredSession?.session ?? null);
+  const currentIndexRef = useRef(restoredSession?.currentIndex ?? 0);
   const questionStartedAtRef = useRef(0);
   const finalizingRef = useRef(false);
   const finalizeRef = useRef<(autoSubmitted: boolean) => void>(() => undefined);
@@ -547,6 +549,13 @@ export function MockExam({
     : -1;
   const previousExam = sortedReportIndex >= 0 ? (sortedExams[sortedReportIndex + 1] ?? null) : null;
 
+  // Sessão retomada: o tempo parcial da questão atual começa a contar a partir de agora.
+  useEffect(() => {
+    if (restoredSession && questionStartedAtRef.current === 0) {
+      questionStartedAtRef.current = Date.now();
+    }
+  }, [restoredSession]);
+
   useEffect(() => {
     onRunningChange?.(phase === 'running');
   }, [onRunningChange, phase]);
@@ -558,16 +567,44 @@ export function MockExam({
     [onRunningChange]
   );
 
-  // Page-closing guard while a simulated exam is in progress.
+  // Salva a sessão em andamento neste navegador (o tempo parcial da questão atual entra na retomada).
+  const persistRunning = useCallback(() => {
+    const current = sessionRef.current;
+    if (!current || finalizingRef.current) return;
+    const startedAt = questionStartedAtRef.current;
+    saveRunningMockExam(userId, {
+      session: current,
+      currentIndex: currentIndexRef.current,
+      currentQuestionElapsedMs: startedAt > 0 ? Math.max(0, Date.now() - startedAt) : 0,
+    });
+  }, [userId]);
+
+  // Page-closing guard while a simulated exam is in progress + autosave of the running session.
   useEffect(() => {
     if (phase !== 'running') return;
     const handler = (event: BeforeUnloadEvent) => {
+      persistRunning();
       event.preventDefault();
       event.returnValue = '';
     };
+    const saveWhenHidden = () => {
+      if (document.visibilityState === 'hidden') persistRunning();
+    };
+    const saveOnPageHide = () => persistRunning();
+    const timerId = window.setInterval(persistRunning, 5000);
     window.addEventListener('beforeunload', handler);
-    return () => window.removeEventListener('beforeunload', handler);
-  }, [phase]);
+    window.addEventListener('pagehide', saveOnPageHide);
+    document.addEventListener('visibilitychange', saveWhenHidden);
+    return () => {
+      window.clearInterval(timerId);
+      window.removeEventListener('beforeunload', handler);
+      window.removeEventListener('pagehide', saveOnPageHide);
+      document.removeEventListener('visibilitychange', saveWhenHidden);
+    };
+  }, [phase, persistRunning]);
+
+  // Se a tela desmontar durante a prova (ex.: sair da conta), a sessão continua salva localmente.
+  useEffect(() => () => persistRunning(), [persistRunning]);
 
   // Clock: interval only recomputes against fixed deadlines (no drift).
   useEffect(() => {
@@ -604,6 +641,11 @@ export function MockExam({
     currentIndexRef.current = 0;
     questionStartedAtRef.current = createdAt;
     finalizingRef.current = false;
+    saveRunningMockExam(userId, {
+      session: next,
+      currentIndex: 0,
+      currentQuestionElapsedMs: 0,
+    });
     setSession(next);
     setCurrentIndex(0);
     setNowMs(createdAt);
@@ -619,8 +661,9 @@ export function MockExam({
   const flushCurrentTime = (current: RunningSession, at: number): RunningSession => {
     const index = currentIndexRef.current;
     const item = current.items[index];
-    if (!item) return current;
-    const elapsed = clampQuestionTime(at - questionStartedAtRef.current);
+    const startedAt = questionStartedAtRef.current;
+    if (!item || startedAt <= 0) return current;
+    const elapsed = clampQuestionTime(at - startedAt);
     if (elapsed <= 0) return current;
     return {
       ...current,
@@ -640,6 +683,11 @@ export function MockExam({
     setSession(flushed);
     questionStartedAtRef.current = at;
     currentIndexRef.current = index;
+    saveRunningMockExam(userId, {
+      session: flushed,
+      currentIndex: index,
+      currentQuestionElapsedMs: 0,
+    });
     setCurrentIndex(index);
   };
 
@@ -654,6 +702,7 @@ export function MockExam({
       ),
     };
     sessionRef.current = next;
+    persistRunning();
     setSession(next);
   };
 
@@ -699,6 +748,7 @@ export function MockExam({
     const attempts = mockExamToAttempts(exam);
     if (attempts.length > 0) setAttempts((prev) => [...prev, ...attempts]);
     sessionRef.current = null;
+    clearRunningMockExam(userId);
     setSession(null);
     setReportExamId(exam.id);
     setPhase('report');

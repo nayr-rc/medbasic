@@ -1,8 +1,15 @@
-import { useEffect, useState } from 'react';
-import { Bell, CalendarDays, Clock3, Download, Plus, Trash2 } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
+import { Bell, CalendarDays, Clock3, Download, Plus, Trash2, Upload } from 'lucide-react';
 import type { AgendaCategory, AgendaItem } from '../types';
 import { AGENDA_REMINDER_LABELS } from '../lib/agenda';
-import { buildAgendaIcs, buildAgendaIcsFilename } from '../lib/agendaIcs';
+import {
+  buildAgendaIcs,
+  buildAgendaIcsFilename,
+  MAX_AGENDA_ICS_BYTES,
+  mergeImportedAgendaItems,
+  parseAgendaIcs,
+  type AgendaIcsIgnored,
+} from '../lib/agendaIcs';
 import { downloadTextFile } from '../lib/download';
 import { formatLocalDateTime } from '../lib/fsrs';
 import { ModuleHeader } from '../components/ModuleHeader';
@@ -51,6 +58,28 @@ function createAgendaId(): string {
   return `agenda-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
 }
 
+type ImportMessage = { kind: 'ok' | 'warn' | 'danger'; text: string };
+
+function countIgnored(ignored: AgendaIcsIgnored): number {
+  return ignored.invalid + ignored.recurring + ignored.cancelled;
+}
+
+function describeIgnored(ignored: AgendaIcsIgnored): string {
+  const parts: string[] = [];
+  if (ignored.invalid > 0) {
+    parts.push(`${ignored.invalid} ${ignored.invalid === 1 ? 'inválido' : 'inválidos'}`);
+  }
+  if (ignored.recurring > 0) {
+    parts.push(
+      `${ignored.recurring} ${ignored.recurring === 1 ? 'recorrente' : 'recorrentes'} (não expandidos)`
+    );
+  }
+  if (ignored.cancelled > 0) {
+    parts.push(`${ignored.cancelled} ${ignored.cancelled === 1 ? 'cancelado' : 'cancelados'}`);
+  }
+  return parts.join(', ');
+}
+
 export function Agenda({ items, setItems }: AgendaProps) {
   const [title, setTitle] = useState('');
   const [category, setCategory] = useState<AgendaCategory>('atividade');
@@ -62,6 +91,9 @@ export function Agenda({ items, setItems }: AgendaProps) {
     typeof Notification === 'undefined' ? 'unsupported' : Notification.permission
   );
   const [permissionMessage, setPermissionMessage] = useState('');
+  const [importMessage, setImportMessage] = useState<ImportMessage | null>(null);
+  const [importing, setImporting] = useState(false);
+  const importInputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
     const intervalId = window.setInterval(() => setNow(new Date()), 60_000);
@@ -134,28 +166,124 @@ export function Agenda({ items, setItems }: AgendaProps) {
     );
   };
 
+  const handleImportFile = async (event: React.ChangeEvent<HTMLInputElement>) => {
+    const file = event.target.files?.[0] ?? null;
+    event.target.value = '';
+    if (!file) return;
+    if (file.size > MAX_AGENDA_ICS_BYTES) {
+      setImportMessage({
+        kind: 'danger',
+        text: 'O arquivo .ics ultrapassa o limite de 2 MB.',
+      });
+      return;
+    }
+    setImporting(true);
+    setImportMessage(null);
+    try {
+      const text = await file.text();
+      const parsed = parseAgendaIcs(text);
+      const ignoredNote = describeIgnored(parsed.ignored);
+      if (parsed.items.length === 0) {
+        const ignoredCount = countIgnored(parsed.ignored);
+        setImportMessage({
+          kind: ignoredCount > 0 ? 'warn' : 'danger',
+          text:
+            ignoredCount > 0
+              ? `Nenhum evento importado. Ignorados: ${ignoredNote}.`
+              : 'Nenhum evento encontrado no arquivo .ics.',
+        });
+        return;
+      }
+
+      const merged = mergeImportedAgendaItems(items, parsed.items);
+      if (merged.addedCount > 0) {
+        setItems((current) => mergeImportedAgendaItems(current, parsed.items).items);
+        setShowPast(false);
+      }
+      const details: string[] = [];
+      if (merged.duplicateCount > 0) {
+        details.push(
+          `${merged.duplicateCount} ${merged.duplicateCount === 1 ? 'já estava na agenda' : 'já estavam na agenda'}`
+        );
+      }
+      if (ignoredNote) details.push(`ignorados: ${ignoredNote}`);
+      const suffix = details.length > 0 ? ` (${details.join('; ')})` : '';
+      if (merged.addedCount > 0) {
+        setImportMessage({
+          kind: details.length > 0 ? 'warn' : 'ok',
+          text: `${merged.addedCount} ${merged.addedCount === 1 ? 'evento importado' : 'eventos importados'}${suffix}.`,
+        });
+      } else {
+        setImportMessage({
+          kind: 'warn',
+          text: `Nenhum evento novo: os ${merged.duplicateCount} eventos do arquivo já estão na agenda${ignoredNote ? ` (ignorados: ${ignoredNote})` : ''}.`,
+        });
+      }
+    } catch (error) {
+      setImportMessage({
+        kind: 'danger',
+        text:
+          error instanceof Error
+            ? `Não foi possível importar o arquivo: ${error.message}`
+            : 'Não foi possível ler o arquivo .ics.',
+      });
+    } finally {
+      setImporting(false);
+    }
+  };
+
   return (
     <div>
       <ModuleHeader
         title="Agenda acadêmica"
         description="Organize atividades, provas, trabalhos e outros compromissos da sua rotina."
         actions={
-          <button
-            type="button"
-            onClick={handleExportIcs}
-            disabled={items.length === 0}
-            className="btn-secondary"
-            title={
-              items.length === 0
-                ? 'Adicione um compromisso para exportar o calendário'
-                : 'Baixar um arquivo .ics para importar no Google Agenda, Outlook ou Apple Calendário'
-            }
-          >
-            <Download className="h-4 w-4" aria-hidden="true" />
-            Exportar .ics
-          </button>
+          <div className="flex flex-wrap gap-2">
+            <input
+              ref={importInputRef}
+              type="file"
+              accept=".ics,text/calendar"
+              onChange={handleImportFile}
+              className="hidden"
+              aria-hidden="true"
+              tabIndex={-1}
+            />
+            <button
+              type="button"
+              onClick={() => importInputRef.current?.click()}
+              disabled={importing}
+              className="btn-secondary"
+              title="Importar eventos de um arquivo .ics (Google Agenda, Outlook, Apple Calendário)"
+            >
+              <Upload className="h-4 w-4" aria-hidden="true" />
+              {importing ? 'Importando…' : 'Importar .ics'}
+            </button>
+            <button
+              type="button"
+              onClick={handleExportIcs}
+              disabled={items.length === 0}
+              className="btn-secondary"
+              title={
+                items.length === 0
+                  ? 'Adicione um compromisso para exportar o calendário'
+                  : 'Baixar um arquivo .ics para importar no Google Agenda, Outlook ou Apple Calendário'
+              }
+            >
+              <Download className="h-4 w-4" aria-hidden="true" />
+              Exportar .ics
+            </button>
+          </div>
         }
       />
+
+      {importMessage && (
+        <p
+          role={importMessage.kind === 'danger' ? 'alert' : 'status'}
+          className={`alert alert-${importMessage.kind} mb-5`}
+        >
+          {importMessage.text}
+        </p>
+      )}
 
       <section className="card mb-6 flex flex-col gap-3 px-4 py-3.5 sm:flex-row sm:items-center sm:justify-between sm:px-5">
         <div className="flex items-start gap-3">

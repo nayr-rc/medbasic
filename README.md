@@ -18,17 +18,17 @@ npm run dev       # servidor de desenvolvimento (http://localhost:5173/)
 npm run build     # checagem TypeScript + build de produção (base /medbasic/)
 npm run preview   # prévia do build (http://localhost:4173/medbasic/)
 npm run lint      # oxlint
-npm test          # testes de mesclagem entre aparelhos, métricas e revisão de erros do QBank, simulados, importação do Anki, questões do Enamed, recursos P1 (imagem/tabela/flashcards) e exportação .ics/caderno de erros (node --test)
+npm test          # testes de mesclagem entre aparelhos, métricas e revisão de erros do QBank, simulados (inclusive retomada), atalhos de teclado, importação do Anki, edição de flashcards, questões do Enamed, recursos P1 (imagem/tabela/flashcards) e exportação/importação .ics/caderno de erros (node --test)
 ```
 
 ## Módulos
 
 1. **Visão Geral** — painel com cards pendentes, aproveitamento, progresso por disciplina, próximas provas e onboarding.
-2. **Flashcards (FSRS)** — revisão espaçada inspirada no FSRS4Anki, por disciplina; "Errei" recoloca o card no fim da fila, é possível reagendar o filtro ativo para praticar livremente e importar baralhos do Anki (`.apkg` ou `.txt`, processados no navegador). Também é possível criar cards com **imagem** na frente/verso e cards de **Image Occlusion** (regiões ocultas desenhadas sobre a imagem); as mídias ficam no IndexedDB do navegador (e, com conta, no bucket privado `flashcard-media` do Supabase Storage).
-3. **Banco de Questões (QBank)** — modos **Responder** (tutor com trava contra duplo clique, gabarito comentado, tempo por questão e filtros por origem/disciplina), **Erros** (revisão espaçada D+1/D+7/D+30, com **Caderno de erros em PDF**), **Desempenho** (taxa de acerto, tempo por questão, desempenho por disciplina e por tópico) e **Simulado** (prova cronometrada com relatório), além do formulário "Nova questão" (com tópico opcional). Questões podem exibir **imagem, tabela, referências bibliográficas e selo "Revisado por"**.
+2. **Flashcards (FSRS)** — revisão espaçada inspirada no FSRS4Anki, por disciplina; "Errei" recoloca o card no fim da fila, é possível reagendar o filtro ativo para praticar livremente e importar baralhos do Anki (`.apkg` ou `.txt`, processados no navegador). Também é possível criar cards com **imagem** na frente/verso e cards de **Image Occlusion** (regiões ocultas desenhadas sobre a imagem) e **editar** qualquer card na aba "Todos" — frente, verso, fonte, disciplina, imagem (manter, trocar ou remover) e regiões de oclusão — preservando ID, tags, selo de revisão e todo o progresso FSRS. As mídias ficam no IndexedDB do navegador (e, com conta, no bucket privado `flashcard-media` do Supabase Storage).
+3. **Banco de Questões (QBank)** — modos **Responder** (tutor com trava contra duplo clique, gabarito comentado, tempo por questão e filtros por origem/disciplina), **Erros** (revisão espaçada D+1/D+7/D+30, com **Caderno de erros em PDF**), **Desempenho** (taxa de acerto, tempo por questão, desempenho por disciplina e por tópico) e **Simulado** (prova cronometrada com relatório e retomada após recarregar), além do formulário "Nova questão" (com tópico opcional). Questões podem exibir **imagem, tabela, referências bibliográficas e selo "Revisado por"**. No modo de prática, atalhos de teclado permitem responder e navegar sem mouse.
 4. **Notas Cornell** — Cues + anotações em Markdown + resumo, modo active recall, pastas por disciplina e transcrição local de voz (processada no dispositivo, anexada à nota só após confirmação).
 5. **Planner & Pomodoro** — provas e tópicos por confiança (com contagem regressiva validada) e timer de foco por disciplina baseado em horário-alvo (não perde precisão com a aba em segundo plano), com aviso/notificação ao concluir.
-6. **Agenda Acadêmica** — compromissos com data/hora, categoria, detalhes, lembretes locais e **exportação `.ics`** (Google Agenda, Outlook, Apple Calendário) com os mesmos lembretes.
+6. **Agenda Acadêmica** — compromissos com data/hora, categoria, detalhes, lembretes locais, **exportação `.ics`** (Google Agenda, Outlook, Apple Calendário) com os mesmos lembretes e **importação `.ics`** de calendários externos, processada no navegador.
 7. **Anatomia 3D** — atlas corporal rotacionável com camadas por sistema, busca, fichas e quiz.
 8. **Radioanatomia** — três modalidades, com estruturas identificadas e quiz. **Raio X:** mão, cotovelo, joelho e pé (radiografias reais) e tórax (simulado). **Tomografia:** crânio, pescoço, tórax e abdome. **Ressonância:** encéfalo em T1. Tomografia e ressonância têm cortes axial, coronal e sagital, janelas, zoom e busca. Cada exame só é baixado quando aberto (até 7,3 MB).
 9. **Calculadoras** — IMC, superfície corporal, Cockcroft-Gault, osmolaridade, ânion gap, cálcio corrigido e PAM, com validação de campos vazios/inválidos.
@@ -51,6 +51,24 @@ Em **Flashcards → Importar do Anki**, você importa baralhos exportados do Ank
 - **Limites e segurança:** `.apkg` até 100 MB, `.txt`/`.tsv` até 25 MB, até 20.000 cards e 50.000 notas/registros por importação, coleção descompactada limitada a 256 MB. O `sql.js` (SQLite em WebAssembly) só é carregado ao importar um `.apkg`. Antes de aplicar, o app testa o espaço disponível no `localStorage` (normalmente cerca de 5 MB); se não couber, nada é alterado.
 
 Implementação em `src/lib/ankiCore.ts` (helpers puros), `src/lib/ankiApkg.ts` (leitura do pacote), `src/lib/ankiRuntime.ts` (carregamento sob demanda) e `src/components/AnkiImportDialog.tsx`; testes com arquivos sintéticos legados, modernos e de texto em `tests/anki.test.ts`. A importação usa `fflate` (ZIP), `fzstd` (zstd) e `sql.js` (SQLite em WebAssembly), todos sob licença MIT, com avisos em [`public/licenses/THIRD-PARTY-NOTICES.txt`](./public/licenses/THIRD-PARTY-NOTICES.txt).
+
+### Edição de flashcards
+
+Na aba **Todos** de Flashcards, cada card tem o botão **Editar** (ícone de lápis). O formulário de edição carrega o card atual e permite alterar disciplina, frente, verso, fonte e tipo:
+
+- **Texto ↔ imagem ↔ Image Occlusion:** ao trocar de tipo, o campo do tipo anterior é removido; a imagem atual é mantida se você não escolher outro arquivo, e pode ser trocada (novo upload) ou removida voltando para Texto. As regiões de oclusão existentes são carregadas no editor para ajuste.
+- **Progresso preservado:** a edição mantém ID, tags, selo "Revisado por", datas, `dueDate` e todo o estado FSRS (`stability`, `difficulty`, `reps`, `lapses`, `lastReviewed`). A lógica pura fica em `src/lib/flashcardEdit.ts`, com testes em `tests/flashcardEdit.test.ts`.
+- **Mídia órfã:** se a imagem antiga deixou de ser usada pelo card editado e por nenhum outro, o arquivo é removido do IndexedDB e do Storage (mesma regra da exclusão de cards). Cancelar a edição não altera o card.
+
+### Atalhos de teclado do QBank
+
+Nos modos **Responder**, **Erros** e **Histórico** (somente leitura) do QBank, com a tela visível e sem simulado em andamento:
+
+- `A`–`E` ou `1`–`5` marcam a alternativa correspondente enquanto a questão ainda não foi respondida (apenas até a quantidade de alternativas existente).
+- `Enter` ou `→` avançam para a próxima questão quando há uma disponível (após responder, em Responder/Erros; no histórico, sempre que houver próxima).
+- `←` volta uma questão no **Histórico**.
+
+Os atalhos são ignorados quando o foco está em campos de texto, selects, diálogos modais ou outra aba do app; `Enter` em botões/links focados continua pertencendo ao próprio controle (sem duplo disparo). O mapeamento puro fica em `src/lib/qbankKeyboard.ts` (`answerIndexFromShortcut`, `resolveQBankShortcut`), com testes em `tests/qbankKeyboard.test.ts`; o card da questão mostra uma dica dos atalhos disponíveis e os controles têm `aria-keyshortcuts`.
 
 ### Modelo anatômico e atribuições
 
@@ -103,9 +121,20 @@ Distribuição atual por disciplina: Bioquímica 126 · Embriologia 101 · Farma
 ### Simulado cronometrado
 
 - Na aba **Simulado** do QBank você escolhe disciplina, origem das questões (todas, Enamed, aulas da UFRB, banco geral ou adicionadas por você), quantidade (10, 20, 30 ou 50 — limitada ao pool disponível) e tempo de prova (15, 30, 45, 60, 90 minutos ou sem cronômetro). As questões são sorteadas sem repetição.
-- Durante a prova não há gabarito: você marca a alternativa, pode limpar a seleção, navegar entre questões pela folha de respostas e finalizar quando quiser. Com cronômetro, o tempo restante fica fixo em um painel no topo (sem deriva); ao zerar, o simulado é **entregue automaticamente** com o que estiver marcado. Fechar ou recarregar a página com uma prova em andamento pede confirmação (a prova em si não é retomada depois de recarregar).
+- Durante a prova não há gabarito: você marca a alternativa, pode limpar a seleção, navegar entre questões pela folha de respostas e finalizar quando quiser. Com cronômetro, o tempo restante fica fixo em um painel no topo (sem deriva); ao zerar, o simulado é **entregue automaticamente** com o que estiver marcado.
+- **Retomada após recarregar:** a prova em andamento é salva automaticamente neste navegador (a cada navegação, resposta, troca de visibilidade da aba, fechamento e a cada 5 s), com as questões sorteadas, alternativas marcadas e tempos por questão. Ao abrir o QBank, o simulado em andamento é restaurado direto na aba Simulado, na questão em que você parou, com o mesmo prazo — o tempo em que a aba ficou fechada conta se houver cronômetro, e um simulado cujo prazo expirou é entregue automaticamente ao retomar. O tempo parcial da questão atual é somado uma única vez ao total dela. Enquanto a prova está em andamento, fechar ou recarregar a página ainda pede confirmação; ao finalizar a prova (ou limpar os dados da conta neste navegador), a sessão local é apagada. Ela fica **somente neste navegador**, separada por usuário, **não entra no backup nem na sincronização** (`mock_exam_running` em `LOCAL_ONLY_KEYS`).
 - O **relatório** mostra nota (acertos ÷ total de questões; questões sem resposta contam como erro), tempo total, respondidas/sem resposta, tempo médio por questão, comparação com o simulado anterior e tabelas por disciplina, tópico, dificuldade e origem, além da revisão comentada de todas as questões (ou só dos erros). É possível **refazer os erros** em um novo simulado e excluir simulados do histórico.
-- As questões respondidas do simulado viram tentativas no histórico do QBank (com `timeSpentMs`) na finalização, alimentando as métricas e a revisão de erros. O simulado finalizado fica salvo em `mock_exams` (snapshot das questões, respostas, tempos e nota), entra no backup e sincroniza entre aparelhos. Lógica em `src/lib/mockExam.ts` e `src/components/MockExam.tsx`, com testes em `tests/mockExam.test.ts` e validação de importação em `tests/storageValidation.test.ts`.
+- As questões respondidas do simulado viram tentativas no histórico do QBank (com `timeSpentMs`) na finalização, alimentando as métricas e a revisão de erros. O simulado finalizado fica salvo em `mock_exams` (snapshot das questões, respostas, tempos e nota), entra no backup e sincroniza entre aparelhos. Lógica em `src/lib/mockExam.ts`, `src/lib/mockExamSession.ts` e `src/components/MockExam.tsx`, com testes em `tests/mockExam.test.ts`, `tests/mockExamSession.test.ts` e validação de importação em `tests/storageValidation.test.ts`.
+
+### Importação de `.ics` na Agenda
+
+Em **Agenda → Importar .ics**, você escolhe um arquivo `.ics` exportado do Google Agenda, Outlook, Apple Calendário ou do próprio MedBasic Hub. Nada é enviado a servidores: o arquivo é lido e interpretado no navegador.
+
+- **O que é importado:** eventos `VEVENT` com data/hora (UTC com `Z`, hora local, `TZID` IANA — inclusive fusos com prefixo `/` — ou dia inteiro, agendado às 09:00 com a observação "Evento de dia inteiro"). Linhas dobradas são desdobradas, textos escapados são restaurados e a categoria é inferida de `CATEGORIES` ou do título/descrição (prova, trabalho, atividade ou outro). Local e descrição vão para os detalhes do compromisso.
+- **O que é ignorado:** eventos com `RRULE` (recorrentes não são expandidos e são contados como "recorrentes (não expandidos)"), eventos `STATUS:CANCELLED` e `VALARM` (lembretes internos do arquivo não viram eventos nem detalhes). Eventos sem data válida, sem `DTSTART` ou truncados são contados como inválidos. O limite de tamanho é 2 MB (`MAX_AGENDA_ICS_BYTES`).
+- **Resultado da importação:** após importar, a Agenda informa quantos eventos entraram e quantos itens foram ignorados (duplicados, inválidos, recorrentes, cancelados). A importação **não sobrescreve** compromissos existentes: cada evento recebe um ID determinístico `agenda-ics-*` derivado do `UID` (ou do conteúdo, quando não há `UID`), então reimportar o mesmo arquivo não duplica nada. Os lembretes locais do MedBasic seguem o padrão dos compromissos criados no app.
+
+Lógica em `src/lib/agendaIcs.ts` (`parseAgendaIcs`, `mergeImportedAgendaItems`, `agendaItemIdFromIcsUid`) e `src/pages/Agenda.tsx`, com testes em `tests/agendaIcs.test.ts`.
 
 ## Como conseguir / adicionar questões
 
@@ -129,7 +158,7 @@ Ao entrar pela primeira vez, os dados anônimos existentes neste navegador são 
 
 **Mídia de flashcards:** as imagens de flashcards e de Image Occlusion ficam no IndexedDB do navegador e, com conta e a migração P1 aplicada, são enviadas ao bucket privado `flashcard-media` em `<user_id>/<media_id>`; ao excluir o último card que usa uma imagem, o arquivo local e o remoto são removidos.
 
-O **Backup** exporta os dados da conta atual (ou locais) em JSON. **Restaurar** valida o arquivo inteiro antes de tocar no armazenamento, faz um snapshot das chaves atuais, grava as novas, remove chaves obsoletas e desfaz tudo em caso de falha (transacional); um backup sem `theme` mantém o tema atual. Com conta, a restauração também atualiza o backend de forma transacional, com rollback local se a sincronização falhar. A interface distingue JSON inválido, backup fora do formato esperado, erro de leitura e falha de gravação no navegador (armazenamento cheio/bloqueado) sem apagar seus dados.
+O **Backup** exporta os dados da conta atual (ou locais) em JSON, exceto chaves apenas locais do navegador (como a sessão do simulado em andamento, `mock_exam_running`). **Restaurar** valida o arquivo inteiro antes de tocar no armazenamento, faz um snapshot das chaves atuais, grava as novas, remove chaves obsoletas e desfaz tudo em caso de falha (transacional); um backup sem `theme` mantém o tema atual. Com conta, a restauração também atualiza o backend de forma transacional, com rollback local se a sincronização falhar. A interface distingue JSON inválido, backup fora do formato esperado, erro de leitura e falha de gravação no navegador (armazenamento cheio/bloqueado) sem apagar seus dados.
 
 ### Painel administrativo (somente leitura)
 

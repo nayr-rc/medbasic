@@ -622,6 +622,7 @@ function Workspace({
         <QBank
           key={qbankFocusRequest?.id}
           {...subjectManagementProps}
+          userId={userId}
           questions={questions}
           setQuestions={setQuestions}
           attempts={attempts}

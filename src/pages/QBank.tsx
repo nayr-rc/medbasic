@@ -39,8 +39,11 @@ import {
   type ErrorReviewItem,
 } from '../lib/qbankStats';
 import { formatDuration } from '../lib/mockExam';
+import { hasRunningMockExam } from '../lib/mockExamSession';
+import { resolveQBankShortcut } from '../lib/qbankKeyboard';
 
 interface QBankProps extends SubjectManagementProps {
+  userId?: string | null;
   questions: Question[];
   setQuestions: React.Dispatch<React.SetStateAction<Question[]>>;
   attempts: QuestionAttempt[];
@@ -57,6 +60,14 @@ interface QBankProps extends SubjectManagementProps {
 
 const INPUT_CLS = 'field';
 const TOPIC_PREVIEW_COUNT = 10;
+
+function Kbd({ children }: { children: React.ReactNode }) {
+  return (
+    <kbd className="rounded border border-line bg-subtle px-1.5 py-0.5 font-sans text-[11px] font-medium text-ink">
+      {children}
+    </kbd>
+  );
+}
 
 type OriginFilter = 'all' | 'enamed' | 'aulas' | 'geral' | 'minhas';
 type ViewMode = 'tutor' | 'erros' | 'simulado' | 'metricas' | 'historico';
@@ -96,6 +107,7 @@ function formatReviewDate(ms: number): string {
 }
 
 export function QBank({
+  userId,
   questions,
   setQuestions,
   attempts,
@@ -112,8 +124,10 @@ export function QBank({
     initialSubject ?? 'all'
   );
   const [filterOrigin, setFilterOrigin] = useState<OriginFilter>('all');
-  const [viewMode, setViewMode] = useState<ViewMode>('tutor');
-  const [simuladoVisited, setSimuladoVisited] = useState(false);
+  // Um simulado salvo localmente (recarregou a página no meio da prova) reabre direto em Simulado.
+  const [hasSavedExam] = useState(() => hasRunningMockExam(userId));
+  const [viewMode, setViewMode] = useState<ViewMode>(hasSavedExam ? 'simulado' : 'tutor');
+  const [simuladoVisited, setSimuladoVisited] = useState(hasSavedExam);
   const [examRunning, setExamRunning] = useState(false);
   const handleExamRunningChange = useCallback(
     (running: boolean) => {
@@ -137,6 +151,8 @@ export function QBank({
   const feedbackRef = useRef<HTMLDivElement>(null);
   const questionRef = useRef<HTMLParagraphElement>(null);
   const metricsHeadingRef = useRef<HTMLHeadingElement>(null);
+  const rootRef = useRef<HTMLDivElement>(null);
+  const keyboardHandlerRef = useRef<(event: KeyboardEvent) => void>(() => undefined);
   // Tempo de leitura da questão atual, contando só enquanto a aba está visível.
   const questionClockRef = useRef<{ accumulatedMs: number; visibleSince: number | null }>({
     accumulatedMs: 0,
@@ -397,6 +413,69 @@ export function QBank({
     setCurrentIdx((index) => Math.max(index - 1, 0));
   };
 
+  // Atalhos de teclado do modo de prática: A–E/1–5 respondem, Enter/→ avança, ← volta no histórico.
+  useEffect(() => {
+    const listener = (event: KeyboardEvent) => keyboardHandlerRef.current(event);
+    window.addEventListener('keydown', listener);
+    return () => window.removeEventListener('keydown', listener);
+  }, []);
+
+  useEffect(() => {
+    keyboardHandlerRef.current = (event: KeyboardEvent) => {
+      if (
+        event.defaultPrevented ||
+        event.repeat ||
+        event.isComposing ||
+        event.ctrlKey ||
+        event.altKey ||
+        event.metaKey
+      ) {
+        return;
+      }
+      if (event.shiftKey && (event.key === 'Enter' || event.key.startsWith('Arrow'))) return;
+      if (viewMode !== 'tutor' && viewMode !== 'erros' && viewMode !== 'historico') return;
+      if (examRunning || showCreate || !q) return;
+      // O módulo continua montado (oculto) quando outra aba está ativa: atalhos só valem visíveis.
+      if (rootRef.current?.closest('[hidden]')) return;
+
+      const target = event.target;
+      if (target instanceof HTMLElement) {
+        if (target.isContentEditable) return;
+        const tagName = target.tagName;
+        if (tagName === 'INPUT' || tagName === 'TEXTAREA' || tagName === 'SELECT') return;
+        if (target.closest('form, dialog, [role="dialog"], [aria-modal="true"]')) return;
+        // Enter/Espaço em botões, links e resumos focados pertencem ao próprio controle.
+        if (
+          (event.key === 'Enter' || event.key === ' ') &&
+          target.closest('button, a[href], summary, [role="button"], [role="link"]')
+        ) {
+          return;
+        }
+      }
+      // Não age com diálogos modais abertos (ex.: menu mobile ou importação do Anki).
+      if (document.querySelector('dialog[open], [role="dialog"][aria-modal="true"]')) return;
+
+      const action = resolveQBankShortcut(event.key, {
+        optionCount: q.options.length,
+        canAnswer: viewMode !== 'historico' && answeredIndex === null && !answerLockRef.current,
+        canGoNext: hasNextQuestion,
+        canGoPrevious: viewMode === 'historico' && currentIdx > 0,
+      });
+      if (!action) return;
+
+      if (action.type === 'answer') {
+        event.preventDefault();
+        handleAnswer(action.index);
+      } else if (action.type === 'next') {
+        event.preventDefault();
+        handleNext();
+      } else {
+        event.preventDefault();
+        handlePrevious();
+      }
+    };
+  });
+
   const handleClearHistory = () => {
     if (
       confirm(
@@ -620,7 +699,7 @@ export function QBank({
   ];
 
   return (
-    <div>
+    <div ref={rootRef}>
       <ModuleHeader
         title="Banco de Questões"
         actions={
@@ -943,6 +1022,7 @@ export function QBank({
           className={viewMode === 'simulado' ? undefined : 'hidden'}
         >
           <MockExamView
+            userId={userId}
             questions={questions}
             subjects={subjects}
             mockExams={mockExams}
@@ -1413,6 +1493,9 @@ export function QBank({
                   type="button"
                   key={idx}
                   aria-disabled={revealed}
+                  aria-keyshortcuts={
+                    viewMode !== 'historico' && !revealed ? `${letter} ${idx + 1}` : undefined
+                  }
                   onClick={() => handleAnswer(idx)}
                   className={`flex w-full items-start gap-3.5 rounded-lg border p-3.5 text-left transition-colors sm:p-4 ${
                     revealed ? 'cursor-default' : 'cursor-pointer'
@@ -1455,6 +1538,44 @@ export function QBank({
             })}
           </div>
 
+          {!examRunning &&
+            (viewMode === 'historico'
+              ? currentIdx > 0 || hasNextQuestion
+              : answeredIndex === null || hasNextQuestion) && (
+              <p className="mt-3 flex flex-wrap items-center gap-x-1.5 gap-y-1 text-xs text-muted">
+                <span className="font-medium text-ink">Atalhos:</span>
+                {viewMode === 'historico' ? (
+                  <>
+                    {currentIdx > 0 && (
+                      <>
+                        <Kbd>←</Kbd>
+                        anterior
+                      </>
+                    )}
+                    {currentIdx > 0 && hasNextQuestion && <span aria-hidden="true">·</span>}
+                    {hasNextQuestion && (
+                      <>
+                        <Kbd>Enter</Kbd> ou <Kbd>→</Kbd>
+                        próxima
+                      </>
+                    )}
+                  </>
+                ) : answeredIndex === null ? (
+                  <>
+                    <Kbd>A</Kbd>–<Kbd>E</Kbd> ou <Kbd>1</Kbd>–<Kbd>5</Kbd>
+                    para responder
+                    <span aria-hidden="true">·</span>
+                    depois, <Kbd>Enter</Kbd> ou <Kbd>→</Kbd> para avançar
+                  </>
+                ) : (
+                  <>
+                    <Kbd>Enter</Kbd> ou <Kbd>→</Kbd>
+                    para próxima questão
+                  </>
+                )}
+              </p>
+            )}
+
           {answeredIndex !== null && (
             <div
               ref={feedbackRef}
@@ -1487,6 +1608,7 @@ export function QBank({
                       type="button"
                       onClick={handlePrevious}
                       disabled={currentIdx === 0}
+                      aria-keyshortcuts="ArrowLeft"
                       className="btn-secondary"
                     >
                       ← Questão anterior
@@ -1496,6 +1618,7 @@ export function QBank({
                       type="button"
                       onClick={handleNext}
                       disabled={!hasNextQuestion}
+                      aria-keyshortcuts="Enter ArrowRight"
                       className="btn-primary"
                     >
                       Próxima questão →
@@ -1506,6 +1629,7 @@ export function QBank({
                     ref={nextButtonRef}
                     type="button"
                     onClick={handleNext}
+                    aria-keyshortcuts="Enter ArrowRight"
                     className="btn-primary"
                   >
                     Próxima questão →

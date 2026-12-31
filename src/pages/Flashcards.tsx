@@ -5,6 +5,7 @@ import {
   Trash2,
   CheckCircle2,
   Eye,
+  Pencil,
   Upload,
   Layers,
   X,
@@ -23,7 +24,14 @@ import { SubjectBadge } from '../components/SubjectBadge';
 import { AnkiImportDialog } from '../components/AnkiImportDialog';
 import { FlashcardMediaView } from '../components/FlashcardMediaView';
 import { OcclusionEditor } from '../components/OcclusionEditor';
-import { collectUsedMediaIds, deleteMedia, saveMediaFile, validateImageFile } from '../lib/mediaStore';
+import { buildEditedFlashcard, getFlashcardMediaId } from '../lib/flashcardEdit';
+import {
+  collectUsedMediaIds,
+  deleteMedia,
+  loadMediaBlob,
+  saveMediaFile,
+  validateImageFile,
+} from '../lib/mediaStore';
 
 interface FlashcardsProps {
   userId?: string | null;
@@ -50,11 +58,14 @@ export function Flashcards({
   const [filterSubject, setFilterSubject] = useState<'all' | SubjectId>(
     initialSubject ?? 'all'
   );
-  const [mode, setMode] = useState<'review' | 'browse' | 'create'>('review');
+  const [mode, setMode] = useState<'review' | 'browse' | 'create' | 'edit'>('review');
   const [showAnswer, setShowAnswer] = useState(false);
   const [ankiOpen, setAnkiOpen] = useState(false);
 
-  // Create form
+  // Create / edit form
+  const [editingCardId, setEditingCardId] = useState<string | null>(null);
+  const [existingMediaId, setExistingMediaId] = useState<string | null>(null);
+  const [loadingMedia, setLoadingMedia] = useState(false);
   const [subject, setSubject] = useState<SubjectId>(subjects[0]?.id ?? 'fisiologia');
   const [front, setFront] = useState('');
   const [back, setBack] = useState('');
@@ -69,19 +80,101 @@ export function Flashcards({
   const [createError, setCreateError] = useState('');
   const [savingCard, setSavingCard] = useState(false);
   const imagePreviewRef = useRef<string | null>(null);
+  // Identifica a sessão de edição atual para descartar carregamentos de imagem antigos.
+  const editSessionRef = useRef(0);
 
   useEffect(() => {
     return () => {
+      editSessionRef.current += 1;
       if (imagePreviewRef.current) URL.revokeObjectURL(imagePreviewRef.current);
     };
   }, []);
 
-  const replaceImagePreview = (file: File | null) => {
+  const setPreviewUrl = (url: string | null) => {
     if (imagePreviewRef.current) URL.revokeObjectURL(imagePreviewRef.current);
-    const url = file ? URL.createObjectURL(file) : null;
     imagePreviewRef.current = url;
     setImagePreviewUrl(url);
   };
+
+  const replaceImagePreview = (file: File | null) => {
+    setPreviewUrl(file ? URL.createObjectURL(file) : null);
+  };
+
+  const showExistingMediaPreview = (mediaId: string) => {
+    editSessionRef.current += 1;
+    const session = editSessionRef.current;
+    setPreviewUrl(null);
+    setLoadingMedia(true);
+    void loadMediaBlob(mediaId, userId)
+      .then((blob) => {
+        if (editSessionRef.current !== session) return;
+        setLoadingMedia(false);
+        if (!blob) {
+          setCreateError('Não foi possível carregar a imagem atual deste flashcard.');
+          return;
+        }
+        setPreviewUrl(URL.createObjectURL(blob));
+      })
+      .catch(() => {
+        if (editSessionRef.current !== session) return;
+        setLoadingMedia(false);
+        setCreateError('Não foi possível carregar a imagem atual deste flashcard.');
+      });
+  };
+
+  const resetForm = (nextSubject: SubjectId = subjects[0]?.id ?? 'fisiologia') => {
+    editSessionRef.current += 1;
+    setEditingCardId(null);
+    setExistingMediaId(null);
+    setLoadingMedia(false);
+    setSubject(nextSubject);
+    setFront('');
+    setBack('');
+    setSource('');
+    setCreateKind('text');
+    setImageFile(null);
+    replaceImagePreview(null);
+    setImageAlt('');
+    setImageCaption('');
+    setImagePosition('front');
+    setOcclusionRegions([]);
+    setCreateError('');
+  };
+
+  const openCreate = () => {
+    resetForm();
+    setMode('create');
+  };
+
+  const startEdit = (card: Flashcard) => {
+    const mediaId = getFlashcardMediaId(card);
+    setEditingCardId(card.id);
+    setExistingMediaId(mediaId);
+    setLoadingMedia(false);
+    setSubject(card.subject);
+    setFront(card.front);
+    setBack(card.back);
+    setSource(card.source ?? '');
+    setCreateKind(card.occlusion ? 'occlusion' : card.image ? 'image' : 'text');
+    setImageFile(null);
+    setImageAlt(card.occlusion?.alt ?? card.image?.alt ?? '');
+    setImageCaption(card.image?.caption ?? '');
+    setImagePosition(card.image?.position ?? 'front');
+    setOcclusionRegions(
+      card.occlusion ? card.occlusion.hidden.map((region) => ({ ...region })) : []
+    );
+    setCreateError('');
+    setSavingCard(false);
+    setMode('edit');
+    if (mediaId) showExistingMediaPreview(mediaId);
+    else replaceImagePreview(null);
+  };
+
+  const editingCard = editingCardId
+    ? (cards.find((card) => card.id === editingCardId) ?? null)
+    : null;
+  const isEditing = mode === 'edit';
+  const hasMediaSource = Boolean(imageFile || (isEditing && existingMediaId));
 
   const activeFilterSubject =
     filterSubject === 'all' || subjects.some((item) => item.id === filterSubject)
@@ -125,27 +218,42 @@ export function Flashcards({
 
   const handleImageChange = (event: React.ChangeEvent<HTMLInputElement>) => {
     const file = event.target.files?.[0] ?? null;
+    // Invalida qualquer carregamento assíncrono da mídia atual que ainda esteja pendente.
+    editSessionRef.current += 1;
+    setLoadingMedia(false);
     setCreateError('');
     if (file) {
       const error = validateImageFile(file);
       if (error) {
         setImageFile(null);
-        replaceImagePreview(null);
-        setCreateError(error);
         event.target.value = '';
+        if (isEditing && existingMediaId) showExistingMediaPreview(existingMediaId);
+        else replaceImagePreview(null);
+        setCreateError(error);
         return;
       }
     }
     setImageFile(file);
-    replaceImagePreview(file);
-    setOcclusionRegions([]);
-    if (file) setImageAlt(file.name.replace(/\.[^.]+$/, ''));
+    if (file) {
+      replaceImagePreview(file);
+      setOcclusionRegions([]);
+      setImageAlt(file.name.replace(/\.[^.]+$/, ''));
+      setImageCaption('');
+    } else if (isEditing && existingMediaId) {
+      showExistingMediaPreview(existingMediaId);
+    } else {
+      replaceImagePreview(null);
+    }
   };
 
-  const handleCreate = async (e: React.FormEvent) => {
+  const handleSave = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!front.trim() || !back.trim() || !activeCreateSubject) return;
-    if (createKind !== 'text' && !imageFile) {
+    if (isEditing && !editingCard) {
+      setCreateError('Este flashcard não existe mais.');
+      return;
+    }
+    if (createKind !== 'text' && !hasMediaSource) {
       setCreateError('Selecione uma imagem para este flashcard.');
       return;
     }
@@ -161,24 +269,51 @@ export function Flashcards({
     setSavingCard(true);
     setCreateError('');
     try {
+      let mediaId: string | null =
+        createKind !== 'text' ? (imageFile ? null : existingMediaId) : null;
+      if (createKind !== 'text' && imageFile) {
+        const saved = await saveMediaFile(imageFile, { userId });
+        mediaId = saved.mediaId;
+      }
+
       let image: Flashcard['image'];
       let occlusion: Flashcard['occlusion'];
-      if (imageFile) {
-        const saved = await saveMediaFile(imageFile, { userId });
-        if (createKind === 'image') {
-          image = {
-            mediaId: saved.mediaId,
-            alt: imageAlt.trim(),
-            position: imagePosition,
-            ...(imageCaption.trim() ? { caption: imageCaption.trim() } : {}),
-          };
-        } else if (createKind === 'occlusion') {
-          occlusion = {
-            mediaId: saved.mediaId,
-            alt: imageAlt.trim(),
-            hidden: occlusionRegions,
-          };
+      if (createKind === 'image' && mediaId) {
+        image = {
+          mediaId,
+          alt: imageAlt.trim(),
+          position: imagePosition,
+          ...(imageCaption.trim() ? { caption: imageCaption.trim() } : {}),
+        };
+      } else if (createKind === 'occlusion' && mediaId) {
+        occlusion = {
+          mediaId,
+          alt: imageAlt.trim(),
+          hidden: occlusionRegions,
+        };
+      }
+
+      if (editingCard) {
+        const updated = buildEditedFlashcard(editingCard, {
+          subject: activeCreateSubject,
+          front,
+          back,
+          source,
+          image,
+          occlusion,
+        });
+        setCards((prev) => prev.map((card) => (card.id === updated.id ? updated : card)));
+        const previousMediaId = getFlashcardMediaId(editingCard);
+        if (previousMediaId && previousMediaId !== mediaId) {
+          const usedByAnotherCard = cards.some(
+            (card) =>
+              card.id !== editingCard.id && getFlashcardMediaId(card) === previousMediaId
+          );
+          if (!usedByAnotherCard) void deleteMedia(previousMediaId, userId);
         }
+        resetForm();
+        setMode('browse');
+        return;
       }
 
       const newCard: Flashcard = {
@@ -197,16 +332,7 @@ export function Flashcards({
         dueDate: todayISO(),
       };
       setCards((prev) => [newCard, ...prev]);
-      setFront('');
-      setBack('');
-      setSource('');
-      setImageFile(null);
-      replaceImagePreview(null);
-      setImageAlt('');
-      setImageCaption('');
-      setImagePosition('front');
-      setOcclusionRegions([]);
-      setCreateKind('text');
+      resetForm(activeCreateSubject);
       setMode('review');
     } catch (error) {
       setCreateError(
@@ -222,7 +348,7 @@ export function Flashcards({
     const remaining = cards.filter((c) => c.id !== id);
     const removed = cards.find((c) => c.id === id);
     setCards(remaining);
-    const mediaId = removed?.image?.mediaId ?? removed?.occlusion?.mediaId;
+    const mediaId = removed ? getFlashcardMediaId(removed) : null;
     if (mediaId && !collectUsedMediaIds(remaining).has(mediaId)) {
       void deleteMedia(mediaId, userId);
     }
@@ -298,7 +424,7 @@ export function Flashcards({
             </button>
             <button
               type="button"
-              onClick={() => setMode('create')}
+              onClick={openCreate}
               aria-pressed={mode === 'create'}
               className="btn-secondary"
             >
@@ -438,7 +564,7 @@ export function Flashcards({
                 Crie seu primeiro flashcard para começar a revisar. Seus dados começam zerados.
               </p>
               <div className="mt-4 flex flex-wrap justify-center gap-2">
-                <button type="button" onClick={() => setMode('create')} className="btn-primary">
+                <button type="button" onClick={openCreate} className="btn-primary">
                   <Plus className="h-4 w-4" />
                   Criar primeiro flashcard
                 </button>
@@ -509,7 +635,7 @@ export function Flashcards({
               </p>
               <div className="mt-3 flex flex-wrap justify-center gap-2">
                 {cards.length === 0 ? (
-                  <button type="button" onClick={() => setMode('create')} className="btn-primary">
+                  <button type="button" onClick={openCreate} className="btn-primary">
                     <Plus className="h-4 w-4" />
                     Criar flashcard
                   </button>
@@ -554,19 +680,30 @@ export function Flashcards({
                     <p className="text-sm leading-relaxed font-medium text-ink">{card.front}</p>
                     <p className="mt-2 line-clamp-3 text-sm text-muted">{card.back}</p>
                   </div>
-                  <div className="mt-4 flex items-center justify-between border-t border-line pt-2">
-                    <span className="max-w-[80%] truncate text-xs text-muted">
+                  <div className="mt-4 flex items-center justify-between gap-2 border-t border-line pt-2">
+                    <span className="min-w-0 flex-1 truncate text-xs text-muted">
                       {card.source || 'Sem fonte'}
                     </span>
-                    <button
-                      type="button"
-                      onClick={() => handleDelete(card.id)}
-                      aria-label={`Excluir flashcard: ${card.front.slice(0, 60)}`}
-                      className="icon-btn h-8 w-8 hover:text-danger"
-                      title="Excluir card"
-                    >
-                      <Trash2 className="h-4 w-4" />
-                    </button>
+                    <div className="flex shrink-0 items-center gap-1">
+                      <button
+                        type="button"
+                        onClick={() => startEdit(card)}
+                        aria-label={`Editar flashcard: ${card.front.slice(0, 60)}`}
+                        className="icon-btn h-8 w-8"
+                        title="Editar card"
+                      >
+                        <Pencil className="h-4 w-4" />
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => handleDelete(card.id)}
+                        aria-label={`Excluir flashcard: ${card.front.slice(0, 60)}`}
+                        className="icon-btn h-8 w-8 hover:text-danger"
+                        title="Excluir card"
+                      >
+                        <Trash2 className="h-4 w-4" />
+                      </button>
+                    </div>
                   </div>
                 </div>
               ))}
@@ -575,12 +712,16 @@ export function Flashcards({
         </>
       )}
 
-      {mode === 'create' && (
-        <form onSubmit={handleCreate} className="card mx-auto max-w-2xl space-y-5 p-5 sm:p-6">
+      {(mode === 'create' || mode === 'edit') && (
+        <form onSubmit={handleSave} className="card mx-auto max-w-2xl space-y-5 p-5 sm:p-6">
           <div>
-            <h2 className="subsection-title">Novo flashcard</h2>
+            <h2 className="subsection-title">
+              {isEditing ? 'Editar flashcard' : 'Novo flashcard'}
+            </h2>
             <p className="mt-0.5 text-sm text-muted">
-              Um conceito por card: pergunta objetiva na frente, resposta direta no verso.
+              {isEditing
+                ? 'As alterações preservam o progresso de revisão (FSRS) deste card.'
+                : 'Um conceito por card: pergunta objetiva na frente, resposta direta no verso.'}
             </p>
           </div>
           <div>
@@ -672,8 +813,15 @@ export function Flashcards({
                   onChange={handleImageChange}
                   className="field"
                 />
+                {isEditing && existingMediaId && (
+                  <p className="mt-1.5 text-xs text-muted">
+                    {imageFile
+                      ? 'A nova imagem substituirá a atual ao salvar.'
+                      : 'Mantendo a imagem atual. Escolha um arquivo apenas para trocá-la; para remover, mude o tipo para Texto.'}
+                  </p>
+                )}
               </div>
-              {imageFile && (
+              {hasMediaSource && (
                 <>
                   <div>
                     <label htmlFor="flashcard-image-alt" className="label">
@@ -720,6 +868,17 @@ export function Flashcards({
                         />
                       </div>
                     </>
+                  )}
+                  {loadingMedia && (
+                    <p role="status" className="text-sm text-muted">
+                      Carregando imagem atual…
+                    </p>
+                  )}
+                  {!loadingMedia && !imagePreviewUrl && isEditing && existingMediaId && (
+                    <p className="text-sm text-muted">
+                      Não foi possível exibir a imagem atual. Você ainda pode salvar mantendo-a ou
+                      escolher outro arquivo.
+                    </p>
                   )}
                   {imagePreviewUrl && createKind === 'image' && (
                     <img
@@ -784,11 +943,23 @@ export function Flashcards({
                 {createError}
               </p>
             )}
-            <button type="button" onClick={() => setMode('review')} className="btn-secondary">
+            <button
+              type="button"
+              onClick={() => {
+                const nextMode = isEditing ? 'browse' : 'review';
+                resetForm();
+                setMode(nextMode);
+              }}
+              className="btn-secondary"
+            >
               Cancelar
             </button>
             <button type="submit" disabled={savingCard} className="btn-primary">
-              {savingCard ? 'Salvando…' : 'Salvar flashcard'}
+              {savingCard
+                ? 'Salvando…'
+                : isEditing
+                  ? 'Salvar alterações'
+                  : 'Salvar flashcard'}
             </button>
           </div>
         </form>

@@ -6,6 +6,9 @@ export const STORAGE_PREFIX = 'medbasic_hub_v1_';
 export const storageKey = (key: string, userId?: string): string =>
   `${STORAGE_PREFIX}${key === 'theme' || !userId ? '' : `user_${userId}_`}${key}`;
 export const LEGACY_MIGRATION_OWNER_KEY = `${STORAGE_PREFIX}legacy_migration_owner`;
+export const MOCK_EXAM_RUNNING_STORAGE_KEY = 'mock_exam_running';
+/** Chaves apenas locais (por usuário neste navegador): não entram em backup nem sincronização. */
+export const LOCAL_ONLY_KEYS = [MOCK_EXAM_RUNNING_STORAGE_KEY] as const;
 
 /** Allowlist of persisted keys accepted by backup restore. */
 export const IMPORTABLE_KEYS = [
@@ -351,7 +354,7 @@ export function readStoredValue(key: string, userId?: string): unknown | undefin
 }
 
 export function clearLegacyData(): void {
-  DATA_KEYS.forEach((key) => localStorage.removeItem(storageKey(key)));
+  [...DATA_KEYS, ...LOCAL_ONLY_KEYS].forEach((key) => localStorage.removeItem(storageKey(key)));
 }
 
 export function useLocalStorageState<T>(key: string, fallback: T, userId?: string) {
@@ -414,16 +417,15 @@ export function exportAllData(userId?: string): string {
     const inScope = userId
       ? k?.startsWith(userPrefix)
       : k?.startsWith(STORAGE_PREFIX) && !k.startsWith(`${STORAGE_PREFIX}user_`);
-    if (k && (isTheme || inScope)) {
+    const key = k
+      ? isTheme
+        ? 'theme'
+        : k.slice(userId ? userPrefix.length : STORAGE_PREFIX.length)
+      : '';
+    if (k && (isTheme || inScope) && !(LOCAL_ONLY_KEYS as readonly string[]).includes(key)) {
       try {
-        const key = isTheme
-          ? 'theme'
-          : k.slice(userId ? userPrefix.length : STORAGE_PREFIX.length);
         dump[key] = JSON.parse(localStorage.getItem(k) || 'null');
       } catch {
-        const key = isTheme
-          ? 'theme'
-          : k.slice(userId ? userPrefix.length : STORAGE_PREFIX.length);
         dump[key] = localStorage.getItem(k);
       }
     }
