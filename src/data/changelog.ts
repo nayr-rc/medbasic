@@ -19,6 +19,22 @@ export const CHANGELOG_KIND_LABELS: Record<ChangelogEntry['kind'], string> = {
 
 export const CONTENT_CHANGELOG: ChangelogEntry[] = [
   {
+    id: '2026-12-30-agenda-ics-caderno-erros',
+    date: '2026-12-30',
+    kind: 'recurso',
+    title: 'Agenda em .ics, caderno de erros em PDF e questão oficial na página inicial',
+    description:
+      'A Agenda acadêmica exporta um arquivo .ics compatível com Google Agenda, Outlook e Apple Calendário, com os lembretes de 3, 2 e 1 dia e de 1 hora antes. No QBank, o botão "Caderno de erros (PDF)" gera uma versão A4 para imprimir ou salvar em PDF com as questões erradas, gabarito, comentário e espaço para anotações. Na página inicial, a questão oficial do Enamed pode ser respondida sem login e agora é possível avançar para outras questões oficiais.',
+  },
+  {
+    id: '2026-12-30-lote-imagem-tabela',
+    date: '2026-12-30',
+    kind: 'conteudo',
+    title: 'Novas questões do Enamed com imagem e tabela',
+    description:
+      'Quatro questões de anatomia com radiografias (mão, tórax, joelho e cotovelo) e cinco com tabelas (gasometria, meia-vida, antimicrobianos, arcos faríngeos e receptores) foram adicionadas ao banco, com gabarito comentado, referências e créditos das imagens.',
+  },
+  {
     id: '2026-12-30-questoes-imagem-tabela',
     date: '2026-12-30',
     kind: 'conteudo',

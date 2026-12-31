@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from 'react';
+import { useEffect, useState, type FormEvent } from 'react';
 import { Flag, X } from 'lucide-react';
 import type {
   ContentReport,
@@ -20,8 +20,13 @@ interface ReportContentDialogProps {
   onSave: (report: ContentReport) => void;
 }
 
-export function ReportContentDialog({
-  open,
+export function ReportContentDialog(props: ReportContentDialogProps) {
+  if (!props.open) return null;
+  // O corpo só monta quando aberto: cada abertura começa com um formulário limpo.
+  return <ReportDialogBody {...props} />;
+}
+
+function ReportDialogBody({
   targetType,
   targetId,
   targetLabel,
@@ -32,7 +37,13 @@ export function ReportContentDialog({
   const [details, setDetails] = useState('');
   const [suggestion, setSuggestion] = useState('');
 
-  if (!open) return null;
+  useEffect(() => {
+    const handleKey = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') onClose();
+    };
+    window.addEventListener('keydown', handleKey);
+    return () => window.removeEventListener('keydown', handleKey);
+  }, [onClose]);
 
   const handleSubmit = (event: FormEvent) => {
     event.preventDefault();
@@ -47,17 +58,19 @@ export function ReportContentDialog({
         suggestion: suggestion.trim() || undefined,
       })
     );
-    setDetails('');
-    setSuggestion('');
-    setReason('gabarito');
     onClose();
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
+    <div
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4"
+      onMouseDown={(event) => {
+        if (event.target === event.currentTarget) onClose();
+      }}
+    >
       <form
         onSubmit={handleSubmit}
-        className="card w-full max-w-lg p-5 sm:p-6"
+        className="card max-h-full w-full max-w-lg overflow-y-auto p-5 sm:p-6"
         role="dialog"
         aria-modal="true"
         aria-labelledby="report-title"
@@ -111,6 +124,10 @@ export function ReportContentDialog({
             maxLength={2000}
           />
         </label>
+
+        <p className="mt-4 text-xs text-muted">
+          O relato fica salvo na sua conta e aparece em Errata e relatos.
+        </p>
 
         <div className="mt-5 flex justify-end gap-2">
           <button type="button" onClick={onClose} className="btn-secondary">

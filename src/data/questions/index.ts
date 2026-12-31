@@ -1,25 +1,25 @@
 import type { Question } from '../../types';
-import { SEED_QUESTIONS } from '../seedQuestions';
-import { QUESTIONS_ANATOMIA } from './anatomia';
-import { QUESTIONS_BIOQUIMICA } from './bioquimica';
-import { QUESTIONS_EMBRIOLOGIA } from './embriologia';
-import { QUESTIONS_ENAMED } from './enamed';
-import { QUESTIONS_ENAMED_PROVAS } from './enamedProvas';
-import { QUESTIONS_FARMACOLOGIA } from './farmacologia';
-import { QUESTIONS_FISIOLOGIA } from './fisiologia';
-import { QUESTIONS_GENETICA } from './genetica';
-import { QUESTIONS_HISTOLOGIA } from './histologia';
-import { QUESTIONS_IMUNOLOGIA } from './imunologia';
-import { QUESTIONS_MICROBIOLOGIA } from './microbiologia';
-import { QUESTIONS_PARASITOLOGIA } from './parasitologia';
-import { QUESTIONS_PATOLOGIA } from './patologia';
-import { QUESTIONS_AULAS_1SEMESTRE_UFRB } from './aulasPrimeiroSemestreUfrb';
-import { QUESTIONS_AULAS_FARMACOLOGIA_UFRB } from './aulasFarmacologiaUfrb';
-import { QUESTIONS_AULAS_EMBRIOLOGIA_UFRB_1 } from './aulasEmbriologiaUfrb1';
-import { QUESTIONS_AULAS_EMBRIOLOGIA_UFRB_2 } from './aulasEmbriologiaUfrb2';
-import { QUESTIONS_AULAS_BIOQ_TAMPAO_MEMBRANA_UFRB } from './aulasBioquimicaTampaoMembranaUfrb';
-import { QUESTIONS_AULAS_BIOQ_CARBOIDRATOS_UFRB } from './aulasBioquimicaCarboidratosUfrb';
-import { QUESTIONS_AULAS_BIOQ_LIPIDIOS_PROTEINAS_UFRB } from './aulasBioquimicaLipidiosProteinasUfrb';
+import { SEED_QUESTIONS } from '../seedQuestions.ts';
+import { QUESTIONS_ANATOMIA } from './anatomia.ts';
+import { QUESTIONS_BIOQUIMICA } from './bioquimica.ts';
+import { QUESTIONS_EMBRIOLOGIA } from './embriologia.ts';
+import { QUESTIONS_ENAMED } from './enamed.ts';
+import { QUESTIONS_ENAMED_PROVAS } from './enamedProvas.ts';
+import { QUESTIONS_FARMACOLOGIA } from './farmacologia.ts';
+import { QUESTIONS_FISIOLOGIA } from './fisiologia.ts';
+import { QUESTIONS_GENETICA } from './genetica.ts';
+import { QUESTIONS_HISTOLOGIA } from './histologia.ts';
+import { QUESTIONS_IMUNOLOGIA } from './imunologia.ts';
+import { QUESTIONS_MICROBIOLOGIA } from './microbiologia.ts';
+import { QUESTIONS_PARASITOLOGIA } from './parasitologia.ts';
+import { QUESTIONS_PATOLOGIA } from './patologia.ts';
+import { QUESTIONS_AULAS_1SEMESTRE_UFRB } from './aulasPrimeiroSemestreUfrb.ts';
+import { QUESTIONS_AULAS_FARMACOLOGIA_UFRB } from './aulasFarmacologiaUfrb.ts';
+import { QUESTIONS_AULAS_EMBRIOLOGIA_UFRB_1 } from './aulasEmbriologiaUfrb1.ts';
+import { QUESTIONS_AULAS_EMBRIOLOGIA_UFRB_2 } from './aulasEmbriologiaUfrb2.ts';
+import { QUESTIONS_AULAS_BIOQ_TAMPAO_MEMBRANA_UFRB } from './aulasBioquimicaTampaoMembranaUfrb.ts';
+import { QUESTIONS_AULAS_BIOQ_CARBOIDRATOS_UFRB } from './aulasBioquimicaCarboidratosUfrb.ts';
+import { QUESTIONS_AULAS_BIOQ_LIPIDIOS_PROTEINAS_UFRB } from './aulasBioquimicaLipidiosProteinasUfrb.ts';
 
 /**
  * Built-in question bank: original didactic MCQs covering the 11 ciclo-básico
@@ -72,6 +72,10 @@ const RETIRED_BUILT_IN_IDS = new Set([
  * - newly shipped built-in questions are appended;
  * - user questions (`q-user-*`) and all attempt history are untouched.
  */
+function sameOptional(a: unknown, b: unknown): boolean {
+  return JSON.stringify(a ?? null) === JSON.stringify(b ?? null);
+}
+
 export function mergeBuiltInQuestions(stored: Question[]): Question[] {
   const canonicalById = new Map(BUILT_IN_QUESTIONS.map((q) => [q.id, q]));
   let changed = false;
@@ -94,6 +98,11 @@ export function mergeBuiltInQuestions(stored: Question[]): Question[] {
       saved.explanation === current.explanation &&
       (saved.source ?? '') === (current.source ?? '') &&
       (saved.topic ?? '') === (current.topic ?? '') &&
+      sameOptional(saved.image, current.image) &&
+      sameOptional(saved.table, current.table) &&
+      sameOptional(saved.references, current.references) &&
+      (saved.reviewedBy ?? '') === (current.reviewedBy ?? '') &&
+      (saved.reviewedAt ?? '') === (current.reviewedAt ?? '') &&
       saved.options.length === current.options.length &&
       saved.options.every((option, index) => option === current.options[index]);
     if (upToDate) {

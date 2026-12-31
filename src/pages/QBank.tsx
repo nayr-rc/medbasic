@@ -7,6 +7,7 @@ import {
   Flag,
   Info,
   Plus,
+  Printer,
   RotateCcw,
   SlidersHorizontal,
   Timer,
@@ -22,6 +23,8 @@ import type {
   SubjectId,
 } from '../types';
 import { ReportContentDialog } from '../components/ReportContentDialog';
+import { QuestionMedia } from '../components/QuestionMedia';
+import { buildErrorNotebookHtml, printHtmlDocument } from '../lib/errorNotebook';
 import { ModuleHeader } from '../components/ModuleHeader';
 import { SubjectBadge } from '../components/SubjectBadge';
 import { SubjectManager, type SubjectManagementProps } from '../components/SubjectManager';
@@ -525,6 +528,30 @@ export function QBank({
   const handleBackToMetrics = () => {
     focusMetricsRef.current = true;
     handleSelectMode('metricas');
+  };
+
+  const handlePrintErrorNotebook = () => {
+    if (pendingWrongQuestions.length === 0) return;
+    const entries = pendingWrongQuestions.map((entry) => {
+      const review = errorQueueById.get(entry.question.id);
+      return review
+        ? {
+            ...entry,
+            review: {
+              dueAt: review.dueAt,
+              intervalDays: review.intervalDays,
+              isDue: review.isDue,
+            },
+          }
+        : entry;
+    });
+    const baseUrl = new URL(import.meta.env.BASE_URL, window.location.origin).href;
+    const html = buildErrorNotebookHtml(entries, {
+      subjects: subjects.map(({ id, name }) => ({ id, name })),
+      generatedAt: new Date(),
+      baseUrl,
+    });
+    printHtmlDocument(html);
   };
 
   const clearFilters = () => {
@@ -1250,6 +1277,16 @@ export function QBank({
                   <RotateCcw className="h-4 w-4" aria-hidden="true" />
                   Revisar erros ({actionableErrorCount})
                 </button>
+                <button
+                  type="button"
+                  onClick={handlePrintErrorNotebook}
+                  disabled={pendingWrongQuestions.length === 0}
+                  className="btn-secondary w-full sm:w-80"
+                  title="Gera um caderno em A4 com suas questões erradas, gabarito, comentário e espaço para anotações. Na janela de impressão, escolha Salvar como PDF."
+                >
+                  <Printer className="h-4 w-4" aria-hidden="true" />
+                  Caderno de erros (PDF)
+                </button>
               </div>
             </div>
 
@@ -1361,52 +1398,7 @@ export function QBank({
             {q.stem}
           </p>
 
-          {q.image && (
-            <figure className="mb-6">
-              <img
-                src={q.image.src}
-                alt={q.image.alt}
-                className="max-h-[420px] w-full rounded-lg object-contain"
-              />
-              {(q.image.caption || q.image.credit) && (
-                <figcaption className="mt-2 text-xs text-muted">
-                  {[q.image.caption, q.image.credit].filter(Boolean).join(' · ')}
-                </figcaption>
-              )}
-            </figure>
-          )}
-
-          {q.table && (
-            <div className="mb-6 overflow-x-auto rounded-lg border border-line">
-              {q.table.caption && (
-                <div className="border-b border-line px-3 py-2 text-xs font-medium text-muted">
-                  {q.table.caption}
-                </div>
-              )}
-              <table className="w-full border-collapse text-sm">
-                <thead>
-                  <tr>
-                    {q.table.headers.map((header) => (
-                      <th key={header} className="border-b border-line px-3 py-2 text-left">
-                        {header}
-                      </th>
-                    ))}
-                  </tr>
-                </thead>
-                <tbody>
-                  {q.table.rows.map((row, rowIndex) => (
-                    <tr key={rowIndex}>
-                      {row.map((cell, cellIndex) => (
-                        <td key={cellIndex} className="border-b border-line px-3 py-2">
-                          {cell}
-                        </td>
-                      ))}
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          )}
+          <QuestionMedia question={q} />
 
           <div className="space-y-2.5">
             {q.options.map((opt, idx) => {

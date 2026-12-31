@@ -12,6 +12,7 @@ import {
   XCircle,
 } from 'lucide-react';
 import type { MockExam, Question, QuestionAttempt, Subject, SubjectId } from '../types';
+import { QuestionMedia } from './QuestionMedia';
 import { SubjectBadge } from './SubjectBadge';
 import {
   buildMockExam,
@@ -411,6 +412,11 @@ function MockExamReportView({
                       <p className="text-base leading-relaxed font-semibold whitespace-pre-line text-ink">
                         {question.stem}
                       </p>
+                      {(question.image || question.table) && (
+                        <div className="mt-4">
+                          <QuestionMedia question={question} />
+                        </div>
+                      )}
                       <div className="mt-4 space-y-2">
                         {question.options.map((option, optionIndex) => {
                           const isCorrect = optionIndex === question.correctIndex;
@@ -456,6 +462,18 @@ function MockExamReportView({
                         </p>
                         {question.source && (
                           <p className="mt-2 text-xs text-muted">Fonte: {question.source}</p>
+                        )}
+                        {question.references && question.references.length > 0 && (
+                          <p className="mt-2 text-xs text-muted">
+                            <span className="font-medium">Referências:</span>{' '}
+                            {question.references.join(' · ')}
+                          </p>
+                        )}
+                        {question.reviewedBy && (
+                          <p className="mt-2 text-xs text-muted">
+                            Revisado por {question.reviewedBy}
+                            {question.reviewedAt ? ` em ${question.reviewedAt}` : ''}
+                          </p>
                         )}
                       </div>
                     </>
@@ -810,6 +828,8 @@ export function MockExam({
           <p className="mb-6 text-xl leading-snug font-semibold whitespace-pre-line text-ink sm:text-2xl sm:leading-snug">
             {question.stem}
           </p>
+
+          <QuestionMedia question={question} />
 
           <div className="space-y-2.5">
             {question.options.map((option, optionIndex) => {

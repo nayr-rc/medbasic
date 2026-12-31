@@ -654,7 +654,14 @@ function Workspace({
 
       {renderModule(
         'errata',
-        <Errata reports={reports} flashcards={flashcards} questions={questions} />
+        <Errata
+          reports={reports}
+          flashcards={flashcards}
+          questions={questions}
+          onDeleteReport={(reportId) =>
+            setReports((current) => current.filter((report) => report.id !== reportId))
+          }
+        />
       )}
 
       {renderModule(

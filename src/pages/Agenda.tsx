@@ -1,7 +1,9 @@
 import { useEffect, useState } from 'react';
-import { Bell, CalendarDays, Clock3, Plus, Trash2 } from 'lucide-react';
+import { Bell, CalendarDays, Clock3, Download, Plus, Trash2 } from 'lucide-react';
 import type { AgendaCategory, AgendaItem } from '../types';
 import { AGENDA_REMINDER_LABELS } from '../lib/agenda';
+import { buildAgendaIcs, buildAgendaIcsFilename } from '../lib/agendaIcs';
+import { downloadTextFile } from '../lib/download';
 import { formatLocalDateTime } from '../lib/fsrs';
 import { ModuleHeader } from '../components/ModuleHeader';
 
@@ -122,11 +124,37 @@ export function Agenda({ items, setItems }: AgendaProps) {
       return showPast ? -difference : difference;
     });
 
+  const handleExportIcs = () => {
+    if (items.length === 0) return;
+    const ics = buildAgendaIcs(items);
+    downloadTextFile(
+      buildAgendaIcsFilename(),
+      ics,
+      'text/calendar;charset=utf-8'
+    );
+  };
+
   return (
     <div>
       <ModuleHeader
         title="Agenda acadêmica"
         description="Organize atividades, provas, trabalhos e outros compromissos da sua rotina."
+        actions={
+          <button
+            type="button"
+            onClick={handleExportIcs}
+            disabled={items.length === 0}
+            className="btn-secondary"
+            title={
+              items.length === 0
+                ? 'Adicione um compromisso para exportar o calendário'
+                : 'Baixar um arquivo .ics para importar no Google Agenda, Outlook ou Apple Calendário'
+            }
+          >
+            <Download className="h-4 w-4" aria-hidden="true" />
+            Exportar .ics
+          </button>
+        }
       />
 
       <section className="card mb-6 flex flex-col gap-3 px-4 py-3.5 sm:flex-row sm:items-center sm:justify-between sm:px-5">

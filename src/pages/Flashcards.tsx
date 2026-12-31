@@ -26,7 +26,7 @@ import { AnkiImportDialog } from '../components/AnkiImportDialog';
 import { ReportContentDialog } from '../components/ReportContentDialog';
 import { FlashcardMediaView } from '../components/FlashcardMediaView';
 import { OcclusionEditor } from '../components/OcclusionEditor';
-import { saveMediaFile, validateImageFile } from '../lib/mediaStore';
+import { collectUsedMediaIds, deleteMedia, saveMediaFile, validateImageFile } from '../lib/mediaStore';
 
 interface FlashcardsProps {
   userId?: string | null;
@@ -225,7 +225,13 @@ export function Flashcards({
 
   const handleDelete = (id: string) => {
     if (!confirm('Excluir este flashcard? Essa ação não pode ser desfeita.')) return;
-    setCards((prev) => prev.filter((c) => c.id !== id));
+    const remaining = cards.filter((c) => c.id !== id);
+    const removed = cards.find((c) => c.id === id);
+    setCards(remaining);
+    const mediaId = removed?.image?.mediaId ?? removed?.occlusion?.mediaId;
+    if (mediaId && !collectUsedMediaIds(remaining).has(mediaId)) {
+      void deleteMedia(mediaId, userId);
+    }
   };
 
   const handleResetToday = () => {

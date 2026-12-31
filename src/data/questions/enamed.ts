@@ -805,4 +805,261 @@ export const QUESTIONS_ENAMED: Question[] = [
       "Cerca de 95% dos casos de síndrome de Down são trissomia livre por não disjunção meiótica, na maioria na meiose I materna, com risco crescente com a idade. O cariótipo com 47 cromossomos indica trissomia livre; na translocação robertsoniana, o total costuma ser 46, e o estudo dos pais é indicado. A forma pós-zigótica gera mosaicismo. O defeito do septo atrioventricular é a cardiopatia típica.",
     source: "Questão inédita · Tema Enamed: Neonatologia e genética · Base: Langman — Embriologia Médica",
   },
+  {
+    id: 'q-enamed-imagem-01',
+    subject: 'anatomia',
+    difficulty: 'Média',
+    topic: 'Trauma do membro superior',
+    stem: "Homem de 28 anos cai sobre a mão espalmada e procura o pronto-socorro com dor na região radial do punho. A radiografia da mão e do punho está ao lado. O osso do carpo mais frequentemente fraturado nesse mecanismo é:",
+    options: [
+      "Escafoide",
+      "Semilunar",
+      "Piramidal",
+      "Pisiforme",
+    ],
+    correctIndex: 0,
+    explanation:
+      "O escafoide é o osso do carpo que mais fratura, quase sempre após queda com a mão espalmada. Dor na tabaqueira anatômica e edema na base do polegar levantam a suspeita, mesmo quando a radiografia inicial parece normal. Imobilização e reavaliação (ou imagem adicional) são necessárias pelo risco de necrose avascular do polo proximal e de pseudartrose. O semilunar é o osso do carpo que mais luxa; o pisiforme é um sesamoide no tendão do flexor ulnar do carpo.",
+    source: "Questão inédita · Tema Enamed: Trauma do membro superior · Base: Moore — Anatomia Orientada para a Clínica",
+    image: {
+      src: 'radiology/rx-mao.webp',
+      alt: 'Radiografia de mão esquerda em projeção frontal, mostrando ossos do carpo, metacarpos e falanges',
+      caption: 'Radiografia de mão esquerda, projeção frontal.',
+      credit: 'Mikael Häggström, M.D. — CC0',
+    },
+    references: [
+      'Moore, K. L. Anatomia Orientada para a Clínica, 8ª ed.',
+      'Rockwood and Green. Fractures in Adults, 9th ed.',
+    ],
+  },
+  {
+    id: 'q-enamed-imagem-02',
+    subject: 'anatomia',
+    difficulty: 'Fácil',
+    topic: 'Radioanatomia do tórax',
+    stem: "Na radiografia frontal de tórax ao lado, qual estrutura forma o contorno inferior da borda cardíaca esquerda?",
+    options: [
+      "Átrio direito",
+      "Artéria pulmonar esquerda",
+      "Ventrículo esquerdo",
+      "Ventrículo direito",
+    ],
+    correctIndex: 2,
+    explanation:
+      "Na projeção frontal, a borda cardíaca direita é formada principalmente pelo átrio direito; a borda esquerda tem, em cima, o arco aórtico e a artéria pulmonar, e, embaixo, o ventrículo esquerdo, que forma o ápice. O ventrículo direito é anterior e não constitui o contorno esquerdo inferior. A silhueta cardíaca normal tem índice cardiotorácico de até cerca de 0,5 em adultos.",
+    source: "Questão inédita · Tema Enamed: Radioanatomia do tórax · Base: Moore — Anatomia Orientada para a Clínica",
+    image: {
+      src: 'radiology/rx-torax.webp',
+      alt: 'Radiografia frontal de tórax simulada, com campos pulmonares, silhueta cardíaca, diafragma e coluna visíveis',
+      caption: 'Radiografia frontal de tórax (simulada a partir de tomografia).',
+      credit: 'Simulada a partir de TotalSegmentator — CC BY 4.0',
+    },
+    references: [
+      'Moore, K. L. Anatomia Orientada para a Clínica, 8ª ed.',
+      'Netter, F. H. Atlas de Anatomia Humana, 7ª ed.',
+    ],
+  },
+  {
+    id: 'q-enamed-imagem-03',
+    subject: 'anatomia',
+    difficulty: 'Média',
+    topic: 'Trauma de joelho',
+    stem: "Jovem sofre trauma direto no lado lateral do joelho direito. A radiografia anteroposterior está ao lado. Qual nervo percorre a região do colo da fíbula e pode ser lesado nesse tipo de trauma?",
+    options: [
+      "Nervo tibial",
+      "Nervo fibular comum",
+      "Nervo cutâneo femoral lateral",
+      "Nervo obturatório",
+    ],
+    correctIndex: 1,
+    explanation:
+      "O nervo fibular comum contorna o colo da fíbula, onde é superficial e pouco protegido. Fraturas da cabeça ou do colo da fíbula, imobilizações apertadas e trauma lateral podem lesá-lo. O déficit causa pé caído (fraqueza da dorsiflexão e da eversão) e perda de sensibilidade na região anterolateral da perna e no dorso do pé. O nervo tibial passa posteriormente e inerva os flexores plantares.",
+    source: "Questão inédita · Tema Enamed: Trauma de joelho · Base: Moore — Anatomia Orientada para a Clínica",
+    image: {
+      src: 'radiology/rx-joelho-ap.webp',
+      alt: 'Radiografia do joelho direito em anteroposterior, com fêmur distal, patela, tíbia e fíbula',
+      caption: 'Radiografia do joelho direito, anteroposterior.',
+      credit: 'Mikael Häggström, M.D. — CC0',
+    },
+    references: [
+      'Moore, K. L. Anatomia Orientada para a Clínica, 8ª ed.',
+    ],
+  },
+  {
+    id: 'q-enamed-imagem-04',
+    subject: 'anatomia',
+    difficulty: 'Média',
+    topic: 'Trauma de cotovelo',
+    stem: "Na radiografia em perfil do cotovelo ao lado, a linha traçada ao longo da cortical anterior do úmero deve cruzar qual estrutura para afastar luxação ou fratura?",
+    options: [
+      "Olécrano",
+      "Epicôndilo medial",
+      "Cabeça do rádio",
+      "Capítulo",
+    ],
+    correctIndex: 3,
+    explanation:
+      "A linha anterior do úmero, traçada junto à cortical anterior da diáfise, deve passar pelo terço médio do capítulo. A linha radiocapitelar, traçada pelo eixo do rádio, também deve cruzar o capítulo em qualquer incidência. Se uma delas não cruza, suspeite de luxação ou fratura. Em crianças, o coxim gorduroso anterior elevado também sugere fratura oculta.",
+    source: "Questão inédita · Tema Enamed: Trauma de cotovelo · Base: Moore — Anatomia Orientada para a Clínica",
+    image: {
+      src: 'radiology/rx-cotovelo-perfil.webp',
+      alt: 'Radiografia de cotovelo esquerdo em perfil, com úmero distal, rádio e ulna',
+      caption: 'Radiografia de cotovelo esquerdo, perfil.',
+      credit: 'Mikael Häggström, M.D. — CC0',
+    },
+    references: [
+      'Moore, K. L. Anatomia Orientada para a Clínica, 8ª ed.',
+      'Rockwood and Green. Fractures in Adults, 9th ed.',
+    ],
+  },
+  {
+    id: 'q-enamed-tabela-01',
+    subject: 'fisiologia',
+    difficulty: 'Média',
+    topic: 'Equilíbrio ácido-base',
+    stem: "A tabela mostra a gasometria arterial de quatro pacientes. Valores de referência: pH 7,35–7,45; PaCO2 35–45 mmHg; HCO3− 22–26 mEq/L. Qual paciente apresenta acidose metabólica com compensação respiratória?",
+    options: [
+      "Paciente A",
+      "Paciente B",
+      "Paciente C",
+      "Paciente D",
+    ],
+    correctIndex: 0,
+    explanation:
+      "O paciente A tem pH baixo (acidemia) e HCO3− baixo (11 mEq/L), indicando acidose metabólica. A PaCO2 baixa (30 mmHg) é a resposta compensatória: a hiperventilação elimina CO2. O paciente B tem alcalose respiratória; o C, alcalose metabólica; o D, acidose respiratória. Na acidose metabólica, a compensação respiratória é rápida, mas raramente devolve o pH ao normal; a causa de base precisa ser tratada.",
+    source: "Questão inédita · Tema Enamed: Distúrbios ácido-base · Base: Guyton & Hall — Tratado de Fisiologia Médica",
+    table: {
+      caption: 'Gasometria arterial de quatro pacientes',
+      headers: ['Paciente', 'pH', 'PaCO2 (mmHg)', 'HCO3− (mEq/L)'],
+      rows: [
+        ['A', '7,18', '30', '11'],
+        ['B', '7,52', '30', '24'],
+        ['C', '7,50', '52', '32'],
+        ['D', '7,28', '60', '27'],
+      ],
+    },
+    references: [
+      'Guyton & Hall. Tratado de Fisiologia Médica, 14ª ed.',
+    ],
+  },
+  {
+    id: 'q-enamed-tabela-02',
+    subject: 'farmacologia',
+    difficulty: 'Fácil',
+    topic: 'Farmacocinética',
+    stem: "A tabela apresenta quatro fármacos e suas meias-vidas de eliminação. Mantendo dose e intervalo fixos, qual deles atinge o estado estacionário mais lentamente?",
+    options: [
+      "Fármaco A",
+      "Fármaco B",
+      "Fármaco C",
+      "Fármaco D",
+    ],
+    correctIndex: 3,
+    explanation:
+      "A concentração plasmática se aproxima do estado estacionário ao longo de cerca de 4 a 5 meias-vidas, independentemente da dose. Quanto mais longa a meia-vida, mais lentamente isso ocorre: o fármaco D (36 horas) leva cerca de 6 a 7,5 dias, enquanto o A (4 horas) chega em menos de um dia. Se a meia-vida for muito longa, uma dose de ataque pode atingir mais rápido a concentração desejada.",
+    source: "Questão inédita · Tema Enamed: Farmacocinética · Base: Katzung — Farmacologia Básica e Clínica",
+    table: {
+      caption: 'Meia-vida de eliminação de quatro fármacos',
+      headers: ['Fármaco', 'Meia-vida'],
+      rows: [
+        ['A', '4 horas'],
+        ['B', '12 horas'],
+        ['C', '24 horas'],
+        ['D', '36 horas'],
+      ],
+    },
+    references: [
+      'Katzung, B. G. Farmacologia Básica e Clínica, 15ª ed.',
+    ],
+  },
+  {
+    id: 'q-enamed-tabela-03',
+    subject: 'microbiologia',
+    difficulty: 'Média',
+    topic: 'Mecanismo de ação dos antimicrobianos',
+    stem: "A tabela relaciona quatro antimicrobianos a seus mecanismos de ação. Qual deles é um beta-lactâmico?",
+    options: [
+      "Azitromicina",
+      "Gentamicina",
+      "Oxacilina",
+      "Vancomicina",
+    ],
+    correctIndex: 2,
+    explanation:
+      "A oxacilina é uma penicilina resistente à penicilinase; como os demais beta-lactâmicos, inibe as transpeptidases (PBPs) e bloqueia a ligação cruzada do peptidoglicano, levando à lise bacteriana. Azitromicina é um macrolídeo e gentamicina é um aminoglicosídeo, ambos com ação ribossomal. A vancomicina também atua na parede celular, mas é um glicopeptídeo, não um beta-lactâmico.",
+    source: "Questão inédita · Tema Enamed: Antimicrobianos · Base: Katzung — Farmacologia Básica e Clínica",
+    table: {
+      caption: 'Mecanismos de ação de antimicrobianos',
+      headers: ['Fármaco', 'Mecanismo principal'],
+      rows: [
+        ['Azitromicina', 'Liga-se à subunidade 50S do ribossomo e inibe a translocação'],
+        ['Gentamicina', 'Liga-se à subunidade 30S e causa leitura incorreta do mRNA'],
+        ['Oxacilina', 'Liga-se às transpeptidases (PBPs) e inibe a síntese do peptidoglicano'],
+        ['Vancomicina', 'Liga-se ao terminal D-Ala-D-Ala e bloqueia a polimerização do peptidoglicano'],
+      ],
+    },
+    references: [
+      'Katzung, B. G. Farmacologia Básica e Clínica, 15ª ed.',
+    ],
+  },
+  {
+    id: 'q-enamed-tabela-04',
+    subject: 'embriologia',
+    difficulty: 'Média',
+    topic: 'Arcos faríngeos',
+    stem: "A tabela apresenta os arcos faríngeos e seus principais derivados. Qual nervo craniano inerva as estruturas derivadas do terceiro arco faríngeo?",
+    options: [
+      "Nervo facial (VII)",
+      "Nervo glossofaríngeo (IX)",
+      "Nervo trigêmeo, ramo mandibular (V3)",
+      "Nervo vago (X)",
+    ],
+    correctIndex: 1,
+    explanation:
+      "O terceiro arco faríngeo é inervado pelo nervo glossofaríngeo (IX). Dele derivam o músculo estilofaríngeo, a parte superior do hioide e parte das artérias carótidas. O primeiro arco é inervado pelo ramo mandibular do trigêmeo (V3); o segundo, pelo nervo facial (VII); e o quarto e o sexto, pelo vago (X).",
+    source: "Questão inédita · Tema Enamed: Embriologia da face e do pescoço · Base: Langman — Embriologia Médica",
+    table: {
+      caption: 'Arcos faríngeos: nervos e derivados principais',
+      headers: ['Arco', 'Nervo', 'Derivados principais'],
+      rows: [
+        ['1º', 'V3 (mandibular)', 'Mandíbula, martelo, bigorna e músculos da mastigação'],
+        ['2º', 'VII (facial)', 'Estribo, processo estiloide e músculos da expressão facial'],
+        ['3º', '?', 'Estilofaríngeo, parte superior do hioide e artérias carótidas'],
+        ['4º e 6º', 'X (vago)', 'Cartilagens laríngeas e músculos faríngeos e laríngeos'],
+      ],
+    },
+    references: [
+      'Sadler, T. W. Langman Embriologia Médica, 14ª ed.',
+    ],
+  },
+  {
+    id: 'q-enamed-tabela-05',
+    subject: 'farmacologia',
+    difficulty: 'Média',
+    topic: 'Receptores e transdução de sinal',
+    stem: "A tabela lista quatro receptores e seus principais efeitos quando ativados. Qual deles sinaliza principalmente pela proteína Gs?",
+    options: [
+      "Receptor α1-adrenérgico",
+      "Receptor M2 muscarínico",
+      "Receptor β2-adrenérgico",
+      "Receptor D2 dopaminérgico",
+    ],
+    correctIndex: 2,
+    explanation:
+      "O receptor β2-adrenérgico acopla-se à proteína Gs, que ativa a adenilil ciclase e aumenta o AMPc, causando relaxamento do músculo liso bronquial e vascular. Os receptores α1 acoplam-se à Gq (fosfolipase C), enquanto M2 e D2 acoplam-se à Gi, que inibe a adenilil ciclase e reduz o AMPc.",
+    source: "Questão inédita · Tema Enamed: Farmacodinâmica · Base: Katzung — Farmacologia Básica e Clínica",
+    table: {
+      caption: 'Receptores e efeitos da ativação',
+      headers: ['Receptor', 'Local principal', 'Efeito da ativação'],
+      rows: [
+        ['α1-adrenérgico', 'Músculo liso vascular', 'Vasoconstrição'],
+        ['M2 muscarínico', 'Coração', 'Bradicardia e redução da condução nodal'],
+        ['β2-adrenérgico', 'Brônquios e músculo liso vascular', 'Broncodilatação e vasodilatação'],
+        ['D2 dopaminérgico', 'Sistema nervoso central', 'Inibição da liberação de prolactina'],
+      ],
+    },
+    references: [
+      'Katzung, B. G. Farmacologia Básica e Clínica, 15ª ed.',
+    ],
+  },
 ];

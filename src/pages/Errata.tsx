@@ -1,4 +1,4 @@
-import { Flag, History, MessageSquareWarning } from 'lucide-react';
+import { Flag, History, MessageSquareWarning, Trash2 } from 'lucide-react';
 import type { ContentReport, Flashcard, Question } from '../types';
 import { CONTENT_CHANGELOG, CHANGELOG_KIND_LABELS } from '../data/changelog';
 import { describeReport } from '../lib/reports';
@@ -9,6 +9,7 @@ interface ErrataProps {
   reports: ContentReport[];
   flashcards: Flashcard[];
   questions: Question[];
+  onDeleteReport?: (reportId: string) => void;
 }
 
 function formatReportDate(value: string): string {
@@ -18,7 +19,7 @@ function formatReportDate(value: string): string {
     : date.toLocaleString('pt-BR', { dateStyle: 'medium', timeStyle: 'short' });
 }
 
-export function Errata({ reports, flashcards, questions }: ErrataProps) {
+export function Errata({ reports, flashcards, questions, onDeleteReport }: ErrataProps) {
   const sortedReports = [...reports].sort((a, b) => b.createdAt.localeCompare(a.createdAt));
 
   const targetLabel = (report: ContentReport): string => {
@@ -72,9 +73,26 @@ export function Errata({ reports, flashcards, questions }: ErrataProps) {
                     <MessageSquareWarning className="h-3.5 w-3.5 text-warn" />
                     {describeReport(report)}
                   </span>
-                  <time dateTime={report.createdAt} className="text-xs text-muted">
-                    {formatReportDate(report.createdAt)}
-                  </time>
+                  <div className="flex items-center gap-2">
+                    <time dateTime={report.createdAt} className="text-xs text-muted">
+                      {formatReportDate(report.createdAt)}
+                    </time>
+                    {onDeleteReport && (
+                      <button
+                        type="button"
+                        onClick={() => {
+                          if (confirm('Excluir este relato? Essa ação não pode ser desfeita.')) {
+                            onDeleteReport(report.id);
+                          }
+                        }}
+                        className="icon-btn h-8 w-8 hover:text-danger"
+                        aria-label={`Excluir relato sobre ${targetLabel(report).slice(0, 50)}`}
+                        title="Excluir relato"
+                      >
+                        <Trash2 className="h-4 w-4" />
+                      </button>
+                    )}
+                  </div>
                 </div>
                 <p className="mt-2 line-clamp-3 text-sm font-medium text-ink">{targetLabel(report)}</p>
                 <p className="mt-2 whitespace-pre-wrap text-sm leading-relaxed text-muted">

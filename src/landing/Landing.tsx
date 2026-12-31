@@ -31,12 +31,15 @@ const TONES: Record<CtTone, string> = {
 const FIRST_FRAME = 4;
 const RESTING_FRAME = 16;
 
-const ENAMED_OFFICIAL_COUNT = BUILT_IN_QUESTIONS.filter((q) =>
+const OFFICIAL_QUESTIONS = BUILT_IN_QUESTIONS.filter((q) =>
   q.id.startsWith('q-enamed-oficial-')
-).length;
+).sort((a, b) => a.id.localeCompare(b.id));
+const ENAMED_OFFICIAL_COUNT = OFFICIAL_QUESTIONS.length;
 const ENAMED_INEDITAS_COUNT =
   BUILT_IN_QUESTIONS.filter((q) => q.id.startsWith('q-enamed-')).length - ENAMED_OFFICIAL_COUNT;
-const SAMPLE_QUESTION = BUILT_IN_QUESTIONS.find((q) => q.id === 'q-enamed-oficial-2026-041')!;
+const SAMPLE_QUESTION =
+  OFFICIAL_QUESTIONS.find((q) => q.id === 'q-enamed-oficial-2026-041') ?? OFFICIAL_QUESTIONS[0];
+const SAMPLE_QUESTION_INDEX = Math.max(0, OFFICIAL_QUESTIONS.indexOf(SAMPLE_QUESTION));
 
 const NUMBERS = [
   [String(BUILT_IN_QUESTIONS.length), 'questões com gabarito comentado'],
@@ -303,11 +306,23 @@ function PlatformTabs() {
 }
 
 function SampleQuestion() {
+  const [questionIndex, setQuestionIndex] = useState(SAMPLE_QUESTION_INDEX);
   const [answer, setAnswer] = useState<number | null>(null);
-  const { stem, options, correctIndex, explanation, source } = SAMPLE_QUESTION;
+  const question = OFFICIAL_QUESTIONS[questionIndex] ?? SAMPLE_QUESTION;
+  const { stem, options, correctIndex, explanation, source } = question;
   const answered = answer !== null;
+  const isOfficial = question.id.startsWith('q-enamed-oficial-');
+
+  const handleNext = () => {
+    setAnswer(null);
+    setQuestionIndex((current) => (current + 1) % OFFICIAL_QUESTIONS.length);
+  };
+
   return (
     <div>
+      <p className="mb-3 text-xs font-semibold tracking-[0.12em] text-[#5fe0cc] uppercase">
+        {isOfficial ? 'Questão oficial do Enamed' : 'Questão inédita'} · responda sem login
+      </p>
       <p
         id="questao-exemplo"
         className="text-xl leading-relaxed whitespace-pre-line text-white"
@@ -320,7 +335,7 @@ function SampleQuestion() {
           const wrong = answered && index === answer && index !== correctIndex;
           return (
             <button
-              key={option}
+              key={index}
               type="button"
               disabled={answered}
               onClick={() => setAnswer(index)}
@@ -355,6 +370,20 @@ function SampleQuestion() {
           </div>
         )}
       </div>
+      {answered && OFFICIAL_QUESTIONS.length > 1 && (
+        <div className="mt-6 flex flex-wrap items-center justify-between gap-3">
+          <p className="text-sm text-[#a9c9c4]">
+            Questão {questionIndex + 1} de {OFFICIAL_QUESTIONS.length} oficiais
+          </p>
+          <button
+            type="button"
+            onClick={handleNext}
+            className="inline-flex min-h-11 items-center rounded-md border border-white/30 px-4 text-sm font-semibold text-white hover:border-white hover:bg-white/5 focus-visible:outline-white"
+          >
+            Próxima questão oficial
+          </button>
+        </div>
+      )}
     </div>
   );
 }
