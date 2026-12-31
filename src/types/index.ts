@@ -12,7 +12,6 @@ export type ModuleId =
   | 'dashboard'
   | 'flashcards'
   | 'qbank'
-  | 'errata'
   | 'anatomia'
   | 'calculadoras'
   | 'notas'
@@ -112,30 +111,6 @@ export interface Question {
   reviewedBy?: string;
   /** Data da revisão (YYYY-MM-DD). */
   reviewedAt?: string;
-}
-
-/** Alvo de um relato de erro. */
-export type ReportTargetType = 'question' | 'flashcard';
-
-export type ReportReason =
-  | 'gabarito'
-  | 'enunciado'
-  | 'alternativas'
-  | 'explicacao'
-  | 'imagem'
-  | 'referencia'
-  | 'outro';
-
-/** Relato de erro salvo pelo aluno (local e sincronizado junto com os dados da conta). */
-export interface ContentReport {
-  id: string;
-  targetType: ReportTargetType;
-  targetId: string;
-  reason: ReportReason;
-  details: string;
-  suggestion?: string;
-  /** ISO datetime. */
-  createdAt: string;
 }
 
 export interface QuestionAttempt {

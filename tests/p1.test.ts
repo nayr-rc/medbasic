@@ -3,8 +3,6 @@ import { existsSync } from 'node:fs';
 import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
 import { BUILT_IN_QUESTIONS, mergeBuiltInQuestions } from '../src/data/questions/index.ts';
-import { CONTENT_CHANGELOG } from '../src/data/changelog.ts';
-import { createReport } from '../src/lib/reports.ts';
 import { isValidPersisted } from '../src/lib/storage.ts';
 import type { Question } from '../src/types/index.ts';
 
@@ -19,16 +17,6 @@ const baseQuestion: Question = {
   correctIndex: 0,
   explanation: 'Explicação de teste',
   source: 'Teste',
-};
-
-const report = {
-  id: 'report-1',
-  targetType: 'question',
-  targetId: 'q-enamed-imagem-01',
-  reason: 'imagem',
-  details: 'A legenda está trocada.',
-  suggestion: 'Trocar a legenda.',
-  createdAt: '2026-12-30T12:00:00.000Z',
 };
 
 test('questões aceitam imagem, tabela, referências e selo de revisão válidos', () => {
@@ -123,53 +111,4 @@ test('mergeBuiltInQuestions atualiza imagem, tabela, referências e selo de vers
   assert.deepEqual(mergedById.get('q-enamed-tabela-03')?.table, BUILT_IN_QUESTIONS.find((q) => q.id === 'q-enamed-tabela-03')?.table);
   assert.equal(mergedById.get('q-user-1')?.stem, 'Minha questão');
   assert.equal(merged.length, BUILT_IN_QUESTIONS.length + 1);
-});
-
-test('relatos de erro são validados e criados com campos normalizados', () => {
-  assert.equal(isValidPersisted('reports', [report]), true);
-  assert.equal(isValidPersisted('reports', []), true);
-
-  const invalid: unknown[] = [
-    { ...report, targetType: 'nota' },
-    { ...report, reason: 'inventado' },
-    { ...report, details: '   ' },
-    { ...report, createdAt: 'ontem' },
-    { ...report, suggestion: 12 },
-    { ...report, targetId: '' },
-  ];
-  for (const value of invalid) {
-    assert.equal(isValidPersisted('reports', [value]), false, JSON.stringify(value));
-  }
-
-  const created = createReport(
-    {
-      targetType: 'flashcard',
-      targetId: 'fc-1',
-      reason: 'gabarito',
-      details: '  Resposta errada.  ',
-      suggestion: '   ',
-    },
-    { id: 'report-fixo', now: new Date('2026-12-30T15:30:00.000Z') }
-  );
-  assert.deepEqual(created, {
-    id: 'report-fixo',
-    targetType: 'flashcard',
-    targetId: 'fc-1',
-    reason: 'gabarito',
-    details: 'Resposta errada.',
-    createdAt: '2026-12-30T15:30:00.000Z',
-  });
-  assert.equal(isValidPersisted('reports', [created]), true);
-});
-
-test('changelog editorial tem ids únicos, datas ISO e textos preenchidos', () => {
-  const ids = new Set<string>();
-  for (const entry of CONTENT_CHANGELOG) {
-    assert.ok(!ids.has(entry.id), entry.id);
-    ids.add(entry.id);
-    assert.match(entry.date, /^\d{4}-\d{2}-\d{2}$/);
-    assert.ok(entry.title.trim().length > 0, entry.id);
-    assert.ok(entry.description.trim().length > 0, entry.id);
-    assert.ok(['correcao', 'conteudo', 'recurso'].includes(entry.kind), entry.id);
-  }
 });

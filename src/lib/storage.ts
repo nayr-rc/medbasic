@@ -19,7 +19,6 @@ export const IMPORTABLE_KEYS = [
   'pomodoro_logs',
   'agenda_items',
   'mock_exams',
-  'reports',
   'theme',
 ] as const;
 
@@ -38,16 +37,6 @@ const MOCK_EXAM_ORIGINS = new Set(['all', 'enamed', 'aulas', 'geral', 'minhas'])
 const CONFIDENCE_LEVELS = new Set(['baixa', 'media', 'alta']);
 const AGENDA_CATEGORIES = new Set(['atividade', 'prova', 'trabalho', 'outro']);
 const AGENDA_REMINDERS = new Set(['3-days', '2-days', '1-day', '1-hour']);
-const REPORT_TARGET_TYPES = new Set(['question', 'flashcard']);
-const REPORT_REASONS = new Set([
-  'gabarito',
-  'enunciado',
-  'alternativas',
-  'explicacao',
-  'imagem',
-  'referencia',
-  'outro',
-]);
 const IMAGE_POSITIONS = new Set(['front', 'back']);
 
 const isRecord = (v: unknown): v is Record<string, unknown> =>
@@ -197,18 +186,6 @@ const isValidQuestion = (v: unknown): boolean =>
   v.correctIndex >= 0 &&
   v.correctIndex < v.options.length;
 
-const isValidContentReport = (v: unknown): boolean =>
-  isRecord(v) &&
-  nonEmptyStr(v.id) &&
-  isStr(v.targetType) &&
-  REPORT_TARGET_TYPES.has(v.targetType) &&
-  nonEmptyStr(v.targetId) &&
-  isStr(v.reason) &&
-  REPORT_REASONS.has(v.reason) &&
-  nonEmptyStr(v.details) &&
-  optional(v.suggestion, isStr) &&
-  isParseableDate(v.createdAt);
-
 const isValidAttempt = (v: unknown): boolean =>
   isRecord(v) &&
   nonEmptyStr(v.questionId) &&
@@ -320,7 +297,6 @@ const ITEM_VALIDATORS: Record<string, (item: unknown) => boolean> = {
   pomodoro_logs: isValidPomodoroLog,
   agenda_items: isValidAgendaItem,
   mock_exams: isValidMockExam,
-  reports: isValidContentReport,
   subjects: isValidSubject,
 };
 

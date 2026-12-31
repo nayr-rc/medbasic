@@ -5,7 +5,6 @@ import { Dashboard } from './pages/Dashboard';
 import { Flashcards } from './pages/Flashcards';
 import { Agenda } from './pages/Agenda';
 import { QBank } from './pages/QBank';
-import { Errata } from './pages/Errata';
 import { Calculators } from './pages/Calculators';
 import { Notes } from './pages/Notes';
 import { Planner } from './pages/Planner';
@@ -33,7 +32,6 @@ import { isDueToday } from './lib/fsrs';
 import { AGENDA_REMINDER_LABELS, getDueAgendaReminders } from './lib/agenda';
 import type {
   AgendaItem,
-  ContentReport,
   CornellNote,
   ExamPlan,
   Flashcard,
@@ -64,7 +62,6 @@ const USER_DATA_DEFAULTS: Record<UserDataKey, unknown> = {
   pomodoro_logs: [],
   agenda_items: [],
   mock_exams: [],
-  reports: [],
 };
 
 type SubjectModuleId = 'flashcards' | 'qbank';
@@ -386,12 +383,6 @@ function Workspace({
     userId,
     handleSyncState
   );
-  const [reports, setReports] = useSyncedUserStorageState<ContentReport[]>(
-    'reports',
-    [],
-    userId,
-    handleSyncState
-  );
   const notifiedAgendaReminders = useRef(new Set<string>());
 
   const handleDeleteSubjectContents = (
@@ -647,20 +638,7 @@ function Workspace({
           key={flashcardFocusRequest?.id}
           cards={flashcards}
           setCards={setFlashcards}
-          setReports={setReports}
           initialSubject={flashcardFocusRequest?.subject}
-        />
-      )}
-
-      {renderModule(
-        'errata',
-        <Errata
-          reports={reports}
-          flashcards={flashcards}
-          questions={questions}
-          onDeleteReport={(reportId) =>
-            setReports((current) => current.filter((report) => report.id !== reportId))
-          }
         />
       )}
 
@@ -671,7 +649,6 @@ function Workspace({
           {...subjectManagementProps}
           questions={questions}
           setQuestions={setQuestions}
-          setReports={setReports}
           attempts={attempts}
           setAttempts={setAttempts}
           mockExams={mockExams}

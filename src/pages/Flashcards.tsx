@@ -7,11 +7,9 @@ import {
   Eye,
   Upload,
   Layers,
-  Flag,
   X,
 } from 'lucide-react';
 import type {
-  ContentReport,
   Flashcard,
   FsrsRating,
   OcclusionRegion,
@@ -23,7 +21,6 @@ import { formatDateBR } from '../lib/format';
 import { ModuleHeader } from '../components/ModuleHeader';
 import { SubjectBadge } from '../components/SubjectBadge';
 import { AnkiImportDialog } from '../components/AnkiImportDialog';
-import { ReportContentDialog } from '../components/ReportContentDialog';
 import { FlashcardMediaView } from '../components/FlashcardMediaView';
 import { OcclusionEditor } from '../components/OcclusionEditor';
 import { collectUsedMediaIds, deleteMedia, saveMediaFile, validateImageFile } from '../lib/mediaStore';
@@ -32,7 +29,6 @@ interface FlashcardsProps {
   userId?: string | null;
   cards: Flashcard[];
   setCards: React.Dispatch<React.SetStateAction<Flashcard[]>>;
-  setReports: React.Dispatch<React.SetStateAction<ContentReport[]>>;
   subjects: Subject[];
   initialSubject?: SubjectId | null;
 }
@@ -48,7 +44,6 @@ export function Flashcards({
   userId,
   cards,
   setCards,
-  setReports,
   subjects,
   initialSubject,
 }: FlashcardsProps) {
@@ -64,7 +59,6 @@ export function Flashcards({
   const [front, setFront] = useState('');
   const [back, setBack] = useState('');
   const [source, setSource] = useState('');
-  const [reportOpen, setReportOpen] = useState(false);
   const [createKind, setCreateKind] = useState<'text' | 'image' | 'occlusion'>('text');
   const [imageFile, setImageFile] = useState<File | null>(null);
   const [imageAlt, setImageAlt] = useState('');
@@ -355,20 +349,9 @@ export function Flashcards({
             <div className="card p-6 sm:p-8">
               <div className="mb-5 flex items-center justify-between gap-2">
                 <SubjectBadge subject={currentCard.subject} subjects={subjects} />
-                <div className="flex items-center gap-2">
-                  <span className="text-xs tabular-nums text-muted">
-                    Fila restante: {dueQueue.length} · Repetições: {currentCard.reps}
-                  </span>
-                  <button
-                    type="button"
-                    onClick={() => setReportOpen(true)}
-                    className="icon-btn h-8 w-8"
-                    aria-label="Reportar erro neste flashcard"
-                    title="Reportar erro"
-                  >
-                    <Flag className="h-4 w-4" />
-                  </button>
-                </div>
+                <span className="text-xs tabular-nums text-muted">
+                  Fila restante: {dueQueue.length} · Repetições: {currentCard.reps}
+                </span>
               </div>
 
               <div className="flex min-h-[130px] items-center justify-center py-2 text-center">
@@ -513,17 +496,6 @@ export function Flashcards({
             </div>
           )}
         </div>
-      )}
-
-      {currentCard && (
-        <ReportContentDialog
-          open={reportOpen}
-          targetType="flashcard"
-          targetId={currentCard.id}
-          targetLabel={currentCard.front}
-          onClose={() => setReportOpen(false)}
-          onSave={(report) => setReports((current) => [report, ...current])}
-        />
       )}
 
       {mode === 'browse' && (
